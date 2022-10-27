@@ -4,7 +4,7 @@ Donate link: https://designinvento.net/
 Tags: directory listing, classifieds listing, real estate, automotive,
 Requires at least: 6.0
 Tested up to: 6.0.3
-Stable tag: 3.5.5
+Stable tag: 3.5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,34 @@ DirectoryPress is most advanced and flexible directory listing plugin with wide 
 
 visit https://help.designinvento.net/docs/directorypress/
 
+== Free Addons ==
+
+* [DirectoryPress Frontend](https://wordpress.org/plugins/directorypress-frontend/")
+DirectoryPress Frontend Addon provides complete solution for front-end listing. Most robust user panel, User personal information control, listing management and payment and orders control.
+* [DirectoryPress Maps](https://designinvento.net/downloads/directorypress-maps-addon/")
+Addon plugin  provides seamless integration of google and MapBox services to offer various map based functionality like listing map markers with custom fields in info window, geocoding, geolocation, autocomplete and radius search, map are fully integrated with DirectoryPress search engine.
+
+== Premium Addons ==
+
+* [DirectoryPress Multi Directory](https://designinvento.net/downloads/directorypress-multi-directory-addon/")
+Addon provides ability to create multiple directories within single WordPress installation, Each directory operates independently with own search engine, categories, locations, custom fields and packages.
+* [DirectoryPress Payment Manager](https://designinvento.net/downloads/directorypress-payment-manager/")
+Addon provide ability to sell paid listing packages with woocomerce, You can charge per listing or sell bungle of listings in single package, addon provide ability to create unlimited packages with different features e.g expiry duration, number of listing, number of categories, number of locations, number of images, number of videos, featured listing option, sticky listing option, Assign specific categories, Assign specific location, Assign specific Fields.
+* [DirectoryPress Extended Locations](https://designinvento.net/downloads/directorypress-extended-locations-addon/")
+Addon Extends DirectoryPress Locations with ability to create multiple levels of locations, location levels works with locations taxonomy levels to create your desired location structure.
+* [DirectoryPress Claim Listing](https://designinvento.net/downloads/directorypress-claim-listing/")
+Addon offers claim listing functionality for listings, user can claim a listing and author of listing can approve or reject any claim request, after approval listing status can be set to draft or publish depending on new author's ability to post listing, listing can be paid.
+* [DirectoryPress WCFM Integration](https://designinvento.net/downloads/wcfm-integration-module/")
+Addon provides multi-vendor shop functionality with WCFM plugin free version, Author can turn on store feature and set any listing as purchasable, A parallel product will be created against that particular listing and user will be able to purchase that product directly just like woocomerce product.
+* [DirectoryPress Resurva Booking Integration](https://designinvento.net/downloads/resurva-integration/")
+Addon provides booking functionality with integration of Resurva booking service, user can book a service directly from the website and author can manage their bookings from resurva dashboard.
+* [DirectoryPress Twilio SMS Service Integration](https://designinvento.net/downloads/directorypress-twilio-sms-addon/")
+Addon provides SMS notification feature with integration of twilio sms service, this addon also offer user/author mobile number verification feature.
+* [DirectoryPress Frontend Messages](https://designinvento.net/downloads/directorypress-frontend-messages-addon/")
+Addon provides front-end messaging feature for better communication, visitor can send a message to author of listing from single listing contact form and author will receive that message in user panel message inbox, then they can continue their discussion right from user panel, this addon also provide to end offers to author and display, minimum, maximum and average offers on single listing page.
+* [DirectoryPress Faqs](https://designinvento.net/downloads/directorypress-faqs-addon/")
+Addon provides ability to create Faqs for each listing from back-end and front-end listing submission form, Author of listing can create unlimited Faqs and system will display these Faqs on single listing page
+
 == Premium Supported Themes ==
 
 * [Directo - Directory Listing Listing WordPressTheme](https://designinvento.net/downloads/directo-directory-listing-wordpress-theme/ "Directory Listing Theme")
@@ -127,3 +155,18 @@ visit https://help.designinvento.net/docs/directorypress/
 
 1. Upload the plugin files to the `/wp-content/plugins/directorypress` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress
+
+== Changelog ==
+= 3.5.6 =
+* minor fixes and improvments.
+* Translation template updated **improvment**
+
+= 3.5.5 =
+* Security improvements **fixed**
+* Minor visual issues resolved **fixed**
+* Performance improvment **fixed**
+* Redux Framework updated **fixed**
+* Jquery ui theme updated. **fixed**
+* submit listing image uploader issue resolved **fixed**
+* User verification option from submit listing page added **new**
+* Translation template updated **improvment**
