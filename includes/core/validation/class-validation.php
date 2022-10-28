@@ -406,7 +406,7 @@ class directorypress_form_validation {
 			{
 				if (isset($_POST[$field])/*  AND $_POST[$field] != "" */)
 				{
-					$this->_field_data[$field]['postdata'] = sanitize_text_field($_POST[$field]);
+					$this->_field_data[$field]['postdata'] = $_POST[$field];
 				}
 			}
 

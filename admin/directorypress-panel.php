@@ -69,15 +69,68 @@ class DirectoryPress_Admin_Panel {
 				'',
 				15
 			);
+			
+			add_submenu_page(
+				'directorypress-admin-panel',
+				esc_html__( 'Extensions', 'DIRECTORYPRESS' ),
+				esc_html__( 'Extensions', 'DIRECTORYPRESS' ),
+				'manage_options',
+				'directorypress_extensions',
+				array($this, 'screen_extensions'),
+				99
+			);
+			add_submenu_page(
+				'directorypress-admin-panel',
+				esc_html__( 'Premium Themes', 'DIRECTORYPRESS' ),
+				esc_html__( 'Premium Themes', 'DIRECTORYPRESS' ),
+				'manage_options',
+				'directorypress_themes',
+				array($this, 'screen_themes'),
+				99
+			);
 	}
 	
 	public function screen_welcome() {
 		echo '<div class="wrap" style="height:0;overflow:hidden;"><h2></h2></div>';
 		do_action('directorypress_dashboad_panel');
 	}
+	public function screen_extensions() {
+		echo '<div class="wrap" style="height:0;overflow:hidden;"><h2></h2></div>';
+		require_once( 'partials/addons.php' );
+	}
+	public function screen_themes() {
+		echo '<div class="wrap" style="height:0;overflow:hidden;"><h2></h2></div>';
+		require_once( 'partials/themes.php' );
+	}
 	public function generate_panel() {
 		ReduxFramework::init();
         do_action( 'redux/init' );
+		
+    }
+	public function dicode_products($parameters) {
+		$request = wp_safe_remote_get( 'https://designinvento.net/edd-api/v2/products/?'. $parameters );
+
+		if( is_wp_error( $request ) ) {
+			return false; // Bail early
+		}
+
+		$body = wp_remote_retrieve_body( $request );
+		$data = json_decode( $body );
+		if( ! empty( $data ) ) {
+			echo '<div class="row directorypress-extension-items">';
+				foreach( $data->products as $product ) {
+					echo '<div class="directorypress-extension-item col-md-3 col-sm-4 col-xs-12">';
+						echo '<div class="directorypress-extension-item-holder">';
+							echo '<a class="title" href="' . esc_url( $product->info->link ) . '" target="_blank"><img src="'. esc_url( $product->info->thumbnail ) .'" alt="'. esc_attr($product->info->title) .'"/></a>';
+							echo '<div class="price">';
+								echo sprintf(esc_html__('From %s', 'DIRECTORYPRESS'), $product->info->price);
+							echo '</div>';
+							echo '<a class="title" href="' . esc_url( $product->info->link ) . '" target="_blank" title="'. esc_attr($product->info->title) .'">' . wp_trim_words(esc_html($product->info->title), 5, ' ...') . '</a>';
+						echo '</div>';
+					echo '</div>';
+				}
+			echo '</div>';
+		}
 		
     }
 	public function quick_access() {

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: DirectoryPress Modified\n"
-"POT-Creation-Date: 2022-10-27 19:51+0500\n"
+"POT-Creation-Date: 2022-10-28 21:38+0500\n"
 "PO-Revision-Date: 2020-02-20 16:00+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -44,21 +44,37 @@ msgstr ""
 msgid "V"
 msgstr ""
 
+#. Plugin Name of the plugin/theme
 #: admin/directorypress-panel.php:64 admin/directorypress-panel.php:65
 #: includes/class-directorypress.php:257
 msgid "DirectoryPress"
 msgstr ""
 
-#: admin/directorypress-panel.php:101 admin/directorypress-panel.php:109
-#: admin/directorypress-panel.php:122 admin/directorypress-panel.php:139
+#: admin/directorypress-panel.php:75 admin/directorypress-panel.php:76
+#: admin/partials/addons.php:15
+msgid "Extensions"
+msgstr ""
+
+#: admin/directorypress-panel.php:84 admin/directorypress-panel.php:85
+#: admin/partials/themes.php:15
+msgid "Premium Themes"
+msgstr ""
+
+#: admin/directorypress-panel.php:126
+#, php-format
+msgid "From %s"
+msgstr ""
+
+#: admin/directorypress-panel.php:154 admin/directorypress-panel.php:162
+#: admin/directorypress-panel.php:175 admin/directorypress-panel.php:192
 msgid "How To Create New Filed"
 msgstr ""
 
-#: admin/directorypress-panel.php:114
+#: admin/directorypress-panel.php:167
 msgid "How To Edit Filed"
 msgstr ""
 
-#: admin/directorypress-panel.php:130
+#: admin/directorypress-panel.php:183
 msgid "How To Create New Package"
 msgstr ""
 
@@ -11094,11 +11110,6 @@ msgstr ""
 
 #: reviews/views/admin.php:41
 msgid "Settings have been updated."
-msgstr ""
-
-#. Plugin Name of the plugin/theme
-msgid ""
-"DirectoryPress - WordPress Business Directory Plugin with Classified Ads Listings"
 msgstr ""
 
 #. Plugin URI of the plugin/theme

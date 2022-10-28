@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       DirectoryPress - WordPress Business Directory Plugin with Classified Ads Listings
+ * Plugin Name:       DirectoryPress
  * Plugin URI:        https://designinvento.net/downloads/directorypress-wordpress-directory-plugin/
  * Description:       DirectoryPress offers ultimate functionality for business directory listing, classified ads listing. Real estate, pets directory, yellow pages, automobile or any kind of directory. 
- * Version:           3.5.6
+ * Version:           3.5.7
  * Author:            Designinvento
  * Author URI:        https://designinvento.net/
  * License:           GPL-2.0+
@@ -20,7 +20,7 @@ if ( ! defined( 'WPINC' ) ) {
 // = Plugin Version =
 // ==================
 
-define( 'DIRECTORYPRESS_VERSION', '3.5.6' );
+define( 'DIRECTORYPRESS_VERSION', '3.5.7' );
 
 $DIRECTORYPRESS_ADIMN_SETTINGS = get_option('directorypress_admin_settings');
 

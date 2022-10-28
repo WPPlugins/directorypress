@@ -4,9 +4,9 @@ if (!function_exists('directorypress_get_input_value')) {
 		$target = is_object($target) ? (array) $target : $target;
 	
 		if (is_array($target) && isset($target[$key])) {
-			$value = sanitize_text_field($target[$key]);
+			$value = $target[$key];
 		} else {
-			$value = sanitize_text_field($default);
+			$value = $default;
 		}
 	
 		$value = apply_filters('directorypress_get_input_value', $value, $target, $key, $default);

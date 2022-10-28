@@ -830,4 +830,28 @@ table.packages i{
 	transform: translateY(-50%);
 }
 
+/* extensions */
 
+.directorypress-extension-items{}
+.directorypress-extension-item{
+	margin-bottom:30px;
+	
+}
+.directorypress-extension-item-holder{
+}
+.directorypress-extension-item .title {
+  font-size: 16px;
+  margin-left: 10px;
+  font-weight: bold;
+  color: #333;
+}
+.directorypress-extension-item .price {
+  margin-left:10px;
+  margin-top:10px;
+  display:block;
+}
+.directorypress-extension-item .edd_price {
+  font-size: 18px;
+  color: #444;
+  font-weight: bold;
+}

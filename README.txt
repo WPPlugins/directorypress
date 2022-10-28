@@ -1,10 +1,10 @@
-=== DirectoryPress ===
-Contributors: DirectoryPress - WordPress Business Directory Plugin with Classified Ads Listings
+=== DirectoryPress - WordPress Business Directory Plugin with Classified Ads Listings ===
+Contributors: Designinvento
 Donate link: https://designinvento.net/
-Tags: directory listing, classifieds listing, real estate, automotive,
+Tags: directory, listing, classified, real estate, automotive, pet classified, car dealer, medical directory, paid listing
 Requires at least: 6.0
 Tested up to: 6.0.3
-Stable tag: 3.5.6
+Stable tag: 3.5.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,11 @@ Addon provides ability to create Faqs for each listing from back-end and front-e
 2. Activate the plugin through the 'Plugins' screen in WordPress
 
 == Changelog ==
+= 3.5.7 =
+* Field's dependency was not working since version 3.5.4 **fixed**
+* minor fixes and improvments. **improvment**
+* Translation template updated **improvment**
+
 = 3.5.6 =
 * minor fixes and improvments.
 * Translation template updated **improvment**
