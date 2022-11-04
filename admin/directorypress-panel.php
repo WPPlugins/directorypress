@@ -38,7 +38,16 @@ class DirectoryPress_Admin_Panel {
 			echo '<div class="directorypress-admin-logo"></div>';
 			echo '<div class="directorypress-admin-version">'.esc_html__( 'V', 'DIRECTORYPRESS' ).' '.DIRECTORYPRESS_VERSION.'</div>';
 		echo '</div>';
-		echo '<div class="directorypress-admin-header-after"></div>';
+		echo '<div class="directorypress-admin-header-after">';
+			echo '<div class="row">';
+				echo '<div class="col-md-6 col-sm-6 col-xs-12 mt-30">';
+						echo '<a href="https://designinvento.net/themes/" target="_blank"><img src="'. esc_url(DIRECTORYPRESS_URL .'admin/assets/images/themes-banner.png') .'" alt="Premium Themes" /></a>';
+				echo '</div>';
+				echo '<div class="col-md-6 col-sm-6 col-xs-12 mt-30">';
+						echo '<a href="https://designinvento.net/directorypress-extentions/" target="_blank"><img src="'. esc_url(DIRECTORYPRESS_URL .'admin/assets/images/extensions-banner.png') .'" alt="Premium Extensions" /></a>';
+				echo '</div>';
+			echo '</div>';
+		echo '</div>';
 		echo '<div class="nav-tab-wrapper wp-clearfix">';
 			DirectoryPress_Admin_Panel::dashboard_menu();
 		echo '</div>';

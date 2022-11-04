@@ -70,6 +70,15 @@ solution for the directory listing.', 'DIRECTORYPRESS'); ?></p>
 							</div>
 						</div>
 					</div>
+					<div class="col-md-4 col-sm-6 col-xs-12 mt-30">
+						<a href="https://designinvento.net/themes/" target="_blank"><img src="<?php echo esc_url(DIRECTORYPRESS_URL .'admin/assets/images/themes.png'); ?>" alt="premium themes" /></a>
+					</div>
+					<div class="col-md-4 col-sm-6 col-xs-12 mt-30">
+						<a href="https://designinvento.net/directorypress-extentions/" target="_blank"><img src="<?php echo esc_url(DIRECTORYPRESS_URL .'admin/assets/images/extensions.png'); ?>" alt="premium extensions" /></a>
+					</div>
+					<div class="col-md-4 col-sm-6 col-xs-12 mt-30">
+						<a href="https://designinvento.net/request-a-quote/" target="_blank"><img src="<?php echo esc_url(DIRECTORYPRESS_URL .'admin/assets/images/req-extension.png'); ?>" alt="Request Extensions" /></a>
+					</div>
 			</div>
 		</div>
 	</div>

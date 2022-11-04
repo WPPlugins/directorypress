@@ -4,6 +4,9 @@
 .notice{
 	z-index:2;
 }
+.mt-30{
+	margin-top:30px;
+}
 #screen-meta #screen-options-wrap.hidden{
 	display:inherit !important;
 }
@@ -33,7 +36,8 @@
 	
 }
 .directorypress-admin-header-after{
-	height:100px;
+	height:auto;
+	margin-top:30px;
 	margin-bottom:30px;
 }
 .directorypress-admin-logo{
@@ -79,19 +83,13 @@
 }
 
 .panel-Service-box{
-	border:1px solid #eee;
-	padding:30px;
+	background:#f7f7f7;
+	border:2px solid #eee;
+	border-radius:3px;
+	padding:43px 40px 60px;
 	text-align:center;
 }
-.panel-Service-box.green{
-	background:#39b54a;
-}
-.panel-Service-box.blue{
-	background:#00a3ef;
-}
-.panel-Service-box.pink{
-	background:#e95969;
-}
+
 .panel-Service-box .panel-service-icon{
 	
 }
@@ -102,17 +100,32 @@
 	display:block;
 }
 .panel-Service-box .panel-service-title{
-	font-size:18px;
+	font-size:24px;
 	text-transform:capitalize;
-	margin-bottom:10px;
+	margin-bottom:30px;
 	line-height:22px;
-	color:#fff;
+	color:#333;
 	font-weight:bold;
 }
 .panel-Service-box .panel-service-content{
-	color:#fff;
+	color:#777;
 }
-
+.panel-Service-box .panel-service-content a {
+  display: inline-block;
+  min-width: 180px;
+  height: 55px;
+  border-radius: 8px;
+  border: 2px solid #1b1b20;
+  color: #1b1b20 !important;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 51px;
+  margin-top: 20px;
+}
+.panel-Service-box .panel-service-content a:hover {
+	color: #ffffff !important;
+	background:#1b1b20;
+}
 .wizard {
     margin: 20px auto;
     background: #fff;

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: DirectoryPress Modified\n"
-"POT-Creation-Date: 2022-11-03 17:58+0500\n"
+"POT-Creation-Date: 2022-11-04 21:58+0500\n"
 "PO-Revision-Date: 2020-02-20 16:00+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -45,36 +45,36 @@ msgid "V"
 msgstr ""
 
 #. Plugin Name of the plugin/theme
-#: admin/directorypress-panel.php:64 admin/directorypress-panel.php:65
+#: admin/directorypress-panel.php:73 admin/directorypress-panel.php:74
 #: includes/class-directorypress.php:257
 msgid "DirectoryPress"
 msgstr ""
 
-#: admin/directorypress-panel.php:75 admin/directorypress-panel.php:76
+#: admin/directorypress-panel.php:84 admin/directorypress-panel.php:85
 #: admin/partials/addons.php:15
 msgid "Extensions"
 msgstr ""
 
-#: admin/directorypress-panel.php:84 admin/directorypress-panel.php:85
+#: admin/directorypress-panel.php:93 admin/directorypress-panel.php:94
 #: admin/partials/themes.php:15
 msgid "Premium Themes"
 msgstr ""
 
-#: admin/directorypress-panel.php:126
+#: admin/directorypress-panel.php:135
 #, php-format
 msgid "From %s"
 msgstr ""
 
-#: admin/directorypress-panel.php:154 admin/directorypress-panel.php:162
-#: admin/directorypress-panel.php:175 admin/directorypress-panel.php:192
+#: admin/directorypress-panel.php:163 admin/directorypress-panel.php:171
+#: admin/directorypress-panel.php:184 admin/directorypress-panel.php:201
 msgid "How To Create New Filed"
 msgstr ""
 
-#: admin/directorypress-panel.php:167
+#: admin/directorypress-panel.php:176
 msgid "How To Edit Filed"
 msgstr ""
 
-#: admin/directorypress-panel.php:183
+#: admin/directorypress-panel.php:192
 msgid "How To Create New Package"
 msgstr ""
 
@@ -84,6 +84,17 @@ msgstr ""
 
 #: admin/functions.php:79
 msgid "All DirectoryPress Settings can be handle here"
+msgstr ""
+
+#: admin/partials/addons.php:17
+msgid ""
+"DirectoryPress offer wide range of extensions to enhance functionality and "
+"flexibility."
+msgstr ""
+
+#: admin/partials/addons.php:18
+msgid ""
+"Choose from premium extensions below or request a custom one suit your project."
 msgstr ""
 
 #: admin/partials/directorypress-admin-display.php:37 admin/partials/panel.php:32
@@ -138,6 +149,20 @@ msgstr ""
 
 #: admin/partials/directorypress-admin-display.php:69 admin/partials/panel.php:64
 msgid "Feature Suggestions"
+msgstr ""
+
+#: admin/partials/themes.php:17
+msgid ""
+"Desinginvento aim to provided ultimate solutions for directory listing and "
+"classified niche businesses."
+msgstr ""
+
+#: admin/partials/themes.php:18
+msgid "We have wide range of premium themes crafted based on DirectoryPress."
+msgstr ""
+
+#: admin/partials/themes.php:19
+msgid "Explore our theme library and choose your desired one."
 msgstr ""
 
 #: admin/redux-core/class-redux-core.php:316

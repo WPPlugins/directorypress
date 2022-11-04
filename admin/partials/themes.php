@@ -12,7 +12,12 @@ $DirectoryPress_Admin_Panel = new DirectoryPress_Admin_Panel();
 		<div class="theme-browser rendered">
 			<div id="directorypress-extensions" class="directorypress-box">
 				<div class="directorypress-box-head">
-					<?php esc_html_e('Premium Themes','foodirectory'); ?>
+					<h1><?php esc_html_e('Premium Themes','foodirectory'); ?></h1>
+					<p>
+					<?php esc_html_e('Desinginvento aim to provided ultimate solutions for directory listing and classified niche businesses.','DIRECTORYPRESS'); ?></br>
+					<?php esc_html_e('We have wide range of premium themes crafted based on DirectoryPress.','DIRECTORYPRESS'); ?></br>
+					<?php esc_html_e('Explore our theme library and choose your desired one.','DIRECTORYPRESS'); ?>
+					</p>
 				</div>
 				<div class="directorypress-box-content clearfix">
 					<div class="col-md-12 col-sm-12 col-xs-12">
