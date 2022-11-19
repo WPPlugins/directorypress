@@ -91,19 +91,19 @@ function directorypress_terms_configuration_html($term_id) {
 				<div class="tab-pane fade active in" id="term-icon">
 					<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
 						<div scope="row"><label for="directorypress_category_icon"><?php _e( 'Image Icon (Display on Category)', 'DIRECTORYPRESS' ); ?></label></div>
-						 <div><?php echo wp_kses_post(directorypress_render_cat_icon( $directorypress_category_icon )); ?></div>
+						 <div><?php echo directorypress_render_cat_icon( $directorypress_category_icon ); ?></div>
 					</div>
 				</div>
 				<div class="tab-pane fade" id="listing-icon">
 					<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
 						<div scope="row"><label for="directorypress_category_icon_for_listing"><?php _e( 'Image Icon (Display on Listings)', 'DIRECTORYPRESS' ); ?></label></div>
-						 <div><?php echo wp_kses_post(directorypress_render_cat_icon_for_listing( $directorypress_category_icon_for_listing )); ?></div>
+						 <div><?php echo directorypress_render_cat_icon_for_listing( $directorypress_category_icon_for_listing ); ?></div>
 					</div>
 				</div>
 				<div class="tab-pane fade" id="map-icon">
 					<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
 						<div scope="row"><label for="directorypress_category_icon_for_map"><?php _e( 'Image Icon (Display on Map)', 'DIRECTORYPRESS' ); ?></label></div>
-						 <div><?php echo wp_kses_post(directorypress_render_cat_icon_for_map( $directorypress_category_icon_for_map )); ?></div>
+						 <div><?php echo directorypress_render_cat_icon_for_map( $directorypress_category_icon_for_map ); ?></div>
 					</div>
 					<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
 						<div scope="row"><label for="directorypress_category_font_icon"><?php _e( 'Font Icon (Display on Map or Categories)', 'DIRECTORYPRESS' ); ?></label></div>
@@ -113,7 +113,7 @@ function directorypress_terms_configuration_html($term_id) {
 				<div class="tab-pane fade" id="backgroubd-image">
 					<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
 						<div scope="row"><label for="directorypress_category_background_image"><?php _e( 'Background Image', 'DIRECTORYPRESS' ); ?></label></div>
-						 <div><?php echo wp_kses_post(directorypress_render_cat_bg_image( $directorypress_category_background_image )); ?></div>
+						 <div><?php echo directorypress_render_cat_bg_image( $directorypress_category_background_image ); ?></div>
 					</div>
 				</div>
 				<div class="tab-pane fade" id="term-color">
@@ -161,19 +161,19 @@ function directorypress_category_edit_fields($term, $taxonomy ) {
 	?>
 	<tr class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
         <th scope="row"><label for="directorypress_category_icon"><?php _e( 'Image Icon (Display on Category)', 'DIRECTORYPRESS' ); ?></label></th>
-         <td><?php echo wp_kses_post(directorypress_render_cat_icon( $directorypress_category_icon )); ?></td>
+         <td><?php echo directorypress_render_cat_icon( $directorypress_category_icon ); ?></td>
     </tr>
 	<tr class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
         <th scope="row"><label for="directorypress_category_icon_for_listing"><?php _e( 'Image Icon (Display on Listings)', 'DIRECTORYPRESS' ); ?></label></th>
-         <td><?php echo wp_kses_post(directorypress_render_cat_icon_for_listing( $directorypress_category_icon_for_listing )); ?></td>
+         <td><?php echo directorypress_render_cat_icon_for_listing( $directorypress_category_icon_for_listing ); ?></td>
     </tr>
 	<tr class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
         <th scope="row"><label for="directorypress_category_icon_for_map"><?php _e( 'Image Icon (Display on Map)', 'DIRECTORYPRESS' ); ?></label></th>
-         <td><?php echo wp_kses_post(directorypress_render_cat_icon_for_map( $directorypress_category_icon_for_map )); ?></td>
+         <td><?php echo directorypress_render_cat_icon_for_map( $directorypress_category_icon_for_map ); ?></td>
     </tr>
 	<tr class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
         <th scope="row"><label for="directorypress_category_background_image"><?php _e( 'Background Image', 'DIRECTORYPRESS' ); ?></label></th>
-         <td><?php echo wp_kses_post(directorypress_render_cat_bg_image( $directorypress_category_background_image )); ?></td>
+         <td><?php echo directorypress_render_cat_bg_image( $directorypress_category_background_image ); ?></td>
     </tr>
 	<tr class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
 		<th for="directorypress_category_font_icon"><?php _e( 'Font Icon (Display on Map or Categories)', 'DIRECTORYPRESS' ); ?></th>
@@ -311,28 +311,27 @@ function directorypress_save_category_fields_ajax() {
 	$term_id = sanitize_text_field($_POST['term_id']);
 	
 	if ( isset( $_POST['directorypress_category_icon'] ) ) {
-            $directorypress_category_icon = sanitize_text_field($_POST['directorypress_category_icon']);
-			 update_term_meta( esc_attr($term_id), 'directorypress_category_icon', esc_attr($directorypress_category_icon) );
+            
+		update_term_meta( esc_attr($term_id), 'directorypress_category_icon', $_POST['directorypress_category_icon'] );
 	}
 	if ( isset( $_POST['directorypress_category_icon_for_listing'] ) ) {
-            $directorypress_category_icon_for_listing = sanitize_text_field($_POST['directorypress_category_icon_for_listing']);
-			 update_term_meta( esc_attr($term_id), 'directorypress_category_icon_for_listing', esc_attr($directorypress_category_icon_for_listing) );
+		update_term_meta( esc_attr($term_id), 'directorypress_category_icon_for_listing', $_POST['directorypress_category_icon_for_listing'] );
 	}
 	if ( isset( $_POST['directorypress_category_icon_for_map'] ) ) {
-            $directorypress_category_icon_for_map = sanitize_text_field($_POST['directorypress_category_icon_for_map']);
-			 update_term_meta( esc_attr($term_id), 'directorypress_category_icon_for_map', esc_attr($directorypress_category_icon_for_map) );
+            
+		update_term_meta( esc_attr($term_id), 'directorypress_category_icon_for_map', $_POST['directorypress_category_icon_for_map'] );
 	}
 	if ( isset( $_POST['category-image-id'] ) ) {
-            $directorypress_category_background_image = sanitize_text_field($_POST['category-image-id']);
-			 update_term_meta( esc_attr($term_id), 'category-image-id', esc_attr($directorypress_category_background_image) );
+            
+			update_term_meta( esc_attr($term_id), 'category-image-id', $_POST['category-image-id'] );
 	}
 	if ( isset( $_POST['directorypress_category_font_icon'] ) ) {
             $directorypress_category_font_icon = sanitize_text_field($_POST['directorypress_category_font_icon']);
-			 update_term_meta( esc_attr($term_id), 'directorypress_category_font_icon', esc_attr($directorypress_category_font_icon) );
+			 update_term_meta( esc_attr($term_id), 'directorypress_category_font_icon', $directorypress_category_font_icon );
 	}
 	if ( isset( $_POST['marker_color'] ) ) {
             $directorypress_category_color = sanitize_text_field($_POST['marker_color']);
-			 update_term_meta(esc_attr($term_id), 'marker_color', esc_attr($directorypress_category_color) );
+			 update_term_meta(esc_attr($term_id), 'marker_color', $directorypress_category_color );
 	}
 	
 	$response['type'] = 'success';
@@ -343,28 +342,27 @@ function directorypress_save_category_fields_ajax() {
 }
 function directorypress_save_category_fields( $term_id, $tt_id = '', $taxonomy = '' ) {
 	if ( isset( $_POST['directorypress_category_icon'] ) ) {
-            $directorypress_category_icon = sanitize_text_field($_POST['directorypress_category_icon']);
-			 update_term_meta( $term_id, 'directorypress_category_icon', esc_attr($directorypress_category_icon) );
+            
+		update_term_meta( $term_id, 'directorypress_category_icon', $_POST['directorypress_category_icon'] );
 	}
 	if ( isset( $_POST['directorypress_category_icon_for_listing'] ) ) {
-            $directorypress_category_icon_for_listing = sanitize_text_field($_POST['directorypress_category_icon_for_listing']);
-			 update_term_meta( $term_id, 'directorypress_category_icon_for_listing', esc_attr($directorypress_category_icon_for_listing) );
+            
+		update_term_meta( $term_id, 'directorypress_category_icon_for_listing', $_POST['directorypress_category_icon_for_listing'] );
 	}
 	if ( isset( $_POST['directorypress_category_icon_for_map'] ) ) {
-            $directorypress_category_icon_for_map = sanitize_text_field($_POST['directorypress_category_icon_for_map']);
-			 update_term_meta( $term_id, 'directorypress_category_icon_for_map', esc_attr($directorypress_category_icon_for_map) );
+        
+		update_term_meta( $term_id, 'directorypress_category_icon_for_map', $_POST['directorypress_category_icon_for_map'] );
 	}
 	if ( isset( $_POST['category-image-id'] ) ) {
-            $directorypress_category_background_image = sanitize_text_field($_POST['category-image-id']);
-			 update_term_meta( $term_id, 'category-image-id', esc_attr($directorypress_category_background_image) );
+		update_term_meta( $term_id, 'category-image-id', $_POST['category-image-id'] );
 	}
 	if ( isset( $_POST['directorypress_category_font_icon'] ) ) {
             $directorypress_category_font_icon = sanitize_text_field($_POST['directorypress_category_font_icon']);
-			 update_term_meta( $term_id, 'directorypress_category_font_icon', esc_attr($directorypress_category_font_icon) );
+			 update_term_meta( $term_id, 'directorypress_category_font_icon', $directorypress_category_font_icon );
 	}
 	if ( isset( $_POST['marker_color'] ) ) {
             $directorypress_category_color = sanitize_text_field($_POST['marker_color']);
-			 update_term_meta( $term_id, 'marker_color', esc_attr($directorypress_category_color) );
+			 update_term_meta( $term_id, 'marker_color', $directorypress_category_color );
 	}
 	
 }
