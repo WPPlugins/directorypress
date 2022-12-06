@@ -3871,6 +3871,695 @@ if(!function_exists('remove_redux_menu2')){
 	do_action('directorypress_after_address_settings', new Redux, $opt_name);
 	
 	Redux::setSection( $opt_name, array(
+		'id' => 'icon_settings',
+		'title' => __('Icon Settings', 'DIRECTORYPRESS'),
+		'icon'  => 'fas fa-folder'
+	));
+	Redux::setSection( $opt_name, array(
+        'id' => 'single_listing_icon_setting',
+		'title' => __('Single Listing Meta Icons', 'DIRECTORYPRESS'),
+		'subsection' => true,
+		'fields' => array(
+			array(
+			   'id' => 'section_single_listing_meta_date_start',
+			   'type' => 'section',
+			   'title' => esc_html__('Meta Date Icon', 'DIRECTORYPRESS'),
+			   'indent' => true 
+			),
+			array(
+				'id'       => 'single_listing_meta_date_icon_type',
+				'type'     => 'select',
+				'title'    => esc_html__('icon type', 'DIRECTORYPRESS'), 
+				'options'  => array(
+					'font' => esc_html__('Font', 'DIRECTORYPRESS'), 
+					'img' => esc_html__('Image', 'DIRECTORYPRESS'), 
+				),
+				'default'  => 'font',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_meta_date_icon',
+				'title'    => esc_html__('Icon class', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_date_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_meta_date_icon_size',
+				'title'    => esc_html__('Icon Size (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_date_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_meta_date_icon_line_height',
+				'title'    => esc_html__('Icon line height (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_date_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'id' => 'single_listing_meta_date_icon_color',
+				'type' => 'color',
+				'title' => esc_html__('Icon colour', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_date_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'media',
+				'id' => 'single_listing_meta_date_icon_url',
+				'url' => false,
+				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_date_icon_type', '=', 'img' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'slider',
+				'id' => 'single_listing_meta_date_icon_width',
+				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_date_icon_type', '=', 'img' ),
+				'min' => 10,
+				'max' => 100,
+				'default' => '',
+			),
+			array(
+			   'id' => 'section_single_listing_meta_date_end',
+			   'type' => 'section',
+			   'indent' => false 
+			),
+			// meta views
+			array(
+			   'id' => 'section_single_listing_meta_views_start',
+			   'type' => 'section',
+			   'title' => esc_html__('Meta Views Icon', 'DIRECTORYPRESS'),
+			   'indent' => true 
+			),
+			array(
+				'id'       => 'single_listing_meta_views_icon_type',
+				'type'     => 'select',
+				'title'    => esc_html__('Icon type', 'DIRECTORYPRESS'), 
+				'options'  => array(
+					'font' => esc_html__('Font', 'DIRECTORYPRESS'), 
+					'img' => esc_html__('Image', 'DIRECTORYPRESS'), 
+				),
+				'default'  => 'font',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_meta_views_icon',
+				'title'    => esc_html__('Icon class', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_views_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_meta_views_icon_size',
+				'title'    => esc_html__('Icon Size (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_views_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_meta_views_icon_line_height',
+				'title'    => esc_html__('Icon line height (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_views_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'id' => 'single_listing_meta_views_icon_color',
+				'type' => 'color',
+				'title' => esc_html__('Icon colour', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_views_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'media',
+				'id' => 'single_listing_meta_views_icon_url',
+				'url' => false,
+				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_views_icon_type', '=', 'img' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'slider',
+				'id' => 'single_listing_meta_views_icon_width',
+				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_views_icon_type', '=', 'img' ),
+				'min' => 10,
+				'max' => 100,
+				'default' => '',
+			),
+			array(
+			   'id' => 'section_single_listing_meta_views_end',
+			   'type' => 'section',
+			   'indent' => false 
+			),
+			// meta ID
+			array(
+			   'id' => 'section_single_listing_meta_id_start',
+			   'type' => 'section',
+			   'title' => esc_html__('Meta ID Icon', 'DIRECTORYPRESS'),
+			   'indent' => true 
+			),
+			array(
+				'id'       => 'single_listing_meta_id_icon_type',
+				'type'     => 'select',
+				'title'    => esc_html__('Icon type', 'DIRECTORYPRESS'), 
+				'options'  => array(
+					'font' => esc_html__('Font', 'DIRECTORYPRESS'), 
+					'img' => esc_html__('Image', 'DIRECTORYPRESS'), 
+				),
+				'default'  => 'font',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_meta_id_icon',
+				'title'    => esc_html__('Icon class', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_id_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_meta_id_icon_size',
+				'title'    => esc_html__('Icon Size (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_id_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_meta_id_icon_line_height',
+				'title'    => esc_html__('Icon line height (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_id_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'id' => 'single_listing_meta_id_icon_color',
+				'type' => 'color',
+				'title' => esc_html__('Icon colour', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_id_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'media',
+				'id' => 'single_listing_meta_id_icon_url',
+				'url' => false,
+				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_id_icon_type', '=', 'img' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'slider',
+				'id' => 'single_listing_meta_id_icon_width',
+				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_meta_id_icon_type', '=', 'img' ),
+				'min' => 10,
+				'max' => 100,
+				'default' => '',
+			),
+			array(
+			   'id' => 'section_single_listing_meta_id_end',
+			   'type' => 'section',
+			   'indent' => false 
+			),
+		)
+	));
+	Redux::setSection( $opt_name, array(
+        'id' => 'single_listing_buttons_icon_setting',
+		'title' => __('Single Listing Buttons Icons', 'DIRECTORYPRESS'),
+		'subsection' => true,
+		'fields' => array(
+			// report button
+			array(
+			   'id' => 'section_single_listing_button_report_start',
+			   'type' => 'section',
+			   'title' => esc_html__('Report Button Icon', 'DIRECTORYPRESS'),
+			   'indent' => true 
+			),
+			array(
+				'id'       => 'single_listing_button_report_icon_type',
+				'type'     => 'select',
+				'title'    => esc_html__('icon type', 'DIRECTORYPRESS'), 
+				'options'  => array(
+					'font' => esc_html__('Font', 'DIRECTORYPRESS'), 
+					'img' => esc_html__('Image', 'DIRECTORYPRESS'), 
+				),
+				'default'  => 'font',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_report_icon',
+				'title'    => esc_html__('Icon class', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_report_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_report_icon_size',
+				'title'    => esc_html__('Icon Size (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_report_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_report_icon_line_height',
+				'title'    => esc_html__('Icon line height (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_report_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'id' => 'single_listing_button_report_icon_color',
+				'type' => 'color',
+				'title' => esc_html__('Icon colour', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_report_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'media',
+				'id' => 'single_listing_button_report_icon_url',
+				'url' => false,
+				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_report_icon_type', '=', 'img' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'slider',
+				'id' => 'single_listing_button_report_icon_width',
+				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_report_icon_type', '=', 'img' ),
+				'min' => 10,
+				'max' => 100,
+				'default' => '',
+			),
+			array(
+			   'id' => 'section_single_listing_button_report_end',
+			   'type' => 'section',
+			   'indent' => false 
+			),
+			// download button
+			array(
+			   'id' => 'section_single_listing_button_download_start',
+			   'type' => 'section',
+			   'title' => esc_html__('Download Button Icon', 'DIRECTORYPRESS'),
+			   'indent' => true 
+			),
+			array(
+				'id'       => 'single_listing_button_download_icon_type',
+				'type'     => 'select',
+				'title'    => esc_html__('icon type', 'DIRECTORYPRESS'), 
+				'options'  => array(
+					'font' => esc_html__('Font', 'DIRECTORYPRESS'), 
+					'img' => esc_html__('Image', 'DIRECTORYPRESS'), 
+				),
+				'default'  => 'font',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_download_icon',
+				'title'    => esc_html__('Icon class', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_download_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_download_icon_size',
+				'title'    => esc_html__('Icon Size (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_download_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_download_icon_line_height',
+				'title'    => esc_html__('Icon line height (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_download_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'id' => 'single_listing_button_download_icon_color',
+				'type' => 'color',
+				'title' => esc_html__('Icon colour', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_download_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'media',
+				'id' => 'single_listing_button_download_icon_url',
+				'url' => false,
+				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_download_icon_type', '=', 'img' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'slider',
+				'id' => 'single_listing_button_download_icon_width',
+				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_download_icon_type', '=', 'img' ),
+				'min' => 10,
+				'max' => 100,
+				'default' => '',
+			),
+			array(
+			   'id' => 'section_single_listing_button_download_end',
+			   'type' => 'section',
+			   'indent' => false 
+			),
+			// Print button
+			array(
+			   'id' => 'section_single_listing_button_print_start',
+			   'type' => 'section',
+			   'title' => esc_html__('Print Button Icon', 'DIRECTORYPRESS'),
+			   'indent' => true 
+			),
+			array(
+				'id'       => 'single_listing_button_print_icon_type',
+				'type'     => 'select',
+				'title'    => esc_html__('icon type', 'DIRECTORYPRESS'), 
+				'options'  => array(
+					'font' => esc_html__('Font', 'DIRECTORYPRESS'), 
+					'img' => esc_html__('Image', 'DIRECTORYPRESS'), 
+				),
+				'default'  => 'font',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_print_icon',
+				'title'    => esc_html__('Icon class', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_print_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_print_icon_size',
+				'title'    => esc_html__('Icon Size (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_print_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_print_icon_line_height',
+				'title'    => esc_html__('Icon line height (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_print_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'id' => 'single_listing_button_print_icon_color',
+				'type' => 'color',
+				'title' => esc_html__('Icon colour', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_print_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'media',
+				'id' => 'single_listing_button_print_icon_url',
+				'url' => false,
+				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_print_icon_type', '=', 'img' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'slider',
+				'id' => 'single_listing_button_print_icon_width',
+				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_print_icon_type', '=', 'img' ),
+				'min' => 10,
+				'max' => 100,
+				'default' => '',
+			),
+			array(
+			   'id' => 'section_single_listing_button_print_end',
+			   'type' => 'section',
+			   'indent' => false 
+			),
+			// Bookmark button
+			array(
+			   'id' => 'section_single_listing_button_bookmark_start',
+			   'type' => 'section',
+			   'title' => esc_html__('Bookmark Button Icon', 'DIRECTORYPRESS'),
+			   'indent' => true 
+			),
+			array(
+				'id'       => 'single_listing_button_bookmark_icon_type',
+				'type'     => 'select',
+				'title'    => esc_html__('icon type', 'DIRECTORYPRESS'), 
+				'options'  => array(
+					'font' => esc_html__('Font', 'DIRECTORYPRESS'), 
+					'img' => esc_html__('Image', 'DIRECTORYPRESS'), 
+				),
+				'default'  => 'font',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_bookmark_icon',
+				'title'    => esc_html__('Icon class', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_bookmark_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_bookmark_icon_size',
+				'title'    => esc_html__('Icon Size (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_bookmark_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_bookmark_icon_line_height',
+				'title'    => esc_html__('Icon line height (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_bookmark_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'id' => 'single_listing_button_bookmark_icon_color',
+				'type' => 'color',
+				'title' => esc_html__('Icon colour', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_bookmark_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'media',
+				'id' => 'single_listing_button_bookmark_icon_url',
+				'url' => false,
+				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_bookmark_icon_type', '=', 'img' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'slider',
+				'id' => 'single_listing_button_bookmark_icon_width',
+				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_bookmark_icon_type', '=', 'img' ),
+				'min' => 10,
+				'max' => 100,
+				'default' => '',
+			),
+			array(
+			   'id' => 'section_single_listing_button_bookmark_end',
+			   'type' => 'section',
+			   'indent' => false 
+			),
+			// Share button
+			array(
+			   'id' => 'section_single_listing_button_share_start',
+			   'type' => 'section',
+			   'title' => esc_html__('Share Button Icon', 'DIRECTORYPRESS'),
+			   'indent' => true 
+			),
+			array(
+				'id'       => 'single_listing_button_share_icon_type',
+				'type'     => 'select',
+				'title'    => esc_html__('icon type', 'DIRECTORYPRESS'), 
+				'options'  => array(
+					'font' => esc_html__('Font', 'DIRECTORYPRESS'), 
+					'img' => esc_html__('Image', 'DIRECTORYPRESS'), 
+				),
+				'default'  => 'font',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_share_icon',
+				'title'    => esc_html__('Icon class', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_share_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_share_icon_size',
+				'title'    => esc_html__('Icon Size (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_share_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_share_icon_line_height',
+				'title'    => esc_html__('Icon line height (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_share_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'id' => 'single_listing_button_share_icon_color',
+				'type' => 'color',
+				'title' => esc_html__('Icon colour', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_share_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'media',
+				'id' => 'single_listing_button_share_icon_url',
+				'url' => false,
+				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_share_icon_type', '=', 'img' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'slider',
+				'id' => 'single_listing_button_share_icon_width',
+				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_share_icon_type', '=', 'img' ),
+				'min' => 10,
+				'max' => 100,
+				'default' => '',
+			),
+			array(
+			   'id' => 'section_single_listing_button_share_end',
+			   'type' => 'section',
+			   'indent' => false 
+			),
+			// Claim button
+			array(
+			   'id' => 'section_single_listing_button_claim_start',
+			   'type' => 'section',
+			   'title' => esc_html__('Claim Button Icon', 'DIRECTORYPRESS'),
+			   'indent' => true 
+			),
+			array(
+				'id'       => 'single_listing_button_claim_icon_type',
+				'type'     => 'select',
+				'title'    => esc_html__('icon type', 'DIRECTORYPRESS'), 
+				'options'  => array(
+					'font' => esc_html__('Font', 'DIRECTORYPRESS'), 
+					'img' => esc_html__('Image', 'DIRECTORYPRESS'), 
+				),
+				'default'  => 'font',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_claim_icon',
+				'title'    => esc_html__('Icon class', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_claim_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_claim_icon_size',
+				'title'    => esc_html__('Icon Size (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_claim_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_claim_icon_line_height',
+				'title'    => esc_html__('Icon line height (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_claim_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'id' => 'single_listing_button_claim_icon_color',
+				'type' => 'color',
+				'title' => esc_html__('Icon colour', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_claim_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'media',
+				'id' => 'single_listing_button_claim_icon_url',
+				'url' => false,
+				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_claim_icon_type', '=', 'img' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'slider',
+				'id' => 'single_listing_button_claim_icon_width',
+				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_claim_icon_type', '=', 'img' ),
+				'min' => 10,
+				'max' => 100,
+				'default' => '',
+			),
+			array(
+			   'id' => 'section_single_listing_button_claim_end',
+			   'type' => 'section',
+			   'indent' => false 
+			),
+			// Edit button
+			array(
+			   'id' => 'section_single_listing_button_edit_start',
+			   'type' => 'section',
+			   'title' => esc_html__('Edit Button Icon', 'DIRECTORYPRESS'),
+			   'indent' => true 
+			),
+			array(
+				'id'       => 'single_listing_button_edit_icon_type',
+				'type'     => 'select',
+				'title'    => esc_html__('icon type', 'DIRECTORYPRESS'), 
+				'options'  => array(
+					'font' => esc_html__('Font', 'DIRECTORYPRESS'), 
+					'img' => esc_html__('Image', 'DIRECTORYPRESS'), 
+				),
+				'default'  => 'font',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_edit_icon',
+				'title'    => esc_html__('Icon class', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_edit_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_edit_icon_size',
+				'title'    => esc_html__('Icon Size (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_edit_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'text',
+				'id' => 'single_listing_button_edit_icon_line_height',
+				'title'    => esc_html__('Icon line height (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_edit_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'id' => 'single_listing_button_edit_icon_color',
+				'type' => 'color',
+				'title' => esc_html__('Icon colour', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_edit_icon_type', '=', 'font' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'media',
+				'id' => 'single_listing_button_edit_icon_url',
+				'url' => false,
+				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_edit_icon_type', '=', 'img' ),
+				'default' => '',
+			),
+			array(
+				'type' => 'slider',
+				'id' => 'single_listing_button_edit_icon_width',
+				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'required' => array( 'single_listing_button_edit_icon_type', '=', 'img' ),
+				'min' => 10,
+				'max' => 100,
+				'default' => '',
+			),
+			array(
+			   'id' => 'section_single_listing_button_edit_end',
+			   'type' => 'section',
+			   'indent' => false 
+			),
+		)
+	));
+	
+	Redux::setSection( $opt_name, array(
         'id' => 'notifications',
 		'title' => __('Email notifications', 'DIRECTORYPRESS'),
 		'icon'  => 'el el-envelope',

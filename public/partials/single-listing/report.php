@@ -10,7 +10,17 @@ $text_string = ($button_text)? esc_html__('Report', 'DIRECTORYPRESS'): '';
 $tooltip = (!$button_text)? 'data-toggle="tooltip" title="'.esc_attr__('Report listing', 'DIRECTORYPRESS').'"':'';
 ?>
 <?php if($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_report_button']): ?>
-	<a class="button-style-<?php echo esc_attr($button_style); ?>" href="#" data-popup-open="single_report_form" <?php echo wp_kses_post($tooltip); ?>><i class="far fa-flag"></i><?php echo esc_html($text_string); ?></a>
+	<a class="report-button button-style-<?php echo esc_attr($button_style); ?>" href="#" data-popup-open="single_report_form" <?php echo wp_kses_post($tooltip); ?>>
+		<?php
+			if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_type']) && $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_type'] == 'img'){
+				echo '<img src="'. esc_url($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_url']) .'" alt="'. esc_attr__('report', 'DIRECTORYPRESS') .'"/>';
+			}else{
+				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon'] : 'far fa-flag'; 
+				echo '<i class="'. esc_attr($icon) .'"></i>';
+			}
+		?>
+		<?php echo esc_html($text_string); ?>
+	</a>
 
 	<?php
 		echo '<div class="directorypress-custom-popup" data-popup="single_report_form">';

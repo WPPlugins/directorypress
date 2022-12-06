@@ -113,7 +113,8 @@
 	float: left
 }
 .single-listing .directorypress-listing-date i {
-	padding-right: 8px
+	padding-right: 8px;
+	vertical-align:middle;
 }
 .single-listing .directorypress-listing-date {
 	margin-right: 0;
@@ -125,7 +126,8 @@
 	float: left
 }
 .single-listing .listing-views i {
-	padding-right: 8px
+	padding-right: 8px;
+	vertical-align:middle;
 }
 .single-listing .listing-main-content header.directorypress-listing-title h2 {
 	font-size: 24px;
@@ -174,7 +176,8 @@
 	padding-right: 15px
 }
 .single-listing .listing-id i {
-	padding-right: 10px
+	padding-right: 10px;
+	vertical-align:middle;
 }
 .single-listing .directorypress-listing-figure-wrap .price .directorypress-field-item {
 	margin: 0!important
@@ -309,12 +312,15 @@
 .single-listing-btns ul {
 	margin: 0 -3px;
 	padding:0;
+	display:flex;
+	align-items:center;
 }
 .single-listing-btns ul li {
 	list-style: none;
 	display: inline-block;
 	padding: 0 3px;
-	margin: 0
+	margin: 0;
+	flex-wrap:wrap;
 }
 .single-listing-btns ul li a {
 	min-height: 35px;

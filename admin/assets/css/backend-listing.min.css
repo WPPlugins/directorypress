@@ -284,7 +284,8 @@
 	border: 2px dashed #7e7e7e;
 	position: relative;
 }
-#directorypress-admin-upload-functions .directorypress-upload-option #directorypress-admin-upload-image{
+#directorypress-admin-upload-functions .directorypress-upload-option #directorypress-admin-upload-image,
+#directorypress-admin-upload-functions .directorypress-upload-option #directorypress-admin-upload-video{
 	position:absolute;
 	top:50%;
 	transform:translateY(-50%);
@@ -435,6 +436,13 @@ input.submit-listing-button[type="submit"]{
 }
 #directorypress-attached-videos-wrapper .directorypress-attached-item .directorypress-attached-item-img img{
 	height: 100px;
+	border: 2px dashed #7e7e7e;
+	border-bottom: 0;
+	width:130px;
+	display:block;
+}
+#directorypress-attached-videos-wrapper .directorypress-attached-item.gallary_videos video{
+	height: 104px;
 	border: 2px dashed #7e7e7e;
 	border-bottom: 0;
 	width:130px;

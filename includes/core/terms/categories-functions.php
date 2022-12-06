@@ -195,8 +195,8 @@ function directorypress_category_edit_fields($term, $taxonomy ) {
 				$output .= '<div class="topline"></div>';
 				$output .= '<div class="modal-body"></div>';
 				$output .= '<div class="modal-footer">';
-					$output .= '<button type="button" class="btn btn-primary update-btn">'. esc_html__('Update', 'DIRETORYPRESS') .'</button>';
-					$output .= '<button type="button" class="btn btn-default cancel-btn" data-dismiss="modal">'. esc_html__('Close', 'DIRETORYPRESS') .'</button>';
+					$output .= '<button type="button" class="btn btn-primary update-btn">'. esc_html__('Update', 'DIRECTORYPRESS') .'</button>';
+					$output .= '<button type="button" class="btn btn-default cancel-btn" data-dismiss="modal">'. esc_html__('Close', 'DIRECTORYPRESS') .'</button>';
 				$output .= '</div>';
 			$output .= '</div>';
 		$output .= '</div>';
@@ -335,7 +335,7 @@ function directorypress_save_category_fields_ajax() {
 	}
 	
 	$response['type'] = 'success';
-	$response['message'] = esc_html__('updated successfully', 'DIRETORYPRESS');
+	$response['message'] = esc_html__('updated successfully', 'DIRECTORYPRESS');
 	
 	wp_send_json($response); 
 	

@@ -221,7 +221,7 @@ $search_radius_slider_border_radius_bottom_left = (isset($DIRECTORYPRESS_ADIMN_S
 
 
 $search_radius_slider_border_width = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_border_width']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_border_width'])) ? ('border-width:'.$DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_border_width']. 'px;') : '';
-$search_radius_slider_height = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_height']) && !isset($DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_height'])) ? $DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_height'] : '10';
+$search_radius_slider_height = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_height']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_height'])) ? $DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_height'] : '10';
 
 
 $search_radius_slider_bg = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_bg']['rgba']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_bg']['color'])) ? ('background-color:'.$DIRECTORYPRESS_ADIMN_SETTINGS['search_radius_slider_bg']['rgba'].' !important;') : '';
@@ -2008,6 +2008,77 @@ DirectoryPress_Static_Files::addGlobalStyle("
 		{$sorting_selectbox_icon_border_color_hover}
 	}
 ");
+
+// custom icons
+$single_listing_meta_id_icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_size']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_size']))? ('font-size:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_size'] .'px;'):'';
+$single_listing_meta_id_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_line_height']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_line_height']))? ('line-height:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_line_height'] .'px;'):'';
+$single_listing_meta_id_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_color']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_color'] .';'):'';
+
+$single_listing_meta_date_icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_date_icon_size']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_date_icon_size']))? ('font-size:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_date_icon_size'] .'px;'):'';
+$single_listing_meta_date_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_date_icon_line_height']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_date_icon_line_height']))? ('line-height:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_date_icon_line_height'] .'px;'):'';
+$single_listing_meta_date_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_date_icon_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_date_icon_color']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_date_icon_color'] .';'):'';
+
+$single_listing_meta_views_icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_size']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_size']))? ('font-size:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_size'] .'px;'):'';
+$single_listing_meta_views_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_line_height']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_line_height']))? ('line-height:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_line_height'] .'px;'):'';
+$single_listing_meta_views_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_color']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_color'] .';'):'';
+
+$single_listing_meta_report_button_icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_size']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_size']))? ('font-size:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_size'] .'px;'):'';
+$single_listing_meta_report_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_line_height']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_button_report_views_icon_line_height']))? ('line-height:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_line_height'] .'px;'):'';
+$single_listing_meta_report_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_color']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_color'] .';'):'';
+
+$single_listing_meta_download_button_icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_size']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_size']))? ('font-size:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_size'] .'px;'):'';
+$single_listing_meta_download_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_line_height']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_line_height']))? ('line-height:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_line_height'] .'px;'):'';
+$single_listing_meta_download_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_color']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_color'] .';'):'';
+
+$single_listing_meta_print_button_icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_size']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_size']))? ('font-size:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_size'] .'px;'):'';
+$single_listing_meta_print_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_line_height']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_line_height']))? ('line-height:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_line_height'] .'px;'):'';
+$single_listing_meta_print_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_color']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_color'] .';'):'';
+
+$single_listing_meta_share_button_icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_size']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_size']))? ('font-size:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_size'] .'px;'):'';
+$single_listing_meta_share_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_line_height']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_line_height']))? ('line-height:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_line_height'] .'px;'):'';
+$single_listing_meta_share_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_color']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_color'] .';'):'';
+
+$single_listing_meta_edit_button_icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_size']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_size']))? ('font-size:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_size'] .'px;'):'';
+$single_listing_meta_edit_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_line_height']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_line_height']))? ('line-height:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_line_height'] .'px;'):'';
+$single_listing_meta_edit_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_color']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_color'] .';'):'';
+
+$single_listing_meta_bookmark_button_icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon_size']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon_size']))? ('font-size:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon_size'] .'px;'):'';
+$single_listing_meta_bookmark_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon_line_height']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon_line_height']))? ('line-height:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon_line_height'] .'px;'):'';
+$single_listing_meta_bookmark_button_icon .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon_color']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon_color'] .';'):'';
+
+
+DirectoryPress_Static_Files::addGlobalStyle("
+	.listing-metas-single .listing-id i{
+		{$single_listing_meta_id_icon}
+	}
+	.listing-metas-single .directorypress-listing-date i{
+		{$single_listing_meta_date_icon}
+	}
+	.listing-metas-single .listing-views i{
+		{$single_listing_meta_views_icon}
+	}
+	
+	.single-listing-btns a.report-button i{
+		{$single_listing_meta_report_button_icon}
+	}
+	.single-listing-btns a.download-button i{
+		{$single_listing_meta_download_button_icon}
+	}
+	.single-listing-btns a.print-button i{
+		{$single_listing_meta_print_button_icon}
+	}
+	.single-listing-btns a.share-button i{
+		{$single_listing_meta_share_button_icon}
+	}
+	.single-listing-btns a.edit-button i{
+		{$single_listing_meta_edit_button_icon}
+	}
+	.single-listing-btns a.bookmark-button i{
+		{$single_listing_meta_bookmark_button_icon}
+	}
+
+");
+
 // embed custom styling
 
 do_action('directorypress_after_dynamic_style');

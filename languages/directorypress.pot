@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: DirectoryPress Modified\n"
-"POT-Creation-Date: 2022-11-04 21:58+0500\n"
+"POT-Creation-Date: 2022-12-06 21:56+0500\n"
 "PO-Revision-Date: 2020-02-20 16:00+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -46,7 +46,7 @@ msgstr ""
 
 #. Plugin Name of the plugin/theme
 #: admin/directorypress-panel.php:73 admin/directorypress-panel.php:74
-#: includes/class-directorypress.php:257
+#: includes/class-directorypress.php:248
 msgid "DirectoryPress"
 msgstr ""
 
@@ -1975,10 +1975,30 @@ msgid "Search Category Icon Type"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3060
+#: admin/redux-core/directorypress-settings.php:3894
+#: admin/redux-core/directorypress-settings.php:3961
+#: admin/redux-core/directorypress-settings.php:4028
+#: admin/redux-core/directorypress-settings.php:4102
+#: admin/redux-core/directorypress-settings.php:4169
+#: admin/redux-core/directorypress-settings.php:4236
+#: admin/redux-core/directorypress-settings.php:4303
+#: admin/redux-core/directorypress-settings.php:4370
+#: admin/redux-core/directorypress-settings.php:4437
+#: admin/redux-core/directorypress-settings.php:4504
 msgid "Font"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3061
+#: admin/redux-core/directorypress-settings.php:3895
+#: admin/redux-core/directorypress-settings.php:3962
+#: admin/redux-core/directorypress-settings.php:4029
+#: admin/redux-core/directorypress-settings.php:4103
+#: admin/redux-core/directorypress-settings.php:4170
+#: admin/redux-core/directorypress-settings.php:4237
+#: admin/redux-core/directorypress-settings.php:4304
+#: admin/redux-core/directorypress-settings.php:4371
+#: admin/redux-core/directorypress-settings.php:4438
+#: admin/redux-core/directorypress-settings.php:4505
 msgid "Image"
 msgstr ""
 
@@ -2422,131 +2442,278 @@ msgid ""
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3875
+msgid "Icon Settings"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3880
+msgid "Single Listing Meta Icons"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3886
+msgid "Meta Date Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3892
+#: admin/redux-core/directorypress-settings.php:4100
+#: admin/redux-core/directorypress-settings.php:4167
+#: admin/redux-core/directorypress-settings.php:4234
+#: admin/redux-core/directorypress-settings.php:4301
+#: admin/redux-core/directorypress-settings.php:4368
+#: admin/redux-core/directorypress-settings.php:4435
+#: admin/redux-core/directorypress-settings.php:4502
+msgid "icon type"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3902
+#: admin/redux-core/directorypress-settings.php:3969
+#: admin/redux-core/directorypress-settings.php:4036
+#: admin/redux-core/directorypress-settings.php:4110
+#: admin/redux-core/directorypress-settings.php:4177
+#: admin/redux-core/directorypress-settings.php:4244
+#: admin/redux-core/directorypress-settings.php:4311
+#: admin/redux-core/directorypress-settings.php:4378
+#: admin/redux-core/directorypress-settings.php:4445
+#: admin/redux-core/directorypress-settings.php:4512
+msgid "Icon class"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3909
+#: admin/redux-core/directorypress-settings.php:3976
+#: admin/redux-core/directorypress-settings.php:4043
+#: admin/redux-core/directorypress-settings.php:4117
+#: admin/redux-core/directorypress-settings.php:4184
+#: admin/redux-core/directorypress-settings.php:4251
+#: admin/redux-core/directorypress-settings.php:4318
+#: admin/redux-core/directorypress-settings.php:4385
+#: admin/redux-core/directorypress-settings.php:4452
+#: admin/redux-core/directorypress-settings.php:4519
+msgid "Icon Size (px)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3916
+#: admin/redux-core/directorypress-settings.php:3983
+#: admin/redux-core/directorypress-settings.php:4050
+#: admin/redux-core/directorypress-settings.php:4124
+#: admin/redux-core/directorypress-settings.php:4191
+#: admin/redux-core/directorypress-settings.php:4258
+#: admin/redux-core/directorypress-settings.php:4325
+#: admin/redux-core/directorypress-settings.php:4392
+#: admin/redux-core/directorypress-settings.php:4459
+#: admin/redux-core/directorypress-settings.php:4526
+msgid "Icon line height (px)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3923
+#: admin/redux-core/directorypress-settings.php:3990
+#: admin/redux-core/directorypress-settings.php:4057
+#: admin/redux-core/directorypress-settings.php:4131
+#: admin/redux-core/directorypress-settings.php:4198
+#: admin/redux-core/directorypress-settings.php:4265
+#: admin/redux-core/directorypress-settings.php:4332
+#: admin/redux-core/directorypress-settings.php:4399
+#: admin/redux-core/directorypress-settings.php:4466
+#: admin/redux-core/directorypress-settings.php:4533
+msgid "Icon colour"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3931
+#: admin/redux-core/directorypress-settings.php:3998
+#: admin/redux-core/directorypress-settings.php:4065
+#: admin/redux-core/directorypress-settings.php:4139
+#: admin/redux-core/directorypress-settings.php:4206
+#: admin/redux-core/directorypress-settings.php:4273
+#: admin/redux-core/directorypress-settings.php:4340
+#: admin/redux-core/directorypress-settings.php:4407
+#: admin/redux-core/directorypress-settings.php:4474
+#: admin/redux-core/directorypress-settings.php:4541
+#: includes/core/fields/class_fields.php:444
+msgid "Icon image"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3938
+#: admin/redux-core/directorypress-settings.php:4005
+#: admin/redux-core/directorypress-settings.php:4072
+#: admin/redux-core/directorypress-settings.php:4146
+#: admin/redux-core/directorypress-settings.php:4213
+#: admin/redux-core/directorypress-settings.php:4280
+#: admin/redux-core/directorypress-settings.php:4347
+#: admin/redux-core/directorypress-settings.php:4414
+#: admin/redux-core/directorypress-settings.php:4481
+#: admin/redux-core/directorypress-settings.php:4548
+msgid "Icon image width (px)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3953
+msgid "Meta Views Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3959
+#: admin/redux-core/directorypress-settings.php:4026
+msgid "Icon type"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:4020
+msgid "Meta ID Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:4087
+msgid "Single Listing Buttons Icons"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:4094
+msgid "Report Button Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:4161
+msgid "Download Button Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:4228
+msgid "Print Button Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:4295
+msgid "Bookmark Button Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:4362
+msgid "Share Button Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:4429
+msgid "Claim Button Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:4496
+msgid "Edit Button Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:4564
 msgid "Email notifications"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3881
+#: admin/redux-core/directorypress-settings.php:4570
 msgid "Days before pre-expiration notification will be sent"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3887
+#: admin/redux-core/directorypress-settings.php:4576
 msgid ""
 "This email will be used for notifications to admin and in \"From\" field. Required "
 "to send emails."
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3893
+#: admin/redux-core/directorypress-settings.php:4582
 msgid "This Phone Number will be used for notifications to Admin on Mobile."
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3899
+#: admin/redux-core/directorypress-settings.php:4588
 msgid "Pre-expiration notification"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3900
-#: admin/redux-core/directorypress-settings.php:3907
-#: admin/redux-core/directorypress-settings.php:3921
-#: admin/redux-core/directorypress-settings.php:3928
-#: admin/redux-core/directorypress-settings.php:3935
-#: admin/redux-core/directorypress-settings.php:3942
-#: admin/redux-core/directorypress-settings.php:3949
-#: admin/redux-core/directorypress-settings.php:3956
-#: admin/redux-core/directorypress-settings.php:3963
-#: admin/redux-core/directorypress-settings.php:3970
-#: admin/redux-core/directorypress-settings.php:3977
-#: admin/redux-core/directorypress-settings.php:3984
+#: admin/redux-core/directorypress-settings.php:4589
+#: admin/redux-core/directorypress-settings.php:4596
+#: admin/redux-core/directorypress-settings.php:4610
+#: admin/redux-core/directorypress-settings.php:4617
+#: admin/redux-core/directorypress-settings.php:4624
+#: admin/redux-core/directorypress-settings.php:4631
+#: admin/redux-core/directorypress-settings.php:4638
+#: admin/redux-core/directorypress-settings.php:4645
+#: admin/redux-core/directorypress-settings.php:4652
+#: admin/redux-core/directorypress-settings.php:4659
+#: admin/redux-core/directorypress-settings.php:4666
+#: admin/redux-core/directorypress-settings.php:4673
 msgid "Tags allowed: "
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3906
-#: includes/class-directorypress.php:859 includes/class-directorypress.php:939
+#: admin/redux-core/directorypress-settings.php:4595
+#: includes/class-directorypress.php:850 includes/class-directorypress.php:930
 msgid "Expiration notification"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3913
+#: admin/redux-core/directorypress-settings.php:4602
 msgid "Registration of new user notification"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3914
+#: admin/redux-core/directorypress-settings.php:4603
 msgid "You can use following parameters, #password_set_link, #username, #blogname"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3920
+#: admin/redux-core/directorypress-settings.php:4609
 msgid "Notification to admin about new listing creation"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3927
+#: admin/redux-core/directorypress-settings.php:4616
 msgid "Notification to admin about listing modification and pending status"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3934
+#: admin/redux-core/directorypress-settings.php:4623
 msgid "Notification to author about new listing Submission"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3941
+#: admin/redux-core/directorypress-settings.php:4630
 msgid "Notification to author about listing pending approval"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3948
+#: admin/redux-core/directorypress-settings.php:4637
 msgid "Notification to author about successful listing approval"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3955
+#: admin/redux-core/directorypress-settings.php:4644
 msgid "Notification of claim to current listing owner"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3962
+#: admin/redux-core/directorypress-settings.php:4651
 msgid "Notification of successful approval of claim"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3969
+#: admin/redux-core/directorypress-settings.php:4658
 msgid "Notification of claim decline"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3976
+#: admin/redux-core/directorypress-settings.php:4665
 msgid "Notification of new invoice"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3983
+#: admin/redux-core/directorypress-settings.php:4672
 msgid "Notification of paid invoice"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3994
+#: admin/redux-core/directorypress-settings.php:4683
 msgid "reCaptcha settings"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4000
+#: admin/redux-core/directorypress-settings.php:4689
 msgid "Enable reCaptcha"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4006
+#: admin/redux-core/directorypress-settings.php:4695
 msgid "reCaptcha public key"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4007
+#: admin/redux-core/directorypress-settings.php:4696
 #, php-format
 msgid "get your reCAPTCHA API Keys <a href=\"%s\" target=\"_blank\">here</a>"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4013
+#: admin/redux-core/directorypress-settings.php:4702
 msgid "reCaptcha private key"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4023
+#: admin/redux-core/directorypress-settings.php:4712
 msgid "WPML Option"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4029
+#: admin/redux-core/directorypress-settings.php:4718
 msgid "Force WPML language on maps"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4030
+#: admin/redux-core/directorypress-settings.php:4719
 msgid ""
 "Ignore the browser's language setting and force it to display information in a "
 "particular WPML language"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4036
+#: admin/redux-core/directorypress-settings.php:4725
 msgid "Enable frontend translations"
 msgstr ""
 
@@ -4593,65 +4760,65 @@ msgstr ""
 msgid "Featured"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:647
+#: includes/class-directorypress-ajax.php:645
 msgid "The type of message required!"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:653
-#: includes/class-directorypress-ajax.php:734
+#: includes/class-directorypress-ajax.php:651
+#: includes/class-directorypress-ajax.php:732
 msgid "Contact name"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:654
-#: includes/class-directorypress-ajax.php:735
+#: includes/class-directorypress-ajax.php:652
+#: includes/class-directorypress-ajax.php:733
 #: includes/core/listing/class-backend.php:88
 msgid "Contact email"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:656
-#: includes/class-directorypress-ajax.php:737
+#: includes/class-directorypress-ajax.php:654
+#: includes/class-directorypress-ajax.php:735
 msgid "Listing ID"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:657
-#: includes/class-directorypress-ajax.php:738
+#: includes/class-directorypress-ajax.php:655
+#: includes/class-directorypress-ajax.php:736
 msgid "Message"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:687
+#: includes/class-directorypress-ajax.php:685
 #, php-format
 msgid "%s contacted you about your listing \"%s\""
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:704
-#: includes/class-directorypress-ajax.php:778
+#: includes/class-directorypress-ajax.php:702
+#: includes/class-directorypress-ajax.php:776
 msgid "You message was sent successfully!"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:706
-#: includes/class-directorypress-ajax.php:780
+#: includes/class-directorypress-ajax.php:704
+#: includes/class-directorypress-ajax.php:778
 msgid "An error occurred and your message wasn't sent!"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:714
-#: includes/class-directorypress-ajax.php:788
+#: includes/class-directorypress-ajax.php:712
+#: includes/class-directorypress-ajax.php:786
 msgid "Anti-bot test wasn't passed!"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:761
+#: includes/class-directorypress-ajax.php:759
 #, php-format
 msgid "%s contacted you about \"%s\""
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:803
+#: includes/class-directorypress-ajax.php:801
 msgid "Search term"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:804
+#: includes/class-directorypress-ajax.php:802
 msgid "Directorytypes IDs"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:842
+#: includes/class-directorypress-ajax.php:840
 msgid "open listing"
 msgstr ""
 
@@ -4672,55 +4839,55 @@ msgstr ""
 msgid "listings"
 msgstr ""
 
-#: includes/class-directorypress-media.php:55
+#: includes/class-directorypress-media.php:56
 #, php-format
 msgid "All <span class=\"count\">(%s)</span>"
 msgstr ""
 
-#: includes/class-directorypress-media.php:65
+#: includes/class-directorypress-media.php:66
 #, php-format
 msgid "Unattached <span class=\"count\">(%s)</span>"
 msgstr ""
 
-#: includes/class-directorypress-media.php:74
+#: includes/class-directorypress-media.php:75
 msgid "Listing media"
 msgstr ""
 
-#: includes/class-directorypress-media.php:147
-#: includes/class-directorypress-media.php:196
-#: includes/class-directorypress-media.php:258
+#: includes/class-directorypress-media.php:152
+#: includes/class-directorypress-media.php:201
+#: includes/class-directorypress-media.php:263
 msgid "Please upload only image files (jpg, gif or png)."
 msgstr ""
 
-#: includes/class-directorypress-media.php:151
-#: includes/class-directorypress-media.php:200
-#: includes/class-directorypress-media.php:262
+#: includes/class-directorypress-media.php:156
+#: includes/class-directorypress-media.php:205
+#: includes/class-directorypress-media.php:267
 msgid "You do not have permissions to edit this listing!"
 msgstr ""
 
-#: includes/class-directorypress-media.php:154
-#: includes/class-directorypress-media.php:202
-#: includes/class-directorypress-media.php:264
+#: includes/class-directorypress-media.php:159
+#: includes/class-directorypress-media.php:207
+#: includes/class-directorypress-media.php:269
 msgid "Wrong listing ID."
 msgstr ""
 
-#: includes/class-directorypress-media.php:266
+#: includes/class-directorypress-media.php:271
 msgid "Choose image to upload first!"
 msgstr ""
 
-#: includes/class-directorypress-media.php:309
+#: includes/class-directorypress-media.php:314
 msgid "Listing images ID"
 msgstr ""
 
-#: includes/class-directorypress-media.php:310
+#: includes/class-directorypress-media.php:315
 msgid "Listing images caption"
 msgstr ""
 
-#: includes/class-directorypress-media.php:311
+#: includes/class-directorypress-media.php:316
 msgid "Logo image selection"
 msgstr ""
 
-#: includes/class-directorypress-media.php:314
+#: includes/class-directorypress-media.php:319
 msgid "Listing video ID"
 msgstr ""
 
@@ -5037,10 +5204,6 @@ msgstr ""
 
 #: includes/core/fields/class_fields.php:443
 msgid "Content field fieldwidth on Archive search form"
-msgstr ""
-
-#: includes/core/fields/class_fields.php:444
-msgid "Icon image"
 msgstr ""
 
 #: includes/core/fields/class_fields.php:446
@@ -5383,6 +5546,7 @@ msgstr ""
 
 #: includes/core/fields/class_fields_backend.php:484
 #: includes/core/fields/class_fields_backend.php:600
+#: public/single-listing/single-listing-functions.php:149
 msgid "Edit"
 msgstr ""
 
@@ -5815,7 +5979,7 @@ msgid "Published"
 msgstr ""
 
 #: includes/core/listing/class-backend.php:248
-#: includes/core/listing/class-listing.php:714 includes/panel-functions.php:86
+#: includes/core/listing/class-listing.php:713 includes/panel-functions.php:86
 msgid "Pending"
 msgstr ""
 
@@ -5947,11 +6111,11 @@ msgstr ""
 msgid "You can't publish listing until it has expired status! Renew listing first!"
 msgstr ""
 
-#: includes/core/listing/class-listing.php:705
+#: includes/core/listing/class-listing.php:704
 msgid "Pending payment"
 msgstr ""
 
-#: includes/core/listing/class-listing.php:711
+#: includes/core/listing/class-listing.php:710
 msgid "Pending approval"
 msgstr ""
 
@@ -6459,7 +6623,7 @@ msgstr ""
 msgid "Select a categoory icon to show on map"
 msgstr ""
 
-#: includes/core/terms/categories-functions.php:339
+#: includes/core/terms/categories-functions.php:338
 msgid "updated successfully"
 msgstr ""
 
@@ -10411,37 +10575,44 @@ msgstr ""
 msgid "Show RSS Button"
 msgstr ""
 
+#: public/partials/listing/attachment-metabox - Copy.php:22
 #: public/partials/listing/attachment-metabox.php:22
 #: public/partials/listing/company-cover-metabox.php:15
 #: public/partials/listing/company-logo-metabox.php:15
 msgid "remove"
 msgstr ""
 
+#: public/partials/listing/attachment-metabox - Copy.php:108
 #: public/partials/listing/attachment-metabox.php:108
 msgid "Listing images"
 msgstr ""
 
+#: public/partials/listing/attachment-metabox - Copy.php:109
 #: public/partials/listing/attachment-metabox.php:109
 #, php-format
 msgid "You can upload up to %s Images"
 msgstr ""
 
+#: public/partials/listing/attachment-metabox - Copy.php:132
 #: public/partials/listing/attachment-metabox.php:132
 msgid "Set as Thumbnail Image"
 msgstr ""
 
+#: public/partials/listing/attachment-metabox - Copy.php:137 Copy.php:237 Copy.php:280
 #: public/partials/listing/attachment-metabox.php:137
-#: public/partials/listing/attachment-metabox.php:237
-#: public/partials/listing/attachment-metabox.php:280
 #: public/partials/listing/company-cover-metabox.php:108
 #: public/partials/listing/company-logo-metabox.php:108
+#: public/partials/listing/video-attachment-metabox.php:12
+#: public/partials/listing/video-attachment-metabox.php:56
 msgid "delete"
 msgstr ""
 
+#: public/partials/listing/attachment-metabox - Copy.php:149
 #: public/partials/listing/attachment-metabox.php:149
 msgid "Drop Image Here"
 msgstr ""
 
+#: public/partials/listing/attachment-metabox - Copy.php:150 Copy.php:216
 #: public/partials/listing/attachment-metabox.php:150
 #: public/partials/listing/attachment-metabox.php:216
 #: public/partials/listing/company-cover-metabox.php:118
@@ -10451,40 +10622,48 @@ msgstr ""
 msgid "Browse"
 msgstr ""
 
+#: public/partials/listing/attachment-metabox - Copy.php:167
 #: public/partials/listing/attachment-metabox.php:167
 #, php-format
 msgid "Upload image (%d maximum)"
 msgstr ""
 
+#: public/partials/listing/attachment-metabox - Copy.php:170
 #: public/partials/listing/attachment-metabox.php:170
 #: public/partials/listing/company-cover-metabox.php:138
 #: public/partials/listing/company-logo-metabox.php:138
 msgid "Insert"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:236
-#: public/partials/listing/attachment-metabox.php:278
+#: public/partials/listing/attachment-metabox - Copy.php:236 Copy.php:278
+#: public/partials/listing/video-attachment-metabox.php:11
+#: public/partials/listing/video-attachment-metabox.php:53
 msgid "Video Thumbnail"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:264
+#: public/partials/listing/attachment-metabox - Copy.php:264
+#: public/partials/listing/video-attachment-metabox.php:38
 msgid "Listing videos"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:265
+#: public/partials/listing/attachment-metabox - Copy.php:265
+#: public/partials/listing/video-attachment-metabox.php:39
 #, php-format
 msgid "You can attach up to %s Video"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:316
+#: public/partials/listing/attachment-metabox - Copy.php:316
+#: public/partials/listing/video-attachment-metabox.php:93
 msgid "Wrong URL or this video is unavailable"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:338
+#: public/partials/listing/attachment-metabox - Copy.php:338
+#: public/partials/listing/video-attachment-metabox.php:115
 msgid "Enter full YouTube or Vimeo video link"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:339
+#: public/partials/listing/attachment-metabox - Copy.php:339
+#: public/partials/listing/video-attachment-metabox.php:116
 msgid "Add Video"
 msgstr ""
 
@@ -10531,7 +10710,7 @@ msgstr ""
 msgid "bookmark"
 msgstr ""
 
-#: public/partials/listing/listing.php:416 public/partials/single-listing/views.php:12
+#: public/partials/listing/listing.php:416 public/partials/single-listing/views.php:21
 #, php-format
 msgid "Views: %d"
 msgstr ""
@@ -10773,7 +10952,7 @@ msgstr ""
 
 #: public/partials/single-listing/bidding.php:23
 #: public/partials/single-listing/contact.php:22
-#: public/partials/single-listing/report.php:24
+#: public/partials/single-listing/report.php:34
 msgid "You can not send message on your own lisitng"
 msgstr ""
 
@@ -10783,6 +10962,12 @@ msgstr ""
 
 #: public/partials/single-listing/booking-button.php:12
 msgid "Book Now"
+msgstr ""
+
+#: public/partials/single-listing/bookmark.php:20
+#: public/partials/single-listing/bookmark.php:32
+#: public/partials/single-listing/report.php:16
+msgid "report"
 msgstr ""
 
 #: public/partials/single-listing/categories.php:10
@@ -10801,11 +10986,20 @@ msgstr ""
 msgid "Messages are currently disabled by Site Owner"
 msgstr ""
 
+#: public/partials/single-listing/date-published.php:15
+#: public/partials/single-listing/views.php:15
+msgid "published"
+msgstr ""
+
 #: public/partials/single-listing/gallery.php:23
 msgid "Gallery"
 msgstr ""
 
-#: public/partials/single-listing/listing-id.php:11
+#: public/partials/single-listing/listing-id.php:16
+msgid "id"
+msgstr ""
+
+#: public/partials/single-listing/listing-id.php:22
 #, php-format
 msgid "Id: %d"
 msgstr ""
@@ -10814,7 +11008,12 @@ msgstr ""
 msgid "Save listing in PDF"
 msgstr ""
 
+#: public/partials/single-listing/pdf.php:16
+msgid "download"
+msgstr ""
+
 #: public/partials/single-listing/print.php:9
+#: public/partials/single-listing/print.php:29
 msgid "Print"
 msgstr ""
 
@@ -10830,11 +11029,11 @@ msgstr ""
 msgid "Report listing"
 msgstr ""
 
-#: public/partials/single-listing/report.php:18
+#: public/partials/single-listing/report.php:28
 msgid "Report This Listing"
 msgstr ""
 
-#: public/partials/single-listing/report.php:26
+#: public/partials/single-listing/report.php:36
 msgid "Login Required"
 msgstr ""
 
@@ -10852,11 +11051,11 @@ msgid "Share"
 msgstr ""
 
 #: public/partials/single-listing/share.php:22
-msgid "Share This Listing"
+msgid "share"
 msgstr ""
 
-#: public/partials/single-listing/slider.php:104
-msgid "no media"
+#: public/partials/single-listing/share.php:32
+msgid "Share This Listing"
 msgstr ""
 
 #: public/partials/single-listing/tabs.php:47
@@ -10879,7 +11078,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: public/partials/single-listing/video-gallery.php:23
-#: public/partials/single-listing/videos.php:11
+#: public/partials/single-listing/videos.php:12
 msgid "Videos"
 msgstr ""
 

@@ -588,7 +588,8 @@ div:not(.search-result) .search-form-style2.directorypress-content-wrap.director
 	outline:none !important;
 	border:none;
 }
-.directorypress-search-term-dropmenubox {
+.directorypress-search-term-dropmenubox,
+.directorypress-search-listing-dropmenubox {
   padding-right: 30px;
   font-size:12px;
   position:static !important;

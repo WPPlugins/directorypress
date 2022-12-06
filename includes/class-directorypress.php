@@ -52,7 +52,7 @@ class DirectoryPress {
 		if ( defined( 'DIRECTORYPRESS_VERSION' ) ) {
 			$this->version = DIRECTORYPRESS_VERSION;
 		}else{
-			$this->version = '3.5.10';
+			$this->version = '3.5.11';
 		}
 		$this->plugin_name = 'directorypress';
 		define("DIRECTORYPRESS_OPTIONS_BUILD", $this->plugin_name . '_dirctorypress_options_build');
@@ -225,7 +225,7 @@ class DirectoryPress {
 	
 	public function directorypress_init_classes() {
 		global $DIRECTORYPRESS_ADIMN_SETTINGS;
-		add_action( 'elementor/widgets/widgets_registered', [ $this, 'register_widgets' ] );
+		add_action( 'elementor/widgets/register', [ $this, 'register_widgets' ] );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'elementorWidgetCategories'] );
 		$this->directorytypes = new directorypress_directorytypes;
 		$this->packages = new directorypress_packages;
@@ -239,15 +239,6 @@ class DirectoryPress {
 		do_action( 'directorypress_loaded' );
 		do_action( 'directorypress_after_loaded' );
 	}
-	
-	/* public function elementorClasses_Init() {
-		//if ( !did_action( 'elementor/loaded' ) ){
-			//return;
-		//}
-			
-		add_action( 'elementor/widgets/widgets_registered', [ $this, 'register_widgets' ] );
-		add_action( 'elementor/elements/categories_registered', [ $this, 'elementorWidgetCategories'] );
-	} */
 	
 	public function elementorWidgetCategories( $elements_manager ) {
 
@@ -270,12 +261,12 @@ class DirectoryPress {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/elementor/directorypress-search.php';
 
 		// Register Widgets
-		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new DirectoryPress_Elementor_Listing_Widget() );
-		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new DirectoryPress_Elementor_Category_Widget() );
-		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new DirectoryPress_Elementor_Location_Widget() );
-		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new DirectoryPress_Elementor_Main_Widget() );
-		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new DirectoryPress_Elementor_Search_Widget() );
-		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new DirectoryPress_Elementor_Terms_Widget() );
+		\Elementor\Plugin::instance()->widgets_manager->register( new DirectoryPress_Elementor_Listing_Widget() );
+		\Elementor\Plugin::instance()->widgets_manager->register( new DirectoryPress_Elementor_Category_Widget() );
+		\Elementor\Plugin::instance()->widgets_manager->register( new DirectoryPress_Elementor_Location_Widget() );
+		\Elementor\Plugin::instance()->widgets_manager->register( new DirectoryPress_Elementor_Main_Widget() );
+		\Elementor\Plugin::instance()->widgets_manager->register( new DirectoryPress_Elementor_Search_Widget() );
+		\Elementor\Plugin::instance()->widgets_manager->register( new DirectoryPress_Elementor_Terms_Widget() );
 
 	}
 	

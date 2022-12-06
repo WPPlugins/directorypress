@@ -3395,3 +3395,12 @@ only screen and (max-width: 600px) {
 	text-transform:capitalize;
 	border:none;
 }
+
+/* === submit listing video controls ===*/
+.directorypress-attached-item .mejs-controls {
+  display: none;
+}
+
+.directorypress-attached-item .mejs-overlay-button{
+  display: none !important;
+}

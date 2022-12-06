@@ -355,7 +355,6 @@ class directorypress_directory_handler extends directorypress_public {
 		$this->args['listings_view_grid_columns'] = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher_grid_columns'];
 		$this->args['masonry_layout'] = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_grid_masonry_display'];
 		$this->args['2col_responsive'] = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_responsive_grid'];
-		$this->args['logo_animation_effect'] = 6;
 		$this->args['scroller_nav_style'] = 2;
 		$this->args['scroll'] = 0;
 		$this->args['owl_nav'] = false;

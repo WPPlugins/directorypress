@@ -20,7 +20,7 @@ if(!$slider_nav){
 ?>
 <?php if (count($listing->images) > 1): ?>
 <div class="directorypress-listing-gallery-wrapper">
-	<div class="directorypress-gallery-field-name"><?php echo esc_html__('Gallery', 'DIRETORYPRESS'); ?></div>
+	<div class="directorypress-gallery-field-name"><?php echo esc_html__('Gallery', 'DIRECTORYPRESS'); ?></div>
 	<div class="directorypress-listing-gallery">
 			<?php
 				foreach ($listing->images AS $attachment_id=>$image):

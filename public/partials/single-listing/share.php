@@ -16,7 +16,17 @@ unset($enabled['placebo']);
 ?>
 
 <?php if (!empty($enabled)): ?>
-	<a class="directorypress-sharing-link button-style-<?php echo esc_attr($button_style); ?>"  data-popup-open="single_sharing_data" href="#" <?php echo wp_kses_post($tooltip); ?>><i class="fas fa-share-alt"></i><?php echo esc_html($text_string); ?></a>
+	<a class="share-button directorypress-sharing-link button-style-<?php echo esc_attr($button_style); ?>"  data-popup-open="single_sharing_data" href="#" <?php echo wp_kses_post($tooltip); ?>>
+		<?php
+			if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_type']) && $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_type'] == 'img'){
+				echo '<img src="'. esc_url($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_url']) .'" alt="'. esc_attr__('share', 'DIRECTORYPRESS') .'"/>';
+			}else{
+				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon'] : 'fas fa-share-alt'; 
+				echo '<i class="'. esc_attr($icon) .'"></i>';
+			}
+		?>
+		<?php echo esc_html($text_string); ?>
+	</a>
 	<div class="directorypress-custom-popup" data-popup="single_sharing_data">
 		<div class="directorypress-custom-popup-inner single-contact">
 			<div class="directorypress-popup-title"><?php echo esc_html__('Share This Listing', 'DIRECTORYPRESS'); ?><a class="directorypress-custom-popup-close" data-popup-close="single_sharing_data" href="#"><i class="far fa-times-circle"></i></a></div>

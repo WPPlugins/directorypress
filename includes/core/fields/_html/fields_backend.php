@@ -25,14 +25,14 @@
 										<form method="POST" action="">
 											<div id="fields-ajax-response"></div>
 											<input type="hidden" id="fields_order" name="fields_order" value="" />
-											<div class="fields_list_wrapper"><?php echo wp_kses_post($items_list); ?></div>
+											<div class="fields_list_wrapper"><?php echo $items_list; ?></div>
 											
 										</form>
 									</div>
 									<div class="tab-pane fade" id="fields_group">
 										<form method="POST" action="">
 											<div id="groups-ajax-response"></div>
-											<div class="fields_group_list_wrapper"><?php echo wp_kses_post($group_items_list); ?></div>
+											<div class="fields_group_list_wrapper"><?php echo $group_items_list; ?></div>
 										</form>
 									</div>
 								</div>

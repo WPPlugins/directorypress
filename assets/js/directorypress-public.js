@@ -643,20 +643,19 @@ function directorypress_GDouglasPeucker(source, kink) {
 
 			var listings_args_array;
 			if (listings_args_array = directorypress_get_handler_args_array(map_id)) {
-				ajax_params.hide_order = listings_args_array.hide_order;
-				ajax_params.hide_count = listings_args_array.hide_count;
-				ajax_params.hide_content = listings_args_array.hide_content;
-				ajax_params.hide_paginator = listings_args_array.hide_paginator;
-				ajax_params.show_views_switcher = listings_args_array.show_views_switcher;
-				ajax_params.listings_view_type = listings_args_array.listings_view_type;
-				ajax_params.listings_view_grid_columns = listings_args_array.listings_view_grid_columns;
-				ajax_params.listing_thumb_width = listings_args_array.listing_thumb_width;
-				ajax_params.wrap_logo_list_view = listings_args_array.wrap_logo_list_view;
-				ajax_params.logo_animation_effect = listings_args_array.logo_animation_effect;
-				ajax_params.grid_view_logo_ratio = listings_args_array.grid_view_logo_ratio;
+				//ajax_params.hide_order = listings_args_array.hide_order;
+				//ajax_params.hide_count = listings_args_array.hide_count;
+				//ajax_params.hide_content = listings_args_array.hide_content;
+				//ajax_params.hide_paginator = listings_args_array.hide_paginator;
+				//ajax_params.show_views_switcher = listings_args_array.show_views_switcher;
+				//ajax_params.listings_view_type = listings_args_array.listings_view_type;
+				//ajax_params.listings_view_grid_columns = listings_args_array.listings_view_grid_columns;
+				//ajax_params.listing_thumb_width = listings_args_array.listing_thumb_width;
+				//ajax_params.wrap_logo_list_view = listings_args_array.wrap_logo_list_view;
+				//ajax_params.grid_view_logo_ratio = listings_args_array.grid_view_logo_ratio;
 				ajax_params.scrolling_paginator = listings_args_array.scrolling_paginator;
-				ajax_params.perpage = listings_args_array.perpage;
-				ajax_params.onepage = listings_args_array.onepage;
+				//ajax_params.perpage = listings_args_array.perpage;
+				//ajax_params.onepage = listings_args_array.onepage;
 				ajax_params.order = listings_args_array.order;
 				ajax_params.order_by = listings_args_array.order_by;
 				ajax_params.base_url = listings_args_array.base_url;
@@ -1079,20 +1078,20 @@ function directorypress_GDouglasPeucker(source, kink) {
 				// collect needed params from listing block
 				var listings_args_array;
 				if (listings_args_array = directorypress_get_handler_args_array(directorypress_handler_hash)) {
-					ajax_params.hide_order = listings_args_array.hide_order;
-					ajax_params.hide_count = listings_args_array.hide_count;
-					ajax_params.hide_content = listings_args_array.hide_content;
-					ajax_params.hide_paginator = listings_args_array.hide_paginator;
-					ajax_params.show_views_switcher = listings_args_array.show_views_switcher;
-					ajax_params.listings_view_type = listings_args_array.listings_view_type;
-					ajax_params.listings_view_grid_columns = listings_args_array.listings_view_grid_columns;
-					ajax_params.listing_thumb_width = listings_args_array.listing_thumb_width;
-					ajax_params.wrap_logo_list_view = listings_args_array.wrap_logo_list_view;
-					ajax_params.logo_animation_effect = listings_args_array.logo_animation_effect;
-					ajax_params.grid_view_logo_ratio = listings_args_array.grid_view_logo_ratio;
+					//ajax_params.hide_order = listings_args_array.hide_order;
+					//ajax_params.hide_count = listings_args_array.hide_count;
+					//ajax_params.hide_content = listings_args_array.hide_content;
+					//ajax_params.hide_paginator = listings_args_array.hide_paginator;
+					//ajax_params.show_views_switcher = listings_args_array.show_views_switcher;
+					//ajax_params.listings_view_type = listings_args_array.listings_view_type;
+					//ajax_params.listing_post_style = listings_args_array.listing_post_style;
+					//ajax_params.listings_view_grid_columns = listings_args_array.listings_view_grid_columns;
+					//ajax_params.listing_thumb_width = listings_args_array.listing_thumb_width;
+					//ajax_params.wrap_logo_list_view = listings_args_array.wrap_logo_list_view;
+					//ajax_params.grid_view_logo_ratio = listings_args_array.grid_view_logo_ratio;
 					ajax_params.scrolling_paginator = listings_args_array.scrolling_paginator;
-					ajax_params.perpage = listings_args_array.perpage;
-					ajax_params.onepage = listings_args_array.onepage;
+					//ajax_params.perpage = listings_args_array.perpage;
+					//ajax_params.onepage = listings_args_array.onepage;
 					// do not send order params by defaut, send them when already was a click on order buttons, and we prevent failure when ordering by distance
 					if (directorypress_find_get_parameter('order_by')) {
 						ajax_params.order = listings_args_array.order;

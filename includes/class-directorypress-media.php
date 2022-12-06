@@ -13,6 +13,7 @@ class directorypress_media_handler {
 		add_filter('pts_allowed_pages', array($this, 'avoid_post_type_switcher'));
 
 		add_filter('pre_get_posts', array($this, 'prevent_users_see_other_media'));
+		add_action('directorypress_listing_video_attachment_metabox', array($this, 'video_attachment_template'), 10);
 		
 	}
 
@@ -81,13 +82,17 @@ class directorypress_media_handler {
 
 	public function mediaMetabox() {
 		$listing = directorypress_pull_current_listing_admin();
-		//directorypress_display_template('partials/listing/company-logo-metabox.php', array('listing' => $listing));
-		//directorypress_display_template('partials/listing/company-cover-metabox.php', array('listing' => $listing));
 		do_action('directorypress_listing_before_attachment_metabox');
 		directorypress_display_template('partials/listing/attachment-metabox.php', array('listing' => $listing));
 		do_action('directorypress_listing_after_attachment_metabox');
+		do_action('directorypress_listing_video_attachment_metabox');
 	}
-
+	public function video_attachment_template() {
+		$listing = directorypress_pull_current_listing_admin();
+		if(! class_exists('Directorypress_Direct_Video_Upload')){
+			directorypress_display_template('partials/listing/video-attachment-metabox.php', array('listing' => $listing));
+		}
+	}
 	public function upload_image() {
 		$result = array('error_msg' => '', 'uploaded_file' => '');
 

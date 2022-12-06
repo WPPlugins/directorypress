@@ -18,7 +18,6 @@ class directorypress_listing extends directorypress_post{
 	public $images = array();
 	public $videos = array();
 	public $map;
-	public $logo_animation_effect;
 	public $contact_email;
 	public $is_widget = 0;
 	public $listing_view = 'grid';

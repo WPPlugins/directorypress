@@ -144,7 +144,15 @@ function directorypress_edit_listing_button($listing_id,  $button_text = false, 
 		$tooltip = (!$button_text)? 'data-toggle="tooltip" title="'.esc_attr__('Edit Listing', 'DIRECTORYPRESS').'"':'';
 		
 		if ( is_user_logged_in() &&  $current_user->ID == $listing->post->post_author) {
-			echo '<a class="button-style-'. esc_attr($button_style) .'" href="'. esc_url(directorypress_edit_post_url($listing_id)) .'" '. wp_kses_post($tooltip) .'><i class="fas fa-edit"></i>'. esc_html($text_string).'</a>';
+			echo '<a class="edit-button button-style-'. esc_attr($button_style) .'" href="'. esc_url(directorypress_edit_post_url($listing_id)) .'" '. wp_kses_post($tooltip) .'>';
+				if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_type']) && $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_type'] == 'img'){
+					echo '<img src="'. esc_url($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_url']) .'" alt="'. esc_attr__('Edit', 'DIRECTORYPRESS') .'"/>';
+				}else{
+					$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon'] : 'icon_pencil-edit'; 
+					echo '<i class="'. esc_attr($icon) .'"></i>';
+				}
+				echo esc_html($text_string);
+			echo '</a>';
 		}
 	}
 }

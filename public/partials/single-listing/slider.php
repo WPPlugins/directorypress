@@ -21,15 +21,29 @@ if(!$slider_nav){
 }else{
 	$nonav_class = 'slick-carousel2';
 }
+$items = array();
+$nav_items = array();
 
 ?>
 <div class="directorypress-listing-figure-wrap directorypress-single-listing-logo-wrap" id="images">
-<?php if (count($listing->images) > 1): ?>
-	<div class="<?php echo esc_attr($nonav_class); ?>">
-		<?php
-			foreach ($listing->images AS $attachment_id=>$image):
+	<?php
+		/*if (count($listing->videos) >= 1){
+			foreach ($listing->videos AS $video):
+				$link = wp_get_attachment_url($video['id']);
+				$items[] = '<div><video src="'. esc_url($link) .'" controls style="width:100%"></video></div>'; // phpcs: OK
+				$nav_items[] = '<div><video src="'. esc_url($link) .'" style="width:152px; height:100px;"></video></div>'; // phpcs: OK
+			endforeach;
+		}*/
+		foreach ($listing->images AS $attachment_id=>$image):
 				$image_src_array = wp_get_attachment_image_src($attachment_id, 'full');
 				$image_src = (is_array($image_src_array))? $image_src_array[0]: $image_src_array; 
+				if($image_src){
+					$image_src = $image_src;
+				}elseif(!$image_src && (isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_nologo_url']['url']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_nologo_url']['url']))){
+					$image_src = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_nologo_url']['url'];
+				}else{
+					$image_src = DIRECTORYPRESS_RESOURCES_URL.'images/no-thumbnail.jpg';
+				}
 				if(!$full_with_image){
 					$param = array(
 						'width' => $width,
@@ -40,72 +54,44 @@ if(!$slider_nav){
 				}else{
 					$url = $image_src;
 				}
-												
-				if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_lighbox_gallery']){		
-					$images = '<div><a class="slide-link" href="' . esc_url($image_src) . '" data-lightbox="listing_images" title="images"><i class="directorypress-fic4-zoom-out"></i><img class="" data-lazy="' . esc_url($url) . '" width="'. esc_attr($width) .'" height="'. esc_attr($height).'"  alt="images"/><i class="fas fa-expand"></i></a></div>';
+				if ((count($listing->videos) >= 1 && count($listing->images) >= 1) || count($listing->images) > 1){							
+					if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_lighbox_gallery']){		
+						$items[] = '<div><a class="slide-link" href="' . esc_url($image_src) . '" data-lightbox="listing_images" title="images"><i class="directorypress-fic4-zoom-out"></i><img class="" data-lazy="' . esc_url($url) . '" width="'. esc_attr($width) .'" height="'. esc_attr($height).'"  alt="images"/><i class="fas fa-expand"></i></a></div>';
+					}else{
+						$items[] = '<img class="slide-link" data-lazy="' . esc_url($url) . '" width="'. esc_attr($width) .'" height="'. esc_attr($height) .'"  alt="images"/>';
+					}
 				}else{
-					$images = '<img class="slide-link" data-lazy="' . esc_url($url) . '" width="'. esc_attr($width) .'" height="'. esc_attr($height) .'"  alt="images"/>';
+					$items[] = '<img class="media-link" src="' . esc_url($url) . '"  alt="Media" data-lightbox="listing_images" title="images"/>';
 				}
-				
-				echo wp_kses_post($images);
-			endforeach;
-		?>
-	</div>
-	<?php if($slider_nav): ?>
-		<div class="slider-nav">
-			<?php
-				$param = array(
-					'width' => 152,
-					'height' => 100,
-					'crop' => true
-				);
-				foreach ($listing->images AS $attachment_id=>$image):
+		endforeach;
+		
+		if(count($items) > 1){
+			echo '<div class="'. esc_attr($nonav_class) .'">';
+		}
+			foreach($items AS $item){
+				echo $item;
+			}
+		if(count($items) > 1){
+			echo '</div>';
+		}
+		if($slider_nav && count($items) > 1){
+			// slider nav
+			foreach ($listing->images AS $attachment_id=>$image):
 					$image_src_array = wp_get_attachment_image_src($attachment_id, 'full');
 					$image_src = (is_array($image_src_array))? $image_src_array[0]: $image_src_array;
-					$images = '<img class="slide-link" data-lazy="' . bfi_thumb($image_src, $param) . '" width="152" height="100"  alt="thumbnail"/>';
-					echo wp_kses_post($images);
-				endforeach;
-			?>
-		</div>
-	<?php endif; ?>
-<?php elseif (count($listing->images) == 1): ?>
-	<?php
-			foreach ($listing->images AS $attachment_id=>$image):
-				$image_src_array = wp_get_attachment_image_src($attachment_id, 'full');
-				$image_src = (is_array($image_src_array))? $image_src_array[0]: $image_src_array;
-				if(!$full_with_image){
 					$param = array(
-						'width' => $width,
-						'height' => $height,
+						'width' => 152,
+						'height' => 100,
 						'crop' => true
 					);
-					$url = bfi_thumb($image_src, $param);
-				}else{
-					$url = $image_src;
-				}
-												
-				$images = '<img class="media-link" src="' . esc_url($url) . '"  alt="Media" data-lightbox="listing_images" title="images"/>';
-				echo wp_kses_post($images);
+					$nav_items[] = '<img class="slide-link" data-lazy="' . bfi_thumb($image_src, $param) . '" width="152" height="100"  alt="thumbnail"/>';
 			endforeach;
-		?>
-<?php else: ?>	
-
-	<?php
-		if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_nologo_url']['url']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_nologo_url']['url'])){
-			$image_src = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_nologo_url']['url'];
-		}else{
-			$image_src = DIRECTORYPRESS_RESOURCES_URL.'images/no-thumbnail.jpg';
+			// output
+			echo '<div class="slider-nav">';
+				foreach($nav_items AS $item){
+					echo $item;
+				}
+			echo '</div>';
 		}
-		$param = array(
-			'width' => $width,
-			'height' => $height,
-			'crop' => true
-		);
-		$images = '<img src="' . bfi_thumb($image_src, $param) . '" alt="'.esc_attr__('no media', 'DIRECTORYPRESS').'"/>';
-		echo wp_kses_post($images);
 	?>
-<?php endif; ?>
 </div>
-
-
- 
