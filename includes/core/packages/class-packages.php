@@ -29,8 +29,10 @@ class directorypress_packages {
 		foreach ($array AS $row) {
 			$package = new directorypress_package;
 			$package->build_package_from_array($row);
+			$package->convert_package_options();
 			$this->packages_array[$row['id']] = $package;
 		}
+		
 	}
 	
 	public function get_package_by_id($package_id) {
@@ -66,6 +68,7 @@ class directorypress_packages {
 				'videos_allowed' => directorypress_get_input_value($array, 'videos_allowed'),
 				'selected_categories' => serialize(directorypress_get_input_value($array, 'selected_categories', array())),
 				'fields' => serialize(directorypress_get_input_value($array, 'fields', array())),
+				'options' =>  serialize(directorypress_get_input_value($array, 'options', array())),
 				'selected_locations' =>  serialize(directorypress_get_input_value($array, 'selected_locations', array())),
 		);
 		$insert_update_args = apply_filters('directorypress_package_create_edit_args', $insert_update_args, $array);
@@ -90,7 +93,9 @@ class directorypress_packages {
 	
 	public function save_package_from_array($package_id, $array) {
 		global $wpdb;
-
+		$options = array();
+		$options['selection_items'] = directorypress_get_input_value($array, 'selection_items[]', array());
+		//$options['icon_selection_items'] = directorypress_get_input_value($array, 'icon_selection_items[]', array());
 		$insert_update_args = array(
 				'name' => directorypress_get_input_value($array, 'name'),
 				'description' => directorypress_get_input_value($array, 'description'),
@@ -110,8 +115,10 @@ class directorypress_packages {
 				'videos_allowed' => directorypress_get_input_value($array, 'videos_allowed'),
 				'selected_categories' => serialize(directorypress_get_input_value($array, 'selected_categories', array())),
 				'fields' => serialize(directorypress_get_input_value($array, 'fields', array())),
+				'options' =>  serialize($options),
 				'selected_locations' =>  serialize(directorypress_get_input_value($array, 'selected_locations', array())),
 		);
+		
 		$insert_update_args = apply_filters('directorypress_package_create_edit_args', $insert_update_args, $array);
 	
 		if ($wpdb->update($wpdb->directorypress_packages, $insert_update_args, array('id' => $package_id), null, array('%d')) !== false) {
@@ -181,7 +188,10 @@ class directorypress_package {
 	public $selected_categories = array();
 	public $selected_locations = array();
 	public $fields = array();
+	public $options = array();
 	public $upgrade_meta = array();
+	public $selection_items = array();
+	//public $icon_selection_items = array();
 
 	public function build_package_from_array($array) {
 		$this->id = directorypress_get_input_value($array, 'id');
@@ -205,6 +215,7 @@ class directorypress_package {
 		$this->selected_categories = directorypress_get_input_value($array, 'selected_categories');
 		$this->selected_locations = directorypress_get_input_value($array, 'selected_locations');
 		$this->fields = directorypress_get_input_value($array, 'fields');
+		$this->options = directorypress_get_input_value($array, 'options');
 		$this->upgrade_meta = (directorypress_get_input_value($array, 'upgrade_meta')) ? unserialize(directorypress_get_input_value($array, 'upgrade_meta')) : array();
 		
 		$this->directorypress_process_categories();
@@ -212,6 +223,26 @@ class directorypress_package {
 		$this->convert_fields();
 		
 		apply_filters('directorypress_packages_loading', $this, $array);
+	}
+	public function build_package_options() {
+		if (isset($this->options['selection_items'])) {
+			$this->selection_items = $this->options['selection_items'];
+		}
+		//if (isset($this->options['icon_selection_items'])) {
+			//$this->icon_selection_items = $this->options['icon_selection_items'];
+		//}
+	}
+	public function convert_package_options() {
+		if ($this->options) {
+			$unserialized_options = maybe_unserialize($this->options);
+			if (count($unserialized_options) > 1 || $unserialized_options != array('')) {
+				$this->options = $unserialized_options;
+				if (method_exists($this, 'build_package_options'))
+					$this->build_package_options();
+				return $this->options;
+			}
+		}
+		return array();
 	}
 	
 	public function directorypress_process_categories() {
@@ -381,5 +412,3 @@ function directorypress_load_packages_categories_locations() {
 		}
 	}
 }
-
-?>

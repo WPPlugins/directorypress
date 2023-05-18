@@ -27,13 +27,6 @@ $nav_items = array();
 ?>
 <div class="directorypress-listing-figure-wrap directorypress-single-listing-logo-wrap" id="images">
 	<?php
-		/*if (count($listing->videos) >= 1){
-			foreach ($listing->videos AS $video):
-				$link = wp_get_attachment_url($video['id']);
-				$items[] = '<div><video src="'. esc_url($link) .'" controls style="width:100%"></video></div>'; // phpcs: OK
-				$nav_items[] = '<div><video src="'. esc_url($link) .'" style="width:152px; height:100px;"></video></div>'; // phpcs: OK
-			endforeach;
-		}*/
 		foreach ($listing->images AS $attachment_id=>$image):
 				$image_src_array = wp_get_attachment_image_src($attachment_id, 'full');
 				$image_src = (is_array($image_src_array))? $image_src_array[0]: $image_src_array; 
@@ -54,11 +47,13 @@ $nav_items = array();
 				}else{
 					$url = $image_src;
 				}
+				$keys = array_search($attachment_id, $listing->images);
+				echo $keys;
 				if ((count($listing->videos) >= 1 && count($listing->images) >= 1) || count($listing->images) > 1){							
 					if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_lighbox_gallery']){		
-						$items[] = '<div><a class="slide-link" href="' . esc_url($image_src) . '" data-lightbox="listing_images" title="images"><i class="directorypress-fic4-zoom-out"></i><img class="" data-lazy="' . esc_url($url) . '" width="'. esc_attr($width) .'" height="'. esc_attr($height).'"  alt="images"/><i class="fas fa-expand"></i></a></div>';
+						$items[] = '<div><a class="slide-link" href="' . esc_url($image_src) . '" data-lightbox="listing_images" title="images"><i class="dicode-material-icons dicode-material-icons-fullscreen"></i><img class="" data-lazy="' . esc_url($url) . '"  alt="images"/></a></div>';
 					}else{
-						$items[] = '<img class="slide-link" data-lazy="' . esc_url($url) . '" width="'. esc_attr($width) .'" height="'. esc_attr($height) .'"  alt="images"/>';
+						$items[] = '<img class="slide-link" data-lazy="' . esc_url($url) . '"  alt="images"/>';
 					}
 				}else{
 					$items[] = '<img class="media-link" src="' . esc_url($url) . '"  alt="Media" data-lightbox="listing_images" title="images"/>';

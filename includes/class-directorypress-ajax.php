@@ -51,7 +51,7 @@ class directorypress_ajax {
 							'listings_view_grid_columns' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher_grid_columns'],
 							'grid_padding' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_grid_padding'],
 							'summary_on_logo_hover' => 0,
-							'listing_post_style' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style'],
+							'listing_post_style' => apply_filters('directorypress_archive_page_grid_style', $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style']),
 							'author' => 0,
 							'paged' => 1,
 							'include_categories_children' => 1,
@@ -85,7 +85,7 @@ class directorypress_ajax {
 							'listings_view_type' => '',
 							'listings_view_grid_columns' => 2,
 							'grid_padding' => 15,
-							'listing_post_style' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style'],
+							'listing_post_style' => apply_filters('directorypress_archive_page_grid_style', $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style']),
 							'hide_content' => 0,
 							'summary_on_logo_hover' => 0,
 							'author' => 0,
@@ -684,7 +684,7 @@ class directorypress_ajax {
 
 						$subject = sprintf(__('%s contacted you about your listing "%s"', 'DIRECTORYPRESS'), $name, $listing->title());
 	
-						$body = directorypress_display_template('directorypress-emails/' . $type . '_form.php',
+						$body = directorypress_display_template('emails/' . $type . '_form.php',
 						array(
 							'name' => $name,
 							'email' => $email,
@@ -758,7 +758,7 @@ class directorypress_ajax {
 
 						$subject = sprintf(__('%s contacted you about "%s"', 'DIRECTORYPRESS'), $name, $listing->title());
 	
-						$body = directorypress_display_template('directorypress-emails/contact_form_widget.php',
+						$body = directorypress_display_template('emails/contact_form_widget.php',
 						array(
 							'name' => $name,
 							'email' => $email,

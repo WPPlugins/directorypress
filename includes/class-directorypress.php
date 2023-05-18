@@ -52,7 +52,7 @@ class DirectoryPress {
 		if ( defined( 'DIRECTORYPRESS_VERSION' ) ) {
 			$this->version = DIRECTORYPRESS_VERSION;
 		}else{
-			$this->version = '3.5.11';
+			$this->version = '3.6.0';
 		}
 		$this->plugin_name = 'directorypress';
 		define("DIRECTORYPRESS_OPTIONS_BUILD", $this->plugin_name . '_dirctorypress_options_build');
@@ -191,6 +191,9 @@ class DirectoryPress {
 				$classes[] = 'directorypress-single-radius-style';
 			}elseif($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_single_listing_style'] == 3){
 				$classes[] = 'directorypress-single-directory-style';
+			}
+			if(wp_is_mobile()){
+				$classes[] = 'directorypress-single-mobile';
 			}
 		}
 		if(directorypress_is_archive_page()){

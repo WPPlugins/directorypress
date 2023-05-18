@@ -93,7 +93,7 @@ function directorypress_install_directory() {
 					`package_duration_unit` varchar(255) NOT NULL,
 					`package_no_expiry` tinyint(1) NOT NULL DEFAULT '1',
 					`number_of_listings_in_package` varchar(255) NOT NULL,
-					`number_of_package_renew_allowed` INT(11) NOT NULL,
+					`number_of_package_renew_allowed` varchar(255) NOT NULL,
 					`change_package_id` INT(11) NOT NULL DEFAULT '0',
 					`can_be_bumpup` tinyint(1) NOT NULL,
 					`has_sticky` tinyint(1) NOT NULL,
@@ -106,13 +106,14 @@ function directorypress_install_directory() {
 					`selected_categories` text NOT NULL,
 					`selected_locations` text NOT NULL,
 					`fields` text NOT NULL,
+					`options` mediumtext NOT NULL,
 					`upgrade_meta` text NOT NULL,
 					PRIMARY KEY (`id`),
 					KEY `order_num` (`order_num`)
 					) $collate ;");
 					
 		if (!$wpdb->get_var("SELECT id FROM {$wpdb->directorypress_packages} WHERE name = 'Basic Package'"))
-			$wpdb->query("INSERT INTO `wp_directorypress_packages` (`id`, `order_num`, `name`, `description`, `package_duration`, `package_duration_unit`, `package_no_expiry`, `change_package_id`, `number_of_listings_in_package`, `number_of_package_renew_allowed`, `can_be_bumpup`, `has_sticky`, `has_featured`, `category_number_allowed`, `location_number_allowed`, `featured_package`, `images_allowed`, `videos_allowed`, `selected_categories`, `selected_locations`, `fields`, `upgrade_meta`) VALUES(1, 1, 'Basic Package', '', 0, '', 1, 0, 1, '', 1, 0, 0, 97, 5, 0, 7, 1, 'a:1:{i:0;s:0:\"\";}', 'a:1:{i:0;s:1:\"2\";}', 'a:1:{i:0;s:0:\"\";}', 'a:3:{i:1;a:3:{s:5:\"price\";i:0;s:8:\"disabled\";b:1;s:7:\"raiseup\";b:1;}i:2;a:3:{s:5:\"price\";i:0;s:8:\"disabled\";b:0;s:7:\"raiseup\";b:0;}i:3;a:3:{s:5:\"price\";i:0;s:8:\"disabled\";b:0;s:7:\"raiseup\";b:0;}}');");
+			$wpdb->query("INSERT INTO `wp_directorypress_packages` (`id`, `order_num`, `name`, `description`, `package_duration`, `package_duration_unit`, `package_no_expiry`, `change_package_id`, `number_of_listings_in_package`, `number_of_package_renew_allowed`, `can_be_bumpup`, `has_sticky`, `has_featured`, `category_number_allowed`, `location_number_allowed`, `featured_package`, `images_allowed`, `videos_allowed`, `selected_categories`, `selected_locations`, `fields`, `options`, `upgrade_meta`) VALUES(1, 1, 'Basic Package', '', 0, '', 1, 0, '', '', 1, 0, 0, 97, 5, 0, 7, 1, 'a:1:{i:0;s:0:\"\";}', 'a:1:{i:0;s:1:\"2\";}', 'a:1:{i:0;s:0:\"\";}', '', 'a:3:{i:1;a:3:{s:5:\"price\";i:0;s:8:\"disabled\";b:1;s:7:\"raiseup\";b:1;}i:2;a:3:{s:5:\"price\";i:0;s:8:\"disabled\";b:0;s:7:\"raiseup\";b:0;}i:3;a:3:{s:5:\"price\";i:0;s:8:\"disabled\";b:0;s:7:\"raiseup\";b:0;}}');");
 		
 		$wpdb->query("CREATE TABLE IF NOT EXISTS {$wpdb->directorypress_packages_relation} (
 					`id` int(11) NOT NULL AUTO_INCREMENT,
@@ -161,5 +162,3 @@ function directorypress_install_directory() {
 	global $directorypress_object;
 	$directorypress_object->directorypress_init_classes();
 }
-
-?>

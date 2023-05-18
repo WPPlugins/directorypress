@@ -148,7 +148,7 @@ function directorypress_edit_listing_button($listing_id,  $button_text = false, 
 				if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_type']) && $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_type'] == 'img'){
 					echo '<img src="'. esc_url($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_url']) .'" alt="'. esc_attr__('Edit', 'DIRECTORYPRESS') .'"/>';
 				}else{
-					$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon'] : 'icon_pencil-edit'; 
+					$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_edit_icon'] : 'dicode-material-icons dicode-material-icons-square-edit-outline'; 
 					echo '<i class="'. esc_attr($icon) .'"></i>';
 				}
 				echo esc_html($text_string);

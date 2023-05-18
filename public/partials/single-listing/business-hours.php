@@ -9,7 +9,7 @@
 	$field_ids = $wpdb->get_results('SELECT id, type, slug FROM '.$wpdb->prefix.'directorypress_fields');
 	foreach( $field_ids as $field_id ) {
 		$singlefield_id = $field_id->id;
-		if($listing->fields[$singlefield_id]){
+		if(isset($listing->fields[$singlefield_id])){
 			if($field_id->type == 'hours' && $listing->fields[$singlefield_id]->is_field_not_empty($listing) ){	
 				echo '<div class="business-hours-wrapper" style="position:relative;">';
 					echo '<div class="business-hours-header clearfix">';

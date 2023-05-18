@@ -25,7 +25,7 @@ class directorypress_public {
 	public function init($attrs = array()) {
 		global $DIRECTORYPRESS_ADIMN_SETTINGS;
 		
-		$this->args['listing_post_style'] = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style'];
+		//$this->args['listing_post_style'] = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style'];
 
 		if (!$this->hash)
 			if (isset($attrs['uid']) && $attrs['uid'])
@@ -111,7 +111,12 @@ class directorypress_public {
 			$listing = new directorypress_listing;
 			$listing->is_widget = (isset($this->args['is_widget']))? $this->args['is_widget']: 0;
 			$listing->directorypress_init_lpost_listing(get_post());
-			$listing->listing_post_style = (isset($this->args['listing_post_style'])) ? $this->args['listing_post_style']: $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style'];
+			if(isset($this->args['listing_post_style']) && !empty($this->args['listing_post_style'])){
+				$listing->listing_post_style = apply_filters('directorypress_listing_shortcode_grid_style', $this->args['listing_post_style'], $this->args['custom_settings'] );
+			}else{
+				$listing->listing_post_style = apply_filters('directorypress_archive_page_grid_style', $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style']);
+			}
+			
 			$listing->listing_image_width = (isset($this->args['listing_image_width'])) ? $this->args['listing_image_width']: $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_logo_width'];
 			$listing->listing_image_height = (isset($this->args['listing_image_height'])) ? $this->args['listing_image_height']: $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_logo_height'];
 			$listing->fchash = $this->hash;

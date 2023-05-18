@@ -31,12 +31,12 @@ $field_ids = $wpdb->get_results('SELECT id, type, slug, group_id FROM '.$wpdb->p
 				<article id="post-<?php the_ID(); ?>" class="directorypress-listing directorypress-single-content-area <?php echo esc_attr($single_style_class); ?>">
 					<?php do_action('directorypress-breadcrumb', $listing, $public_handler); ?>
 					<div class="listing-main-content clearfix">
-						<?php do_action('single-listing-title', $listing); ?>
 						<div class="listing-metas-single clearfix">	
 							<?php do_action('single-listing-date-published', $listing); ?>		
 							<?php do_action('single-listing-views', $listing); ?>
 							<?php do_action('single-listing-id', $listing); ?>
 						</div>
+						<?php do_action('single-listing-title', $listing); ?>
 						<div class="single-listing-btns clearfix">
 							<ul>
 								<?php 

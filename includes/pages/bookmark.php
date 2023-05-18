@@ -33,7 +33,7 @@ function archive_bookmark_page_function($public_handler, $search_args, $shortcod
 			$public_handler->processQuery(directorypress_has_map());
 			
 			$public_handler->args['perpage'] = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listings_number_excerpt'];
-			$public_handler->template = 'partials/archive/bookmark-archive.php';
+			$public_handler->template = 'partials/directory-pages/page-wrapper.php';
 			$public_handler->page_title = __('My bookmarks', 'DIRECTORYPRESS');
 
 			if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_breadcrumbs']) {

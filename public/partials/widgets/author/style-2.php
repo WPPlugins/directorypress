@@ -47,6 +47,11 @@
 	$contact_button_class = ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_contact'] && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_bidding'] && $show_contact && $show_offer_button)? 'normal' : 'btn-block';
 	
 	echo '<div class="directorypress-author style2 clearfix">';
+		if ( directorypress_is_user_online($authorID) ){
+			echo '<div class="author-status">'. esc_html__('online', 'DIRECTORYPRESS') .'</div>';
+		}else{
+			echo '<div class="author-status offline">'. esc_html__('offline', 'DIRECTORYPRESS') .'</div>';
+		}
 		echo '<div class="author-img">';
 			if(!empty($avatar_id) && is_numeric($avatar_id)) {
 				$author_avatar_url = wp_get_attachment_image_src( $avatar_id, 'full' ); 
@@ -123,7 +128,7 @@
 			echo '<div class="author-phone style2">';
 				$prephone_number = substr($phone_number, 0, 5);
 				$numer_pre = '<span>'.esc_html__('Click To Show Number', 'DIRECTORYPRESS').'</span>'. $prephone_number . esc_html__('xxxxxx', 'DIRECTORYPRESS');
-				echo '<a id="number" data-pre="'. wp_kses_post($numer_pre) .'" data-last="'. esc_attr($phone_number) .'" class="" href="tel:'.esc_attr($phone_number) .'"><i class="fas fa-phone"></i>';
+				echo '<a id="number" data-pre="'. wp_kses_post($numer_pre) .'" data-last="'. esc_attr($phone_number) .'" class="" href="tel:'.esc_attr($phone_number) .'"><i class="dicode-material-icons dicode-material-icons-phone"></i>';
 					echo '<span class="number-main pre">'. wp_kses_post($numer_pre) .'</span>';
 					echo '<span class="number-main post" style="display:none;">'. esc_html($phone_number) .'</span>';
 				echo '</a>';

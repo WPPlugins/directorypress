@@ -88,25 +88,6 @@ if (!function_exists('directorypress_renderMessages')) {
 		return $result;
 	}
 }
-
-add_filter( 'template_include', 'directorypress_core_load_template', 99 );
-function directorypress_core_load_template( $template ) {
-    global $post, $DIRECTORYPRESS_ADIMN_SETTINGS, $directorypress_object;
-	$host = $_SERVER['SERVER_NAME'] . $_SERVER['REQUEST_URI'];
-	if($post){
-		if ( directorypress_is_listing_page() && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_single_listing_style'] == 3 && ($directorypress_object->action != 'printlisting' && $directorypress_object->action != 'pdflisting')) {
-			$new_template = directorypress_display_template('partials/template/template-single-full.php');
-			return $new_template;
-		}elseif(directorypress_is_archive_page()){
-			if($DIRECTORYPRESS_ADIMN_SETTINGS['archive_page_style'] == 3 || $DIRECTORYPRESS_ADIMN_SETTINGS['archive_page_style'] == 4){
-				$new_template = directorypress_display_template('partials/template/template-archive-full.php');
-				return $new_template;
-			}
-		}
-	}
-    return $template;
-
-}
 function directorypress_author_page_url($id) {
    $nicename = get_the_author_meta('nicename', $id);
    $url = get_author_posts_url($id, $nicename) .'?profile=true';
@@ -115,7 +96,7 @@ function directorypress_author_page_url($id) {
 
 function directorypress_comment_template( $template ) {
     if(directorypress_is_listing_page()){ 
-        $template = DIRECTORYPRESS_TEMPLATES_PATH .'single-listing/reviews-function.php';
+        $template = DIRECTORYPRESS_TEMPLATES_PATH .'reviews-function.php';
     }
 	return $template; 
 	 
@@ -679,7 +660,8 @@ function directorypress_is_directorypress_twilio_active() {
 			if(!empty($TWILIO_SID) && !empty($TWILIO_TOKEN) && !empty($sender_id)){
 				return true;
 			}
-		}	
+		}
+		return true;
 	}
 }
 

@@ -23,7 +23,7 @@ class directorypress_bids_widget extends WP_Widget {
 			$title = apply_filters('widget_title', $instance['title']);
 			
 			//if ($listing_id)
-				directorypress_display_template('directorypress-widgets/bids_widget.php', array('args' => $args, 'title' => $title,));
+				directorypress_display_template('partials/widgets/bids/bids_widget.php', array('args' => $args, 'title' => $title,));
 		}
 	}
 	
@@ -31,7 +31,7 @@ class directorypress_bids_widget extends WP_Widget {
 		$defaults = array('title' => __('Offers', 'DIRECTORYPRESS'), 'visibility' => 1);
 		$instance = wp_parse_args((array) $instance, $defaults);
 		
-		directorypress_display_template('directorypress-widgets/bids_widget_options.php', array('widget' => $this, 'instance' => $instance));
+		directorypress_display_template('partials/widgets/bids/bids_widget_options.php', array('widget' => $this, 'instance' => $instance));
 	}
 	
 	public function update($new_instance, $old_instance) {
@@ -87,7 +87,7 @@ class directorypress_map_widget extends WP_Widget {
 			$title = apply_filters('widget_title', $instance['title']);
 			
 			//if ($listing_id)
-				directorypress_display_template('directorypress-widgets/map_widget.php', array('height' => 220, 'args' => $args, 'title' => $title,));
+				directorypress_display_template('partials/widgets/map/map_widget.php', array('height' => 220, 'args' => $args, 'title' => $title,));
 		}
 	}
 	
@@ -95,7 +95,7 @@ class directorypress_map_widget extends WP_Widget {
 		$defaults = array('title' => __('Map View', 'DIRECTORYPRESS'), 'visibility' => 1);
 		$instance = wp_parse_args((array) $instance, $defaults);
 		
-		directorypress_display_template('directorypress-widgets/map_widget_options.php', array('widget' => $this, 'instance' => $instance));
+		directorypress_display_template('partials/widgets/map/map_widget_options.php', array('widget' => $this, 'instance' => $instance));
 	}
 	
 	public function update($new_instance, $old_instance) {
@@ -150,7 +150,7 @@ class directorypress_resurva_widget extends WP_Widget {
 			$title = apply_filters('widget_title', $instance['title']);
 			
 			//if ($listing_id)
-				directorypress_display_template('directorypress-widgets/resurva_widget.php', array('args' => $args, 'title' => $title,));
+				directorypress_display_template('partials/widgets/resurva/resurva_widget.php', array('args' => $args, 'title' => $title,));
 		}
 	}
 	
@@ -158,7 +158,7 @@ class directorypress_resurva_widget extends WP_Widget {
 		$defaults = array('title' => __('Resurva Booking', 'DIRECTORYPRESS'), 'visibility' => 1);
 		$instance = wp_parse_args((array) $instance, $defaults);
 		
-		directorypress_display_template('directorypress-widgets/resurva_widget_options.php', array('widget' => $this, 'instance' => $instance));
+		directorypress_display_template('partials/widgets/resurva/resurva_widget_options.php', array('widget' => $this, 'instance' => $instance));
 	}
 	
 	public function update($new_instance, $old_instance) {
@@ -210,7 +210,7 @@ class directorypress_social_widget extends WP_Widget {
 		if (!$instance['visibility'] || !empty($directorypress_object->public_handlers)) {
 			$title = apply_filters('widget_title', $instance['title']);
 	
-			directorypress_display_template('directorypress-widgets/social_widget.php', array('args' => $args, 'title' => $title, 'instance' => $instance));
+			directorypress_display_template('partials/widgets/social/social_widget.php', array('args' => $args, 'title' => $title, 'instance' => $instance));
 		}
 	}
 	
@@ -231,7 +231,7 @@ class directorypress_social_widget extends WP_Widget {
 		);
 		$instance = wp_parse_args((array) $instance, $defaults);
 		
-		directorypress_display_template('directorypress-widgets/social_widget_options.php', array('widget' => $this, 'instance' => $instance));
+		directorypress_display_template('partials/widgets/social/social_widget_options.php', array('widget' => $this, 'instance' => $instance));
 	}
 	
 	public function update($new_instance, $old_instance) {

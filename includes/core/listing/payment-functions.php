@@ -47,6 +47,8 @@ function directorypress_package_purchase_limit($packages){
     $user_id = get_current_user_id();
     $current_user= wp_get_current_user();
     $customer_email = $current_user->email;
+	if(!is_user_logged_in())
+		return $packages;
 		
 	$new_packages = array();
     foreach($packages as $package):
@@ -58,4 +60,3 @@ function directorypress_package_purchase_limit($packages){
 
     return $new_packages;
 }
-?>

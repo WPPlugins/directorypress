@@ -78,11 +78,11 @@ class directorypress_listings_packages {
 	
 		$numbers = $this->get_listings_of_user($user_id);
 		if (!$numbers[$package_id]['unlimited']) {
-			update_user_meta($user_id, '_listings_number_'. esc_attr($package_id), $numbers[$package_id]['number'] - 1);
+			update_user_meta($user_id, '_listings_number_'. esc_attr($package_id), ($numbers[$package_id]['number'] - 1));
 			$this->listings_numbers[$package_id]['number'] = $numbers[$package_id]['number'] - 1;
 		}
 	}
-
+	
 	public function listing_activate_package($listing) {
 		$package_id = $listing->package->id;
 		$user_id = $listing->post->post_author;

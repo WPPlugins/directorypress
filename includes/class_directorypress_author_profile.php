@@ -23,7 +23,7 @@ class DirectoryPress_ProfilePage {
 	
 	function template( $template ) {
 		if(is_author() &&  get_query_var('profile')){
-			$new_template = directorypress_display_template('partials/template/template-author.php');
+			$new_template = directorypress_display_template('partials/templates/template-author.php');
 			return $new_template;
 		}
 

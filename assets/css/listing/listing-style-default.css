@@ -9,7 +9,7 @@
 	overflow: visible;
 }
 .directorypress-listings-block.directorypress-listings-grid .listing-post-style-default .directorypress-listing-text-content-wrap {
-	padding: 24px 0 0 0;
+	padding: 10px 0 0 0;
 	overflow:visible;
 }
 .listing-post-style-default .directorypress-listing-item-holder:hover {
@@ -98,13 +98,11 @@
 	padding:0 20px;
 }
 .directorypress-listings-grid .listing-post-style-default .directorypress-listing-text-content-wrap .cat-wrapper {
-    padding: 4px 10px;
-    background: #ebf1fd;
     display: inline-block;
     border-radius: 2px;
 }
 
-.directorypress-listings-grid .listing-post-style-default .directorypress-listing-text-content-wrap .cat-seperator {
+.directorypress-listings-grid .listing-post-style-default .directorypress-listing-text-content-wrap .cat-seperator  {
 	vertical-align: middle
 }
 .directorypress-listings-grid .listing-post-style-default .directorypress-listing-text-content-wrap {
@@ -113,7 +111,7 @@
 .directorypress-listings-grid .listing-post-style-default .directorypress-listing-item-holder .directorypress-listing-text-content-wrap .directorypress-listing-title {
 	clear: both;
 	display: block;
-	padding: 9px 20px 0
+	padding: 0 20px 0
 }
 .directorypress-listings-grid .listing-post-style-default .directorypress-listing-item-holder .directorypress-listing-text-content-wrap .listing-location {
 	margin-bottom: 0!important;

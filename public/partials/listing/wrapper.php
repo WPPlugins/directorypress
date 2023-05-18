@@ -78,7 +78,7 @@
 								}
 									$listing_classes = $public_handler->get_listing_location_class();
 									$listing_classes .= ($public_handler->args['scroll'] == 1)? ' listing-scroll': '';
-									$listing_classes .= ($public_handler->args['2col_responsive'] && $listing_style_to_show == 'show_grid_style' && ($public_handler->args['listing_post_style'] == 10 || $public_handler->args['listing_post_style'] == 14))? ' responsive-2col' : '';
+									$listing_classes .= ($public_handler->args['2col_responsive'] && $listing_style_to_show == 'show_grid_style')? ' responsive-2col' : '';
 									$listing_classes .= ($listing_style_to_show == 'show_grid_style' && !$public_handler->args['scroll'])? ' m-grid-item': '';
 									$listing_classes .= ($listing_style_to_show == 'show_grid_style')? ' listing-post-style-'. $public_handler->args['listing_post_style'] : ' listing-post-style-'. $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_listview_post_style'];
 									$listing_classes .= ($listing_style_to_show == 'show_grid_style')? ' listing-grid-item' : '';

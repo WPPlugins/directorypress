@@ -131,6 +131,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 				'default' => 1,
 			]
 		);
+		do_action('directorypress_el_listings_after_post_style_settings', $this);
 		$this->add_control(
 			'listing_has_featured_tag_style',
 			[
@@ -1058,6 +1059,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 				'custom_category_link_text' => $settings['custom_category_link_text'],
 				'listings_view_type' => $settings['listings_view_type'],
 				'listing_post_style' => $settings['listing_post_style'],
+				'listing_post_style_mobile' => $settings['listing_post_style_mobile'],
 				'listing_has_featured_tag_style' => $settings['listing_has_featured_tag_style'],
 				'grid_padding' => $settings['grid_padding'],
 				'onepage' => $settings['onepage'],
@@ -1091,7 +1093,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 				'slider_arrow_icon_next' => $settings['slider_arrow_icon_next']['value'],
 				'2col_responsive' => $settings['2col_responsive'],
 		);
-		$this->post_style = $instance['listing_post_style'];
+		$instance['custom_settings'] = apply_filters('directorypress_listing_el_custom_settings', $this);
 		$directorypress_handler = new directorypress_listings_handler();
 		$directorypress_handler->init($instance);
 

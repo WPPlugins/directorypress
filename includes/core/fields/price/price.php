@@ -16,7 +16,7 @@ class directorypress_field_price extends directorypress_field {
 	protected $can_be_searched = true;
 	
 	public function is_field_not_empty($listing) {
-		if ($this->data) {
+		if ($this->data && !empty($this->data['value'])) {
 			return true;
 		} else {
 			return false;

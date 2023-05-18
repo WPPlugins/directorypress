@@ -193,6 +193,7 @@ function directorypress_tax_dropdowns_menu_init($params) {
 			'autocomplete_field' => '',
 			'autocomplete_field_value' => '',
 			'autocomplete_ajax' => false,
+			'field_icon' => '',
 			'placeholder' => '',
 			'depth' => 1,
 			'term_id' => 0,
@@ -271,7 +272,7 @@ function directorypress_tax_dropdowns_menu_init($params) {
 		} else {
 			$autocomplete_data = '';
 		}
-		echo '<select class="directorypress-form-control directorypress-selectmenu-' . esc_attr($tax) . '" data-id="' . esc_attr($uID) . '" data-placeholder="' . esc_attr($placeholder) . '" ' . wp_kses_post($autocomplete_data) . '>';
+		echo '<select class="directorypress-form-control directorypress-selectmenu-' . esc_attr($tax) . '" data-icon="'. esc_attr($attrs['field_icon']) .'" data-id="' . esc_attr($uID) . '" data-placeholder="' . esc_attr($placeholder) . '" ' . wp_kses_post($autocomplete_data) . '>';
 		foreach ($terms AS $term) {
 			if ($count) {
 				$term_count = 'data-count="' . $term->count . '"';
@@ -622,7 +623,7 @@ function directorypress_renderSubLocations($parent_location_slug = '', $columns 
 	directorypress_renderAllLocations($parent_location_id, 1, $columns, $count);
 }
 
-function directorypress_terms_checklist($listing) {
+function directorypress_terms_checklist($listing, $parent_allowed) {
 	$post_id = $listing->post->ID;
 	$package = $listing->package;
 	$selected_categories = $package->selected_categories;
@@ -641,9 +642,14 @@ function directorypress_terms_checklist($listing) {
 	echo '<select name="' . DIRECTORYPRESS_CATEGORIES_TAX . '[]" multiple="multiple" class="directorypress-select2 category_selction">';
 	foreach ($terms AS $term) {
 		$checked = '';
+		if ( count( get_term_children( $term->term_id, DIRECTORYPRESS_CATEGORIES_TAX ) ) > 0 && !$parent_allowed ) {
+			$parent_status = 'disabled';
+		}else{
+			$parent_status = '';
+		}
 		if (in_array($term->term_id, $checked_categories_ids))
 			$checked = 'selected';
-		echo '<option value="' . esc_attr($term->term_id) . '" ' . esc_attr($checked) . '>' . esc_html($term->name) . '</option>';
+		echo '<option value="' . esc_attr($term->term_id) . '" ' . esc_attr($checked) . ' '.esc_attr($parent_status).'>' . esc_html($term->name) . '</option>';
 		echo _directorypress_terms_checklist($selected_categories, $term->term_id, $checked_categories_ids);
 	}
 	echo '</select>';

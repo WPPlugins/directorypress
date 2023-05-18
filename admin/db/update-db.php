@@ -36,3 +36,28 @@ function directorypress_db_update_3_4_1(){
 	
 	update_option('directorypress_db_update_3_4_1', 'updated');
 }
+
+// version 3.4.5
+if(!get_option('directorypress_db_update_3_5_11') || get_option('directorypress_db_update_3_5_11') != 'updated'){
+	directorypress_db_update_3_5_11();
+}
+function directorypress_db_update_3_5_11(){
+	global $DIRECTORYPRESS_ADIMN_SETTINGS, $wpdb;
+	$prefix = $wpdb->prefix;
+	
+	$wpdb->query("ALTER TABLE `".$prefix."directorypress_packages` MODIFY `number_of_package_renew_allowed` varchar(255)");
+	
+	update_option('directorypress_db_update_3_5_11', 'updated');
+}
+// version 3.6.0
+if(!get_option('directorypress_db_update_3_6_0') || get_option('directorypress_db_update_3_6_0') != 'updated'){
+	directorypress_db_update_3_6_0();
+}
+function directorypress_db_update_3_6_0(){
+	global $DIRECTORYPRESS_ADIMN_SETTINGS, $wpdb;
+	$prefix = $wpdb->prefix;
+	
+	$wpdb->query("ALTER TABLE `".$prefix."directorypress_packages` ADD `options` mediumtext NOT NULL AFTER `fields`");
+	
+	update_option('directorypress_db_update_3_6_0', 'updated');
+}

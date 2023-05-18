@@ -380,7 +380,60 @@ class directorypress_media_handler {
 			}
 		}
 	}
+	public function save_attachments_backend($package, $post_id, $validation_results) {
+		if ($package->images_allowed) {
+			if (!$existed_images = get_post_meta($post_id, '_attached_image')) {
+				$existed_images = array();
+			}
+
+			if ($validation_results['attached_image_id[]']) {
+				// remove unauthorized images
+				$validation_results['attached_image_id[]'] = array_slice($validation_results['attached_image_id[]'], 0, $package->images_allowed, true);
 	
+				foreach ($validation_results['attached_image_id[]'] AS $key=>$attachment_id) {
+					if (in_array($attachment_id, $existed_images)) {
+						unset($existed_images[array_search($attachment_id, $existed_images)]);
+					}
+					
+					// adapted for WPML
+					global $sitepress;
+					if (function_exists('wpml_object_id_filter') && $sitepress) {
+						$attachment_id = apply_filters('wpml_object_id', $attachment_id, 'attachment', true);
+					}
+
+					wp_update_post(array('ID' => $attachment_id, 'post_title' => $validation_results['attached_image_title[]'][$key]));
+				}
+			}
+
+			foreach ($existed_images AS $attachment_id) {
+				//wp_delete_attachment($attachment_id, true);
+				delete_post_meta($post_id, '_attached_image', $attachment_id);
+			}
+	
+			if (isset($validation_results['attached_image_as_logo']) && is_numeric($validation_results['attached_image_as_logo'])) {
+				$logo_id = $validation_results['attached_image_as_logo'];
+			} elseif ($existed_images = get_post_meta($post_id, '_attached_image')) {
+				$logo_id = $existed_images[0];
+			}
+		
+			if (isset($logo_id)) {
+				update_post_meta($post_id, '_attached_image_as_logo', $logo_id);
+				update_post_meta($post_id, '_thumbnail_id', $logo_id);
+			} else{
+				delete_post_meta($post_id, '_attached_image_as_logo');
+			}
+		}
+
+		delete_post_meta($post_id, '_attached_video_id');
+		if ($package->videos_allowed && $validation_results['attached_video_id[]']) {
+			// remove unauthorized videos
+			$validation_results['attached_video_id[]'] = array_slice($validation_results['attached_video_id[]'], 0, $package->videos_allowed, true);
+
+			foreach ($validation_results['attached_video_id[]'] AS $key=>$video_id) {
+				add_post_meta($post_id, '_attached_video_id', $video_id);
+			}
+		}
+	}
 	public function avoid_post_type_switcher($pages) {
 		if (directorypress_get_input_value($_POST, 'post_type') == DIRECTORYPRESS_POST_TYPE) {
 			return;
@@ -400,5 +453,3 @@ class directorypress_media_handler {
 		}
 	}
 }
-
-?>

@@ -376,31 +376,20 @@
 	}
 	add_action('directorypress_listing_grid_bookmark', 'directorypress_listing_grid_bookmark', 10, 2);
 	if(!function_exists('directorypress_listing_grid_bookmark')){
-		function directorypress_listing_grid_bookmark($listing, $style){
+		function directorypress_listing_grid_bookmark($listing, $style, $in_favourites_icon = 'dicode-material-icons dicode-material-icons-heart', $not_in_favourites_icon = 'dicode-material-icons dicode-material-icons-heart'){
 			global $DIRECTORYPRESS_ADIMN_SETTINGS, $directorypress_object;
+			$style_calss = 'style'. $style;
+			
 			if (directorypress_bookmark_list($listing->post->ID)){
-				$hear_icon = 'heart';
-				if($style == 1){
-					$link = '<a id="'.$listing->post->ID.'" href="javascript:void(0);" class="add_to_favourites btn simptip simptip-position-top simptip-movable" data-listingid="'.$listing->post->ID.'" data-tooltip="'. esc_attr__('Remove Bookmarks', 'DIRECTORYPRESS').'"><span class="style1 checked fas fa-heart"></span></a>';
-				}elseif($style == 2){
-					$link = '<a id="'.$listing->post->ID.'" href="javascript:void(0);" class="add_to_favourites btn simptip simptip-position-top simptip-movable" data-listingid="'.$listing->post->ID.'" data-tooltip="'. esc_attr__('Remove Bookmarks', 'DIRECTORYPRESS').'"><span class="style2 checked fas fa-heart"></span></a>';
-				}elseif($style == 3){
-					$link = '<a id="'.$listing->post->ID.'" href="javascript:void(0);" class="add_to_favourites btn simptip simptip-position-top simptip-movable" data-listingid="'.$listing->post->ID.'" data-tooltip="'. esc_attr__('Remove Bookmarks', 'DIRECTORYPRESS').'"><span class="style3 checked far fa-bookmark"></span></a>';
-				}elseif($style == 4){
-					$link = '<a id="'.$listing->post->ID.'" href="javascript:void(0);" class="add_to_favourites btn simptip simptip-position-top simptip-movable" data-listingid="'.$listing->post->ID.'" data-tooltip="'. esc_attr__('Remove Bookmarks', 'DIRECTORYPRESS').'"><span class="style4 checked fas fa-bookmark"></span><span class="bookmark-text">'. esc_html__('bookmarked', 'DIRECTORYPRESS') .'</span></a>';
-				}
+				
+				$link = '<a id="'.$listing->post->ID.'" href="javascript:void(0);" class="add_to_favourites btn" data-listingid="'. $listing->post->ID .'" data-toggle="tooltip" title="'. esc_attr__('Remove Bookmarks', 'DIRECTORYPRESS').'" data-in_favourites_icon="'. esc_attr($in_favourites_icon) .'" data-not_in_favourites_icon="'. esc_attr($not_in_favourites_icon) .'">';
+					$link .= '<span class="favourite-icon '. esc_attr($style_calss) .' checked '. esc_attr($in_favourites_icon) .'"></span>';
+				$link .= '</a>';
+				
 			}else{
-				if($style == 1){
-					$link = '<a id="'.$listing->post->ID.'" href="javascript:void(0);" class="add_to_favourites btn simptip simptip-position-top simptip-movable" data-listingid="'.$listing->post->ID.'" data-tooltip="'. esc_attr__('Bookmark', 'DIRECTORYPRESS').'"><span class="style1 unchecked fas fa-heart"></span></a>';
-				}elseif($style == 2){
-					$link = '<a id="'.$listing->post->ID.'" href="javascript:void(0);" class="add_to_favourites btn simptip simptip-position-top simptip-movable" data-listingid="'.$listing->post->ID.'" data-tooltip="'. esc_attr__('Bookmark', 'DIRECTORYPRESS').'"><span class="style2 unchecked fas fa-heart"></span></a>';
-				}elseif($style == 3){
-					$link = '<a id="'.$listing->post->ID.'" href="javascript:void(0);" class="add_to_favourites btn simptip simptip-position-top simptip-movable" data-listingid="'.$listing->post->ID.'" data-tooltip="'. esc_attr__('Bookmark', 'DIRECTORYPRESS').'"><span class="style3 unchecked fas fa-bookmark"></span></a>';
-				}elseif($style == 4){
-					$link = '<a id="'.$listing->post->ID.'" href="javascript:void(0);" class="add_to_favourites btn simptip simptip-position-top simptip-movable" data-listingid="'.$listing->post->ID.'" data-tooltip="'. esc_attr__('Bookmark', 'DIRECTORYPRESS').'"><span class="style4 unchecked far fa-bookmark"></span><span class="bookmark-text">'. esc_html__('bookmark', 'DIRECTORYPRESS') .'</span></a>';
-				}
-				$hear_icon = 'heart';
-
+				$link = '<a id="'.$listing->post->ID.'" href="javascript:void(0);" class="add_to_favourites btn" data-listingid="'.$listing->post->ID.'" data-toggle="tooltip" title="'. esc_attr__('Bookmark', 'DIRECTORYPRESS').'" data-in_favourites_icon="'. esc_attr($in_favourites_icon) .'" data-not_in_favourites_icon="'. esc_attr($not_in_favourites_icon) .'">';
+					$link .= '<span class="favourite-icon '. esc_attr($style_calss) .' unchecked '. esc_attr($not_in_favourites_icon) .'"></span>';
+				$link .= '</a>';
 			}
 		
 			if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_favourites_list'] && $directorypress_object->action != 'myfavourites'){

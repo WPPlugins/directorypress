@@ -15,7 +15,7 @@ $tooltip = (!$button_text)? 'data-toggle="tooltip" title="'.esc_attr__('Report l
 			if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_type']) && $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_type'] == 'img'){
 				echo '<img src="'. esc_url($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_url']) .'" alt="'. esc_attr__('report', 'DIRECTORYPRESS') .'"/>';
 			}else{
-				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon'] : 'far fa-flag'; 
+				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_report_icon'] : 'dicode-material-icons dicode-material-icons-flag-outline'; 
 				echo '<i class="'. esc_attr($icon) .'"></i>';
 			}
 		?>

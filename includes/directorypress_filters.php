@@ -7,6 +7,7 @@ add_filter("directorypress_mapbox_styles_option" , "directorypress_mapbox_styles
 
 // listing styles
 add_filter("directorypress_listing_grid_styles" , "directorypress_listing_grid_styles_fuction");
+add_filter('directorypress_after_listing_post_style_settings', 'directorypress_after_listing_post_style_function', 10);
 add_filter("directorypress_listing_grid_styles_featured_tags" , "directorypress_listing_grid_styles_featured_tags_function");
 
 add_filter("directorypress_listing_list_styles" , "directorypress_listing_list_styles_fuction");
@@ -87,6 +88,9 @@ function directorypress_listing_grid_styles_fuction(){
 	$styles = array('default' => 'Defualt');
 	$styles = apply_filters('directorypress_listing_gridview_styles', $styles);
 	return $styles;
+}
+function directorypress_after_listing_post_style_function(){
+	
 }
 
 function directorypress_listing_list_styles_fuction(){

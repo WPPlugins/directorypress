@@ -14,7 +14,7 @@ global $DIRECTORYPRESS_ADIMN_SETTINGS;
 			if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_type']) && $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_type'] == 'img'){
 				echo '<img src="'. esc_url($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_url']) .'" alt="'. esc_attr__('published', 'DIRECTORYPRESS') .'"/>';
 			}else{
-				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon'] : 'fas fa-eye'; 
+				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_views_icon'] : 'dicode-material-icons dicode-material-icons-eye-outline'; 
 				echo '<i class="'. esc_attr($icon) .'"></i>';
 			}
 		?>

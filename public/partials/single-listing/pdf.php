@@ -15,7 +15,7 @@ $tooltip = (!$button_text)? 'data-toggle="tooltip" title="'.esc_attr__('Save lis
 			if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_type']) && $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_type'] == 'img'){
 				echo '<img src="'. esc_url($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_url']) .'" alt="'. esc_attr__('download', 'DIRECTORYPRESS') .'"/>';
 			}else{
-				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon'] : 'far fa-file-pdf'; 
+				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_download_icon'] : 'dicode-material-icons dicode-material-icons-file-pdf-outline'; 
 				echo '<i class="'. esc_attr($icon) .'"></i>';
 			}
 		?>

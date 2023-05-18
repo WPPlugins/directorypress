@@ -816,6 +816,7 @@ only screen and (max-width: 599px) {
 	margin-bottom:15px;
 }
 
+
 @media
 only screen and (max-width: 480px) {
 	
@@ -828,6 +829,18 @@ only screen and (max-width: 480px) {
 	.directorypress-listing .directorypress-listing-item-holder .directorypress-listing-text-content-wrap .directorypress-listing-title h2 a {
 		font-size: 12px !important;
 	}
+	
+    	/* listings archive*/
+    .listing-archive-content {
+      margin-top: 30px;
+    }
+    .listing-archive-content .directorypress-listings-block-header {
+      padding-left: 15px !important;
+    }
+    .listing-archive-content .directorypress-found-listings {
+      margin-left: 11px;
+        
+    }
 }
 
 .listing-post-style-listview_default{
@@ -1099,6 +1112,10 @@ only screen and (max-width: 1199px) {
 /* feature tag */
 .directorypress-listing [class^="has_featured-tag-"] {
 	position:absolute;
+}
+.listing-post-style-default .has_featured-tag-1{
+	top: 15px;
+	left: 15px;
 }
 .listing-post-style-listview_default .has_featured-tag-default{
     min-width: 70px;
@@ -1423,13 +1440,15 @@ only screen and (max-width: 640px) {
 /* author page */
 
 #directorypress-auhtor-page{
-	padding:70px 0;
+	padding:40px 0;
 }
 
 /* Author Widget */
 
 .directorypress_widget_author{}
-.directorypress_widget_author .directorypress-author{}
+.directorypress_widget_author .directorypress-author{
+	position:relative;
+}
 .hide-contact-details-notice{
 	margin-top:15px;
 	margin-bottom:0;
@@ -1465,10 +1484,10 @@ only screen and (max-width: 640px) {
 	margin-top: 0px;
 	margin-bottom: 10px;
 	display: inline-block;
-	color:#222 !important;
+	color: #4B7CE2 !important;
 	text-decoration:underline;
 	text-transform:capitalize;
-	font-size: 14px;
+	font-size: 15px;
 	font-weight: 700;
 }
 .author-social-follow{
@@ -1480,19 +1499,21 @@ only screen and (max-width: 640px) {
 .author-social-follow-ul li{
 	list-style:none;
 	display:inline-block;
-	padding:0 5px 10px;
+	padding:0 3px 10px;
 	margin-left:0;
 }
 .author-social-follow-ul li a {
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
     display: block;
     text-align: center;
-    line-height: 48px;
+    line-height: 42px;
     border-radius: 4px;
+    border:2px solid #cfd9e0;
 }
 .author-social-follow-ul li a:hover{
 	color: #ffffff;
+	border: 2px solid #cfd9e000;
 }
 
 .author-social-follow-ul li a.twitter{
@@ -1591,9 +1612,9 @@ only screen and (max-width: 640px) {
 }
 
 .author-reg-date{
-	margin-top:10px;
+	margin-top:4px;
 	margin-bottom:10px;
-	font-size:14px;
+	font-size:15px;
 	line-height:18px;
 	padding:0;
 }
@@ -1609,7 +1630,7 @@ only screen and (max-width: 640px) {
 .author-phone{
 	border:none;
 	padding:0;
-	margin:15px 0;
+	margin:10px 0;
 	text-align:center;
 }
 .author-phone a {
@@ -1690,7 +1711,7 @@ only screen and (max-width: 640px) {
 	line-height: 60px;
 	max-height:60px;
 }	
-.author-btns{margin:6px 0px 20px;}
+.author-btns{margin:6px 0px 15px;}
 .author-btns .author-btn-holder{
 	width:50%;
 	padding:0 5px;
@@ -1702,8 +1723,8 @@ only screen and (max-width: 640px) {
 }
 .author-btns a {
     display: block !important;
-    min-height: 48px;
-    line-height: 48px;
+    min-height: 40px;
+    line-height: 40px;
     text-align: center;
     padding: 0 15px;
 	border: none;
@@ -1859,7 +1880,7 @@ only screen and (max-width: 640px) {
 	margin-bottom:6px;
 }
 .directorypress_widget_author .directorypress-author.style2 .author-content .author-name{
-	font-size:18px;
+	font-size:22px;
 	font-weight:700;
 	margin-bottom: 0;
 	color:#222222 !important;
@@ -1881,8 +1902,8 @@ only screen and (max-width: 640px) {
 	color:#fff;
 }
 .directorypress_widget_author .author-btns.style2 a {
-   
-    border-radius: 6px;
+    border: 2px solid #cfd9e0;
+    border-radius: 4px;
     text-transform: capitalize;
     font-size: 14px;
     font-weight: bold;
@@ -1891,10 +1912,55 @@ only screen and (max-width: 640px) {
     padding: 10px 15px;
 }
 .directorypress_widget_author .author-email-id.style2 {
-    margin-top:15px;
+    margin-top:10px;
 	border-radius: 6px;
 }
-
+.directorypress_widget_author .author-status{
+	min-width: 76px;
+	height: 32px;
+	text-align: center;
+	line-height: 29px;
+	font-size: 12px;
+	border: 2px solid #b7e5a6;
+	padding: 0 10px;
+	border-radius: 3px;
+	color: #6fcc4e;
+	text-transform: capitalize;
+	display: inline-block;
+	background: #f4fbf2;
+	position:absolute;
+	right:-10px;
+	top:-10px;
+	
+}
+.rtl .directorypress_widget_author .author-status{
+	direction:rtl;
+}
+.directorypress_widget_author .author-status:before{
+	width:5px;
+	height:5px;
+	border-radius:50%;
+	background:#6fcc4e;
+	content:"";
+	display:inline-block;
+	margin-right:7px;
+	margin-top:-2.5px;
+	vertical-align: middle;
+	
+}
+.rtl .directorypress_widget_author .author-status:before{
+	margin-left:10px;
+	margin-right:auto;
+}
+.directorypress_widget_author .author-status.offline{
+	border-color: rgba(243,30,36,0.60);
+	color: #ef5d50;
+	background: rgba(243,30,36,0.10);
+}
+.directorypress_widget_author .author-status.offline:before{
+	background:  #ef5d50;
+	
+}
 /* Author widget style 3 */
 
 .directorypress_widget_author .directorypress-author.style3 .author-img{

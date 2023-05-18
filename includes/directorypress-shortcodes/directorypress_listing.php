@@ -15,6 +15,7 @@ class directorypress_listings_handler extends directorypress_public {
 				'perpage' => 10,
 				'onepage' => 0,
 				'listing_post_style' => 'default',
+				'listing_post_style_mobile' => '',
 				'has_sticky_has_featured' => 0,
 				'order_by' => 'post_date',
 				'order' => 'ASC',
@@ -71,6 +72,7 @@ class directorypress_listings_handler extends directorypress_public {
 				'post__not_in' => '',
 				'template' => 'partials/listing/wrapper.php',
 				'is_widget' => 0,
+				'custom_settings' => array(),
 				'uid' => null,
 		), $args);
 		$shortcode_atts = apply_filters('directorypress_related_shortcode_args', $shortcode_atts, $args);
@@ -81,7 +83,8 @@ class directorypress_listings_handler extends directorypress_public {
 			array_walk_recursive($_GET, 'sanitize_text_field');
 			$this->args = array_merge($this->args, $_GET);
 		}
-
+		
+		$this->args['listing_post_style'] = apply_filters('directorypress_listing_shortcode_grid_style', $this->args['listing_post_style'], $this->args['custom_settings']);
 		$base_url_args = apply_filters('directorypress_base_url_args', array());
 		if (isset($args['base_url'])){
 			$this->base_url = add_query_arg($base_url_args, $args['base_url']);

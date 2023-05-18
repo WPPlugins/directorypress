@@ -266,7 +266,7 @@ class directorypress_listing extends directorypress_post{
 	}
 
 	public function display_content_field($field_id) {
-		if (isset($this->fields[$field_id])){
+		if (isset($this->fields[$field_id]) && $this->fields[$field_id]->is_field_not_empty($this)){
 			$this->fields[$field_id]->display_output($this);
 		}
 	}

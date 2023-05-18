@@ -10,20 +10,16 @@ class DirectoryPress_Public_Handler {
 	private $version;
 	
 	public function __construct( $plugin_name, $version ) {
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/archive/archive-index.php';
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/single-listing/single-listing-functions.php';
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/archive/archive-category.php';
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/archive/archive-location.php';
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/archive/archive-tags.php';
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/archive/archive-search.php';
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/archive/archive-bookmark.php';
+		
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/single-listing-functions.php';
+		
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/shortcode-functions.php';
 	}
 	
 	public function enqueue_styles() {
 		wp_register_style('bootstrap', DIRECTORYPRESS_RESOURCES_URL . 'lib/bootstrap/css/bootstrap.min.css');
 		wp_register_style('select2', DIRECTORYPRESS_RESOURCES_URL . 'lib/select2/css/select2.css');
-			wp_register_style('fontawesome', DIRECTORYPRESS_RESOURCES_URL . 'lib/fontawesome/css/all.min.css');
+			wp_register_style('material-icons', DIRECTORYPRESS_RESOURCES_URL . 'lib/material-icons/material-icons.min.css');
 			wp_register_style('slick-carousel', DIRECTORYPRESS_RESOURCES_URL . 'lib/slick-carousel/css/slick.css');
 			wp_register_style('slick-carousel-theme', DIRECTORYPRESS_RESOURCES_URL . 'lib/slick-carousel/css/slick-theme.css');
 			
@@ -52,7 +48,7 @@ class DirectoryPress_Public_Handler {
 			wp_enqueue_style('bootstrap');
 			wp_enqueue_style('select2');
 			wp_enqueue_style('jquery-ui-style');
-			wp_enqueue_style('fontawesome');
+			wp_enqueue_style('material-icons');
 			wp_enqueue_style('slick-carousel');
 			wp_enqueue_style('slick-carousel-theme');
 			wp_enqueue_style('directorypress-search');
@@ -62,7 +58,7 @@ class DirectoryPress_Public_Handler {
 				$style = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style']))? $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style']: 'default';
 				wp_enqueue_style('directorypress_category');
 				wp_enqueue_style('directorypress_listings');
-				wp_enqueue_style('directorypress_listing_style_'.$style);
+				wp_enqueue_style('directorypress_listing_style_'.apply_filters('directorypress_archive_page_grid_style', $style));
 				wp_enqueue_style('directorypress-archive');
 			}
 			if(directorypress_is_listing_page() || is_author()){
@@ -81,18 +77,18 @@ class DirectoryPress_Public_Handler {
 	public function enqueue_scripts() {
 			global $DIRECTORYPRESS_ADIMN_SETTINGS;
 			wp_register_script('bootstrap', DIRECTORYPRESS_RESOURCES_URL . 'lib/bootstrap/js/bootstrap.min.js', array('jquery'), false, true);
-			wp_register_script('masonry-js', DIRECTORYPRESS_RESOURCES_URL . 'lib/masonry/js/masonry.pkgd.min.js', array('jquery'), false, true);
-			wp_register_script('lightbox-js', DIRECTORYPRESS_RESOURCES_URL . 'lib/lightbox/js/lightbox.min.js', array('jquery'), false, true);
-			wp_register_script('jquery-lity-js', DIRECTORYPRESS_RESOURCES_URL . 'lib/lity/js/lity.min.js', array('jquery'), false, true);
-			wp_register_script('select2-js', DIRECTORYPRESS_RESOURCES_URL . 'lib/select2/js/select2.min.js', array('jquery'), false, true);
+			wp_register_script('masonry', DIRECTORYPRESS_RESOURCES_URL . 'lib/masonry/js/masonry.pkgd.min.js', array('jquery'), false, true);
+			wp_register_script('lightbox', DIRECTORYPRESS_RESOURCES_URL . 'lib/lightbox/js/lightbox.min.js', array('jquery'), false, true);
+			wp_register_script('jquery-lity', DIRECTORYPRESS_RESOURCES_URL . 'lib/lity/js/lity.min.js', array('jquery'), false, true);
+			wp_register_script('select2', DIRECTORYPRESS_RESOURCES_URL . 'lib/select2/js/select2.min.js', array('jquery'), false, true);
 			wp_register_script('directorypress-select2-triger', DIRECTORYPRESS_RESOURCES_URL . 'lib/select2/js/select2-triger.js', array('jquery'), false, true);
 			wp_register_script('slick-js', DIRECTORYPRESS_RESOURCES_URL . 'lib/slick-carousel/js/slick.min.js', array('jquery'), false, true);
-			wp_register_script('slick-carousel-triger-js', DIRECTORYPRESS_RESOURCES_URL . 'lib/slick-carousel/js/slick-triger.min.js', array('jquery'), false, true);
-			wp_register_script('directorypress-public-js', DIRECTORYPRESS_RESOURCES_URL . 'js/directorypress-public.js', array('jquery'), false, true);
-			wp_register_script('jquery-cookie-js', DIRECTORYPRESS_RESOURCES_URL . 'js/jquery.cookie.js', array('jquery'), false, true);
-			wp_register_script('directorypress-terms-js', DIRECTORYPRESS_RESOURCES_URL . 'js/directorypress-terms.js', array('jquery'), false, true);
-			wp_register_script('directorypress-contact-js', DIRECTORYPRESS_RESOURCES_URL . 'js/contact-form.js', array('jquery'), false, true);
-			wp_register_script('directorypress-compare-js', DIRECTORYPRESS_RESOURCES_URL . 'js/compare.js', array('jquery'), false, true);
+			wp_register_script('slick-carousel-triger', DIRECTORYPRESS_RESOURCES_URL . 'lib/slick-carousel/js/slick-triger.min.js', array('jquery'), false, true);
+			wp_register_script('directorypress-public', DIRECTORYPRESS_RESOURCES_URL . 'js/directorypress-public.js', array('jquery'), false, true);
+			wp_register_script('jquery-cookie', DIRECTORYPRESS_RESOURCES_URL . 'js/jquery.cookie.js', array('jquery'), false, true);
+			wp_register_script('directorypress-terms', DIRECTORYPRESS_RESOURCES_URL . 'js/directorypress-terms.js', array('jquery'), false, true);
+			wp_register_script('directorypress-contact', DIRECTORYPRESS_RESOURCES_URL . 'js/contact-form.js', array('jquery'), false, true);
+			//wp_register_script('directorypress-compare', DIRECTORYPRESS_RESOURCES_URL . 'js/compare.js', array('jquery'), false, true);
 			
 			add_action('wp_head', array($this, 'enqueue_global_vars'));
 			wp_enqueue_script('jquery');
@@ -101,27 +97,27 @@ class DirectoryPress_Public_Handler {
 			wp_enqueue_script('jquery-ui-draggable');
 			wp_enqueue_script('jquery-ui-selectmenu');
 			wp_enqueue_script('jquery-ui-autocomplete');
-			wp_enqueue_script('select2-js');
+			wp_enqueue_script('select2');
 			wp_enqueue_script('directorypress-select2-triger');
-			wp_enqueue_script('masonry-js');
-			wp_enqueue_script('lightbox-js');
-			wp_enqueue_script('jquery-lity-js');
-			wp_enqueue_script('slick-js');
-			wp_enqueue_script('slick-carousel-triger-js');
-			wp_enqueue_script('jquery-cookie-js');
-			wp_enqueue_script('directorypress-terms-js');
+			wp_enqueue_script('masonry');
+			wp_enqueue_script('lightbox');
+			wp_enqueue_script('jquery-lity');
+			wp_enqueue_script('slick');
+			wp_enqueue_script('slick-carousel-triger');
+			wp_enqueue_script('jquery-cookie');
+			wp_enqueue_script('directorypress-terms');
 			//wp_enqueue_script('directorypress-compare-js');
-			wp_enqueue_script('directorypress-contact-js');
+			wp_enqueue_script('directorypress-contact');
 			if(is_author() && (isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_ratings_addon']) && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_ratings_addon'])){
 				global $direviews_plugin;
 				$direviews_plugin->enqueue_scripts();
 			}
 			
 			
-			wp_enqueue_script('directorypress-public-js');
+			wp_enqueue_script('directorypress-public');
 			
 			wp_localize_script(
-				'directorypress-public-js',
+				'directorypress-public',
 				'directorypress_maps_function_call',
 				array(
 						'callback' => 'directorypress_load_maps_api'
@@ -189,16 +185,8 @@ class DirectoryPress_Public_Handler {
 		echo 'var directorypress_js_instance = ' . json_encode(
 				array(
 						'ajaxurl' => $ajaxurl,
-						'in_favourites_icon' => $in_favourites_icon,
-						'in_favourites_icon2' => $in_favourites_icon2,
-						'in_favourites_icon3' => $in_favourites_icon3,
-						'in_favourites_icon4' => $in_favourites_icon4,
-						'not_in_favourites_icon' => $not_in_favourites_icon,
-						'not_in_favourites_icon2' => $not_in_favourites_icon2,
-						'not_in_favourites_icon3' => $not_in_favourites_icon3,
-						'not_in_favourites_icon4' => $not_in_favourites_icon4,
-						'in_favourites_msg' => __('Remove Bookmark', 'DIRECTORYPRESS'),
-						'not_in_favourites_msg' => __('Add Bookmark', 'DIRECTORYPRESS'),
+						'in_favourites_msg' => __('Bookmarked', 'DIRECTORYPRESS'),
+						'not_in_favourites_msg' => __('Bookmark', 'DIRECTORYPRESS'),
 						'ajax_load' => true,
 						'is_rtl' => is_rtl(),
 						'is_ratting' => (isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_ratings_addon']) && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_ratings_addon'])? 1: 0,
@@ -210,6 +198,9 @@ class DirectoryPress_Public_Handler {
 						'has_map' => directorypress_has_map(),
 						'directorypress_show_radius_tooltip' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_radius_tooltip'],
 						'directorypress_miles_kilometers_in_search' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_miles_kilometers_in_search'],
+						'max_attchment_size' => (isset($DIRECTORYPRESS_ADIMN_SETTINGS['max_attchment_size']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['max_attchment_size']))? $DIRECTORYPRESS_ADIMN_SETTINGS['max_attchment_size'] : 500, // value in kilobytes
+						'max_attchment_size_unit' => __('Kilobytes', 'DIRECTORYPRESS'),
+						'max_attchment_size_error' =>  __('skipped, File size should not exceed', 'DIRECTORYPRESS'),
 				)
 		) . ';';
 		// move to maps addon
@@ -231,14 +222,6 @@ class DirectoryPress_Public_Handler {
 						'default_marker_color' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_marker_color'],
 						'default_marker_icon' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_marker_icon'],
 						'global_map_icons_path' => DIRECTORYPRESS_MAP_ICONS_URL,
-						//'marker_image_width' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_map_marker_width'],
-						//'marker_image_height' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_map_marker_height'],
-						//'marker_image_anchor_x' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_map_marker_anchor_x'],
-						//'marker_image_anchor_y' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_map_marker_anchor_y'],
-						//'infowindow_width' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_map_infowindow_width'],
-						//'infowindow_offset' => -(int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_map_infowindow_offset'],
-						//'infowindow_logo_width' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_map_infowindow_logo_width'],
-						//'infowindow_logo_height' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_map_infowindow_logo_height'],
 						'directorypress_map_info_window_button_readmore' => __('Read more »', 'DIRECTORYPRESS'),
 						'directorypress_map_info_window_button_summary' => __('« Summary', 'DIRECTORYPRESS'),
 						'draw_area_button' => '',

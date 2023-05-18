@@ -131,22 +131,6 @@
             ),
         )
     );
-
-    // Panel Intro text -> before the form
-   /* if ( ! isset( $args['global_variable'] ) || $args['global_variable'] !== false ) {
-        if ( ! empty( $args['global_variable'] ) ) {
-            $v = $args['global_variable'];
-        } else {
-            $v = str_replace( '-', '_', $args['opt_name'] );
-        }
-        $args['intro_text'] = sprintf( __( '<p>Did you know that Redux sets a global variable for you? To access any of your saved options from within your code you can use your global variable: <strong>$%1$s</strong></p>', 'redux-framework-demo' ), $v );
-    } else {
-        $args['intro_text'] = __( '<p>This text is displayed above the options panel. It isn\'t required, but more info is always better! The intro_text field accepts all HTML.</p>', 'redux-framework-demo' );
-    }*/
-
-    // Add content after the form.
-   // $args['footer_text'] = __( '<p>This text is displayed below the options panel. It isn\'t required, but more info is always better! The footer_text field accepts all HTML.</p>', 'redux-framework-demo' );
-
     Redux::setArgs( $opt_name, $args );
 	
 	if(!function_exists('removeDemoModeLink2')){
@@ -191,12 +175,12 @@ if(!function_exists('remove_redux_menu2')){
             'content' => __( '<p>This is the tab content, HTML is allowed.</p>', 'DIRECTORYPRESS' )
         )
     );
-    Redux::setHelpTab( $opt_name, $tabs );
+    Redux::set_help_tab( $opt_name, $tabs );
 
-    // Set the help sidebar
-    $content = __( '<p>This is the sidebar content, HTML is allowed.</p>', 'DIRECTORYPRESS' );
-   // Redux::setHelpSidebar( $opt_name, $content );
-
+	// Set the help sidebar.
+	$content = '<p>' . esc_html__( 'This is the sidebar content, HTML is allowed.', 'DIRECTORYPRESS' ) . '</p>';
+	Redux::set_help_sidebar( $opt_name, $content );
+	
 
     /*
      * <--- END HELP TABS
@@ -328,6 +312,7 @@ if(!function_exists('remove_redux_menu2')){
 				'options' => apply_filters("directorypress_listing_grid_styles" , "directorypress_listing_grid_styles_fuction"),
 				'default' => 'default',
 			),
+			apply_filters('directorypress_after_listing_post_style_settings', 'directorypress_after_listing_post_style_function'),
 			array(
 				'type' => 'select',
 				'id' => 'directorypress_listing_listview_post_style',
@@ -366,7 +351,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_listing_responsive_grid',
-				'title' => __('Responsive listing grid 2 collumn', 'DIRECTORYPRESS'),
+				'title' => __('Responsive listing grid 2 column', 'DIRECTORYPRESS'),
 				'desc' => '',
 				'default' => true,
 			),
@@ -1690,7 +1675,8 @@ if(!function_exists('remove_redux_menu2')){
 				'title' => esc_html__('Panel background', 'DIRECTORYPRESS'),
 				'default'   => array(
 					'color'     => '#ffffff',
-					'alpha'     => 1
+					'alpha'     => 1,
+					'rgba'  => '',
 				),
 			),
 			array(
@@ -1701,10 +1687,10 @@ if(!function_exists('remove_redux_menu2')){
 				'units_extended' => 'false',
 				'title'          => __('Panel padding', 'DIRECTORYPRESS'),
 				'default'            => array(
-					'padding-top'     => '', 
-					'padding-right'   => '0', 
-					'padding-bottom'  => '', 
-					'padding-left'    => '30',
+					'padding-top'     => 0, 
+					'padding-right'   => 0, 
+					'padding-bottom'  => 0, 
+					'padding-left'    => 30,
 					'units'          => 'px', 
 				)
 			),
@@ -2548,6 +2534,13 @@ if(!function_exists('remove_redux_menu2')){
 			'id' => 'directorypress_admin_email',
 			'title' => __('Change Admin email', 'DIRECTORYPRESS'),
 			'default' => get_option( 'admin_email' ),
+		),
+		array(
+			'type' => 'text',
+			'id' => 'max_attchment_size',
+			'title' => __('Max attachment file size (Kilobytes)', 'DIRECTORYPRESS'),
+			'desc' => __('Setting will effect frontend galley images, business logo, business cover and attachment field', 'DIRECTORYPRESS'),
+			'default' => 5120,
 		)
 	)
 	));
@@ -3582,7 +3575,7 @@ if(!function_exists('remove_redux_menu2')){
 	));
 	Redux::setSection( $opt_name, array(
         'id' => 'search-button-section',
-		'title' => __('Seach Button', 'DIRECTORYPRESS'),
+		'title' => __('Search Button', 'DIRECTORYPRESS'),
 		'icon'  => 'directorypress-fic1-search-1',
 		'subsection' => true,
 		'fields' => array(

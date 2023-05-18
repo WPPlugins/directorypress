@@ -57,7 +57,12 @@
 					url: '<?php echo admin_url('admin-ajax.php?action=directorypress_upload_image&post_id='. esc_attr($listing->post->ID) .'&_wpnonce='.wp_create_nonce('upload_images')); ?>',
 					dropZone: $('.directorypress-drop-attached-item.clogo'),
 					add: function (e, data) {
-						var jqXHR = data.submit();
+						const bytes = directorypress_js_instance.max_attchment_size * 1024;
+						if(data.files[0].size > bytes){
+							alert(data.files[0].name+' '+directorypress_js_instance.max_attchment_size_error +' '+directorypress_js_instance.max_attchment_size +' '+directorypress_js_instance.max_attchment_size_unit);
+						}else{
+							var jqXHR = data.submit();
+						}
 					},
 					send: function (e, data) {
 						directorypress_add_iloader_on_element($(this).find(".directorypress-drop-attached-item.clogo"));

@@ -15,7 +15,7 @@ global $DIRECTORYPRESS_ADIMN_SETTINGS;
 			if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_type']) && $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_type'] == 'img'){
 				echo '<img src="'. esc_url($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_url']) .'" alt="'. esc_attr__('id', 'DIRECTORYPRESS') .'"/>';
 			}else{
-				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon'] : 'far fa-bookmark'; 
+				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_meta_id_icon'] : 'dicode-material-icons dicode-material-icons-bookmark-outline'; 
 				echo '<i class="'. esc_attr($icon) .'"></i>';
 			}
 		?>

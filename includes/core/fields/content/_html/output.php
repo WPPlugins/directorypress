@@ -1,5 +1,5 @@
 <?php if (!empty($listing->post->post_content)): ?>
-<div class="directorypress-field-item directorypress-field-type-<?php echo esc_attr($field->type); ?>">
+<div class="directorypress-field-item directorypress-field-type-<?php echo esc_attr($field->type); ?> clearfix">
 	<?php if ($field->icon_image || !$field->is_hide_name): ?>
 	<span class="field-label">
 		<?php if ($field->icon_image): ?>

@@ -1,5 +1,10 @@
-<?php 
-
+<?php
+require_once DIRECTORYPRESS_PATH . 'includes/pages/index.php';
+require_once DIRECTORYPRESS_PATH . 'includes/pages/category.php';
+require_once DIRECTORYPRESS_PATH . 'includes/pages/location.php';
+require_once DIRECTORYPRESS_PATH . 'includes/pages/tags.php';
+require_once DIRECTORYPRESS_PATH . 'includes/pages/search.php';
+require_once DIRECTORYPRESS_PATH . 'includes/pages/bookmark.php';
 class directorypress_directory_handler extends directorypress_public {
 	public $is_home = false;
 	public $is_search = false;
@@ -240,13 +245,8 @@ class directorypress_directory_handler extends directorypress_public {
 				
 				$this->is_single = true;
 				
-				//wp_enqueue_style('single-listing');
 				
-				if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_single_listing_style']) && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_single_listing_style'] != 'default'){
-					$this->template = 'partials/single-'.$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_single_listing_style'].'.php';
-				}else{
-					$this->template = 'partials/single.php';
-				}
+				$this->template = 'partials/single-listing/single-wrapper.php';
 				
 				
 				// here directorytype ID we will take from post meta
@@ -325,7 +325,7 @@ class directorypress_directory_handler extends directorypress_public {
 			do_action('archive_bookmark_page', $this, $search_args, $shortcode_atts, $map_args);
 		
 		} elseif (!$directorypress_object->action && $shortcode == DIRECTORYPRESS_MAIN_SHORTCODE) {
-			do_action('archive_index_page', $this, $search_args, $shortcode_atts, $map_args);
+			do_action('archive_index_page', $this, $search_args, $shortcode_atts, $map_args, $shortcode);
 		}
 		
 		$this->args['directorytypes'] = $directorypress_object->current_directorytype->id;
@@ -351,7 +351,9 @@ class directorypress_directory_handler extends directorypress_public {
 	
 		$this->args['listings_view_type'] = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher_default'];
 		//$this->listings_view_type = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher_default'];
-		$this->args['listing_post_style'] = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style'];
+		$listing_post_style = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style'];
+		$this->args['listing_post_style'] = apply_filters('directorypress_archive_page_grid_style', $listing_post_style);
+			
 		$this->args['listings_view_grid_columns'] = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher_grid_columns'];
 		$this->args['masonry_layout'] = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_grid_masonry_display'];
 		$this->args['2col_responsive'] = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_responsive_grid'];

@@ -30,6 +30,7 @@ class directorypress_search_form {
 				'category' => 0,
 				'exact_categories' => array(),
 				'show_default_filed_label' =>'',
+				'show_keywords_category_combo' => 0,
 				'show_keywords_search' => 1,
 				'keywords_ajax_search' => 1,
 				'keywords_search_examples' => '',
@@ -76,6 +77,12 @@ class directorypress_search_form {
 				'search_button_text_color' => '',
 				'search_button_text_color_hover' => '',
 				'search_button_icon' => '',
+				'keyword_field_icon' => 'glyphicon glyphicon-search',
+				//'keyword_field_icon' => DIRECTORYPRESS_RESOURCES_URL .'images/search.png',
+				'category_field_icon' => 'glyphicon glyphicon-search',
+				'address_field_icon' => 'fas fa-map-marker-alt',
+				'location_field_icon' => 'fas fa-map-marker-alt',
+				'default_fields_icon_type' => 'font',
 				'search_button_type' => 1,
 				'search_form_type' => 1,
 				//'form_layout' => 'horizontal'
@@ -338,9 +345,11 @@ class directorypress_search_form {
 				'uID' => null,
 				'exact_terms' => $this->args['exact_categories'],
 				'hide_empty' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_hide_empty_categories'],
+				'field_icon' => $this->args['category_field_icon'],
+				'default_fields_icon_type' => $this->args['default_fields_icon_type'],
 				'placeholder' => $placeholder_category,
 		);
-		if ($this->is_keywords_field()) {
+		if ($this->is_keywords_field() && $this->args['show_keywords_category_combo']) {
 			$params['placeholder'] = $placeholder_category_keywords;
 			$params['autocomplete_field'] = 'what_search';
 			$params['autocomplete_field_value'] = $this->get_keyword_value();
@@ -363,6 +372,8 @@ class directorypress_search_form {
 				'uID' => null,
 				'exact_terms' => $this->args['exact_locations'],
 				'hide_empty' => false,
+				'field_icon' => $this->args['location_field_icon'],
+				'default_fields_icon_type' => $this->args['default_fields_icon_type'],
 				'placeholder' => $placeholder_location,
 		);
 		if ($this->is_address()) {
@@ -477,15 +488,15 @@ class directorypress_search_form {
 		
 		echo '<div class="directorypress-search-form-button ' . esc_attr($classes) . '">';
 			if ($this->args['search_button_type'] == 1 && !empty($icon)) {
-				echo '<button type="submit" name="submit" class="btn btn-primary icon-left' . esc_attr($hide_button_class) . '">' . wp_kses_post($icon) . __('Search', 'DIRECTORYPRESS') . '</button>';
+				echo '<button type="submit" name="submit" class="btn btn-primary icon-left' . esc_attr($hide_button_class) . '" data-handler-hash="'. esc_attr($this->uid) .'">' . wp_kses_post($icon) . __('Search', 'DIRECTORYPRESS') . '</button>';
 			} elseif ($this->args['search_button_type'] == 2  && !empty($icon)) {
-				echo '<button type="submit" name="submit" class="btn btn-primary icon-right' . esc_attr($hide_button_class) . '">' . __('Search', 'DIRECTORYPRESS'). wp_kses_post($icon) . '</button>';
+				echo '<button type="submit" name="submit" class="btn btn-primary icon-right' . esc_attr($hide_button_class) . '" data-handler-hash="'. esc_attr($this->uid) .'">' . __('Search', 'DIRECTORYPRESS'). wp_kses_post($icon) . '</button>';
 			}elseif ($this->args['search_button_type'] == 3) {
-				echo '<button type="submit" name="submit" class="btn btn-primary' . esc_attr($hide_button_class) . '">' . __('Search', 'DIRECTORYPRESS') . '</button>';
+				echo '<button type="submit" name="submit" class="btn btn-primary' . esc_attr($hide_button_class) . '" data-handler-hash="'. esc_attr($this->uid) .'">' . __('Search', 'DIRECTORYPRESS') . '</button>';
 			}elseif ($this->args['search_button_type'] == 4  && !empty($icon)) {
-				echo '<button type="submit" name="submit" class="btn btn-primary' . esc_attr($hide_button_class) . '">' . wp_kses_post($icon) . '</button>';
+				echo '<button type="submit" name="submit" class="btn btn-primary' . esc_attr($hide_button_class) . '" data-handler-hash="'. esc_attr($this->uid) .'">' . wp_kses_post($icon) . '</button>';
 			}else{
-				echo '<button type="submit" name="submit" class="btn btn-primary' . esc_attr($hide_button_class) . '">' . __('Search', 'DIRECTORYPRESS') . '</button>';
+				echo '<button type="submit" name="submit" class="btn btn-primary' . esc_attr($hide_button_class) . '" data-handler-hash="'. esc_attr($this->uid) .'">' . __('Search', 'DIRECTORYPRESS') . '</button>';
 			}
 		echo '</div>';
 	}

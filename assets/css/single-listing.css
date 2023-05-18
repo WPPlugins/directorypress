@@ -27,7 +27,7 @@
 	text-transform:capitalize;
 	font-weight:700;
 	font-size:18px;
-	color:#444;
+	color:#222;
 }
 .listing-main-content .directorypress-fields-group .directorypress-field-item .field-label .directorypress-field-title,
 .directorypress-fields-group .directorypress-field-type-categories .field-label .directorypress-field-title{
@@ -48,6 +48,8 @@
 .directorypress-listing.default #videos-notab{
 	background:#fff;
 	padding:30px;
+	border:1px solid #e3e5e8;
+	border-radius:6px;
 }
 .directorypress-listing.default .single-map.notabs{
 	background:#fff;
@@ -64,8 +66,11 @@
 /*review */
 
 .single-listing #comments-reviews{
+	margin-top:30px;
 	background:#fff;
 	padding:30px;
+	border:1px solid #e3e5e8;
+	border-radius:6px;
 }
 .single-listing #comments-reviews section#comments{
 	padding-top:0;
@@ -113,8 +118,9 @@
 	float: left
 }
 .single-listing .directorypress-listing-date i {
-	padding-right: 8px;
+	padding-right: 3px;
 	vertical-align:middle;
+	font-size:16px;
 }
 .single-listing .directorypress-listing-date {
 	margin-right: 0;
@@ -126,14 +132,15 @@
 	float: left
 }
 .single-listing .listing-views i {
-	padding-right: 8px;
+	padding-right: 3px;
 	vertical-align:middle;
+	font-size:16px;
 }
 .single-listing .listing-main-content header.directorypress-listing-title h2 {
-	font-size: 24px;
+	font-size: 30px;
 	font-weight: 700;
-	line-height: 36px;
-	margin: 0
+	line-height: 42px;
+	margin: 5px 0;
 }
 .single-listing header.directorypress-listing-title .listing-views {
 	display: inline-block
@@ -145,14 +152,20 @@
 	padding: 0
 }
 .listing-metas-single {
-	padding-top: 5px
+	padding-top: 5px;
 }
 .single-listing .directorypress-listing-date,
 .single-listing .listing-id,
 .single-listing .listing-views,
 .single-location-address span {
-	font-size: 12px;
-	line-height: 26px
+	font-size: 13px;
+	line-height: 1;
+}
+.single-listing .directorypress-listing-date,
+.single-listing .listing-views{
+	border-right: 1px solid #cfd9e0;
+	margin-right: 15px;
+	padding-right: 15px;
 }
 .add_to_favourites .checked{
 	color:#ff5656;
@@ -172,12 +185,12 @@
 	float: left;
 	position: relative;
 	display: inline-block;
-	padding-left: 15px;
 	padding-right: 15px
 }
 .single-listing .listing-id i {
-	padding-right: 10px;
+	padding-right: 3px;
 	vertical-align:middle;
+	font-size:16px;
 }
 .single-listing .directorypress-listing-figure-wrap .price .directorypress-field-item {
 	margin: 0!important
@@ -194,17 +207,18 @@
 	position: relative
 }
 .directorypress-single-listing-logo-wrap a i {
-	position: absolute;
-    z-index: 1;
-    font-size: 24px;
-    color: #fff;
-    top: 15px;
-    right: 15px;
-    width: 54px;
-    height: 54px;
-    border-radius: 3px;
-    line-height: 54px;
-    background: rgba(255,255,255,0.1);
+  position: absolute;
+  z-index: 1;
+  font-size: 32px;
+  color: #909aa1;
+  top: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  line-height: 48px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(0,0,0,0.10);
 }
 .single-listing .single-direction-lable {
 	padding: 15px
@@ -377,7 +391,7 @@
 	border-top:0 !important;
 	border-left:0!important;
 	border-right:0!important;
-	border-bottom: 1px solid #dfe1e0 !important;
+	border-bottom: 1px solid #cdd9e2;
 	margin: 10px 0 !important;
 	padding: 6px 0 15px!important;
 	overflow: hidden;
@@ -386,8 +400,8 @@
 }
 .directorypress-single-listing-text-content-wrap .directorypress-fields-group.group-style-2 .directorypress-field-item .field-label,
 .directorypress-single-listing-text-content-wrap .directorypress-fields-group.group-style-2 .directorypress-field-item .field-label .directorypress-field-title{
-    color: #444444;
-    font-weight: normal !important;
+    color: #222;
+    font-weight: bold;
 	border-right:0;
 }
 
@@ -1395,7 +1409,7 @@ html.remodal-is-locked {
 }
 .single-listing .directorypress-field-type-checkbox{
 	float:left;
-	margin:15px 0 0;
+	margin:35px 0 0;
 }
 .single-listing .directorypress-field-type-checkbox .field-label{
 	margin-bottom:10px;
@@ -1409,14 +1423,16 @@ html.remodal-is-locked {
 .single-listing .directorypress-fields-group .directorypress-field-type-radio{
 	width: 100%;
 	float: none;
-	margin: 0!important;
-	padding: 15px 30px!important
+	margin: 0;
+	padding: 15px 30px;
 }
 .single-listing .directorypress-field-type-content,
 .single-listing .directorypress-field-type-summary {
 	width: 100%;
 	float: none;
-	clear: both
+	clear: both;
+	margin-left:5px;
+	margin-right:5px;
 }
 .single-listing .directorypress-field-type-content .field-content,
 .single-listing .directorypress-field-type-summary .field-content{
@@ -1434,10 +1450,12 @@ html.remodal-is-locked {
 .single-listing .directorypress-field-type-categories,
 .single-listing .directorypress-field-type-email,
 .single-listing .directorypress-field-type-digit,
-.single-listing .directorypress-field-type-radio{
+.single-listing .directorypress-field-type-radio,
+.single-listing .directorypress-field-type-color{
 	background:none;
-	border-bottom: 1px solid #eee;
-	padding:5px 0;
+	padding: 12px 20px;
+	border-radius: 4px;
+	border:1px solid #cdd9e2;
 }
 .directorypress-field-item.directorypress-field-type-hours{
 	width:100% !important;
@@ -1459,16 +1477,16 @@ html.remodal-is-locked {
 
 /* listing detail page content fields */
 div.directorypress-content-wrap .directorypress-field-item {
-    margin-top: 40px;
+    margin-top: 25px;
 }
 .directorypress-single-listing-text-content-wrap .directorypress-field-item .field-label, .directorypress-single-listing-text-content-wrap .directorypress-fields-group .directorypress-fields-group-caption {
     padding: 0 0 20px;
 }
 .single-listing .directorypress-field-item .field-label .directorypress-field-title  {
-    font-weight: 600 !important;
+    font-weight: 600;
 }
 .directorypress-single-listing-text-content-wrap .directorypress-fields-group.group-style-2 .directorypress-field-item .field-label, .directorypress-single-listing-text-content-wrap .directorypress-fields-group.group-style-2 .directorypress-field-item .field-label .directorypress-field-title {
-    font-weight: bold !important;
+    font-weight: bold;
 }
 .single-listing .directorypress-field-item .field-label {
 	padding: 0;
@@ -1532,10 +1550,23 @@ div.directorypress-content-wrap .directorypress-field-item {
 	font-size: 16px;
 	vertical-align: middle;
 }
-.single-listing .directorypress-field-type-checkbox .field-content li span.fa-check-circle{
+.single-listing .directorypress-field-type-checkbox .field-content li span.far.fa-check-circle::before {
+	color: #fff;
+	content: "\F012C";
+	font-family: Material Design Icons;
+	background: #22c20b;
+	border-radius: 50%;
+	font-size: 12px;
+	height: 13px;
+	width: 13px;
+	display: inline-block;
+	line-height: 13px;
+	text-align: center;
+}
+.single-listing .directorypress-field-type-checkbox .field-content li span.dicode-material-icons-check{
 	color:#15a949;
 }
-.single-listing .directorypress-field-type-checkbox .field-content li span.fa-times-circle{
+.single-listing .directorypress-field-type-checkbox .field-content li span.dicode-material-icons-window-close{
 	color:red;
 }
 .single-listing.single-style2 .directorypress-field-type-content .field-label {
@@ -1650,12 +1681,17 @@ div.directorypress-content-wrap .directorypress-field-item {
 .single-listing .cz-btn-wrap a .glyphicon.glyphicon-flag{
 	line-height:36px;
 }
-.single-listing .directorypress-single-content-area .directorypress-field-icon,
+
 .single-listing .directorypress-single-content-area .directorypress-label-primary span,
 .single-listing .directorypress-single-content-area .directorypress-submit-listing-link {
 	display: none;
 }
-
+.single-listing .directorypress-single-content-area .directorypress-field-icon {
+  display: none;
+  margin-right: 8px;
+  vertical-align: middle;
+  font-size: 18px;
+}
 .single-listing .tooltip_fields .field-label .directorypress-field-icon{
 	display:inline-block !important;
 }
@@ -1708,13 +1744,15 @@ ul.directorypress-listing-tabs.nav {
 }
 .directorypress-single-listing-text-content-wrap .directorypress-fields-group.group-style-2 {
 	background: #fff;
+	border:1px solid #e3e5e8;
+	border-radius:6px;
 }
 .single-listing .directorypress-label-primary {
 	background-color: none!important
 }
 .directorypress-single-listing-text-content-wrap .directorypress-fields-group .directorypress-field-item {
 	background: #f9f9f9!important;
-	border: 1px solid #eee!important;
+	border: 1px solid #eee;
 	border-radius: 6px!important;
 	margin: 10px 0;
 	padding: 15px 30px!important
@@ -1725,7 +1763,7 @@ ul.directorypress-listing-tabs.nav {
 	font-size: 18px!important;
 	font-weight: 700;
 	margin: 0;
-	padding: 0 0 10px;
+	padding: 0 0 20px;
 	text-transform: capitalize!important
 }
 .directorypress-single-listing-text-content-wrap .directorypress-fields-group .field-label {
@@ -1735,21 +1773,26 @@ ul.directorypress-listing-tabs.nav {
 	border-right: 1px solid #eee
 }
 .directorypress-listing.default{
-	margin-top:70px !important;
+	
 }
 .directorypress-listing.default .directorypress-breadcrumbs{
 	margin-top:-40px;
 }
 .directorypress-listing.default .listing-metas-single{
-	margin-bottom:10px;
+	margin-bottom:0;
+}
+.directorypress-listing.default .single-listing-btns{
+	margin-top:4px;
 }
 .single-listing .directorypress-listing.default .listing-main-content {
-    padding: 20px 30px 30px;
+  padding: 28px 40px 20px;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  border-color: #e3e5e8;
 }
 .directorypress-listing.default .directorypress-single-listing-text-content-wrap .single-filed-wrapper .directorypress-field-item {
 	background: #fff;
-	margin: 10px 0;
-	padding: 5px
+	
 }
 .directorypress-listing.default .directorypress-single-listing-text-content-wrap .single-filed-wrapper .directorypress-field-item.directorypress-field-type-content,
 .single-listing.single-style2 .directorypress-single-listing-text-content-wrap .directorypress-field-item.directorypress-field-type-content {
@@ -1757,10 +1800,13 @@ ul.directorypress-listing-tabs.nav {
 }
 .directorypress-listing.default .directorypress-single-listing-text-content-wrap .single-filed-wrapper .directorypress-field-item.directorypress-field-type-content .field-label,
 .single-listing.single-style2 .directorypress-single-listing-text-content-wrap .directorypress-field-item.directorypress-field-type-content .field-label{
-	padding-bottom: 10px;
+	padding-bottom: 25px;
 	display: block;
 }
 .directorypress-listing.default .directorypress-single-listing-text-content-wrap .single-filed-wrapper .directorypress-field-item.directorypress-field-type-content .field-label .directorypress-field-title,
+.directorypress-listing.default .directorypress-single-listing-text-content-wrap .single-filed-wrapper .directorypress-field-item.directorypress-field-type-checkbox .field-label .directorypress-field-title,
+.directorypress-listing.default .directorypress-single-listing-text-content-wrap .single-filed-wrapper .directorypress-field-item.directorypress-field-type-summary .field-label .directorypress-field-title,
+.directorypress-listing.default .directorypress-single-listing-text-content-wrap .single-filed-wrapper .directorypress-field-item.directorypress-field-type-hours .field-label .directorypress-field-title,
 .single-listing.single-style2 .directorypress-single-listing-text-content-wrap .directorypress-field-item.directorypress-field-type-content .field-label .directorypress-field-title{
 	font-size: 18px;
 }
@@ -1809,14 +1855,14 @@ ul.directorypress-listing-tabs.nav {
 }
 
 .single-listing .directorypress-single-listing-text-content-wrap .directorypress-field-title {
-	color:#444;
+	color:#222;
 	font-weight:600;
 }
 .single-listing .directorypress-single-listing-text-content-wrap .directorypress-fields-group .directorypress-field-title  {
-	color:#555 !important;
+	color:#222;
 }
 .single-listing .directorypress-single-listing-text-content-wrap .directorypress-fields-group-caption {
-	color:#444;
+	color:#222;
 	margin:0 !important;
 	font-size:18px;
 }
@@ -1851,39 +1897,55 @@ div.directorypress-content-wrap .wpcf7-form .wpcf7-submit:hover div.directorypre
 /* slick slider */
 
 .slick-prev,
-.slick-next{
-	z-index:1;
-	width:40px;
-	height:40px;
-	text-align:center;
-	background:rgba(255,255,255,0.1);
+.slick-next {
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  text-align: center;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(0,0,0,0.10);
+  opacity:0;
+  transition:all 0.5s ease;
 }
+
 .slick-prev:hover,
 .slick-next:hover{
-	background:#5bbc2e;
+	background:#fff;
 }
 .slick-prev{
-	left:0;
+	
 }
 .slick-next{
-	right:0;
+	
+}
+.directorypress-single-listing-logo-wrap:hover .slick-prev,
+.directorypress-single-listing-logo-wrap:hover .slick-next{
+	opacity:1;
+	transition:all 0.5s ease;
+}
+.directorypress-single-listing-logo-wrap:hover .slick-prev{
+	left:20px;
+}
+.directorypress-single-listing-logo-wrap:hover .slick-next{
+	right:20px;
 }
 .slick-prev:before, 
 .slick-next:before {
-    font-family: 'FontAwesome';
+    font-family: Material Design Icons;
     font-size: 26px;
     line-height: 40px;
-    opacity: .75;
-    color: white;
+    opacity: 1;
+    color: #909aa1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 	display:inline-block;
 }
 .slick-prev:before {
-    content: '\f104';
+    content: '\F0141';
 }
 .slick-next:before {
-    content: '\f105';
+    content: '\F0142';
 }
 .slider-nav.slick-initialized .slick-list.draggable{
 	margin-left:-2px;
@@ -1891,9 +1953,13 @@ div.directorypress-content-wrap .wpcf7-form .wpcf7-submit:hover div.directorypre
 }
 .slider-nav.slick-initialized .slick-slide{
 	padding:4px 2px;
+	border-radius: 8px;
 }
 .slider-nav.slick-initialized .slick-slide{
 	outline: none;
+}
+.slider-nav.slick-initialized.slick-slider .slick-list.draggable .slick-track img.slide-link.slick-slide{
+	width: 150px;
 }
 
 /*
@@ -2160,18 +2226,22 @@ div.directorypress-content-wrap .wpcf7-form .wpcf7-submit:hover div.directorypre
 
 /* single listing button */
 
-.button-style-2,
-.single-listing-btns ul li a.button-style-2{
-	padding: 10px 15px;
-    color: #777;
-    border: 1px solid #ccc;
-    font-size: 13px;
-    border-radius: 2px;
-	display:inline-block;
-	line-height:1;
+.button-style-2, .single-listing-btns ul li a.button-style-2 {
+  padding: 0 10px;
+  color: #546b7e;
+  border: 2px solid #cfd9e0;
+  font-size: 13px;
+  border-radius: 4px;
+  display: inline-block;
+  line-height: 32px;
+  height: 32px;
+  text-align: center;
+  font-weight: 500;
 }
 .button-style-2 i{
-	margin-right:10px
+	margin-right:5px;
+	display:inline-block;
+	vertical-align:middle;
 }
 
 
@@ -2204,7 +2274,6 @@ aside .widget.directorypress_widget_price{
     font-size: 24px;
     font-weight: bold;
 }
-
 .directorypress_widget_price .directorypress-price-style1 .field-content span.currency-symbol {
     min-width: 60px;
     height: inherit;
@@ -2226,13 +2295,69 @@ aside .widget.directorypress_widget_price{
     background: rgba(0,0,0,0.1);
     font-size: 11px;
 }
-
 .directorypress_widget_price .directorypress-price-style1 .field-content.symbol-right span.price-options{
 	right: auto;
 	left:0;
 	
 }
+/* Price style 3 */
 
+.directorypress_widget_price .directorypress-price-style3 .field-content {
+    width: 100%;
+	display: block;
+	border-radius: 4px;
+	line-height: 74px;
+	text-align: center;
+	color: #222;
+	position: relative;
+	font-size: 36px;
+	font-weight: bold;
+	padding: 12px 0;
+}
+.directorypress_widget_price .directorypress-price-style3 .field-content::before {
+	content: "\F04FC";
+	font-family: Material Design Icons;
+	position: absolute;
+	left: 36px;
+	color: #cfd9e0;
+	font-size: 50px;
+	transform: rotate(90deg);
+	font-weight: 400;
+}
+.directorypress_widget_price .directorypress-price-style3 .field-content::after {
+	content: "\F04FC";
+	font-family: Material Design Icons;
+	position: absolute;
+	right: -5px;
+	color: #cfd9e0;
+	font-size: 70px;
+	line-height: 1;
+	bottom: -6px;
+	opacity: 0.2;
+	transform: rotate(90deg);
+
+}
+.directorypress_widget_price .directorypress-price-style3 .field-content span.currency-symbol {
+	padding-left: 24px;
+	border-left: 1px solid #cfd9e0;
+
+}
+#directorypress_price-3.widget.directorypress_widget_price .directorypress-price-style3, 
+aside #directorypress_price-3.widget.directorypress_widget_price .directorypress-price-style3{
+	border: 1px solid #e3e5e8 !important;
+	border-radius: 4px;
+}
+.directorypress_widget_price .directorypress-price-style3 .field-content span.price-options {
+    padding: 3px 10px;
+	line-height: 24px;
+	text-transform: capitalize;
+	font-size: 14px;
+	position: absolute;
+	left: 0;
+	bottom: 10px;
+	right: 0;
+	color: #546b7e;
+}
 /* Price style 2 Range */
 .directorypress-price-style2-range{}
 .directorypress-price-style2-range .price-range-string{
@@ -2308,7 +2433,7 @@ aside .widget.directorypress_widget_price{
 	border-bottom: 1px solid #dfe1e0;
 }
 .directorypress_bids_widget ul li .bid-item-label{
-	color:#444;
+	color:#222;
 }
 .directorypress_bids_widget ul li .bid-item-value{
 	float:right;
@@ -2333,7 +2458,7 @@ aside .widget.directorypress_widget_price{
 	line-height:34px !important;
 	background:none !important;
 	border:1px solid #eee;
-	color:#444 !important;
+	color:#222 !important;
 	text-transform:capitalize !important;
 	font-size:14px !important;
 }
@@ -2456,10 +2581,7 @@ aside .widget.directorypress_widget_price{
 .directorypress-widget .directorypress-parent-category .categories-count {
 	top: 0
 }
-.widget_directorypress_categories_widget {
-	padding-left: 0!important;
-	padding-right: 0!important
-}
+
 .directorypress_category_widget_inner.style2 .directorypress-category-item .directorypress-category-holder {
 	margin-bottom: 0
 }
@@ -2468,17 +2590,12 @@ aside .widget.directorypress_widget_price{
 	padding-right: 30px
 }
 .directorypress_category_widget_inner.style2 .directorypress-parent-category a {
-	padding: 7px 30px;
-	border-bottom: 1px solid #f1f1f1;
+	padding: 7px 0;
+	border-bottom: 1px solid #e3e5e8;
 	text-transform: capitalize;
 	text-align: left
 }
-.directorypress_category_widget_inner.style2 .widgettitle {
-	padding: 0 30px
-}
-.directorypress_category_widget_inner.style2 .directorypress-parent-category a:hover {
-	background: #f1f1f1
-}
+
 .directorypress_category_widget_inner.style2 .directorypress-parent-category a .cat-icon {
 	border: none!important
 }
@@ -2486,7 +2603,7 @@ aside .widget.directorypress_widget_price{
 	border-bottom: none
 }
 .directorypress_category_widget_inner.style2 .directorypress-parent-category .categories-count {
-	right: 30px
+	right: 0;
 }
 .directorypress-categories-widget .directorypress-parent-category a {
 	line-height: 36px
@@ -2638,7 +2755,7 @@ aside .widget.directorypress_widget_price{
 .directorypress-commentlist li .comment-content {
     padding: 30px 30px;
     background: #fff;
-    border: 1px solid #eee;
+    border: 1px solid #cdd9e2;
 }
 .comment-content p.dirrater_title {
     color: #333;
@@ -2684,8 +2801,8 @@ aside .widget.directorypress_widget_price{
     color: #fcb541;
 }
 .comment-meta-main {
-    background: #f7f8f9;
-    border-bottom: none;
+  border: 1px solid #cdd9e2;
+  border-top: 0;
 }
 .directorypress-commentlist li.bypostauthor .comment-meta-main {
     background: #dffdd7;
@@ -2702,7 +2819,7 @@ aside .widget.directorypress_widget_price{
 }
 .directorypress-commentlist li .comment-author a {
     font-weight: 700 !important;
-    color: #444 !important;
+    color: #222 !important;
 }
 .dir--title label,
 .dir_message_field label {

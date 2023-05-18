@@ -28,7 +28,7 @@ $tooltip = (!$button_text)? 'data-toggle="tooltip" title="'.esc_attr__('Print Li
 			if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_type']) && $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_type'] == 'img'){
 				echo '<img src="'. esc_url($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_url']) .'" alt="'. esc_attr__('Print', 'DIRECTORYPRESS') .'"/>';
 			}else{
-				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon'] : 'fas fa-print'; 
+				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_print_icon'] : 'dicode-material-icons dicode-material-icons-printer-wireless'; 
 				echo '<i class="'. esc_attr($icon) .'"></i>';
 			}
 		?>

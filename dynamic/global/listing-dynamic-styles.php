@@ -581,7 +581,8 @@ DirectoryPress_Static_Files::addGlobalStyle("
 }
 .search-checkbox input:checked ~ .search-checkbox-item{
 	border-color: {$directorypress_primary_color} ;
-	color: {$directorypress_primary_color} ;
+	background-color: {$directorypress_primary_color} ;
+	color:#fff;
 }
 .directorypress-advanced-search-label{
 	background: {$search_advanced_fiter_button_bg};
@@ -1375,8 +1376,8 @@ DirectoryPress_Static_Files::addGlobalStyle("
 	}
 	
 	.btn-primary:hover{
-		background-color:{$directorypress_secondary_color};
-		border-color:{$directorypress_secondary_color};
+		background-color:{$directorypress_primary_color};
+		border-color:{$directorypress_primary_color};
 	}
 	.single-listing.directorypress-content-wrap .nav-tabs > li a,
 	.single-listing.directorypress-content-wrap .nav-tabs > li a:hover,
@@ -1484,16 +1485,28 @@ DirectoryPress_Static_Files::addGlobalStyle("
 	label span.radio-check-item:before{
 		color:{$directorypress_primary_color} !important;
 	}
-	
-	.directorypress-categories-widget .directorypress-parent-category a .categories-count{
-		
+	.checkbox label input[type=radio]:not(old):checked + span.radio-check-item:before,
+	.difp-column-difp-cb .directorypress-checkbox label input[type=checkbox]:not(old):checked + span.radio-check-item:before,
+	label input[type=radio]:not(old):checked + span.radio-check-item:before{
+		background-color:{$directorypress_primary_color};
+		border-color:{$directorypress_primary_color};
+		color:#fff !important;
 	}
 	.directorypress-categories-widget .directorypress-parent-category a:hover,
-	.directorypress-categories-widget .directorypress-parent-category a:hover .categories-count,
-	a.directorypress-hint-icon:after{
-		color:{$directorypress_primary_color} !important;
+	.directorypress-categories-widget .directorypress-parent-category a:hover .categories-name,
+	.cat-style-default .directorypress-categories-wrapper .directorypress-category-holder .directorypress-parent-category a:hover .categories-name{
+		border-color:{$directorypress_primary_color};
+		color:{$directorypress_primary_color};
 	}
-	
+	.directorypress-categories-widget .directorypress-parent-category a:hover,
+	a.directorypress-hint-icon:after{
+		color:{$directorypress_primary_color};
+	}
+	.cat-style-default .directorypress-categories-wrapper .directorypress-category-holder .directorypress-parent-category a:hover .categories-count{
+		background:{$directorypress_primary_color};
+		border-color:{$directorypress_primary_color};
+		color:#fff;
+	}
 	.single-listing .directorypress-label-primary {background:none;}
 
 	.single-listing-btns ul li a{
@@ -1582,6 +1595,11 @@ DirectoryPress_Static_Files::addGlobalStyle("
 	.single-listing .listing-top-content .slick-carousel .listing-next:hover{
 		color:{$directorypress_primary_color} !important;
 		background:#fff !important;
+	}
+	.directorypress-listing-figure-wrap .slick-prev:hover:before,
+	.directorypress-listing-figure-wrap .slick-next:hover:before,
+	.directorypress-listing-figure-wrap .slide-link i:hover{
+		color:{$directorypress_primary_color} !important;
 	}
 	.single-listing .listing-header-wrap header .price .directorypress-field-item span.field-content,
 	.single-listing .directorypress-single-listing-logo-wrap .price .directorypress-field-item span.field-content{
@@ -1681,25 +1699,68 @@ DirectoryPress_Static_Files::addGlobalStyle("
 ");
 if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_custom_skin']) && $DIRECTORYPRESS_ADIMN_SETTINGS['fup_custom_skin']){
 	// Frontend User Panel
+	$fup_panel_width = ((isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_is_panel_width']) && $DIRECTORYPRESS_ADIMN_SETTINGS['fup_is_panel_width'] == 'custom') && (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_panel_width']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_panel_width'])))? ('width: '. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_panel_width'] .'px;') : '';
 	$fup_content_area_background = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_content_area_background']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_content_area_background']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_content_area_background'] .';'): '';
 	$fup_content_area_border_color = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_content_area_border_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_content_area_border_color']))? ('border-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_content_area_border_color'] .';'): '';
 	$fup_sidebar_area_border_color = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_border_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_border_color']))? ('border-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_border_color'] .';'): '';
-
+	
+	// sidebar author area
 	$fup_sidebar_author_section_background = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_background']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_background']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_background'] .';'): '';
 	$fup_sidebar_author_name_color = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_name_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_name_color']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_name_color'] .';'): '';
 	$fup_sidebar_author_name_status_color = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_name_status_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_name_status_color']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_name_status_color'] .';'): '';
+	
+	$fup_sidebar_author_section_padding = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-top']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-top'])) ? ('padding-top:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-top'] .';') : '';
+	$fup_sidebar_author_section_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-bottom']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-bottom'])) ? ('padding-bottom:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-bottom'] .';') : '';
+	$fup_sidebar_author_section_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-left']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-left'])) ? ('padding-left:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-left'] .';') : '';
+	$fup_sidebar_author_section_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-right']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-right'])) ? ('padding-right:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_author_section_padding']['padding-right'] .';') : '';
+	
 
+	// sidebar menu
+	$fup_sidebar_area_menu_wrapper_padding = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-top']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-top'])) ? ('padding-top:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-top'] .';') : '';
+	$fup_sidebar_area_menu_wrapper_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-bottom']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-bottom'])) ? ('padding-bottom:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-bottom'] .';') : '';
+	$fup_sidebar_area_menu_wrapper_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-left']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-left'])) ? ('padding-left:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-left'] .';') : '';
+	$fup_sidebar_area_menu_wrapper_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-right']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-right'])) ? ('padding-right:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_wrapper_padding']['padding-right'] .';') : '';
+	
+	// parent menu
+	$fup_sidebar_area_menu_parent_padding = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-top']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-top'])) ? ('padding-top:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-top'] .';') : '';
+	$fup_sidebar_area_menu_parent_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-bottom']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-bottom'])) ? ('padding-bottom:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-bottom'] .';') : '';
+	$fup_sidebar_area_menu_parent_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-left']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-left'])) ? ('padding-left:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-left'] .';') : '';
+	$fup_sidebar_area_menu_parent_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-right']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-right'])) ? ('padding-right:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_padding']['padding-right'] .';') : '';
+	
+	$fup_sidebar_area_menu_parent_radius = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-top']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-top'])) ? ('border-top-left-radius:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-top'] .';') : '';
+	$fup_sidebar_area_menu_parent_radius .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-bottom']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-bottom'])) ? ('border-bottom-left-radius:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-bottom'] .';') : '';
+	$fup_sidebar_area_menu_parent_radius .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-left']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-left'])) ? ('border-bottom-right-radius:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-left'] .';') : '';
+	$fup_sidebar_area_menu_parent_radius .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-right']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-right'])) ? ('border-top-right-radius:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_parent_radius']['padding-right'] .';') : '';
+	
+	
 	$fup_sidebar_menu_color = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']['regular']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']['regular'] .';'): '';
 	$fup_sidebar_menu_color_hover = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']['hover']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']['hover'] .';'): '';
 	$fup_sidebar_menu_background_color = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']['bg']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']['bg'] .';'): '';
 	$fup_sidebar_menu_background_color_hover = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']['bg-hover']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']['bg-hover'] .';'): '';
 	$fup_sidebar_menu_background_color_active = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']['bg-active']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_color']['bg-active'] .';'): '';
-
+	
 	$fup_sidebar_menu_border_color = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_border_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_border_color']['regular']))? ('border-bottom-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_border_color']['regular'] .';'): '';
 	$fup_sidebar_menu_border_color_hover = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_border_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_border_color']['hover']))? ('border-bottom-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_menu_border_color']['hover'] .';'): '';
 
+	// submenu
+	$fup_sidebar_area_menu_submenu_padding = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-top']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-top'])) ? ('padding-top:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-top'] .';') : '';
+	$fup_sidebar_area_menu_submenu_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-bottom']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-bottom'])) ? ('padding-bottom:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-bottom'] .';') : '';
+	$fup_sidebar_area_menu_submenu_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-left']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-left'])) ? ('padding-left:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-left'] .';') : '';
+	$fup_sidebar_area_menu_submenu_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-right']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-right'])) ? ('padding-right:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_padding']['padding-right'] .';') : '';
+	
+	$fup_sidebar_area_menu_submenu_radius = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-top']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-top'])) ? ('border-top-left-radius:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-top'] .';') : '';
+	$fup_sidebar_area_menu_submenu_radius .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-bottom']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-bottom'])) ? ('border-bottom-left-radius:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-bottom'] .';') : '';
+	$fup_sidebar_area_menu_submenu_radius .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-left']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-left'])) ? ('border-bottom-right-radius:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-left'] .';') : '';
+	$fup_sidebar_area_menu_submenu_radius .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-right']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-right'])) ? ('border-top-right-radius:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_area_menu_submenu_radius']['padding-right'] .';') : '';
+	
+	
 	$fup_sidebar_submenu_color = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['regular']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['regular'] .';'): '';
 	$fup_sidebar_submenu_color_hover = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['hover']))? ('color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['hover'] .';'): '';
+	
+	$fup_sidebar_submenu_dot_color = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['regular']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['regular'] .';'): '';
+	
+	$fup_sidebar_submenu_dot_color_hover = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['hover']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['hover'] .';'): '';
+	
 	$fup_sidebar_submenu_background_color = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['bg']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['bg'] .';'): '';
 	$fup_sidebar_submenu_background_color_hover = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['bg-hover']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['bg-hover'] .';'): '';
 	$fup_sidebar_submenu_background_color_active = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['bg-active']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_color']['bg-active'] .';'): '';
@@ -1707,16 +1768,52 @@ if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_custom_skin']) && $DIRECTORYPRESS_A
 	$fup_sidebar_submenu_border_color = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_border_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_border_color']['regular']))? ('border-bottom-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_border_color']['regular'] .';'): '';
 	$fup_sidebar_submenu_border_color_hover = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_border_color']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_border_color']['hover']))? ('border-bottom-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['fup_sidebar_submenu_border_color']['hover'] .';'): '';
 
+	if((isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_is_panel_width']) && $DIRECTORYPRESS_ADIMN_SETTINGS['fup_is_panel_width'] == 'custom') && (isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_panel_width']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['fup_panel_width']))){
+		$breakpoint = $DIRECTORYPRESS_ADIMN_SETTINGS['fup_panel_width'] - 1;
+		DirectoryPress_Static_Files::addGlobalStyle("
+		
+			.dashboard-page-section .container{
+				{$fup_panel_width}
+			}
+			@media handheld, only screen and (max-width: {$breakpoint}px) {
+				.dashboard-page-section .container{
+					width:100%;
+				}
+				
+			}
+		");
+	}
 	DirectoryPress_Static_Files::addGlobalStyle("
 		#panel-content-wrapper{
 			{$fup_content_area_background}
 			{$fup_content_area_border_color }
 		}
+		#panel-content-wrapper,
+		.profile-img-inner,
+		.dpfl-dashboad-profile-card,
+		#panel-content-wrapper .form-control,
+		#panel-content-wrapper input,
+		#panel-content-wrapper .select2-container--default .select2-selection--single,
+		.dpfl-dashboad-profile-card-header,
+		.difp-table-row,
+		.difp-message-head,
+		.directorypress-frontend-dashboard .shop_table tbody tr{
+			{$fup_content_area_border_color }
+		}
+		#panel-content-wrapper ::-webkit-input-placeholder,
+		#panel-content-wrapper :-ms-input-placeholder,	
+		#panel-content-wrapper ::placeholder,
+		#panel-content-wrapper select2-selection__rendered{
+		  color: #d2d7de;
+		}
+
 		.dashboard-wrapper .jquery-accordion-menu{
 			{$fup_sidebar_area_border_color}
 		}
+		
 		.dashboard-wrapper .author-section{
-			{$fup_sidebar_author_section_background };
+			{$fup_sidebar_author_section_background}
+			{$fup_sidebar_author_section_padding}
 		}
 		.dashboard-wrapper .author-section .author-name-info h6{
 			{$fup_sidebar_author_name_color}
@@ -1724,14 +1821,22 @@ if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_custom_skin']) && $DIRECTORYPRESS_A
 		.dashboard-wrapper .author-section .author-name-info author-status{
 			{$fup_sidebar_author_name_status_color}
 		}
+		
+		#directorypress-panel-sidebar-wrapper .panel-menu-wrapper{
+			{$fup_sidebar_area_menu_wrapper_padding}
+		}
+		
 		.dashboard-wrapper .jquery-accordion-menu > ul > li > a.parent-menu-link{
 			{$fup_sidebar_menu_color}
 			{$fup_sidebar_menu_background_color}
 			{$fup_sidebar_menu_border_color}
+			{$fup_sidebar_area_menu_parent_padding}
+			{$fup_sidebar_area_menu_parent_radius}
 		}
-		.dashboard-wrapper .jquery-accordion-menu > ul > li > a.parent-menu-link:hover{
+		.dashboard-wrapper .jquery-accordion-menu > ul > li > a.parent-menu-link:hover,
+		.dashboard-wrapper .jquery-accordion-menu > ul > li > a.parent-menu-link:active{
 			{$fup_sidebar_menu_color_hover}
-			{$fup_sidebar_submenu_background_color_hover}
+			{$fup_sidebar_menu_background_color_hover}
 			{$fup_sidebar_menu_border_color_hover}
 		}
 		.dashboard-wrapper .jquery-accordion-menu > ul > li > a.parent-menu-link.active{
@@ -1744,27 +1849,36 @@ if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_custom_skin']) && $DIRECTORYPRESS_A
 			{$fup_sidebar_submenu_color}
 			{$fup_sidebar_submenu_background_color}
 			{$fup_sidebar_submenu_border_color}
+			{$fup_sidebar_area_menu_submenu_padding}
+			{$fup_sidebar_area_menu_submenu_radius}
 		}
+		
 		.jquery-accordion-menu ul ul.submenu li a:hover{
 			{$fup_sidebar_submenu_color_hover}
 			{$fup_sidebar_submenu_background_color_hover}
 			{$fup_sidebar_submenu_border_color_hover}
+		}
+		.jquery-accordion-menu ul ul.submenu li a:hover:before{
+			{$fup_sidebar_submenu_dot_color_hover}
 		}
 		.jquery-accordion-menu ul ul.submenu li.active a{
 			{$fup_sidebar_submenu_color_hover}
 			{$fup_sidebar_submenu_background_color_active}
 			{$fup_sidebar_submenu_border_color_hover}
 		}
+		.jquery-accordion-menu ul ul.submenu li.active a:before{
+			{$fup_sidebar_submenu_dot_color_hover}
+		}
 		
 	");
 }
 // Sorting Panel Styling
-$sorting_panel_background = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_background']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_background']['color']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_background']['rgba'] .';'): '';
+$sorting_panel_background = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_background']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_background']['color']))? ('background-color:'. $DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_background']['color'] .';'): '';
 
-$sorting_panel_padding = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-top']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-top'])) ? ('padding-top:'.$DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-top'].';') : '';
-$sorting_panel_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-bottom']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-bottom'])) ? ('padding-bottom:'.$DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-bottom'].';') : '';
-$sorting_panel_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-left']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-left'])) ? ('padding-left:'.$DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-left'].';') : '';
-$sorting_panel_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-right']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-right'])) ? ('padding-right:'.$DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-right'].';') : '';
+$sorting_panel_padding = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-top']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-top'])) ? ('padding-top:'.$DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-top'].';') : 'padding-top:0;';
+$sorting_panel_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-bottom']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-bottom'])) ? ('padding-bottom:'.$DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-bottom'].';') : 'padding-bottom:0;';
+$sorting_panel_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-left']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-left'])) ? ('padding-left:'.$DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-left'].';') : 'padding-left:0;';
+$sorting_panel_padding .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-right']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-right'])) ? ('padding-right:'.$DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_padding']['padding-right'].';') : 'padding-right:0;';
 
 $sorting_panel_border = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_border']['border-top']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_border']['border-top'])) ? ('border-top-width:'. $DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_border']['border-top'].';') : '';
 $sorting_panel_border .= (isset($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_border']['border-right']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_border']['border-right'])) ? ('border-right-width:'. $DIRECTORYPRESS_ADIMN_SETTINGS['sorting_panel_border']['border-right'] .';') : '';
@@ -2080,5 +2194,23 @@ DirectoryPress_Static_Files::addGlobalStyle("
 ");
 
 // embed custom styling
+
+// User dashboard custom styling
+DirectoryPress_Static_Files::addGlobalStyle("
+	.dashboard-wrapper .jquery-accordion-menu > ul > li > a.parent-menu-link .badge {
+	  background: {$directorypress_primary_color};
+	}
+	.dpfl-dashboad-button:hover {
+	  background: {$directorypress_primary_color};
+	}
+	.profile-img-inner .dpfl-user-profile-photo .choose-author-image i {
+	  color: {$directorypress_primary_color};
+	}
+	.woocommerce-MyAccount-content .woocommerce-pagination a.woocommerce-button:hover{
+		background: {$directorypress_primary_color};
+	}
+
+");
+	
 
 do_action('directorypress_after_dynamic_style');

@@ -65,7 +65,13 @@
 				url: '<?php echo admin_url('admin-ajax.php?action=directorypress_upload_image&post_id='. esc_attr($listing->post->ID) .'&_wpnonce='.wp_create_nonce('upload_images')); ?>',
 				dropZone: $('.directorypress-drop-attached-item.gallary_images'),
 				add: function (e, data) {
-					var jqXHR = data.submit();
+					const bytes = directorypress_js_instance.max_attchment_size * 1024;
+					//alert(bytes);
+					if(data.files[0].size > bytes){
+						alert(data.files[0].name+' '+directorypress_js_instance.max_attchment_size_error +' '+directorypress_js_instance.max_attchment_size +' '+directorypress_js_instance.max_attchment_size_unit);
+					}else{
+						var jqXHR = data.submit();
+					}
 				},
 				send: function (e, data) {
 					
@@ -74,6 +80,7 @@
 				done: function(e, data) {
 					var result = data.result;
 					if (result.uploaded_file) {
+						//console.log(result);
 						$(this).before(directorypress_image_attachment_tpl_gallary_images(result.attachment_id, result.uploaded_file, data.files[0].name));
 						//directorypress_custom_input_controls();
 					} else {
@@ -146,8 +153,10 @@
 			<div class="directorypress-drop-attached-item gallary_images">
 				<div class="directorypress-drop-zone gallary_images">
 					<div class="dropzone-content">
-						<span class="drophere"><?php _e("Drop Image Here", "DIRECTORYPRESS"); ?></span>
-						<button class="directorypress-upload-item-button gallary_images btn btn-primary"><?php _e("Browse", "DIRECTORYPRESS"); ?></button>
+						<i class="pacz-icon-photo"></i>
+						<span class="drophere"><?php _e("Drag and Drop Images Here", "DIRECTORYPRESS"); ?></span>
+						<span class="drophere-desc-text"><?php _e("Photos must be JPEG or PNG format with ideal Aspect Ratio 16:9 ", "DIRECTORYPRESS"); ?></span>
+						<button class="directorypress-upload-item-button gallary_images btn btn-primary"><?php _e("Browse Files", "DIRECTORYPRESS"); ?></button>
 						<input type="file" name="browse_file" multiple />
 					</div>
 				</div>

@@ -1,7 +1,7 @@
 <?php
 
 /*
-	VIDEO WIDGET
+	Price WIDGET
 */
 
 class Directorypress_Widget_Price extends WP_Widget {
@@ -58,7 +58,6 @@ class Directorypress_Widget_Price extends WP_Widget {
 					
 				}elseif($style == 3 && isset($listing->fields[$price_field_id])){
 					echo  '<div class="directorypress-price-style3 clearfix">';
-						
 						wp_kses_post($listing->display_content_field($price_field_id));
 						
 					echo '</div>';
@@ -89,7 +88,8 @@ class Directorypress_Widget_Price extends WP_Widget {
     			<label for="<?php echo esc_attr($this->get_field_id( 'style' )); ?>"><?php esc_html_e('Style:', 'DIRECTORYPRESS'); ?></label>
     			<select name="<?php echo esc_attr($this->get_field_name( 'style' )); ?>" id="<?php echo esc_attr($this->get_field_id( 'style' )); ?>" class="widefat">
     				<option value="1"<?php selected( $style, '1');?>>One</option>
-					<option value="2"<?php selected( $style, '2');?>>two - range</option>
+					<option value="2"<?php selected( $style, '2');?>>Two - Range</option>
+					<option value="3"<?php selected( $style, '3');?>>Three</option>
     			</select>
   		  </p>
 		

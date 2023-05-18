@@ -17,11 +17,9 @@ function archive_search_page_function($public_handler, $search_args, $shortcode_
 			}
 
 			$public_handler->is_search = true;
-			if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['archive_page_style'])){
-				$public_handler->template = 'partials/archive/search-archive-'. $DIRECTORYPRESS_ADIMN_SETTINGS['archive_page_style'] .'.php';
-			}else{
-				$public_handler->template = 'partials/archive/search-archive-1.php';
-			}
+			
+			$public_handler->template = 'partials/directory-pages/page-wrapper.php';
+			
 			
 			if (!directorypress_has_map()){
 				$public_handler->is_map_on_page = 0;

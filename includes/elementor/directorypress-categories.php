@@ -551,8 +551,41 @@ class DirectoryPress_Elementor_Category_Widget extends \Elementor\Widget_Base {
 						'step' => 1,
 					]
 				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 100,
+				],
 				'selectors' => [
 					'{{WRAPPER}} .directorypress-category-item.col-md-inline' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .directorypress-category-item.col-md-inline .directorypress-category-holder' => 'width: 100%;',
+				],
+			]
+		);
+		$this->add_responsive_control(
+			'item_height',
+			[
+				'label' => __( 'item height (inline style only)', 'plugin-domain' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range' => [
+					'px' => [
+						'min' => 100,
+						'max' => 500,
+						'step' => 1,
+					],
+					'%' => [
+						'min' => 1,
+						'max' => 100,
+						'step' => 1,
+					]
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 100,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .directorypress-category-item.col-md-inline' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .directorypress-category-item.col-md-inline .directorypress-category-holder' => 'height: 100%;',
 				],
 			]
 		);

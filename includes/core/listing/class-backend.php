@@ -98,7 +98,7 @@ class directorypress_listings_admin {
 
 		$listing = directorypress_pull_current_listing_admin();
 		$packages = $directorypress_object->packages;
-		directorypress_display_template('directorypress-adverts/info_metabox.php', array('listing' => $listing, 'packages' => $packages));
+		directorypress_display_template('partials/listing/metabox/info_metabox.php', array('listing' => $listing, 'packages' => $packages));
 	}
 	
 	public function listing_expiry_metabox($post) {
@@ -115,7 +115,7 @@ class directorypress_listings_admin {
 			// If new listing
 			if (!$listing->expiration_date)
 				$listing->expiration_date = directorypress_expiry_date(current_time('timestamp'), $listing->package);
-			directorypress_display_template('directorypress-adverts/change_date_metabox.php', array('listing' => $listing, 'dateformat' => directorypress_dpf()));
+			directorypress_display_template('partials/listing/metabox/change_date_metabox.php', array('listing' => $listing, 'dateformat' => directorypress_dpf()));
 		} else {
 			echo "<p>".__('Renew listing first!', 'DIRECTORYPRESS')."</p>";
 			$renew_link = strip_tags(apply_filters('directorypress_renew_option', __('renew listing', 'DIRECTORYPRESS'), $listing));
@@ -128,7 +128,7 @@ class directorypress_listings_admin {
 	
 	public function listingResurvaMetabox($post) {
 		$listing = directorypress_pull_current_listing_admin();
-		directorypress_display_template('directorypress-adverts/resurva_booking.php', array('listing' => $listing));
+		directorypress_display_template('partials/listing/metabox/resurva_booking.php', array('listing' => $listing));
 	}
 	
 	public function listing_social_profile_metabox($post) {
@@ -141,7 +141,7 @@ class directorypress_listings_admin {
 	public function listing_contact_metabox($post) {
 		$listing = directorypress_pull_current_listing_admin();
 
-		directorypress_display_template('directorypress-adverts/contact_email_metabox.php', array('listing' => $listing));
+		directorypress_display_template('partials/listing/metabox/contact_email_metabox.php', array('listing' => $listing));
 	}
 	
 	public function add_listings_table_columns($columns) {
@@ -351,7 +351,7 @@ class directorypress_listings_admin {
 					$action = sanitize_text_field($_GET['raiseup_action']);
 					$referer = sanitize_url($_GET['referer']);
 				}
-				directorypress_display_template('directorypress-adverts/raise_up.php', array('listing' => $this->current_listing, 'referer' => $referer, 'action' => $action));
+				directorypress_display_template('partials/listing/metabox/raise_up.php', array('listing' => $this->current_listing, 'referer' => $referer, 'action' => $action));
 			} else
 				exit();
 		} else
@@ -382,7 +382,7 @@ class directorypress_listings_admin {
 					$action = sanitize_text_field($_GET['renew_action']);
 					$referer = sanitize_url($_GET['referer']);
 				}
-				directorypress_display_template('directorypress-adverts/renew.php', array('listing' => $this->current_listing, 'referer' => $referer, 'action' => $action));
+				directorypress_display_template('partials/listing/metabox/renew.php', array('listing' => $this->current_listing, 'referer' => $referer, 'action' => $action));
 			} else
 				exit();
 		} else
@@ -413,7 +413,7 @@ class directorypress_listings_admin {
 				}
 				wp_enqueue_script('jquery-ui-datepicker');
 
-				directorypress_display_template('directorypress-adverts/change_date.php', array('listing' => $this->current_listing, 'referer' => $referer, 'action' => $action, 'dateformat' => directorypress_dpf()));
+				directorypress_display_template('partials/listing/metabox/change_date.php', array('listing' => $this->current_listing, 'referer' => $referer, 'action' => $action, 'dateformat' => directorypress_dpf()));
 			} else
 				exit();
 		} else
@@ -467,7 +467,7 @@ class directorypress_listings_admin {
 					$referer = sanitize_url($_GET['referer']);
 				}
 
-				directorypress_display_template('directorypress-adverts/upgrade.php', array('listing' => $this->current_listing, 'referer' => $referer, 'action' => $action, 'packages' => $directorypress_object->packages));
+				directorypress_display_template('partials/listing/metabox/upgrade.php', array('listing' => $this->current_listing, 'referer' => $referer, 'action' => $action, 'packages' => $directorypress_object->packages));
 			} else
 				exit();
 		} else
@@ -514,7 +514,7 @@ class directorypress_listings_admin {
 					exit();
 			}
 
-			directorypress_display_template('directorypress-adverts/upgrade_bulk.php', array('listings_ids' => $listings_ids, 'referer' => esc_url($referer), 'action' => $action, 'packages' => $directorypress_object->packages));
+			directorypress_display_template('partials/listing/metabox/upgrade_bulk.php', array('listings_ids' => $listings_ids, 'referer' => esc_url($referer), 'action' => $action, 'packages' => $directorypress_object->packages));
 		} else
 			exit();
 	}
@@ -582,7 +582,7 @@ class directorypress_listings_admin {
 			if ($this->get_current_listing($listing_id)) {
 				$referer = wp_get_referer();
 				$action = 'show';
-				directorypress_display_template('directorypress-adverts/author_notice_to_admin.php', array('listing' => $this->current_listing, 'referer' => $referer, 'action' => $action));
+				directorypress_display_template('partials/listing/metabox/author_notice_to_admin.php', array('listing' => $this->current_listing, 'referer' => $referer, 'action' => $action));
 			}
 		}
 	}
@@ -700,7 +700,7 @@ class directorypress_listings_admin {
 	
 			if ($this->current_listing->package->images_allowed || $this->current_listing->package->videos_allowed) {
 				if ($validation_results = $directorypress_object->media_handler_property->validate_attachments($this->current_listing->package, $errors))
-					$directorypress_object->media_handler_property->save_attachments($this->current_listing->package, $this->current_listing->post->ID, $validation_results);
+					$directorypress_object->media_handler_property->save_attachments_backend($this->current_listing->package, $this->current_listing->post->ID, $validation_results);
 			}
 			
 			if ($DIRECTORYPRESS_ADIMN_SETTINGS['message_system'] == 'email_messages' && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_custom_contact_email']) {
@@ -920,5 +920,3 @@ class directorypress_listings_admin {
 			unset($_POST['redirection_slug']);
 	}
 }
-
-?>

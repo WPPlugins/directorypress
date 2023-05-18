@@ -5,8 +5,8 @@
  * @subpackage DirectoryPress/public
  * @author     Designinvento <developers@designinvento.net>
  */
-add_action('archive_index_page', 'archive_index_page_function', 10, 4);
-function archive_index_page_function($public_handler, $search_args, $shortcode_atts, $map_args){
+add_action('archive_index_page', 'archive_index_page_function', 10, 5);
+function archive_index_page_function($public_handler, $search_args, $shortcode_atts, $map_args, $shortcode){
 	global $DIRECTORYPRESS_ADIMN_SETTINGS, $directorypress_object;
 	if (get_query_var('page')) {
 				$paged = get_query_var('page');
@@ -56,11 +56,7 @@ function archive_index_page_function($public_handler, $search_args, $shortcode_a
 			$public_handler->base_url = directorypress_directorytype_url($base_url_args);
 			
 			$public_handler->args['perpage'] = $perpage;
-			if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['archive_page_style'])){
-				$public_handler->template = 'partials/archive/index-archive-'. $DIRECTORYPRESS_ADIMN_SETTINGS['archive_page_style'] .'.php';
-			}else{
-				$public_handler->template = 'partials/archive/index-archive-1.php';
-			}
+			$public_handler->template = 'partials/directory-pages/page-wrapper.php';
 			
 			$public_handler->page_title = get_post($directorypress_object->directorypress_archive_page_id)->post_title;
 }

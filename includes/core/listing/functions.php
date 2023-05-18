@@ -328,7 +328,7 @@ function directorypress_sorting_options() {
 	'za' => __('Z-A', 'DIRECTORYPRESS'),
 	'rand' => __('Random', 'DIRECTORYPRESS')
 	);
-	if($directorypress_object === null){
+	if(!is_object($directorypress_object->fields)){
 		$fields = $directorypress_object->fields->get_fields_order();
 		foreach ($fields AS $field) {
 			$ordering[$field->slug] = $field->name;
@@ -531,7 +531,7 @@ function listing_location_function($listing, $icon = false){
 	foreach ($listing->locations AS $location){
 		if($location->get_location() || $location->address_line_1){
 			if($icon){
-				echo '<i class="fas fa-map-marker-alt"></i>';
+				echo '<i class="dicode-material-icons dicode-material-icons-map-marker"></i>';
 			}
 			echo '<span class="directorypress-location"  itemscope itemtype="http://schema.org/PostalAddress">';
 			if ($location->map_coords_1 && $location->map_coords_2){

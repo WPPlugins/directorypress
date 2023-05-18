@@ -493,12 +493,16 @@ div:not(.search-result) .search-form-style2.directorypress-content-wrap.director
 .directorypress-search-layout-vertical .search-checkbox{
 	padding:0;
 	display:block;
+	margin-top:5px;
+}
+.directorypress-search-layout-vertical .search-checkbox:first-child{
+	margin-top:0;
 } 
 
 .search-checkbox .checkbox-item-name{
 	vertical-align:middle;
 	margin-left:30px;
-	font-size:13px;
+	font-size:14px;
 	font-weight:normal;
 	display:inline-block;
 }
@@ -521,14 +525,14 @@ div:not(.search-result) .search-form-style2.directorypress-content-wrap.director
 }
 
 .search-checkbox-item {
-	width: 18px;
-    height: 18px;
-    border: 1px solid #d1d1d1;
-    border-radius: 50%;
+	width: 20px;
+    height: 20px;
+    border: 2px solid #a0aab1;
+    border-radius: 0;
     text-align: center;
 	position:absolute;
 	left:0;
-	top:2px;
+	top:0;
 }
 .rtl .search-checkbox-item {
 	left:auto;
@@ -536,13 +540,13 @@ div:not(.search-result) .search-form-style2.directorypress-content-wrap.director
 	
 }
 .search-checkbox .search-checkbox-item:after {
-	content:"\f00c";
+	content:"\F012C";
 	position: absolute;
 	display: none;
-	font-family:FontAwesome;
-	width: 18px;
-	height: 18px;
-	font-size:10px;
+	font-family:Material Design Icons;
+	width: 16px;
+	height: 16px;
+	font-size:12px;
 	font-weight:normal;
 	line-height:16px;
 }
@@ -606,8 +610,11 @@ div:not(.search-result) .search-form-style2.directorypress-content-wrap.director
   border:none;
   border-top:2px solid #2a41e8;
 }
-.nicescroll-rails{
-	
+.admin-bar .nicescroll-rails{
+	margin-top:-32px;
+}
+.directorypress-touch.admin-bar .nicescroll-rails{
+	margin-top:-46px;
 }
 .directorypress-content-wrap .ui-selectmenu-menu .directorypress-ui-icon,
 .directorypress-dropmenubox.ui-autocomplete .directorypress-ui-icon {
@@ -868,6 +875,12 @@ div:not(.search-result) .search-form-style2.directorypress-content-wrap.director
 .directorypress-distance-slider {
 	min-height: 24px;
 	position: relative
+}
+.directorypress-search-layout-vertical .directorypress-distance-slider {
+	position:absolute;
+	bottom:0;
+	width:100%;
+	min-height: auto;
 }
 .directorypress-distance-slider .tooltip.top,
 .ui-slider-handle .tooltip.top{

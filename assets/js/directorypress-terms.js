@@ -27,7 +27,7 @@
 		}
 	}
 	
-	if (typeof $.ui != 'undefined' && typeof $.ui.selectmenu != 'undefined' && typeof $.ui.autocomplete != 'undefined') {
+	if (typeof $.ui != 'undefined') {
 		// search suggestions links
 		$(document).on("click", ".directorypress-search-suggestions a", function() {
 			var input = $(this).parents(".directorypress-search-input-field-wrap").find(".directorypress-default-field");
@@ -50,9 +50,11 @@
 			}
 		});
 		// correct menu width
-		$.ui.autocomplete.prototype._resizeMenu = function () {
-			var ul = this.menu.element;
-			ul.outerWidth(this.element.outerWidth());
+		if(typeof $.ui.autocomplete != 'undefined'){
+			$.ui.autocomplete.prototype._resizeMenu = function () {
+				var ul = this.menu.element;
+				ul.outerWidth(this.element.outerWidth());
+			}
 		}
 		
 		$(document).on('change paste keyup', '.directorypress-default-field', function() {
@@ -267,7 +269,7 @@
 
 				this.wrapper.addClass("has-feedback");
 				$("<span>", {
-					class: "directorypress-dropmenubox-button glyphicon directorypress-form-control-feedback " + this.input_icon_class
+					class: "directorypress-dropmenubox-button glyphicon directorypress-form-control-feedback " + this.element.data("icon")
 				})
 				.appendTo(this.wrapper)
 				.on("mousedown", function() {

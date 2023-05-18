@@ -21,7 +21,7 @@ unset($enabled['placebo']);
 			if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_type']) && $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_type'] == 'img'){
 				echo '<img src="'. esc_url($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_url']) .'" alt="'. esc_attr__('share', 'DIRECTORYPRESS') .'"/>';
 			}else{
-				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon'] : 'fas fa-share-alt'; 
+				$icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_share_icon'] : 'dicode-material-icons dicode-material-icons-share-variant'; 
 				echo '<i class="'. esc_attr($icon) .'"></i>';
 			}
 		?>
