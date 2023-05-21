@@ -328,7 +328,7 @@ function directorypress_sorting_options() {
 	'za' => __('Z-A', 'DIRECTORYPRESS'),
 	'rand' => __('Random', 'DIRECTORYPRESS')
 	);
-	if(!is_object($directorypress_object->fields)){
+	if(is_object($directorypress_object->fields)){
 		$fields = $directorypress_object->fields->get_fields_order();
 		foreach ($fields AS $field) {
 			$ordering[$field->slug] = $field->name;
