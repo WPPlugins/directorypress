@@ -255,7 +255,7 @@ class directorypress_search_fields {
 					$directorypress_object->radius_values_array[$shortcode_hash]['y_coord'] = $coords[0]; // longitude
 
 					wp_localize_script(
-							'directorypress-public-js',
+							'directorypress-public',
 							'radius_params_'.$shortcode_hash,
 							array(
 								'radius_value' => $radius,
@@ -438,7 +438,7 @@ class directorypress_search_fields {
 		foreach ($directorypress_object->radius_values_array AS $shortcode_hash=>$value) {
 			if (($public_handler = $directorypress_object->directorypress_get_unique_shortcode_object($shortcode_hash)) && isset($value['x_coord']) && isset($value['y_coord'])) {
 				wp_localize_script(
-					'directorypress-public-js',
+					'directorypress-public',
 					'radius_params_'.$public_handler->hash,
 					array(
 						'radius_value' => $value['radius'],

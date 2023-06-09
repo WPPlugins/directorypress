@@ -125,7 +125,7 @@ class DirectoryPress_Public_Handler {
 			);
 			
 			/* wp_localize_script(
-				'directorypress-public-js',
+				'directorypress-public',
 				'directorypress_maps_function_call',
 				array(
 						'callback' => 'directorypress_init_backend_map_api'

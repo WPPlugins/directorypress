@@ -3,8 +3,8 @@ Contributors: Designinvento
 Donate link: https://designinvento.net/
 Tags: business directory, classified, car dealer, directories, directory listing
 Requires at least: 6.0
-Tested up to: 6.2
-Stable tag: 3.6.1
+Tested up to: 6.2.2
+Stable tag: 3.6.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -235,6 +235,45 @@ Yes DirectoryPress offer most robust front-end user panel with listing managemen
 2. Activate the plugin through the 'Plugins' screen in WordPress
 
 == Changelog ==
+
+= 3.6.2 =
+
+* minor bugs fixed appeared in 3.6.0
+
+= 3.6.1 =
+* minor bugs fixed appeared in 3.6.0
+
+= 3.6.0 =
+
+* Major restructuring of data flow.
+* Template system improvements for better customizability.
+* Single listing template (single.php) shifted to single-listing directory.
+* Archive directory changed to directory-pages for better understanding
+* Directorypress pages renamed for better customizability in public > partials > directory-pages
+* Page-wrapper.php add to make directory pages extendable in public > partials > directory-pages
+* Single-wrapper.php added to Make single listing template extendable in public > partials > single-listing
+* Critical bug fixed in packages system with frontend listing, remaining listing count was increasing instead of decrease with each new listing.
+* Separate category field option added for search form.
+* Ability to add custom options list in each pricing plan.
+* Ability to restrict submission in parent category if child category available with multi-select categories.
+* ability to set media size for gallery images.
+* ability to set file size for attachment field,
+* Ability to add colour field to search filters.
+* Improved single listing page template.
+* Improved directory pages templates
+* Search engine improvements.
+* New options added to elementor search widget.
+* New options added to elementor listings widget.
+* Redesigned author widget on single listing page.
+* New filters added to added additional settings in directorypress listings option panel.
+* Material icons library added.
+* Fontawesome icons library deprecated.
+* PHP 8.1 compatibility added.
+* Jquery ui library updated.
+* Listing update from backend shows fatal error.
+* Masonry layout was not working properly with view switcher.
+* Redux framework updated.
+
 = 3.5.11 =
 * Field's order update issue **fixed**
 * Ajax keyword search result issue **fixed**

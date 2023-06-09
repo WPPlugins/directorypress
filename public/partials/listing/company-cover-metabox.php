@@ -12,7 +12,7 @@
 					'<input type="hidden" name="attached_image_id" value="'+attachment_id+'" />' +
 					'<img src="'+uploaded_file+'" alt="" width="126" height="100" />' +
 					'<div class="thumb-links clearfix">' +
-						'<div class="directorypress-attached-item-delete cover_image fas fa-trash-alt" title="<?php esc_attr_e("remove", "DIRECTORYPRESS"); ?>"></div>' +
+						'<div class="directorypress-attached-item-delete cover_image dicode-material-icons dicode-material-icons-trash-can-outline" title="<?php esc_attr_e("remove", "DIRECTORYPRESS"); ?>"></div>' +
 					'</div>' +
 					'</div>';
 
@@ -110,7 +110,7 @@
 					<input type="hidden" name="attached_image_id" value="<?php echo esc_attr($attachment_id); ?>" />
 					<img src="<?php echo bfi_thumb($image_src, $param); ?>" width="126" height="100" alt="<?php echo esc_attr_e('Cover Image', 'DIRECTORYPRESS'); ?>" />
 					<div class="thumb-links clearfix">
-						<div class="directorypress-attached-item-delete cover_image fas fa-trash-alt" title="<?php _e("delete", "DIRECTORYPRESS"); ?>"></div>
+						<div class="directorypress-attached-item-delete cover_image dicode-material-icons dicode-material-icons-trash-can-outline" title="<?php _e("delete", "DIRECTORYPRESS"); ?>"></div>
 					</div>
 				</div>
 			<?php endif; ?>

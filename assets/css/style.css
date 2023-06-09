@@ -843,7 +843,7 @@ ul {
 	.directorypress-submit-section-adv ul.directorypress-list-group {
 		padding: 0!important
 	}
-	.directorypress-content-wrap .btn.dynamic-btn.pricing {
+	.directorypress-content-wrap .pricing-button {
 		min-width: 120px;
 		max-width: 100%
 	}

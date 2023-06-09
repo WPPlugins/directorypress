@@ -208,7 +208,7 @@ class directorypress_locations_manager {
 	
 	public function admin_enqueue_scripts_styles() {
 		wp_localize_script(
-				'directorypress-public-js',
+				'directorypress-public',
 				'directorypress_maps_function_call',
 				array(
 						'callback' => 'directorypress_init_backend_map_api'

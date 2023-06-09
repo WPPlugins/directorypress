@@ -919,7 +919,7 @@ DirectoryPress_Static_Files::addGlobalStyle("
 	.directorypress-choose-plan .directorypress-list-group .directorypress-list-group-item .directorypress-icon-remove{
 		{$pp_icon_remove_color}
 	}
-	.directorypress-choose-plan .directorypress-list-group .directorypress-list-group-item.pp-button a.btn.btn-primary{
+	.directorypress-choose-plan .directorypress-list-group .directorypress-list-group-item.pp-button a.pricing-button{
 		{$pp_button_bg}
 		{$pp_button_border_width}
 		{$pp_button_border_color}
@@ -929,7 +929,7 @@ DirectoryPress_Static_Files::addGlobalStyle("
 		{$pp_button_border_radius_right}
 		{$pp_button_color}
 	}
-	.directorypress-choose-plan .directorypress-list-group .directorypress-list-group-item.pp-button a.btn.btn-primary:hover{
+	.directorypress-choose-plan .directorypress-list-group .directorypress-list-group-item.pp-button a.pricing-button:hover{
 		{$pp_button_bg_hover}
 		{$pp_button_border_color_hover}
 		{$pp_button_color_hover}

@@ -19,7 +19,7 @@
 							'<span class="radio-check-item"></span>' +
 						'</label>' +
 					'</div>' +
-					'<div class="directorypress-attached-item-delete gallary_images fas fa-trash-alt" title="<?php esc_attr_e("remove", "DIRECTORYPRESS"); ?>"></div>' +
+					'<div class="directorypress-attached-item-delete gallary_images dicode-material-icons dicode-material-icons-trash-can-outline" title="<?php esc_attr_e("remove", "DIRECTORYPRESS"); ?>"></div>' +
 				'</div>' +
 				'</div>';
 
@@ -141,7 +141,7 @@
 						<span class="radio-check-item"></span>
 					</label>
 				</div>
-				<div class="directorypress-attached-item-delete gallary_images fas fa-trash-alt" title="<?php _e("delete", "DIRECTORYPRESS"); ?>"></div>
+				<div class="directorypress-attached-item-delete gallary_images dicode-material-icons dicode-material-icons-trash-can-outline" title="<?php _e("delete", "DIRECTORYPRESS"); ?>"></div>
 			</div>
 		</div>
 		<?php endforeach; ?>

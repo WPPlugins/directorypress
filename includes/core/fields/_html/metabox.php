@@ -67,7 +67,7 @@
 		});
 	})(jQuery);
 </script>
-<div class="alert alert-info"><?php _e('Fields can be depended on select category', 'DIRECTORYPRESS'); ?></div>
+<div class="fields-dependency-alert alert alert-info"><?php _e('Fields can be depended on select category', 'DIRECTORYPRESS'); ?></div>
 <?php
 	foreach ($fields AS $field) {
 		if (!$field->is_core_field){

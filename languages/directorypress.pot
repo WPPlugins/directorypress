@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: DirectoryPress Modified\n"
-"POT-Creation-Date: 2023-05-17 16:40+0500\n"
+"POT-Creation-Date: 2023-05-30 11:27+0500\n"
 "PO-Revision-Date: 2020-02-20 16:00+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -332,17 +332,17 @@ msgid "Responsive listing grid 2 column"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:361
-#: admin/redux-core/directorypress-settings.php:2208
+#: admin/redux-core/directorypress-settings.php:2209
 msgid "Categories Icon Style"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:363
-#: admin/redux-core/directorypress-settings.php:2210
+#: admin/redux-core/directorypress-settings.php:2211
 msgid "Font Icon"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:364
-#: admin/redux-core/directorypress-settings.php:2211
+#: admin/redux-core/directorypress-settings.php:2212
 msgid "Image Icon"
 msgstr ""
 
@@ -496,14 +496,14 @@ msgid "Listing Order"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:510
-#: admin/redux-core/directorypress-settings.php:1833
+#: admin/redux-core/directorypress-settings.php:1834
 #: includes/core/widgets/directorypress_adverts.php:68
 #: includes/directorypress_vc_config.php:399
 msgid "Ascending"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:511
-#: admin/redux-core/directorypress-settings.php:1834
+#: admin/redux-core/directorypress-settings.php:1835
 #: includes/core/widgets/directorypress_adverts.php:68
 #: includes/directorypress_vc_config.php:399
 #: includes/elementor/directorypress-listing.php:306
@@ -562,7 +562,7 @@ msgid ""
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:587
-#: admin/redux-core/directorypress-settings.php:2571
+#: admin/redux-core/directorypress-settings.php:2572
 #: admin/redux-core/inc/classes/class-redux-field.php:43
 #: admin/redux-core/inc/classes/class-redux-page-render.php:993
 #: includes/core/widgets/directorypress_widget.php:271
@@ -961,8 +961,8 @@ msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1217
 #: admin/redux-core/directorypress-settings.php:1235
-#: admin/redux-core/directorypress-settings.php:2394
-#: admin/redux-core/directorypress-settings.php:2757
+#: admin/redux-core/directorypress-settings.php:2395
+#: admin/redux-core/directorypress-settings.php:2758
 msgid ""
 "you can set radius for each corner separately e.g (top =  top left, right = top "
 "right, bottom =  bottom right, left = bottom left )"
@@ -1033,54 +1033,54 @@ msgid "Listing has_featured tag Style"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1350
-#: admin/redux-core/directorypress-settings.php:2192
+#: admin/redux-core/directorypress-settings.php:2193
 #: includes/core/fields/_html/add_edit_group.php:21
 msgid "style 1"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1351
-#: admin/redux-core/directorypress-settings.php:2193
+#: admin/redux-core/directorypress-settings.php:2194
 #: includes/core/fields/_html/add_edit_group.php:22
 msgid "style 2"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1352
-#: admin/redux-core/directorypress-settings.php:2194
+#: admin/redux-core/directorypress-settings.php:2195
 msgid "style 3"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1353
-#: admin/redux-core/directorypress-settings.php:2195
+#: admin/redux-core/directorypress-settings.php:2196
 msgid "style 4"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1354
-#: admin/redux-core/directorypress-settings.php:2196
+#: admin/redux-core/directorypress-settings.php:2197
 msgid "style 5"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1355
-#: admin/redux-core/directorypress-settings.php:2197
+#: admin/redux-core/directorypress-settings.php:2198
 msgid "style 6"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1356
-#: admin/redux-core/directorypress-settings.php:2198
+#: admin/redux-core/directorypress-settings.php:2199
 msgid "style 7"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1357
-#: admin/redux-core/directorypress-settings.php:2199
+#: admin/redux-core/directorypress-settings.php:2200
 msgid "style 8"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1358
-#: admin/redux-core/directorypress-settings.php:2200
+#: admin/redux-core/directorypress-settings.php:2201
 msgid "style 9"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1359
-#: admin/redux-core/directorypress-settings.php:2201
+#: admin/redux-core/directorypress-settings.php:2202
 msgid "style 10"
 msgstr ""
 
@@ -1205,12 +1205,12 @@ msgid "Loadmore Button Border colors"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1596
-#: admin/redux-core/directorypress-settings.php:3738
+#: admin/redux-core/directorypress-settings.php:3739
 msgid "button box shadow"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1612
-#: admin/redux-core/directorypress-settings.php:3754
+#: admin/redux-core/directorypress-settings.php:3755
 msgid "button box shadow (hover)"
 msgstr ""
 
@@ -1269,21 +1269,21 @@ msgstr ""
 msgid "Panel background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1687
+#: admin/redux-core/directorypress-settings.php:1688
 msgid "Panel padding"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1702
+#: admin/redux-core/directorypress-settings.php:1703
 msgid "Panel Border Radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1714
+#: admin/redux-core/directorypress-settings.php:1715
 msgid "Sorting Panel border"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1728
-#: admin/redux-core/directorypress-settings.php:1930
-#: admin/redux-core/directorypress-settings.php:2163
+#: admin/redux-core/directorypress-settings.php:1729
+#: admin/redux-core/directorypress-settings.php:1931
+#: admin/redux-core/directorypress-settings.php:2164
 #: includes/elementor/directorypress-categories.php:640
 #: includes/elementor/directorypress-categories.php:649
 #: includes/elementor/directorypress-categories.php:1044
@@ -1305,203 +1305,203 @@ msgstr ""
 msgid "Box Shadow"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1743
+#: admin/redux-core/directorypress-settings.php:1744
 msgid "Result count text Typography"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1768
+#: admin/redux-core/directorypress-settings.php:1769
 msgid "Sorting Dropbox"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1777
+#: admin/redux-core/directorypress-settings.php:1778
 msgid "Dropbox Wrapper Padding"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1789
+#: admin/redux-core/directorypress-settings.php:1790
 msgid "Dropbox Wrapper Background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1794
+#: admin/redux-core/directorypress-settings.php:1795
 msgid "Show order by links block"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1800
+#: admin/redux-core/directorypress-settings.php:1801
 msgid "Allow sorting by date"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1806
+#: admin/redux-core/directorypress-settings.php:1807
 msgid "Allow sorting by title"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1812
+#: admin/redux-core/directorypress-settings.php:1813
 msgid "Show Tile ordering as A-Z and Z-A"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1818
+#: admin/redux-core/directorypress-settings.php:1819
 msgid "Allow sorting by distance when search by radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1824
+#: admin/redux-core/directorypress-settings.php:1825
 msgid "Default order by"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1831
+#: admin/redux-core/directorypress-settings.php:1832
 msgid "Default order direction"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1841
+#: admin/redux-core/directorypress-settings.php:1842
 msgid "Exclude listings with empty values from sorted results"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1847
+#: admin/redux-core/directorypress-settings.php:1848
 msgid "Sticky and featured listings always will be on top"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1848
+#: admin/redux-core/directorypress-settings.php:1849
 msgid ""
 "When switched off - sticky and featured listings will be on top only when listings "
 "were sorted by date."
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1855
-#: admin/redux-core/directorypress-settings.php:2056
+#: admin/redux-core/directorypress-settings.php:1856
+#: admin/redux-core/directorypress-settings.php:2057
 msgid "Dimensions (Width/Height)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1867
+#: admin/redux-core/directorypress-settings.php:1868
 msgid "Dropbox Border Radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1879
+#: admin/redux-core/directorypress-settings.php:1880
 msgid "dropbox background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1888
+#: admin/redux-core/directorypress-settings.php:1889
 msgid "dropbox background (focus)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1897
+#: admin/redux-core/directorypress-settings.php:1898
 msgid "Sorting dropbox border"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1911
-#: admin/redux-core/directorypress-settings.php:2137
+#: admin/redux-core/directorypress-settings.php:1912
+#: admin/redux-core/directorypress-settings.php:2138
 msgid "border color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1920
-#: admin/redux-core/directorypress-settings.php:2142
+#: admin/redux-core/directorypress-settings.php:1921
+#: admin/redux-core/directorypress-settings.php:2143
 msgid "border color (hover)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1945
+#: admin/redux-core/directorypress-settings.php:1946
 msgid "Dropbox icon color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1959
+#: admin/redux-core/directorypress-settings.php:1960
 msgid "icon background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1968
+#: admin/redux-core/directorypress-settings.php:1969
 msgid "icon background (hover)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1977
+#: admin/redux-core/directorypress-settings.php:1978
 msgid "Dropbox icon border"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:1991
+#: admin/redux-core/directorypress-settings.php:1992
 msgid "icon border color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2000
+#: admin/redux-core/directorypress-settings.php:2001
 msgid "icon border color (hover)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2012
+#: admin/redux-core/directorypress-settings.php:2013
 #: includes/elementor/directorypress-categories.php:845
 #: includes/elementor/directorypress-locations.php:419
 msgid "Icon Border Radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2025
+#: admin/redux-core/directorypress-settings.php:2026
 msgid "View Switcher"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2034
+#: admin/redux-core/directorypress-settings.php:2035
 msgid "Buttons Wrapper Padding"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2046
+#: admin/redux-core/directorypress-settings.php:2047
 msgid "Buttons Wrapper Background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2065
+#: admin/redux-core/directorypress-settings.php:2066
 msgid "Spacing"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2076
+#: admin/redux-core/directorypress-settings.php:2077
 msgid "Grid Button Icon (add class e.g fas fa-th-large )"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2083
+#: admin/redux-core/directorypress-settings.php:2084
 msgid "List Button Icon (add class e.g fas fa-bars )"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2089
+#: admin/redux-core/directorypress-settings.php:2090
 #: includes/elementor/directorypress-locations.php:398
 msgid "Icon Size"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2099
+#: admin/redux-core/directorypress-settings.php:2100
 msgid "Stwitcher button color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2113
+#: admin/redux-core/directorypress-settings.php:2114
 msgid "background color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2118
+#: admin/redux-core/directorypress-settings.php:2119
 msgid "background color (hover)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2123
+#: admin/redux-core/directorypress-settings.php:2124
 msgid "Stwitcher button border"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2150
+#: admin/redux-core/directorypress-settings.php:2151
 msgid "Switcher Button Radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2179
+#: admin/redux-core/directorypress-settings.php:2180
 msgid "Category Settings"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2184
+#: admin/redux-core/directorypress-settings.php:2185
 msgid "Categories settings"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2190
+#: admin/redux-core/directorypress-settings.php:2191
 msgid "Categories Default Style"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2218
+#: admin/redux-core/directorypress-settings.php:2219
 msgid "Show Parent Category Default Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2224
+#: admin/redux-core/directorypress-settings.php:2225
 msgid "Show Child Category Icons"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2230
+#: admin/redux-core/directorypress-settings.php:2231
 msgid "Show categories list on index and excerpt pages?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2236
+#: admin/redux-core/directorypress-settings.php:2237
 msgid "Categories nesting package"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2244
+#: admin/redux-core/directorypress-settings.php:2245
 #: includes/directorypress_vc_config.php:1001
 #: includes/elementor/directorypress-categories.php:184
 #: includes/elementor/directorypress-dashboard.php:171
@@ -1511,7 +1511,7 @@ msgstr ""
 msgid "Categories columns number"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2252
+#: admin/redux-core/directorypress-settings.php:2253
 #: includes/core/widgets/directorypress_categories.php:33
 #: includes/directorypress_vc_config.php:993
 #: includes/elementor/directorypress-categories.php:145
@@ -1519,11 +1519,11 @@ msgstr ""
 msgid "Show subcategories items number"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2253
+#: admin/redux-core/directorypress-settings.php:2254
 msgid "Leave 0 to show all subcategories"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2260
+#: admin/redux-core/directorypress-settings.php:2261
 #: includes/core/widgets/directorypress_categories.php:41
 #: includes/directorypress_vc_config.php:1015
 #: includes/elementor/directorypress-categories.php:221
@@ -1532,193 +1532,193 @@ msgstr ""
 msgid "Show category listings count?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2267
+#: admin/redux-core/directorypress-settings.php:2268
 msgid "Category Styling"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2273
+#: admin/redux-core/directorypress-settings.php:2274
 msgid "Category Title Typography"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2297
+#: admin/redux-core/directorypress-settings.php:2298
 msgid "Child Category Title Typography"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2321
+#: admin/redux-core/directorypress-settings.php:2322
 msgid "Category Title Text Transform"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2328
+#: admin/redux-core/directorypress-settings.php:2329
 msgid "Child Category Title Text Transform"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2335
+#: admin/redux-core/directorypress-settings.php:2336
 msgid "Parent category title color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2336
-#: admin/redux-core/directorypress-settings.php:2687
+#: admin/redux-core/directorypress-settings.php:2337
+#: admin/redux-core/directorypress-settings.php:2688
 msgid "Background color will effect category style 6"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2349
+#: admin/redux-core/directorypress-settings.php:2350
 msgid "Child category title color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2362
+#: admin/redux-core/directorypress-settings.php:2363
 msgid "Category Wrapper background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2368
+#: admin/redux-core/directorypress-settings.php:2369
 msgid "Category Wrapper background on Hover"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2374
+#: admin/redux-core/directorypress-settings.php:2375
 msgid "Category Wrapper Border Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2375
-#: admin/redux-core/directorypress-settings.php:2382
+#: admin/redux-core/directorypress-settings.php:2376
+#: admin/redux-core/directorypress-settings.php:2383
 msgid "will effect category style 6"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2381
+#: admin/redux-core/directorypress-settings.php:2382
 msgid "Category Wrapper Border Color on hover"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2392
+#: admin/redux-core/directorypress-settings.php:2393
 msgid "Category box border radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2393
+#: admin/redux-core/directorypress-settings.php:2394
 msgid "Set Border Radius For category box"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2409
+#: admin/redux-core/directorypress-settings.php:2410
 msgid "Page and views"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2415
+#: admin/redux-core/directorypress-settings.php:2416
 msgid "Archive pages"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2421
+#: admin/redux-core/directorypress-settings.php:2422
 msgid "Archive page Style"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2428
+#: admin/redux-core/directorypress-settings.php:2429
 msgid "Archive page content area locations margin top"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2436
+#: admin/redux-core/directorypress-settings.php:2437
 msgid "Archive page content area categories margin top"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2444
+#: admin/redux-core/directorypress-settings.php:2445
 msgid "Archive page content area listings margin top"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2452
+#: admin/redux-core/directorypress-settings.php:2453
 msgid "Archive page content area width on side layout"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2460
+#: admin/redux-core/directorypress-settings.php:2461
 msgid "Archive page side area width on side layout"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2468
+#: admin/redux-core/directorypress-settings.php:2469
 msgid "Archive page side area padding"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2476
+#: admin/redux-core/directorypress-settings.php:2477
 msgid "Archive page side layout"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2478
+#: admin/redux-core/directorypress-settings.php:2479
 msgid "Right Sidebar"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2479
+#: admin/redux-core/directorypress-settings.php:2480
 msgid "Left Sidebar"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2486
+#: admin/redux-core/directorypress-settings.php:2487
 msgid "Archive page Map Position"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2488
+#: admin/redux-core/directorypress-settings.php:2489
 msgid "Map on Top"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2489
+#: admin/redux-core/directorypress-settings.php:2490
 msgid "Map in content area"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2496
+#: admin/redux-core/directorypress-settings.php:2497
 msgid "Turn on Boxed Map"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2502
+#: admin/redux-core/directorypress-settings.php:2503
 #: includes/directorypress_vc_config.php:434
 msgid "Listings view by default"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2503
+#: admin/redux-core/directorypress-settings.php:2504
 msgid "Do not forget that selected view will be stored in cookies"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2506
+#: admin/redux-core/directorypress-settings.php:2507
 msgid "List view"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2507
+#: admin/redux-core/directorypress-settings.php:2508
 msgid "Grid view"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2513
+#: admin/redux-core/directorypress-settings.php:2514
 #: includes/directorypress_vc_config.php:441
 msgid "Number of columns for listings Grid View"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2523
+#: admin/redux-core/directorypress-settings.php:2524
 msgid "Misc"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2528
+#: admin/redux-core/directorypress-settings.php:2529
 msgid "Replace Main Directory Menu With Page Title"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2534
+#: admin/redux-core/directorypress-settings.php:2535
 msgid "Change Admin email"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2540
+#: admin/redux-core/directorypress-settings.php:2541
 msgid "Max attachment file size (Kilobytes)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2541
+#: admin/redux-core/directorypress-settings.php:2542
 msgid ""
 "Setting will effect frontend galley images, business logo, business cover and "
 "attachment field"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2551
+#: admin/redux-core/directorypress-settings.php:2552
 msgid "Locations settings"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2557
+#: admin/redux-core/directorypress-settings.php:2558
 msgid "General settings"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2563
+#: admin/redux-core/directorypress-settings.php:2564
 msgid "Show locations list on index and excerpt pages?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2569
+#: admin/redux-core/directorypress-settings.php:2570
 msgid "Locations Style For Archive Pages"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2572
+#: admin/redux-core/directorypress-settings.php:2573
 #: includes/core/widgets/directorypress_categories.php:13
 #: includes/directorypress_vc_config.php:592
 #: includes/elementor/directorypress-categories.php:433
@@ -1727,197 +1727,197 @@ msgstr ""
 msgid "Style 2"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2579
+#: admin/redux-core/directorypress-settings.php:2580
 msgid "Locations Column Padding For Archive Pages"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2587
+#: admin/redux-core/directorypress-settings.php:2588
 msgid "Locations nesting package"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2595
+#: admin/redux-core/directorypress-settings.php:2596
 #: includes/directorypress_vc_config.php:1358
 msgid "Locations columns number"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2603
+#: admin/redux-core/directorypress-settings.php:2604
 #: includes/core/widgets/directorypress_locations.php:27
 #: includes/directorypress_vc_config.php:1350
 msgid "Show sub-locations items number"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2604
+#: admin/redux-core/directorypress-settings.php:2605
 msgid "Leave 0 to show all sublocations"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2611
+#: admin/redux-core/directorypress-settings.php:2612
 #: includes/core/widgets/directorypress_locations.php:35
 #: includes/directorypress_vc_config.php:1365
 msgid "Show location listings count?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2618
+#: admin/redux-core/directorypress-settings.php:2619
 msgid "Location Styling"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2624
+#: admin/redux-core/directorypress-settings.php:2625
 msgid "Location Title Typography"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2648
+#: admin/redux-core/directorypress-settings.php:2649
 msgid "Child Location Title Typography"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2672
+#: admin/redux-core/directorypress-settings.php:2673
 msgid "Location Title Text Transform"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2679
+#: admin/redux-core/directorypress-settings.php:2680
 msgid "Child Location Title Text Transform"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2686
+#: admin/redux-core/directorypress-settings.php:2687
 msgid "Parent Location title color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2700
+#: admin/redux-core/directorypress-settings.php:2701
 msgid "Child Location title color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2713
+#: admin/redux-core/directorypress-settings.php:2714
 msgid "Location Icon  background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2719
+#: admin/redux-core/directorypress-settings.php:2720
 msgid "Location Icon background on hover"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2725
+#: admin/redux-core/directorypress-settings.php:2726
 msgid "Location Wrapper background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2731
+#: admin/redux-core/directorypress-settings.php:2732
 msgid "Location Wrapper background on Hover"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2737
+#: admin/redux-core/directorypress-settings.php:2738
 msgid "Location Wrapper Border Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2738
-#: admin/redux-core/directorypress-settings.php:2745
+#: admin/redux-core/directorypress-settings.php:2739
+#: admin/redux-core/directorypress-settings.php:2746
 msgid "will effect Location style 4"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2744
+#: admin/redux-core/directorypress-settings.php:2745
 msgid "Location Wrapper Border Color on hover"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2755
+#: admin/redux-core/directorypress-settings.php:2756
 msgid "Location box border radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2756
+#: admin/redux-core/directorypress-settings.php:2757
 msgid "Set Border Radius For Location box"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2769
+#: admin/redux-core/directorypress-settings.php:2770
 msgid "Location Icon Border Radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2780
+#: admin/redux-core/directorypress-settings.php:2781
 msgid "Search settings"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2785
+#: admin/redux-core/directorypress-settings.php:2786
 msgid "Main Search Box"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2792
+#: admin/redux-core/directorypress-settings.php:2793
 msgid "Search Form Style"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2794
+#: admin/redux-core/directorypress-settings.php:2795
 msgid "Style1"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2795
+#: admin/redux-core/directorypress-settings.php:2796
 msgid "Style2"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2802
+#: admin/redux-core/directorypress-settings.php:2803
 msgid "Min Search Form box Background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2812
+#: admin/redux-core/directorypress-settings.php:2813
 msgid "Search Form Box Padding"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2813
+#: admin/redux-core/directorypress-settings.php:2814
 msgid "Set Padding for search form main box"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2825
+#: admin/redux-core/directorypress-settings.php:2826
 msgid "Main Search Box Border (Vertical form only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2842
+#: admin/redux-core/directorypress-settings.php:2843
 msgid "Search Form Box Border Radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2843
+#: admin/redux-core/directorypress-settings.php:2844
 msgid "values work as top-left, top-right, bottom-right, bottom-left"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2855
+#: admin/redux-core/directorypress-settings.php:2856
 msgid "Search Margin Top"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2863
+#: admin/redux-core/directorypress-settings.php:2864
 msgid "Display search block in main part of page?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2864
+#: admin/redux-core/directorypress-settings.php:2865
 msgid ""
 "Note, that search widget is independent from this setting and this widget renders "
 "on each page where main search block was hidden"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2870
+#: admin/redux-core/directorypress-settings.php:2871
 msgid "Advanced search always opened on archive pages"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2871
+#: admin/redux-core/directorypress-settings.php:2872
 msgid ""
 "this option will effect search page, index page, category and location archive pages"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2877
+#: admin/redux-core/directorypress-settings.php:2878
 msgid "Avcanced Filters Button Background Hover Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2883
+#: admin/redux-core/directorypress-settings.php:2884
 msgid "Avcanced Filters Button Background Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2889
+#: admin/redux-core/directorypress-settings.php:2890
 msgid "Avcanced Filters Button Text Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2899
+#: admin/redux-core/directorypress-settings.php:2900
 msgid "Turn On Advanced Open by Default in sidebar Widget"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2906
+#: admin/redux-core/directorypress-settings.php:2907
 msgid "Fields General"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2913
+#: admin/redux-core/directorypress-settings.php:2914
 #: includes/elementor/directorypress-search.php:359
 msgid "Fields Height"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2921
+#: admin/redux-core/directorypress-settings.php:2922
 #: includes/elementor/directorypress-search.php:988
 #: includes/elementor/directorypress-search.php:1321
 #: includes/elementor/directorypress-search.php:1507
@@ -1925,86 +1925,72 @@ msgstr ""
 msgid "Field Border Radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2929
+#: admin/redux-core/directorypress-settings.php:2930
 msgid "Gap between Search Fields"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2937
+#: admin/redux-core/directorypress-settings.php:2938
 msgid "Field margin bottom  (vertical form only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2948
+#: admin/redux-core/directorypress-settings.php:2949
 msgid "Field Box Radius (vertical form only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2963
+#: admin/redux-core/directorypress-settings.php:2964
 msgid "Default Fields Padding (vertical form only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2978
+#: admin/redux-core/directorypress-settings.php:2979
 msgid "Field Label Padding (vertical form only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2993
+#: admin/redux-core/directorypress-settings.php:2994
 msgid "Field Content Padding (vertical form only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:2994
+#: admin/redux-core/directorypress-settings.php:2995
 msgid ""
 "padding applies to input/select box, checkboxes container, radrio container etc"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3007
+#: admin/redux-core/directorypress-settings.php:3008
 msgid "Default Fields"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3015
+#: admin/redux-core/directorypress-settings.php:3016
 #: includes/core/widgets/directorypress_search.php:56
 #: includes/directorypress_vc_config.php:1435
 msgid "Show keywords search?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3016
-#: admin/redux-core/directorypress-settings.php:3044
-#: admin/redux-core/directorypress-settings.php:3082
-#: admin/redux-core/directorypress-settings.php:3097
-#: admin/redux-core/directorypress-settings.php:3119
-#: admin/redux-core/directorypress-settings.php:3141
+#: admin/redux-core/directorypress-settings.php:3017
+#: admin/redux-core/directorypress-settings.php:3045
+#: admin/redux-core/directorypress-settings.php:3083
+#: admin/redux-core/directorypress-settings.php:3098
+#: admin/redux-core/directorypress-settings.php:3120
+#: admin/redux-core/directorypress-settings.php:3142
 msgid "This setting is actual for both: main search block and widget"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3022
+#: admin/redux-core/directorypress-settings.php:3023
 msgid "Ajax KeyWord Search?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3028
+#: admin/redux-core/directorypress-settings.php:3029
 msgid "Example Search KeyWords"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3034
+#: admin/redux-core/directorypress-settings.php:3035
 msgid "Search Form KeyWordField Width"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3043
+#: admin/redux-core/directorypress-settings.php:3044
 msgid "Show categories search"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3050
+#: admin/redux-core/directorypress-settings.php:3051
 msgid "Search Category Icon Type"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3052
-#: admin/redux-core/directorypress-settings.php:3886
-#: admin/redux-core/directorypress-settings.php:3953
-#: admin/redux-core/directorypress-settings.php:4020
-#: admin/redux-core/directorypress-settings.php:4094
-#: admin/redux-core/directorypress-settings.php:4161
-#: admin/redux-core/directorypress-settings.php:4228
-#: admin/redux-core/directorypress-settings.php:4295
-#: admin/redux-core/directorypress-settings.php:4362
-#: admin/redux-core/directorypress-settings.php:4429
-#: admin/redux-core/directorypress-settings.php:4496
-msgid "Font"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3053
@@ -2018,721 +2004,735 @@ msgstr ""
 #: admin/redux-core/directorypress-settings.php:4363
 #: admin/redux-core/directorypress-settings.php:4430
 #: admin/redux-core/directorypress-settings.php:4497
+msgid "Font"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3054
+#: admin/redux-core/directorypress-settings.php:3888
+#: admin/redux-core/directorypress-settings.php:3955
+#: admin/redux-core/directorypress-settings.php:4022
+#: admin/redux-core/directorypress-settings.php:4096
+#: admin/redux-core/directorypress-settings.php:4163
+#: admin/redux-core/directorypress-settings.php:4230
+#: admin/redux-core/directorypress-settings.php:4297
+#: admin/redux-core/directorypress-settings.php:4364
+#: admin/redux-core/directorypress-settings.php:4431
+#: admin/redux-core/directorypress-settings.php:4498
 msgid "Image"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3060
+#: admin/redux-core/directorypress-settings.php:3061
 msgid "Show Category Search Level"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3068
+#: admin/redux-core/directorypress-settings.php:3069
 msgid "Show listings counts in categories search dropboxes?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3074
+#: admin/redux-core/directorypress-settings.php:3075
 msgid "Hide empty categories in search Form?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3081
+#: admin/redux-core/directorypress-settings.php:3082
 #: includes/core/widgets/directorypress_search.php:104
 #: includes/directorypress_vc_config.php:1483
 msgid "Show locations search?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3088
+#: admin/redux-core/directorypress-settings.php:3089
 msgid "Show Location Search Level"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3096
+#: admin/redux-core/directorypress-settings.php:3097
 #: includes/core/widgets/directorypress_search.php:129
 #: includes/directorypress_vc_config.php:1508
 msgid "Show address search?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3103
+#: admin/redux-core/directorypress-settings.php:3104
 msgid "Show listings counts in locations search dropboxes?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3109
+#: admin/redux-core/directorypress-settings.php:3110
 msgid "Search Form Location Field Width"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3118
+#: admin/redux-core/directorypress-settings.php:3119
 #: includes/core/widgets/directorypress_search.php:140
 #: includes/directorypress_vc_config.php:1519
 msgid "Show locations radius search?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3125
+#: admin/redux-core/directorypress-settings.php:3126
 msgid "Search Form Radius Width"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3133
+#: admin/redux-core/directorypress-settings.php:3134
 msgid "Show locations radius Tooltip Rather than label?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3140
+#: admin/redux-core/directorypress-settings.php:3141
 msgid "Dimension in radius search"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3143
+#: admin/redux-core/directorypress-settings.php:3144
 msgid "miles"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3144
+#: admin/redux-core/directorypress-settings.php:3145
 msgid "kilometers"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3151
+#: admin/redux-core/directorypress-settings.php:3152
 msgid "Minimum radius search"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3158
+#: admin/redux-core/directorypress-settings.php:3159
 msgid "Maximum radius search"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3165
+#: admin/redux-core/directorypress-settings.php:3166
 #: includes/core/widgets/directorypress_search.php:145
 #: includes/directorypress_vc_config.php:1524
 msgid "Default radius search"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3172
+#: admin/redux-core/directorypress-settings.php:3173
 msgid "Radius Slider Background Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3178
+#: admin/redux-core/directorypress-settings.php:3179
 msgid "Radius Slider Range Background Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3184
+#: admin/redux-core/directorypress-settings.php:3185
 msgid "Radius Slider Handle Background Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3190
+#: admin/redux-core/directorypress-settings.php:3191
 msgid "Radius Slider Border Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3196
+#: admin/redux-core/directorypress-settings.php:3197
 msgid "Radius Slider Handle Border Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3202
+#: admin/redux-core/directorypress-settings.php:3203
 msgid "Radius Slider Border Width"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3210
+#: admin/redux-core/directorypress-settings.php:3211
 msgid "Radius Slider Handle Border Width"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3219
+#: admin/redux-core/directorypress-settings.php:3220
 msgid "Radius Slider height"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3228
+#: admin/redux-core/directorypress-settings.php:3229
 msgid "Radius Slider Range Height"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3237
+#: admin/redux-core/directorypress-settings.php:3238
 msgid "Radius Slider Range top/left margin"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3246
+#: admin/redux-core/directorypress-settings.php:3247
 msgid "Radius Slider Handle height"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3255
+#: admin/redux-core/directorypress-settings.php:3256
 msgid "Radius Slider Hnadle Margin Top"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3264
+#: admin/redux-core/directorypress-settings.php:3265
 msgid "Radius Slider Handle Width"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3277
+#: admin/redux-core/directorypress-settings.php:3278
 msgid "Radius Slider Border Radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3278
+#: admin/redux-core/directorypress-settings.php:3279
 msgid "Set Border Radius for Search Radius Slider"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3294
+#: admin/redux-core/directorypress-settings.php:3295
 msgid "Radius Slider Range Border Radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3295
+#: admin/redux-core/directorypress-settings.php:3296
 msgid "Set Border Radius for Search Radius Slider Range"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3311
+#: admin/redux-core/directorypress-settings.php:3312
 msgid "Radius Slider Handle Border Radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3312
+#: admin/redux-core/directorypress-settings.php:3313
 msgid "Set Border Radius for Search Radius Slider Handle"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3324
+#: admin/redux-core/directorypress-settings.php:3325
 msgid "Radius Slider ToolTip Width"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3333
+#: admin/redux-core/directorypress-settings.php:3334
 msgid "Radius Slider ToolTip margin left in (-)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3342
+#: admin/redux-core/directorypress-settings.php:3343
 msgid "Radius Slider ToolTip margin top in (-)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3351
+#: admin/redux-core/directorypress-settings.php:3352
 msgid "Radius Slider ToolTip Background Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3357
+#: admin/redux-core/directorypress-settings.php:3358
 msgid "Radius Slider ToolTip Border Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3363
+#: admin/redux-core/directorypress-settings.php:3364
 msgid "Radius Slider ToolTip text Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3370
+#: admin/redux-core/directorypress-settings.php:3371
 msgid "Field Labels"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3378
+#: admin/redux-core/directorypress-settings.php:3379
 msgid "Show Default fields Label? (horizontal forms only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3384
+#: admin/redux-core/directorypress-settings.php:3385
 msgid "field label"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3407
+#: admin/redux-core/directorypress-settings.php:3408
 msgid "Field Label Transform"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3414
+#: admin/redux-core/directorypress-settings.php:3415
 msgid "Field Label Background (vertical form only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3420
+#: admin/redux-core/directorypress-settings.php:3421
 msgid "Fields Label Border (Vertical form only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3433
+#: admin/redux-core/directorypress-settings.php:3434
 msgid "Field Label Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3441
+#: admin/redux-core/directorypress-settings.php:3442
 msgid "Field Placeholders"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3449
+#: admin/redux-core/directorypress-settings.php:3450
 msgid "field placeholder"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3472
+#: admin/redux-core/directorypress-settings.php:3473
 msgid "Main Search Form Field placeholder Transform"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3479
+#: admin/redux-core/directorypress-settings.php:3480
 msgid "Placeholder Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3487
+#: admin/redux-core/directorypress-settings.php:3488
 msgid "Fields Colors"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3494
+#: admin/redux-core/directorypress-settings.php:3495
 msgid "Field content Background (vertical form only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3501
+#: admin/redux-core/directorypress-settings.php:3502
 msgid "Field container Box Shadow (vertical form only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3516
+#: admin/redux-core/directorypress-settings.php:3517
 msgid "Search Form Fields Border"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3530
+#: admin/redux-core/directorypress-settings.php:3531
 msgid "Field input/select Box Shadow"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3545
+#: admin/redux-core/directorypress-settings.php:3546
 msgid "Input/select Background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3551
+#: admin/redux-core/directorypress-settings.php:3552
 msgid "Input text Color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3558
+#: admin/redux-core/directorypress-settings.php:3559
 msgid "Search Select Box and Geolocation selector icon background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3564
+#: admin/redux-core/directorypress-settings.php:3565
 msgid "Search Select Box and Geolocation selector icon border"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3570
+#: admin/redux-core/directorypress-settings.php:3571
 msgid "Search Select Box and Geolocation selector icon color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3577
+#: admin/redux-core/directorypress-settings.php:3578
 msgid "Search Button"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3584
+#: admin/redux-core/directorypress-settings.php:3585
 msgid "Form button"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3607
+#: admin/redux-core/directorypress-settings.php:3608
 msgid "Main Search Form Button Text Transform"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3614
+#: admin/redux-core/directorypress-settings.php:3615
 #: includes/elementor/directorypress-search.php:2280
 msgid "Button Height"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3625
+#: admin/redux-core/directorypress-settings.php:3626
 msgid "button wrapper padding (vertical form only)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3640
+#: admin/redux-core/directorypress-settings.php:3641
 msgid "button padding"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3652
+#: admin/redux-core/directorypress-settings.php:3653
 #: includes/elementor/directorypress-search.php:2263
 msgid "Button Border Radius"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3661
+#: admin/redux-core/directorypress-settings.php:3662
 msgid "Search Form Button Border Width"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3669
+#: admin/redux-core/directorypress-settings.php:3670
 msgid "Search Form Button Style"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3671
+#: admin/redux-core/directorypress-settings.php:3672
 #: includes/elementor/directorypress-search.php:2086
 msgid "Text + Icon Left"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3672
+#: admin/redux-core/directorypress-settings.php:3673
 #: includes/elementor/directorypress-search.php:2087
 msgid "Text + Icon Right"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3673
+#: admin/redux-core/directorypress-settings.php:3674
 #: includes/elementor/directorypress-search.php:2088
 msgid "Text Only"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3674
+#: admin/redux-core/directorypress-settings.php:3675
 #: includes/elementor/directorypress-search.php:2089
 msgid "Icon Only"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3681
+#: admin/redux-core/directorypress-settings.php:3682
 msgid "Search Form Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3687
+#: admin/redux-core/directorypress-settings.php:3688
 msgid "Hide Search Button to work with ajax?"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3695
+#: admin/redux-core/directorypress-settings.php:3696
 msgid "Search Form Button Width"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3703
+#: admin/redux-core/directorypress-settings.php:3704
 msgid "Search Form Button Margin Top"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3704
+#: admin/redux-core/directorypress-settings.php:3705
 msgid ""
 "Search Form Button Margin Top in PX (May be required if button is not in first row)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3712
+#: admin/redux-core/directorypress-settings.php:3713
 msgid "Main Search Form Button Colors"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3725
+#: admin/redux-core/directorypress-settings.php:3726
 msgid "Main search bar button background"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3731
+#: admin/redux-core/directorypress-settings.php:3732
 msgid "Main search bar button background on hover"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3769
+#: admin/redux-core/directorypress-settings.php:3770
 msgid "Main search bar button border color"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3775
+#: admin/redux-core/directorypress-settings.php:3776
 msgid "Main search bar button border color on hover"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3785
+#: admin/redux-core/directorypress-settings.php:3786
 msgid "Address Settings"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3791
+#: admin/redux-core/directorypress-settings.php:3792
 msgid "Default Location"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3797
+#: admin/redux-core/directorypress-settings.php:3798
 msgid "Order of address lines on single listing page"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3800
-msgid "Address Line 1"
-msgstr ""
-
 #: admin/redux-core/directorypress-settings.php:3801
-#: admin/redux-core/directorypress-settings.php:3804
-#: admin/redux-core/directorypress-settings.php:3807
-msgid "-- Comma (,) --"
+msgid "Address Line 1"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3802
 #: admin/redux-core/directorypress-settings.php:3805
 #: admin/redux-core/directorypress-settings.php:3808
-msgid "-- Space ( ) --"
+msgid "-- Comma (,) --"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3803
+#: admin/redux-core/directorypress-settings.php:3806
+#: admin/redux-core/directorypress-settings.php:3809
+msgid "-- Space ( ) --"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3804
 msgid "Address Line 2"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3806
+#: admin/redux-core/directorypress-settings.php:3807
 msgid "Selected location"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3809
+#: admin/redux-core/directorypress-settings.php:3810
 msgid "Zip code or postal index"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3810
 #: admin/redux-core/directorypress-settings.php:3811
+#: admin/redux-core/directorypress-settings.php:3812
 msgid "-- Line Break --"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3815
+#: admin/redux-core/directorypress-settings.php:3816
 msgid ""
 "Order address elements as you wish, commas and spaces help to build address line."
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3821
+#: admin/redux-core/directorypress-settings.php:3822
 msgid "Enable address line 1 field"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3827
+#: admin/redux-core/directorypress-settings.php:3828
 msgid "Enable address line 2 field"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3833
+#: admin/redux-core/directorypress-settings.php:3834
 msgid "Enable zip code"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3839
+#: admin/redux-core/directorypress-settings.php:3840
 msgid "Enable additional info field"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3845
+#: admin/redux-core/directorypress-settings.php:3846
 msgid "Enable manual coordinates fields"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3851
+#: admin/redux-core/directorypress-settings.php:3852
 msgid "Enable autocomplete on addresses fields"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3857
+#: admin/redux-core/directorypress-settings.php:3858
 msgid ""
 "Enable \"Get my location\" button on addresses fields (Directorypress Maps Addon "
 "required)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3867
+#: admin/redux-core/directorypress-settings.php:3868
 msgid "Icon Settings"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3872
+#: admin/redux-core/directorypress-settings.php:3873
 msgid "Single Listing Meta Icons"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3878
+#: admin/redux-core/directorypress-settings.php:3879
 msgid "Meta Date Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3884
-#: admin/redux-core/directorypress-settings.php:4092
-#: admin/redux-core/directorypress-settings.php:4159
-#: admin/redux-core/directorypress-settings.php:4226
-#: admin/redux-core/directorypress-settings.php:4293
-#: admin/redux-core/directorypress-settings.php:4360
-#: admin/redux-core/directorypress-settings.php:4427
-#: admin/redux-core/directorypress-settings.php:4494
+#: admin/redux-core/directorypress-settings.php:3885
+#: admin/redux-core/directorypress-settings.php:4093
+#: admin/redux-core/directorypress-settings.php:4160
+#: admin/redux-core/directorypress-settings.php:4227
+#: admin/redux-core/directorypress-settings.php:4294
+#: admin/redux-core/directorypress-settings.php:4361
+#: admin/redux-core/directorypress-settings.php:4428
+#: admin/redux-core/directorypress-settings.php:4495
 msgid "icon type"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3894
-#: admin/redux-core/directorypress-settings.php:3961
-#: admin/redux-core/directorypress-settings.php:4028
-#: admin/redux-core/directorypress-settings.php:4102
-#: admin/redux-core/directorypress-settings.php:4169
-#: admin/redux-core/directorypress-settings.php:4236
-#: admin/redux-core/directorypress-settings.php:4303
-#: admin/redux-core/directorypress-settings.php:4370
-#: admin/redux-core/directorypress-settings.php:4437
-#: admin/redux-core/directorypress-settings.php:4504
+#: admin/redux-core/directorypress-settings.php:3895
+#: admin/redux-core/directorypress-settings.php:3962
+#: admin/redux-core/directorypress-settings.php:4029
+#: admin/redux-core/directorypress-settings.php:4103
+#: admin/redux-core/directorypress-settings.php:4170
+#: admin/redux-core/directorypress-settings.php:4237
+#: admin/redux-core/directorypress-settings.php:4304
+#: admin/redux-core/directorypress-settings.php:4371
+#: admin/redux-core/directorypress-settings.php:4438
+#: admin/redux-core/directorypress-settings.php:4505
 msgid "Icon class"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3901
-#: admin/redux-core/directorypress-settings.php:3968
-#: admin/redux-core/directorypress-settings.php:4035
-#: admin/redux-core/directorypress-settings.php:4109
-#: admin/redux-core/directorypress-settings.php:4176
-#: admin/redux-core/directorypress-settings.php:4243
-#: admin/redux-core/directorypress-settings.php:4310
-#: admin/redux-core/directorypress-settings.php:4377
-#: admin/redux-core/directorypress-settings.php:4444
-#: admin/redux-core/directorypress-settings.php:4511
+#: admin/redux-core/directorypress-settings.php:3902
+#: admin/redux-core/directorypress-settings.php:3969
+#: admin/redux-core/directorypress-settings.php:4036
+#: admin/redux-core/directorypress-settings.php:4110
+#: admin/redux-core/directorypress-settings.php:4177
+#: admin/redux-core/directorypress-settings.php:4244
+#: admin/redux-core/directorypress-settings.php:4311
+#: admin/redux-core/directorypress-settings.php:4378
+#: admin/redux-core/directorypress-settings.php:4445
+#: admin/redux-core/directorypress-settings.php:4512
 msgid "Icon Size (px)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3908
-#: admin/redux-core/directorypress-settings.php:3975
-#: admin/redux-core/directorypress-settings.php:4042
-#: admin/redux-core/directorypress-settings.php:4116
-#: admin/redux-core/directorypress-settings.php:4183
-#: admin/redux-core/directorypress-settings.php:4250
-#: admin/redux-core/directorypress-settings.php:4317
-#: admin/redux-core/directorypress-settings.php:4384
-#: admin/redux-core/directorypress-settings.php:4451
-#: admin/redux-core/directorypress-settings.php:4518
+#: admin/redux-core/directorypress-settings.php:3909
+#: admin/redux-core/directorypress-settings.php:3976
+#: admin/redux-core/directorypress-settings.php:4043
+#: admin/redux-core/directorypress-settings.php:4117
+#: admin/redux-core/directorypress-settings.php:4184
+#: admin/redux-core/directorypress-settings.php:4251
+#: admin/redux-core/directorypress-settings.php:4318
+#: admin/redux-core/directorypress-settings.php:4385
+#: admin/redux-core/directorypress-settings.php:4452
+#: admin/redux-core/directorypress-settings.php:4519
 msgid "Icon line height (px)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3915
-#: admin/redux-core/directorypress-settings.php:3982
-#: admin/redux-core/directorypress-settings.php:4049
-#: admin/redux-core/directorypress-settings.php:4123
-#: admin/redux-core/directorypress-settings.php:4190
-#: admin/redux-core/directorypress-settings.php:4257
-#: admin/redux-core/directorypress-settings.php:4324
-#: admin/redux-core/directorypress-settings.php:4391
-#: admin/redux-core/directorypress-settings.php:4458
-#: admin/redux-core/directorypress-settings.php:4525
+#: admin/redux-core/directorypress-settings.php:3916
+#: admin/redux-core/directorypress-settings.php:3983
+#: admin/redux-core/directorypress-settings.php:4050
+#: admin/redux-core/directorypress-settings.php:4124
+#: admin/redux-core/directorypress-settings.php:4191
+#: admin/redux-core/directorypress-settings.php:4258
+#: admin/redux-core/directorypress-settings.php:4325
+#: admin/redux-core/directorypress-settings.php:4392
+#: admin/redux-core/directorypress-settings.php:4459
+#: admin/redux-core/directorypress-settings.php:4526
 msgid "Icon colour"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3923
-#: admin/redux-core/directorypress-settings.php:3990
-#: admin/redux-core/directorypress-settings.php:4057
-#: admin/redux-core/directorypress-settings.php:4131
-#: admin/redux-core/directorypress-settings.php:4198
-#: admin/redux-core/directorypress-settings.php:4265
-#: admin/redux-core/directorypress-settings.php:4332
-#: admin/redux-core/directorypress-settings.php:4399
-#: admin/redux-core/directorypress-settings.php:4466
-#: admin/redux-core/directorypress-settings.php:4533
+#: admin/redux-core/directorypress-settings.php:3924
+#: admin/redux-core/directorypress-settings.php:3991
+#: admin/redux-core/directorypress-settings.php:4058
+#: admin/redux-core/directorypress-settings.php:4132
+#: admin/redux-core/directorypress-settings.php:4199
+#: admin/redux-core/directorypress-settings.php:4266
+#: admin/redux-core/directorypress-settings.php:4333
+#: admin/redux-core/directorypress-settings.php:4400
+#: admin/redux-core/directorypress-settings.php:4467
+#: admin/redux-core/directorypress-settings.php:4534
 #: includes/core/fields/class_fields.php:444
 msgid "Icon image"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3930
-#: admin/redux-core/directorypress-settings.php:3997
-#: admin/redux-core/directorypress-settings.php:4064
-#: admin/redux-core/directorypress-settings.php:4138
-#: admin/redux-core/directorypress-settings.php:4205
-#: admin/redux-core/directorypress-settings.php:4272
-#: admin/redux-core/directorypress-settings.php:4339
-#: admin/redux-core/directorypress-settings.php:4406
-#: admin/redux-core/directorypress-settings.php:4473
-#: admin/redux-core/directorypress-settings.php:4540
+#: admin/redux-core/directorypress-settings.php:3931
+#: admin/redux-core/directorypress-settings.php:3998
+#: admin/redux-core/directorypress-settings.php:4065
+#: admin/redux-core/directorypress-settings.php:4139
+#: admin/redux-core/directorypress-settings.php:4206
+#: admin/redux-core/directorypress-settings.php:4273
+#: admin/redux-core/directorypress-settings.php:4340
+#: admin/redux-core/directorypress-settings.php:4407
+#: admin/redux-core/directorypress-settings.php:4474
+#: admin/redux-core/directorypress-settings.php:4541
 msgid "Icon image width (px)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3945
+#: admin/redux-core/directorypress-settings.php:3946
 msgid "Meta Views Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3951
-#: admin/redux-core/directorypress-settings.php:4018
+#: admin/redux-core/directorypress-settings.php:3952
+#: admin/redux-core/directorypress-settings.php:4019
 msgid "Icon type"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4012
+#: admin/redux-core/directorypress-settings.php:4013
 msgid "Meta ID Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4079
+#: admin/redux-core/directorypress-settings.php:4080
 msgid "Single Listing Buttons Icons"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4086
+#: admin/redux-core/directorypress-settings.php:4087
 msgid "Report Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4153
+#: admin/redux-core/directorypress-settings.php:4154
 msgid "Download Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4220
+#: admin/redux-core/directorypress-settings.php:4221
 msgid "Print Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4287
+#: admin/redux-core/directorypress-settings.php:4288
 msgid "Bookmark Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4354
+#: admin/redux-core/directorypress-settings.php:4355
 msgid "Share Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4421
+#: admin/redux-core/directorypress-settings.php:4422
 msgid "Claim Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4488
+#: admin/redux-core/directorypress-settings.php:4489
 msgid "Edit Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4556
+#: admin/redux-core/directorypress-settings.php:4557
 msgid "Email notifications"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4562
+#: admin/redux-core/directorypress-settings.php:4563
 msgid "Days before pre-expiration notification will be sent"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4568
+#: admin/redux-core/directorypress-settings.php:4569
 msgid ""
 "This email will be used for notifications to admin and in \"From\" field. Required "
 "to send emails."
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4574
+#: admin/redux-core/directorypress-settings.php:4575
 msgid "This Phone Number will be used for notifications to Admin on Mobile."
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4580
+#: admin/redux-core/directorypress-settings.php:4581
 msgid "Pre-expiration notification"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4581
-#: admin/redux-core/directorypress-settings.php:4588
-#: admin/redux-core/directorypress-settings.php:4602
-#: admin/redux-core/directorypress-settings.php:4609
-#: admin/redux-core/directorypress-settings.php:4616
-#: admin/redux-core/directorypress-settings.php:4623
-#: admin/redux-core/directorypress-settings.php:4630
-#: admin/redux-core/directorypress-settings.php:4637
-#: admin/redux-core/directorypress-settings.php:4644
-#: admin/redux-core/directorypress-settings.php:4651
-#: admin/redux-core/directorypress-settings.php:4658
-#: admin/redux-core/directorypress-settings.php:4665
+#: admin/redux-core/directorypress-settings.php:4582
+#: admin/redux-core/directorypress-settings.php:4589
+#: admin/redux-core/directorypress-settings.php:4603
+#: admin/redux-core/directorypress-settings.php:4610
+#: admin/redux-core/directorypress-settings.php:4617
+#: admin/redux-core/directorypress-settings.php:4624
+#: admin/redux-core/directorypress-settings.php:4631
+#: admin/redux-core/directorypress-settings.php:4638
+#: admin/redux-core/directorypress-settings.php:4645
+#: admin/redux-core/directorypress-settings.php:4652
+#: admin/redux-core/directorypress-settings.php:4659
+#: admin/redux-core/directorypress-settings.php:4666
 msgid "Tags allowed: "
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4587
+#: admin/redux-core/directorypress-settings.php:4588
 #: includes/class-directorypress.php:853 includes/class-directorypress.php:933
 msgid "Expiration notification"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4594
+#: admin/redux-core/directorypress-settings.php:4595
 msgid "Registration of new user notification"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4595
+#: admin/redux-core/directorypress-settings.php:4596
 msgid "You can use following parameters, #password_set_link, #username, #blogname"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4601
+#: admin/redux-core/directorypress-settings.php:4602
 msgid "Notification to admin about new listing creation"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4608
+#: admin/redux-core/directorypress-settings.php:4609
 msgid "Notification to admin about listing modification and pending status"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4615
+#: admin/redux-core/directorypress-settings.php:4616
 msgid "Notification to author about new listing Submission"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4622
+#: admin/redux-core/directorypress-settings.php:4623
 msgid "Notification to author about listing pending approval"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4629
+#: admin/redux-core/directorypress-settings.php:4630
 msgid "Notification to author about successful listing approval"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4636
+#: admin/redux-core/directorypress-settings.php:4637
 msgid "Notification of claim to current listing owner"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4643
+#: admin/redux-core/directorypress-settings.php:4644
 msgid "Notification of successful approval of claim"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4650
+#: admin/redux-core/directorypress-settings.php:4651
 msgid "Notification of claim decline"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4657
+#: admin/redux-core/directorypress-settings.php:4658
 msgid "Notification of new invoice"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4664
+#: admin/redux-core/directorypress-settings.php:4665
 msgid "Notification of paid invoice"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4675
+#: admin/redux-core/directorypress-settings.php:4676
 msgid "reCaptcha settings"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4681
+#: admin/redux-core/directorypress-settings.php:4682
 msgid "Enable reCaptcha"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4687
+#: admin/redux-core/directorypress-settings.php:4688
 msgid "reCaptcha public key"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4688
+#: admin/redux-core/directorypress-settings.php:4689
 #, php-format
 msgid "get your reCAPTCHA API Keys <a href=\"%s\" target=\"_blank\">here</a>"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4694
+#: admin/redux-core/directorypress-settings.php:4695
 msgid "reCaptcha private key"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4704
+#: admin/redux-core/directorypress-settings.php:4705
 msgid "WPML Option"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4710
+#: admin/redux-core/directorypress-settings.php:4711
 msgid "Force WPML language on maps"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4711
+#: admin/redux-core/directorypress-settings.php:4712
 msgid ""
 "Ignore the browser's language setting and force it to display information in a "
 "particular WPML language"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4717
+#: admin/redux-core/directorypress-settings.php:4718
 msgid "Enable frontend translations"
 msgstr ""
 

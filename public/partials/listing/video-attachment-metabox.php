@@ -9,7 +9,7 @@
 			var video_attachment_tpl = '<div class="directorypress-attached-item">'+
 				'<input type="hidden" name="attached_video_id[]" value="'+video_id+'" />'+
 				'<div class="directorypress-attached-item-img"><img src="'+image_url+'" alt="<?php _e("Video Thumbnail", "DIRECTORYPRESS"); ?>" /></div>'+
-				'<div class="thumb-links clearfix"><div class="directorypress-attached-item-delete fas fa-trash-alt" title="<?php _e("delete", "DIRECTORYPRESS"); ?>"></div></div>'+
+				'<div class="thumb-links clearfix"><div class="directorypress-attached-item-delete dicode-material-icons dicode-material-icons-trash-can-outline" title="<?php _e("delete", "DIRECTORYPRESS"); ?>"></div></div>'+
 			'</div>';
 
 			return video_attachment_tpl;
@@ -53,7 +53,7 @@
 				<div class="directorypress-attached-item-img"><img src="<?php echo esc_url($image_url); ?>" alt="<?php _e("Video Thumbnail", "DIRECTORYPRESS"); ?>" /></div>
 			<?php endif; ?>
 			<div class="thumb-links clearfix">
-				<div class="directorypress-attached-item-delete fas fa-trash-alt" title="<?php _e("delete", "DIRECTORYPRESS"); ?>"></div>
+				<div class="directorypress-attached-item-delete dicode-material-icons dicode-material-icons-trash-can-outline" title="<?php _e("delete", "DIRECTORYPRESS"); ?>"></div>
 			</div>
 			
 		</div>
