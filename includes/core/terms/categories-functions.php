@@ -455,7 +455,7 @@ function get_listing_category_font_marker_icon($term_id){
 	}elseif(!empty($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_marker_icon'])){
 		$font_icon = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_marker_icon'];
 	}else{
-		$font_icon = 'fas fa-map-marker-alt';
+		$font_icon = 'dicode-material-icons dicode-material-icons-map-marker-outline';
 	}
 	return $font_icon;
 }

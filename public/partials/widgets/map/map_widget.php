@@ -20,7 +20,7 @@
 				$listing->display_map($public_handler->hash, $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_directions'], false, false, false, false, false);
 				echo '<div class="address-in-widget">';
 					foreach ($listing->locations AS $location){
-						echo '<i class="fas fa-map-marker-alt"></i>';
+						echo '<i class="dicode-material-icons dicode-material-icons-map-marker-outline"></i>';
 						echo wp_kses_post($location->get_full_address());
 					}
 				echo '</div>';

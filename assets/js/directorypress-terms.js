@@ -514,7 +514,7 @@
 			},
 		});
 		window.locations_and_address = $.widget(".locations_and_address", catcombo, {
-			input_icon_class: "fas fa-map-marker-alt",
+			input_icon_class: "dicode-material-icons dicode-material-icons-map-marker-outline",
 			placeholder: "",
 
 			_create: function() {
@@ -665,7 +665,7 @@
 			},
 		});
 		window.address_autocomplete = $.widget("custom.address_autocomplete", catcombo, {
-			input_icon_class: "fas fa-map-marker-alt",
+			input_icon_class: "dicode-material-icons dicode-material-icons-map-marker-outline",
 
 			_create: function() {
 				this.wrapper = this.element.parent();

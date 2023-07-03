@@ -56,7 +56,7 @@
 			<label class="directorypress-col-md-1 directorypress-control-label">
 				<?php _e('Hour:', 'DIRECTORYPRESS'); ?>
 			</label>
-			<select name="expiration_date_hour" class="form-control directorypress-select2">
+			<select name="expiration_date_hour" class="form-control <?php if(!is_admin()){ echo 'directorypress-select2'; } ?>">
 				<option value="00" <?php if ($hour == '00') echo 'selected'; ?>>00</option>
 				<option value="01" <?php if ($hour == '01') echo 'selected'; ?>>01</option>
 				<option value="02" <?php if ($hour == '02') echo 'selected'; ?>>02</option>
@@ -87,7 +87,7 @@
 			<label class="directorypress-col-md-1 directorypress-control-label">
 				<?php _e('Minutes:', 'DIRECTORYPRESS'); ?>
 			</label>
-			<select name="expiration_date_minute" class="form-control directorypress-select2">
+			<select name="expiration_date_minute" class="form-control <?php if(!is_admin()){ echo 'directorypress-select2'; } ?>">
 				<option value="00" <?php if ($minute == '00') echo 'selected'; ?>>00</option>
 				<option value="01" <?php if ($minute == '01') echo 'selected'; ?>>01</option>
 				<option value="02" <?php if ($minute == '02') echo 'selected'; ?>>02</option>

@@ -213,7 +213,7 @@ var loader_wrapper = ".dpbackend-loader-wrapper";
 			dataType: "html",
 			success: function (response) {
 				jQuery('#fields_configure .modal-body .assign_field_group_response').find('.dpbackend-loader-wrapper').remove();
-				jQuery('#fields_configure .modal-body .assign_field_group_response').append(response);	
+				jQuery('#fields_configure .modal-body .assign_field_group_response').html(response);	
 				//jQuery('#fields_configure .modal-footer').find('.cancel-btn').text('Close');
 				//fields_group_list();
 			}

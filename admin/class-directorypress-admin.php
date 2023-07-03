@@ -114,19 +114,20 @@ class DirectoryPress_Admin {
 		wp_register_style('directorypress_admin_notice', DIRECTORYPRESS_URL . 'admin/assets/css/admin_notice.css');
 		wp_register_style('material-icons', DIRECTORYPRESS_RESOURCES_URL . 'lib/material-icons/material-icons.min.css');
 		
-		wp_enqueue_script('jquery-ui-datepicker');
+		//wp_enqueue_script('jquery-ui-datepicker');
 		wp_enqueue_script('jquery-ui-datepicker');
 		
 		
 		wp_enqueue_style('directorypress_admin_notice');
-		wp_enqueue_style('directorypress-jquery-ui-style');
+		
 		if(directorypress_is_admin_directory_page() || directorypress_is_listing_admin_edit_page() || directorypress_is_categoriesEditPageInAdmin() || (isset($_GET['post_type']) && $_GET['post_type'] == DIRECTORYPRESS_POST_TYPE)){
 			wp_enqueue_style('bootstrap');
+			wp_enqueue_style('jquery-ui-style');
 			wp_enqueue_style('directorypress_backend_panel');
 			wp_enqueue_style('material-icons');
 		}
 		if(directorypress_is_listing_admin_edit_page()){    
-			
+				
 			wp_enqueue_style('directorypress-backend-listing');	
 		}
 		

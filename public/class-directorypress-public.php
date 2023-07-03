@@ -19,6 +19,7 @@ class DirectoryPress_Public_Handler {
 	public function enqueue_styles() {
 		wp_register_style('bootstrap', DIRECTORYPRESS_RESOURCES_URL . 'lib/bootstrap/css/bootstrap.min.css');
 		wp_register_style('select2', DIRECTORYPRESS_RESOURCES_URL . 'lib/select2/css/select2.css');
+			wp_register_style('fontawesome', DIRECTORYPRESS_RESOURCES_URL . 'lib/fontawesome/css/all.min.css');
 			wp_register_style('material-icons', DIRECTORYPRESS_RESOURCES_URL . 'lib/material-icons/material-icons.min.css');
 			wp_register_style('slick-carousel', DIRECTORYPRESS_RESOURCES_URL . 'lib/slick-carousel/css/slick.css');
 			wp_register_style('slick-carousel-theme', DIRECTORYPRESS_RESOURCES_URL . 'lib/slick-carousel/css/slick-theme.css');
@@ -48,6 +49,7 @@ class DirectoryPress_Public_Handler {
 			wp_enqueue_style('bootstrap');
 			wp_enqueue_style('select2');
 			wp_enqueue_style('jquery-ui-style');
+			wp_enqueue_style('fontawesome');
 			wp_enqueue_style('material-icons');
 			wp_enqueue_style('slick-carousel');
 			wp_enqueue_style('slick-carousel-theme');

@@ -43,21 +43,25 @@ class directorypress_field_price extends directorypress_field {
 			$validation->set_rules('price_field_type', __('Price Field Type', 'DIRECTORYPRESS'), 'integer');
 			$validation->set_rules('range_options[]', __('Range options', 'DIRECTORYPRESS'));
 			if ($validation->run()) {
-				$result = $validation->result_array();
-				if ($wpdb->update($wpdb->directorypress_fields, array('options' => serialize(
-						array(
-								'currency_symbol' => $result['currency_symbol'],
-								'decimal_separator' => $result['decimal_separator'],
-								'thousands_separator' => $result['thousands_separator'],
-								'symbol_position' => $result['symbol_position'],
-								'hide_decimals' => $result['hide_decimals'],
-								'has_input_options' => $result['has_input_options'],
-								'has_frontend_currency' => $result['has_frontend_currency'],
-								'price_field_type' => $result['price_field_type'],
-								'range_options' => $result['range_options[]'],
-						)
-					)), array('id' => $id), null, array('%d'))) {
-						directorypress_add_notification(__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
+				if ( current_user_can( 'manage_options' ) ) {
+					$result = $validation->result_array();
+					if ($wpdb->update($wpdb->directorypress_fields, array('options' => serialize(
+							array(
+									'currency_symbol' => $result['currency_symbol'],
+									'decimal_separator' => $result['decimal_separator'],
+									'thousands_separator' => $result['thousands_separator'],
+									'symbol_position' => $result['symbol_position'],
+									'hide_decimals' => $result['hide_decimals'],
+									'has_input_options' => $result['has_input_options'],
+									'has_frontend_currency' => $result['has_frontend_currency'],
+									'price_field_type' => $result['price_field_type'],
+									'range_options' => $result['range_options[]'],
+							)
+						)), array('id' => $id), null, array('%d'))) {
+							directorypress_add_notification(__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
+					}
+				}else{
+					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
 				}
 			} else {
 				$this->currency_symbol = $validation->result_array('currency_symbol');

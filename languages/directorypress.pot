@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: DirectoryPress Modified\n"
-"POT-Creation-Date: 2023-05-30 11:27+0500\n"
+"POT-Creation-Date: 2023-07-03 15:45+0500\n"
 "PO-Revision-Date: 2020-02-20 16:00+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2986,7 +2986,7 @@ msgid "Permissions"
 msgstr ""
 
 #: admin/redux-core/inc/classes/class-redux-field.php:47
-#: includes/core/fields/class_fields_backend.php:449
+#: includes/core/fields/class_fields_backend.php:478
 #: includes/core/listing/functions.php:679
 msgid "Required"
 msgstr ""
@@ -3436,8 +3436,8 @@ msgstr ""
 #: admin/redux-core/inc/fields/slides/class-redux-slides.php:351
 #: includes/core/fields/_html/delete-group.php:13
 #: includes/core/fields/_html/delete.php:13
-#: includes/core/fields/class_fields_backend.php:493
-#: includes/core/fields/class_fields_backend.php:601
+#: includes/core/fields/class_fields_backend.php:522
+#: includes/core/fields/class_fields_backend.php:630
 msgid "Delete"
 msgstr ""
 
@@ -3866,7 +3866,7 @@ msgstr ""
 
 #: admin/redux-core/inc/fields/background/class-redux-background.php:203
 #: includes/core/fields/price/_html/input.php:40
-#: includes/core/fields/price/price.php:321 includes/core/fields/price/price.php:329
+#: includes/core/fields/price/price.php:325 includes/core/fields/price/price.php:333
 msgid "Fixed"
 msgstr ""
 
@@ -3934,7 +3934,7 @@ msgstr ""
 #: admin/redux-core/inc/fields/border/class-redux-border.php:106
 #: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:165
 #: includes/core/listing/functions.php:395
-#: includes/core/search/filters/select/class-select.php:50
+#: includes/core/search/filters/select/class-select.php:54
 #: includes/directorypress_vc_config.php:13 includes/panel-functions.php:83
 msgid "All"
 msgstr ""
@@ -4214,7 +4214,7 @@ msgid "Font Weight &amp; Style"
 msgstr ""
 
 #: admin/redux-core/inc/fields/typography/class-redux-typography.php:403
-#: includes/core/fields/class_fields_backend.php:173
+#: includes/core/fields/class_fields_backend.php:181
 #: includes/core/widgets/directorypress_categories.php:14
 #: includes/elementor/directorypress-categories.php:463
 #: includes/elementor/directorypress-listing.php:525
@@ -4458,7 +4458,7 @@ msgid "Gradient Type "
 msgstr ""
 
 #: admin/redux-core/inc/lib/gradient-filters/class-redux-gradient-filters.php:47
-#: includes/core/fields/class_fields_backend.php:121
+#: includes/core/fields/class_fields_backend.php:129
 msgid "Type"
 msgstr ""
 
@@ -5062,7 +5062,7 @@ msgid "Show in Single listing Tabs"
 msgstr ""
 
 #: includes/core/fields/_html/add_edit_group.php:17
-#: includes/core/fields/class_fields_backend.php:173
+#: includes/core/fields/class_fields_backend.php:181
 msgid "Group Style"
 msgstr ""
 
@@ -5152,11 +5152,26 @@ msgid ""
 "subcategories"
 msgstr ""
 
-#: includes/core/fields/category/categories.php:29
-#: includes/core/fields/link/link.php:34 includes/core/fields/phone/phone.php:30
-#: includes/core/fields/price/price.php:60 includes/core/fields/text/text.php:30
-#: includes/core/fields/textarea/textarea.php:31
+#: includes/core/fields/category/categories.php:30
+#: includes/core/fields/link/link.php:35 includes/core/fields/phone/phone.php:30
+#: includes/core/fields/price/price.php:61 includes/core/fields/text/text.php:31
+#: includes/core/fields/textarea/textarea.php:32
 msgid "Field configuration was updated successfully!"
+msgstr ""
+
+#: includes/core/fields/category/categories.php:33
+#: includes/core/fields/class_fields_backend.php:78
+#: includes/core/fields/class_fields_backend.php:91
+#: includes/core/fields/class_fields_backend.php:264
+#: includes/core/fields/class_fields_backend.php:300
+#: includes/core/fields/class_fields_backend.php:332
+#: includes/core/fields/class_fields_backend.php:354
+#: includes/core/fields/link/link.php:38 includes/core/fields/price/price.php:64
+#: includes/core/fields/select/select.php:40 includes/core/fields/text/text.php:34
+#: includes/core/fields/textarea/textarea.php:35
+#: includes/core/search/filters/select/class-select.php:23
+#: includes/core/search/filters/text/class-text.php:19
+msgid "no permission!"
 msgstr ""
 
 #: includes/core/fields/class_fields.php:25
@@ -5285,7 +5300,7 @@ msgid "On listing page"
 msgstr ""
 
 #: includes/core/fields/class_fields.php:457
-#: includes/core/fields/class_fields_backend.php:529
+#: includes/core/fields/class_fields_backend.php:558
 msgid "In map marker InfoWindow"
 msgstr ""
 
@@ -5294,7 +5309,7 @@ msgid "Content field type"
 msgstr ""
 
 #: includes/core/fields/class_fields.php:464
-#: includes/core/fields/class_fields_backend.php:531
+#: includes/core/fields/class_fields_backend.php:560
 msgid "On search form"
 msgstr ""
 
@@ -5306,46 +5321,46 @@ msgstr ""
 msgid "Can't use this slug"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:74
+#: includes/core/fields/class_fields_backend.php:75
 msgid "fields order updated!"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:83
+#: includes/core/fields/class_fields_backend.php:88
 msgid "fields relations updated!"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:93
+#: includes/core/fields/class_fields_backend.php:101
 msgid "Field Settings"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:94
+#: includes/core/fields/class_fields_backend.php:102
 msgid "Search Settings"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:105
-#: includes/core/fields/class_fields_backend.php:106
-#: includes/core/fields/class_fields_backend.php:107
-#: includes/core/fields/class_fields_backend.php:108
-#: includes/core/fields/class_fields_backend.php:109
-#: includes/core/fields/class_fields_backend.php:110
-#: includes/core/fields/class_fields_backend.php:111
-#: includes/core/fields/class_fields_backend.php:112
-#: includes/core/fields/class_fields_backend.php:160
-#: includes/core/fields/class_fields_backend.php:161
+#: includes/core/fields/class_fields_backend.php:113
+#: includes/core/fields/class_fields_backend.php:114
+#: includes/core/fields/class_fields_backend.php:115
+#: includes/core/fields/class_fields_backend.php:116
+#: includes/core/fields/class_fields_backend.php:117
+#: includes/core/fields/class_fields_backend.php:118
+#: includes/core/fields/class_fields_backend.php:119
+#: includes/core/fields/class_fields_backend.php:120
+#: includes/core/fields/class_fields_backend.php:168
+#: includes/core/fields/class_fields_backend.php:169
 #: includes/core/fields/price/_html/configuration.php:61
 msgid "yes"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:105
-#: includes/core/fields/class_fields_backend.php:106
-#: includes/core/fields/class_fields_backend.php:107
-#: includes/core/fields/class_fields_backend.php:108
-#: includes/core/fields/class_fields_backend.php:109
-#: includes/core/fields/class_fields_backend.php:110
-#: includes/core/fields/class_fields_backend.php:111
-#: includes/core/fields/class_fields_backend.php:112
-#: includes/core/fields/class_fields_backend.php:160
-#: includes/core/fields/class_fields_backend.php:161
+#: includes/core/fields/class_fields_backend.php:113
+#: includes/core/fields/class_fields_backend.php:114
+#: includes/core/fields/class_fields_backend.php:115
+#: includes/core/fields/class_fields_backend.php:116
+#: includes/core/fields/class_fields_backend.php:117
+#: includes/core/fields/class_fields_backend.php:118
+#: includes/core/fields/class_fields_backend.php:119
+#: includes/core/fields/class_fields_backend.php:120
+#: includes/core/fields/class_fields_backend.php:168
+#: includes/core/fields/class_fields_backend.php:169
 #: includes/core/widgets/directorypress-widgets-author.php:259
 #: includes/core/widgets/directorypress-widgets-author.php:266
 #: includes/core/widgets/directorypress-widgets-author.php:273
@@ -5460,173 +5475,173 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:115
-#: includes/core/fields/class_fields_backend.php:164
+#: includes/core/fields/class_fields_backend.php:123
+#: includes/core/fields/class_fields_backend.php:172
 msgid "Id"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:118
-#: includes/core/fields/class_fields_backend.php:167
-#: includes/core/fields/class_fields_backend.php:447
-#: includes/core/fields/class_fields_backend.php:575
+#: includes/core/fields/class_fields_backend.php:126
+#: includes/core/fields/class_fields_backend.php:175
+#: includes/core/fields/class_fields_backend.php:476
+#: includes/core/fields/class_fields_backend.php:604
 msgid "Name"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:124
+#: includes/core/fields/class_fields_backend.php:132
 msgid "Required?"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:127
+#: includes/core/fields/class_fields_backend.php:135
 msgid "Sortable?"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:130
+#: includes/core/fields/class_fields_backend.php:138
 msgid "Searchable?"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:133
+#: includes/core/fields/class_fields_backend.php:141
 msgid "Show on Map?"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:136
+#: includes/core/fields/class_fields_backend.php:144
 msgid "Show on Detail Page?"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:139
+#: includes/core/fields/class_fields_backend.php:147
 msgid "Show on Grid View?"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:142
+#: includes/core/fields/class_fields_backend.php:150
 msgid "Show on List View?"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:145
+#: includes/core/fields/class_fields_backend.php:153
 msgid "Assign A Group"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:147
+#: includes/core/fields/class_fields_backend.php:155
 msgid "- No Group -"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:170
+#: includes/core/fields/class_fields_backend.php:178
 msgid "Show in Tabs?"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:189
-#: includes/core/fields/class_fields_backend.php:206
-#: includes/core/fields/class_fields_backend.php:486
+#: includes/core/fields/class_fields_backend.php:197
+#: includes/core/fields/class_fields_backend.php:214
+#: includes/core/fields/class_fields_backend.php:515
 #: includes/core/terms/class-term-validate.php:24
 msgid "Configure"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:237
+#: includes/core/fields/class_fields_backend.php:248
 msgid "field updated successfully!"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:242
+#: includes/core/fields/class_fields_backend.php:253
 msgid "field created successfully!"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:273
-#: includes/core/fields/select/select.php:40
+#: includes/core/fields/class_fields_backend.php:288
+#: includes/core/fields/select/select.php:43
 msgid "updated successfully!"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:277
+#: includes/core/fields/class_fields_backend.php:292
 msgid "created successfully!"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:295
+#: includes/core/fields/class_fields_backend.php:314
 msgid "This content field can't be configured"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:308
+#: includes/core/fields/class_fields_backend.php:329
 msgid "Content field was deleted successfully!"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:312
+#: includes/core/fields/class_fields_backend.php:336
 #, php-format
 msgid "Are you sure you want delete \"%s\" Field?"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:325
+#: includes/core/fields/class_fields_backend.php:351
 msgid "Fields group deleted successfully!"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:329
+#: includes/core/fields/class_fields_backend.php:358
 #, php-format
 msgid "Are you sure you want delete \"%s\" Group?"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:348
+#: includes/core/fields/class_fields_backend.php:377
 msgid "Content fields"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:439
+#: includes/core/fields/class_fields_backend.php:468
 msgid "content field"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:440
+#: includes/core/fields/class_fields_backend.php:469
 msgid "content fields"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:448
+#: includes/core/fields/class_fields_backend.php:477
 msgid "Field type"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:450
+#: includes/core/fields/class_fields_backend.php:479
 msgid "Group"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:451
+#: includes/core/fields/class_fields_backend.php:480
 #: includes/core/listing/class-backend.php:154
 msgid "ID"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:484
-#: includes/core/fields/class_fields_backend.php:600
+#: includes/core/fields/class_fields_backend.php:513
+#: includes/core/fields/class_fields_backend.php:629
 #: public/single-listing-functions.php:149
 msgid "Edit"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:488
+#: includes/core/fields/class_fields_backend.php:517
 msgid "Configure search"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:523
+#: includes/core/fields/class_fields_backend.php:552
 msgid "On Grid"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:525
+#: includes/core/fields/class_fields_backend.php:554
 msgid "On List"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:527
+#: includes/core/fields/class_fields_backend.php:556
 msgid "On listing"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:545
+#: includes/core/fields/class_fields_backend.php:574
 msgid "- Without group -"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:559
+#: includes/core/fields/class_fields_backend.php:588
 msgid "No content fields found."
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:567
+#: includes/core/fields/class_fields_backend.php:596
 msgid "content fields group"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:568
+#: includes/core/fields/class_fields_backend.php:597
 msgid "content fields groups"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:613
+#: includes/core/fields/class_fields_backend.php:642
 msgid "No content fields groups found."
 msgstr ""
 
 #: includes/core/fields/content/content.php:18
-#: includes/core/fields/select/select.php:83
+#: includes/core/fields/select/select.php:86
 #, php-format
 msgid "\"%s\" field is required"
 msgstr ""
@@ -5639,9 +5654,13 @@ msgstr ""
 msgid "Email field is invalid"
 msgstr ""
 
-#: includes/core/fields/functions.php:223 includes/core/fields/functions.php:261
-#: includes/core/fields/functions.php:299 includes/core/fields/functions.php:321
-#: includes/core/fields/functions.php:404 includes/core/fields/functions.php:477
+#: includes/core/fields/functions.php:123
+msgid "No Permission!"
+msgstr ""
+
+#: includes/core/fields/functions.php:227 includes/core/fields/functions.php:265
+#: includes/core/fields/functions.php:303 includes/core/fields/functions.php:325
+#: includes/core/fields/functions.php:408 includes/core/fields/functions.php:481
 msgid "No kiddies please!"
 msgstr ""
 
@@ -5689,7 +5708,7 @@ msgstr ""
 msgid "Use default link text"
 msgstr ""
 
-#: includes/core/fields/link/link.php:123
+#: includes/core/fields/link/link.php:127
 msgid "Website URL field is invalid"
 msgstr ""
 
@@ -5724,18 +5743,18 @@ msgid "Is phone field"
 msgstr ""
 
 #: includes/core/fields/phone/phone.php:69 includes/core/fields/phone/phone.php:116
-#: includes/core/fields/text/text.php:69 includes/core/fields/text/text.php:116
+#: includes/core/fields/text/text.php:73 includes/core/fields/text/text.php:120
 #, php-format
 msgid "Field %s doesn't match template!"
 msgstr ""
 
-#: includes/core/fields/phone/phone.php:114 includes/core/fields/text/text.php:114
+#: includes/core/fields/phone/phone.php:114 includes/core/fields/text/text.php:118
 #, php-format
 msgid "Field %s must be a string!"
 msgstr ""
 
-#: includes/core/fields/phone/phone.php:118 includes/core/fields/text/text.php:118
-#: includes/core/fields/textarea/textarea.php:106
+#: includes/core/fields/phone/phone.php:118 includes/core/fields/text/text.php:122
+#: includes/core/fields/textarea/textarea.php:110
 #: includes/core/validation/class-validation.php:17
 #, php-format
 msgid "The %s field can not exceed %s characters in length."
@@ -5849,12 +5868,12 @@ msgid "Price Options"
 msgstr ""
 
 #: includes/core/fields/price/_html/input.php:41
-#: includes/core/fields/price/price.php:323
+#: includes/core/fields/price/price.php:327
 msgid "Negotiable"
 msgstr ""
 
 #: includes/core/fields/price/_html/input.php:42
-#: includes/core/fields/price/price.php:309 includes/core/fields/price/price.php:386
+#: includes/core/fields/price/price.php:313 includes/core/fields/price/price.php:390
 msgid "On Call"
 msgstr ""
 
@@ -5866,7 +5885,7 @@ msgstr ""
 msgid "Has Frontend Currency"
 msgstr ""
 
-#: includes/core/fields/price/price.php:325
+#: includes/core/fields/price/price.php:329
 msgid "Oncall"
 msgstr ""
 
@@ -5884,12 +5903,12 @@ msgstr ""
 msgid "- Select %s -"
 msgstr ""
 
-#: includes/core/fields/select/select.php:79
+#: includes/core/fields/select/select.php:82
 #, php-format
 msgid "This selection option index \"%d\" doesn't exist"
 msgstr ""
 
-#: includes/core/fields/select/select.php:110
+#: includes/core/fields/select/select.php:113
 #, php-format
 msgid "This selection option \"%s\" doesn't exist"
 msgstr ""
@@ -6551,8 +6570,8 @@ msgstr ""
 msgid "Items counter"
 msgstr ""
 
-#: includes/core/search/filters/select/class-select.php:19
-#: includes/core/search/filters/text/class-text.php:15
+#: includes/core/search/filters/select/class-select.php:20
+#: includes/core/search/filters/text/class-text.php:16
 msgid "Search field configuration was updated successfully!"
 msgstr ""
 
@@ -10419,19 +10438,19 @@ msgstr ""
 msgid "To change field label, Please translate directorypress frontend listing plugin"
 msgstr ""
 
-#: public/class-directorypress-public.php:188
+#: public/class-directorypress-public.php:190
 #: public/partials/single-listing/bookmark.php:10
 msgid "Bookmarked"
 msgstr ""
 
-#: public/class-directorypress-public.php:189 public/partials/listing/listing.php:390
+#: public/class-directorypress-public.php:191 public/partials/listing/listing.php:390
 #: public/partials/single-listing/bookmark.php:9
 #: public/partials/single-listing/bookmark.php:11
 #: public/partials/single-listing/bookmark.php:35
 msgid "Bookmark"
 msgstr ""
 
-#: public/class-directorypress-public.php:194
+#: public/class-directorypress-public.php:196
 #: public/partials/single-listing/_part/_form.php:30
 #: public/partials/single-listing/_part/contact_form_widget.php:18
 #: public/partials/single-listing/_part/form.php:32
@@ -10442,31 +10461,31 @@ msgstr ""
 msgid "Send message"
 msgstr ""
 
-#: public/class-directorypress-public.php:195
+#: public/class-directorypress-public.php:197
 msgid "Sending..."
 msgstr ""
 
-#: public/class-directorypress-public.php:202
+#: public/class-directorypress-public.php:204
 msgid "Kilobytes"
 msgstr ""
 
-#: public/class-directorypress-public.php:203
+#: public/class-directorypress-public.php:205
 msgid "skipped, File size should not exceed"
 msgstr ""
 
-#: public/class-directorypress-public.php:225
+#: public/class-directorypress-public.php:227
 msgid "Read more »"
 msgstr ""
 
-#: public/class-directorypress-public.php:226
+#: public/class-directorypress-public.php:228
 msgid "« Summary"
 msgstr ""
 
-#: public/class-directorypress-public.php:232
+#: public/class-directorypress-public.php:234
 msgid "My Location"
 msgstr ""
 
-#: public/class-directorypress-public.php:233
+#: public/class-directorypress-public.php:235
 msgid "GeoLocation service does not work on your device!"
 msgstr ""
 

@@ -32,9 +32,12 @@ class directorypress_field_select extends directorypress_field {
 				$insert_update_args['selection_items'] = $result['selection_items[]'];
 
 				$insert_update_args = apply_filters('directorypress_selection_items_update_args', $insert_update_args, $this, $result);
-
-				if ($insert_update_args) {
-					$wpdb->update($wpdb->directorypress_fields, array('options' => serialize($insert_update_args)), array('id' => $id), null, array('%d'));
+				if ( current_user_can( 'manage_options' ) ) {
+					if ($insert_update_args) {
+						$wpdb->update($wpdb->directorypress_fields, array('options' => serialize($insert_update_args)), array('id' => $id), null, array('%d'));
+					}
+				}else{
+					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
 				}
 
 				directorypress_add_notification(__('updated successfully!', 'DIRECTORYPRESS'));

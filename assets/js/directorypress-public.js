@@ -287,7 +287,7 @@ function directorypress_GDouglasPeucker(source, kink) {
 				range: "min",
 				value: $("#radius_"+id).val(),
 				slide: function(event, ui) {
-					if(directorypress_js_instance.directorypress_show_radius_tooltip){
+					if(!$("body").hasClass("directorypress-touch") && directorypress_js_instance.directorypress_show_radius_tooltip){
 						$('.ui-slider-handle:first').html('<div class="tooltip top slider-tip"><div class="tooltip-arrow"></div><div class="tooltip-inner">' + ui.value + ' '+ parameters +'</div></div>');
 					}else{
 						$("#radius_label_"+id).html(ui.value);

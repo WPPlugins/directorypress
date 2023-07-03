@@ -26,8 +26,12 @@ class directorypress_field_text extends directorypress_field {
 			$validation->set_rules('is_phone', __('Is phone field', 'DIRECTORYPRESS'), 'is_checked');
 			if ($validation->run()) {
 				$result = $validation->result_array();
-				if ($wpdb->update($wpdb->directorypress_fields, array('options' => serialize(array('max_length' => $result['max_length'], 'regex' => $result['regex'], 'is_phone' => $result['is_phone']))), array('id' => $id), null, array('%d'))){
-					directorypress_add_notification(__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
+				if ( current_user_can( 'manage_options' ) ) {
+					if ($wpdb->update($wpdb->directorypress_fields, array('options' => serialize(array('max_length' => $result['max_length'], 'regex' => $result['regex'], 'is_phone' => $result['is_phone']))), array('id' => $id), null, array('%d'))){
+						directorypress_add_notification(__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
+					}
+				}else{
+					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
 				}
 			} else {
 				$this->max_length = $validation->result_array('max_length');

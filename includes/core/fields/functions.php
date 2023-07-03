@@ -119,9 +119,12 @@ if( !function_exists('directorypress_fields_reorder') ){
 	function directorypress_fields_reorder(){
 		global $directorypress_object;            	
        // $response 	= array(); 
+		if ( !current_user_can( 'manage_options' ) ) {
+			$response = esc_html__('No Permission!', 'DIRECTORYPRESS'); 
+		}
 		$new_order = sanitize_text_field($_POST['new_order']);
 		$action = 'reorder';
-		$directorypress_object->fields_handler_property->fields_list_order($new_order, $action);
+		$response = $directorypress_object->fields_handler_property->fields_list_order($new_order, $action);
 		$response = directorypress_renderMessages();
 		echo wp_kses_post($response); 
 		die();
@@ -148,6 +151,7 @@ if( !function_exists('directorypress_fields_create_new') ){
 	function directorypress_fields_create_new(){
 		global $directorypress_object;              	
         $response 	= array(); 
+		
 		$id = '';
 		$action = 'submit';
 		$directorypress_object->fields_handler_property->add_or_edit_fields($id, $action);
@@ -220,7 +224,7 @@ if( !function_exists('directorypress_fields_edit') ){
         $response 	= array(); 
 		$do_check = check_ajax_referer('directorypress_fields_nonce', 'directorypress_fields_nonce', false);
 		if ($do_check == false) {
-           $response = esc_html__('No kiddies please!', 'directorypress-extended-locations');        
+           $response = esc_html__('No kiddies please!', 'DIRECTORYPRESS');        
         }
 		$id = sanitize_text_field($_POST['id']);
 		$action = 'submit';
@@ -258,7 +262,7 @@ if( !function_exists('directorypress_fields_config') ){
         $response 	= array(); 
 		$do_check = check_ajax_referer('directorypress_configure_fields_nonce', 'directorypress_configure_fields_nonce', false);
 		if ($do_check == false) {
-           $response = esc_html__('No kiddies please!', 'directorypress-extended-locations');        
+           $response = esc_html__('No kiddies please!', 'DIRECTORYPRESS');        
         }
 		$id = sanitize_text_field($_POST['id']);
 		$action = 'config';
@@ -296,7 +300,7 @@ if( !function_exists('directorypress_fields_search_config') ){
         $response 	= array(); 
 		$do_check = check_ajax_referer('directorypress_configure_fields_nonce', 'directorypress_configure_fields_nonce', false);
 		if ($do_check == false) {
-           $response = esc_html__('No kiddies please!', 'directorypress-extended-locations');        
+           $response = esc_html__('No kiddies please!', 'DIRECTORYPRESS');        
         }
 		$id = sanitize_text_field($_POST['id']);
 		$action = 'search_config';
@@ -318,7 +322,7 @@ if( !function_exists('directorypress_fields_assign_group') ){
         $response 	= array(); 
 		$do_check = check_ajax_referer('directorypress_fields_nonce', 'directorypress_fields_nonce', false);
 		if ($do_check == false) {
-           $response = esc_html__('No kiddies please!', 'directorypress-extended-locations');        
+           $response = esc_html__('No kiddies please!', 'DIRECTORYPRESS');        
         }
 		$id = sanitize_text_field($_POST['id']);
 		$group_id = sanitize_text_field($_POST['group_id']);
@@ -401,7 +405,7 @@ if( !function_exists('directorypress_fields_group_create_new') ){
         $response 	= array(); 
 		$do_check = check_ajax_referer('directorypress_fields_group_nonce', 'directorypress_fields_group_nonce', false);
 		if ($do_check == false) {
-           $response = esc_html__('No kiddies please!', 'directorypress-extended-locations');        
+           $response = esc_html__('No kiddies please!', 'DIRECTORYPRESS');        
         }
 		$id = '';
 		$action = 'submit';
@@ -474,7 +478,7 @@ if( !function_exists('directorypress_fields_group_edit') ){
         $response 	= array(); 
 		$do_check = check_ajax_referer('directorypress_fields_group_nonce', 'directorypress_fields_group_nonce', false);
 		if ($do_check == false) {
-           $response = esc_html__('No kiddies please!', 'directorypress-extended-locations');        
+           $response = esc_html__('No kiddies please!', 'DIRECTORYPRESS');        
         }
 		$id = sanitize_text_field($_POST['id']);
 		$action = 'submit';
@@ -492,7 +496,7 @@ if( !function_exists('directorypress_fields_group_edit') ){
 if( !function_exists('directorypress_fields_group_configure') ){
 	function directorypress_fields_group_configure(){
 		global $directorypress_object;             	
-        $response 	= ''; 
+        $response 	= '';
 		$id = sanitize_text_field($_POST['id']);		
 		$response .= $directorypress_object->fields_handler_property->group_configure($id);
 		echo wp_kses_post($response);

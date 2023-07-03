@@ -4,7 +4,7 @@ Donate link: https://designinvento.net/
 Tags: business directory, classified, car dealer, directories, directory listing
 Requires at least: 6.0
 Tested up to: 6.2.2
-Stable tag: 3.6.2
+Stable tag: 3.6.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -236,6 +236,13 @@ Yes DirectoryPress offer most robust front-end user panel with listing managemen
 
 == Changelog ==
 
+= 3.6.3 =
+
+* Broken access control vulnerability fixed on backend actions.
+* Jquery ui was not loading at backend edit listing pages.
+* translations updated.
+* minor bugs fixed appeared in previous version
+
 = 3.6.2 =
 
 * minor bugs fixed appeared in 3.6.0
@@ -273,6 +280,9 @@ Yes DirectoryPress offer most robust front-end user panel with listing managemen
 * Listing update from backend shows fatal error.
 * Masonry layout was not working properly with view switcher.
 * Redux framework updated.
+* Author page pagination issue resolved.
+* Pagination issue with ajax search resolved.
+* Sorting panel styling was not implementing properly.
 
 = 3.5.11 =
 * Field's order update issue **fixed**

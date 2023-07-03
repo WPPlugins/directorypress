@@ -14,9 +14,13 @@ class directorypress_field_select_search extends directorypress_field_search {
 			$validation->set_rules('checkboxes_operator', __('Operator for the search', 'DIRECTORYPRESS'), 'required');
 			$validation->set_rules('items_count', __('Items counter', 'DIRECTORYPRESS'), 'is_checked');
 			if ($validation->run()) {
-				$result = $validation->result_array();
-				if ($wpdb->update($wpdb->directorypress_fields, array('search_options' => serialize(array('search_input_mode' => $result['search_input_mode'], 'checkboxes_operator' => $result['checkboxes_operator'], 'items_count' => $result['items_count']))), array('id' => $id), null, array('%d'))){
-					directorypress_add_notification(__('Search field configuration was updated successfully!', 'DIRECTORYPRESS'));
+				if ( current_user_can( 'manage_options' ) ) {
+					$result = $validation->result_array();
+					if ($wpdb->update($wpdb->directorypress_fields, array('search_options' => serialize(array('search_input_mode' => $result['search_input_mode'], 'checkboxes_operator' => $result['checkboxes_operator'], 'items_count' => $result['items_count']))), array('id' => $id), null, array('%d'))){
+						directorypress_add_notification(__('Search field configuration was updated successfully!', 'DIRECTORYPRESS'));
+					}
+				}else{
+					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
 				}
 			} else {
 				$this->search_input_mode = $validation->result_array('search_input_mode');

@@ -14,7 +14,7 @@ $output = implode(', ', $address);
 ?>
 <?php if($listing->locations && !empty($output)): ?>
 	<div class="single-location-address">
-		<i class="fas fa-map-marker-alt"></i>
+		<i class="dicode-material-icons dicode-material-icons-map-marker-outline"></i>
 		<?php echo wp_kses_post($output); ?>
 	</div>
 <?php endif; ?>

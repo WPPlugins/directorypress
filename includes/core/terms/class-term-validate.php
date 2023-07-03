@@ -55,7 +55,7 @@ class directorypress_terms_validator {
 			(
 			!isset($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) ||
 			!is_array($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) ||
-			!count($postarr[DIRECTORYPRESS_CATEGORIES_TAX])
+			!array_filter($postarr[DIRECTORYPRESS_CATEGORIES_TAX])
 			)
 		){
 			$errors[] = __('Select at least one category!', 'DIRECTORYPRESS');
@@ -90,7 +90,7 @@ class directorypress_terms_validator {
 			(
 			!isset($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) ||
 			!is_array($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) ||
-			!count($postarr[DIRECTORYPRESS_CATEGORIES_TAX])
+			!array_filter($postarr[DIRECTORYPRESS_CATEGORIES_TAX])
 			)
 		){
 			$errors[] = __('Select at least one category!', 'DIRECTORYPRESS');

@@ -58,7 +58,7 @@ class DirectoryPress_Elementor_Map_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget icon.
 	 */
 	public function get_icon() {
-		return 'fas fa-map-marker-alt';
+		return 'dicode-material-icons dicode-material-icons-map-marker-outline';
 	}
 
 	/**

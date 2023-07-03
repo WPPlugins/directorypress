@@ -69,18 +69,26 @@ class directorypress_fields_admin {
 		global $directorypress_object;
 		$items = $directorypress_object->fields;
 		
-		if ($action == 'reorder') {
-			if ($items->saveOrder($new_order)){
-				directorypress_add_notification(__('fields order updated!', 'DIRECTORYPRESS'), 'updated');
+			if ($action == 'reorder') {
+				if (current_user_can( 'manage_options' ) ) {
+					if ($items->saveOrder($new_order)){
+						directorypress_add_notification(__('fields order updated!', 'DIRECTORYPRESS'), 'updated');
+					}
+				}else{
+					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
+				}
 			}
-		}
+		
 	}
 	public function assign_field_group($id, $group_id) {
 		global $directorypress_object;
 		$items = $directorypress_object->fields;
-		
-		if ($items->save_field_group_relations($id, $group_id)){
-			directorypress_add_notification(__('fields relations updated!', 'DIRECTORYPRESS'), 'updated');
+		if (current_user_can( 'manage_options' ) ) {
+			if ($items->save_field_group_relations($id, $group_id)){
+				directorypress_add_notification(__('fields relations updated!', 'DIRECTORYPRESS'), 'updated');
+			}
+		}else{
+			directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
 		}
 	}
 	public function field_ajax_vars($id) {
@@ -212,7 +220,7 @@ class directorypress_fields_admin {
 	}
 	public function add_or_edit_fields($id = null, $action = '') {
 		global $directorypress_object;
-	
+		
 		$fields = $directorypress_object->fields;
 	
 		if (!$field = $fields->get_field_by_id($id)) {
@@ -229,25 +237,31 @@ class directorypress_fields_admin {
 		
 
 		if ($action == 'submit') {
-			$validation = $field->validation();
-
-			if ($validation->run()) {
-				if ($field->id) {
-					if ($fields->save_field_from_array($id, $validation->result_array())) {
-						directorypress_add_notification(__('field updated successfully!', 'DIRECTORYPRESS'));
-						//include('_html/add_edit_field.php');
+			if (current_user_can( 'manage_options' ) ) {
+				
+			
+				$validation = $field->validation();
+			
+				if ($validation->run()) {
+					if ($field->id) {
+						if ($fields->save_field_from_array($id, $validation->result_array())) {
+							directorypress_add_notification(__('field updated successfully!', 'DIRECTORYPRESS'));
+							//include('_html/add_edit_field.php');
+						}
+					} else {
+						if ($fields->create_field_from_array($validation->result_array())) {
+							directorypress_add_notification(__('field created successfully!', 'DIRECTORYPRESS'));
+						}
+						$this->validation_status = 'success';
 					}
 				} else {
-					if ($fields->create_field_from_array($validation->result_array())) {
-						directorypress_add_notification(__('field created successfully!', 'DIRECTORYPRESS'));
-					}
-					$this->validation_status = 'success';
+					$field->build_fields_from_array($validation->result_array());
+					directorypress_add_notification($validation->error_array(), 'error');
+					include('_html/add_edit_field.php');
+					$this->validation_status = 'error';
 				}
-			} else {
-				$field->build_fields_from_array($validation->result_array());
-				directorypress_add_notification($validation->error_array(), 'error');
-				include('_html/add_edit_field.php');
-				$this->validation_status = 'error';
+			}else{
+				directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
 			}
 		} else {
 			include('_html/add_edit_field.php');
@@ -265,22 +279,26 @@ class directorypress_fields_admin {
 		}
 
 		if ($action == 'submit') {
-			$validation = $fields_group->validation();
+			if (current_user_can( 'manage_options' ) ) {
+				$validation = $fields_group->validation();
 
-			if ($validation->run()) {
-				if ($fields_group->id) {
-					if ($fields->save_fields_group_from_array($id, $validation->result_array())) {
-						directorypress_add_notification(__('updated successfully!', 'DIRECTORYPRESS'));
+				if ($validation->run()) {
+					if ($fields_group->id) {
+						if ($fields->save_fields_group_from_array($id, $validation->result_array())) {
+							directorypress_add_notification(__('updated successfully!', 'DIRECTORYPRESS'));
+						}
+					} else {
+						if ($fields->create_fields_group_from_array($validation->result_array())) {
+							directorypress_add_notification(__('created successfully!', 'DIRECTORYPRESS'));
+						}
 					}
 				} else {
-					if ($fields->create_fields_group_from_array($validation->result_array())) {
-						directorypress_add_notification(__('created successfully!', 'DIRECTORYPRESS'));
-					}
+					directorypress_add_notification($validation->error_array(), 'error');
+					include('_html/add_edit_group.php');
 				}
-			} else {
-				directorypress_add_notification($validation->error_array(), 'error');
-				include('_html/add_edit_group.php');
-			}
+			}else{
+				directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
+			}	
 		} else {
 			include('_html/add_edit_group.php');
 		}
@@ -288,13 +306,14 @@ class directorypress_fields_admin {
 
 	public function field_settings($id, $action) {
 		global $directorypress_object;
-	
-		if (($field = $directorypress_object->fields->get_field_by_id($id))){
-			$field->configure($id, $action);
-		}else {
-			directorypress_add_notification(esc_attr__("This content field can't be configured", 'DIRECTORYPRESS'), 'error');
-			
-		}
+		
+			if (($field = $directorypress_object->fields->get_field_by_id($id))){
+				
+				$field->configure($id, $action);
+			}else {
+				directorypress_add_notification(esc_attr__("This content field can't be configured", 'DIRECTORYPRESS'), 'error');
+				
+			}
 	}
 
 	public function delete_field($id, $action = '') {
@@ -302,17 +321,23 @@ class directorypress_fields_admin {
 	
 		$fields = $directorypress_object->fields;
 		
-		if (($field = $fields->get_field_by_id($id)) && !$field->is_core_field) {
-			if ($action == 'delete') {
-				if ($fields->delete_field($id)){
-					directorypress_add_notification(__('Content field was deleted successfully!', 'DIRECTORYPRESS'));
+			if (($field = $fields->get_field_by_id($id)) && !$field->is_core_field) {
+				
+				if ($action == 'delete') {
+					if (current_user_can( 'manage_options' ) ) {
+						if ($fields->delete_field($id)){
+							directorypress_add_notification(__('Content field was deleted successfully!', 'DIRECTORYPRESS'));
+						}
+					}else{
+						directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
+					}
+				} else{
+					echo '<div class="directorypress-delete">';
+						echo '<p class="alert alert-warning">'. sprintf(esc_html__('Are you sure you want delete "%s" Field?', 'DIRECTORYPRESS'), $field->name).'</p>';
+					echo '</div>';
 				}
-			} else{
-				echo '<div class="directorypress-delete">';
-					echo '<p class="alert alert-warning">'. sprintf(esc_html__('Are you sure you want delete "%s" Field?', 'DIRECTORYPRESS'), $field->name).'</p>';
-				echo '</div>';
 			}
-		}
+		
 	}
 
 	public function delete_field_group($id, $action = '') {
@@ -321,9 +346,13 @@ class directorypress_fields_admin {
 		$fields = $directorypress_object->fields;
 		if ($fields_group = $fields->get_fields_group_by_id($id)) {
 			if ($action == 'delete') {
-				if ($fields->delete_fields_group($id)){
-					directorypress_add_notification(__('Fields group deleted successfully!', 'DIRECTORYPRESS'));
-				}
+				if (current_user_can( 'manage_options' ) ) {
+					if ($fields->delete_fields_group($id)){
+						directorypress_add_notification(__('Fields group deleted successfully!', 'DIRECTORYPRESS'));
+					}
+				}else{
+					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
+				}	
 			} else{
 				echo '<div class="directorypress-delete">';
 					echo '<p class="alert alert-warning">'. sprintf(esc_html__('Are you sure you want delete "%s" Group?', 'DIRECTORYPRESS'), $fields_group->name).'</p>';

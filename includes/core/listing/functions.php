@@ -596,7 +596,7 @@ add_action('directorypress_listing_submit_admin_info', 'directorypress_listing_s
 function directorypress_listing_submit_admin_info_function($field = ''){
 	global $directorypress_admin_info_strings;
 	if(!empty($field) && current_user_can('administrator')){
-		echo '<a class="admin_info_link" href="#" data-toggle="modal" data-target="#admin_info_modal" data-field="'. esc_attr($field).'"><i class="fas fa-info"></i> '.esc_html__('Admin Docs', 'DIRECTORYPRESS').'</a>';	
+		echo '<a class="admin_info_link" href="#" data-toggle="modal" data-target="#admin_info_modal" data-field="'. esc_attr($field).'"><i class="dicode-material-icons dicode-material-icons-information-variant"></i> '.esc_html__('Admin Docs', 'DIRECTORYPRESS').'</a>';	
 	}
 }
 

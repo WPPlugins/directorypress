@@ -4,6 +4,9 @@
 .notice{
 	z-index:2;
 }
+.about-wrap .directorypress-manager-page-wrap div.error, .about-wrap .directorypress-manager-page-wrap div.updated {
+  display: block !important;
+}
 .mt-30{
 	margin-top:30px;
 }

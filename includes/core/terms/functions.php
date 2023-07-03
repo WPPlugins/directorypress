@@ -311,7 +311,7 @@ function directorypress_tax_dropdowns_menu_init($params) {
 					$icon = 'data-icon="'.get_listing_category_font_icon($term->term_id).'"';
 				}else{
 					$icon_color = '';
-					$icon = 'fas fa-map-marker-alt';
+					$icon = 'dicode-material-icons dicode-material-icons-map-marker-outline';
 				}
 			}
 			

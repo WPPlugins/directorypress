@@ -27,8 +27,12 @@ class directorypress_field_textarea extends directorypress_field {
 			$validation->set_rules('do_shortcodes', __('Shortcodes processing', 'DIRECTORYPRESS'), 'is_checked');
 			if ($validation->run()) {
 				$result = $validation->result_array();
-				if ($wpdb->update($wpdb->directorypress_fields, array('options' => serialize(array('max_length' => $result['max_length'], 'html_editor' => $result['html_editor'], 'do_shortcodes' => $result['do_shortcodes']))), array('id' => $id), null, array('%d'))){
-					directorypress_add_notification(__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
+				if ( current_user_can( 'manage_options' ) ) {
+					if ($wpdb->update($wpdb->directorypress_fields, array('options' => serialize(array('max_length' => $result['max_length'], 'html_editor' => $result['html_editor'], 'do_shortcodes' => $result['do_shortcodes']))), array('id' => $id), null, array('%d'))){
+						directorypress_add_notification(__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
+					}
+				}else{
+					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
 				}
 			} else {
 				$this->max_length = $validation->result_array('max_length');
