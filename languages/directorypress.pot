@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: DirectoryPress Modified\n"
-"POT-Creation-Date: 2023-07-03 15:45+0500\n"
+"POT-Creation-Date: 2023-08-02 09:43+0500\n"
 "PO-Revision-Date: 2020-02-20 16:00+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1284,24 +1284,24 @@ msgstr ""
 #: admin/redux-core/directorypress-settings.php:1729
 #: admin/redux-core/directorypress-settings.php:1931
 #: admin/redux-core/directorypress-settings.php:2164
-#: includes/elementor/directorypress-categories.php:640
-#: includes/elementor/directorypress-categories.php:649
-#: includes/elementor/directorypress-categories.php:1044
-#: includes/elementor/directorypress-categories.php:1088
-#: includes/elementor/directorypress-listing.php:793
-#: includes/elementor/directorypress-listing.php:837
-#: includes/elementor/directorypress-search.php:831
-#: includes/elementor/directorypress-search.php:866
-#: includes/elementor/directorypress-search.php:1174
-#: includes/elementor/directorypress-search.php:1205
-#: includes/elementor/directorypress-search.php:1500
-#: includes/elementor/directorypress-search.php:1548
-#: includes/elementor/directorypress-search.php:1843
-#: includes/elementor/directorypress-search.php:1874
-#: includes/elementor/directorypress-search.php:2190
-#: includes/elementor/directorypress-search.php:2244
-#: includes/elementor/directorypress-terms.php:228
-#: includes/elementor/directorypress-terms.php:285
+#: includes/elementor/directorypress-categories.php:632
+#: includes/elementor/directorypress-categories.php:641
+#: includes/elementor/directorypress-categories.php:1024
+#: includes/elementor/directorypress-categories.php:1064
+#: includes/elementor/directorypress-listing.php:781
+#: includes/elementor/directorypress-listing.php:821
+#: includes/elementor/directorypress-search.php:807
+#: includes/elementor/directorypress-search.php:838
+#: includes/elementor/directorypress-search.php:1122
+#: includes/elementor/directorypress-search.php:1149
+#: includes/elementor/directorypress-search.php:1420
+#: includes/elementor/directorypress-search.php:1464
+#: includes/elementor/directorypress-search.php:1735
+#: includes/elementor/directorypress-search.php:1762
+#: includes/elementor/directorypress-search.php:2074
+#: includes/elementor/directorypress-search.php:2120
+#: includes/elementor/directorypress-terms.php:224
+#: includes/elementor/directorypress-terms.php:277
 msgid "Box Shadow"
 msgstr ""
 
@@ -1419,8 +1419,8 @@ msgid "icon border color (hover)"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:2013
-#: includes/elementor/directorypress-categories.php:845
-#: includes/elementor/directorypress-locations.php:419
+#: includes/elementor/directorypress-categories.php:837
+#: includes/elementor/directorypress-locations.php:395
 msgid "Icon Border Radius"
 msgstr ""
 
@@ -1449,7 +1449,7 @@ msgid "List Button Icon (add class e.g fas fa-bars )"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:2090
-#: includes/elementor/directorypress-locations.php:398
+#: includes/elementor/directorypress-locations.php:374
 msgid "Icon Size"
 msgstr ""
 
@@ -1918,10 +1918,10 @@ msgid "Fields Height"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:2922
-#: includes/elementor/directorypress-search.php:988
-#: includes/elementor/directorypress-search.php:1321
-#: includes/elementor/directorypress-search.php:1507
-#: includes/elementor/directorypress-search.php:1990
+#: includes/elementor/directorypress-search.php:960
+#: includes/elementor/directorypress-search.php:1265
+#: includes/elementor/directorypress-search.php:1427
+#: includes/elementor/directorypress-search.php:1878
 msgid "Field Border Radius"
 msgstr ""
 
@@ -2294,7 +2294,7 @@ msgid "Main Search Form Button Text Transform"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3615
-#: includes/elementor/directorypress-search.php:2280
+#: includes/elementor/directorypress-search.php:2156
 msgid "Button Height"
 msgstr ""
 
@@ -2307,7 +2307,7 @@ msgid "button padding"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3653
-#: includes/elementor/directorypress-search.php:2263
+#: includes/elementor/directorypress-search.php:2139
 msgid "Button Border Radius"
 msgstr ""
 
@@ -2320,22 +2320,22 @@ msgid "Search Form Button Style"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3672
-#: includes/elementor/directorypress-search.php:2086
+#: includes/elementor/directorypress-search.php:1974
 msgid "Text + Icon Left"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3673
-#: includes/elementor/directorypress-search.php:2087
+#: includes/elementor/directorypress-search.php:1975
 msgid "Text + Icon Right"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3674
-#: includes/elementor/directorypress-search.php:2088
+#: includes/elementor/directorypress-search.php:1976
 msgid "Text Only"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3675
-#: includes/elementor/directorypress-search.php:2089
+#: includes/elementor/directorypress-search.php:1977
 msgid "Icon Only"
 msgstr ""
 
@@ -3478,7 +3478,7 @@ msgstr ""
 
 #: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:247
 #: includes/core/terms/categories-functions.php:86 includes/css_editor.php:89
-#: includes/elementor/directorypress-locations.php:370
+#: includes/elementor/directorypress-locations.php:354
 msgid "Background"
 msgstr ""
 
@@ -3947,7 +3947,7 @@ msgstr ""
 
 #: admin/redux-core/inc/fields/border/class-redux-border.php:135
 #: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:239
-#: includes/elementor/directorypress-search.php:2109
+#: includes/elementor/directorypress-search.php:1997
 #: includes/elementor/directorypress-terms.php:149
 msgid "Right"
 msgstr ""
@@ -3960,7 +3960,7 @@ msgstr ""
 
 #: admin/redux-core/inc/fields/border/class-redux-border.php:159
 #: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:271
-#: includes/elementor/directorypress-search.php:2101
+#: includes/elementor/directorypress-search.php:1989
 #: includes/elementor/directorypress-terms.php:141
 msgid "Left"
 msgstr ""
@@ -4037,14 +4037,14 @@ msgstr ""
 
 #: admin/redux-core/inc/fields/dimensions/class-redux-dimensions.php:144
 #: includes/directorypress_vc_config.php:737
-#: includes/elementor/directorypress-listing.php:673
+#: includes/elementor/directorypress-listing.php:665
 msgid "Width"
 msgstr ""
 
 #: admin/redux-core/inc/fields/dimensions/class-redux-dimensions.php:173
 #: admin/redux-core/inc/fields/typography/class-redux-typography.php:597
 #: includes/directorypress_vc_config.php:744
-#: includes/elementor/directorypress-listing.php:696
+#: includes/elementor/directorypress-listing.php:688
 msgid "Height"
 msgstr ""
 
@@ -4071,15 +4071,15 @@ msgstr ""
 
 #: admin/redux-core/inc/fields/link_color/class-redux-link-color.php:87
 #: admin/redux-core/inc/fields/nav_color/field_nav_color.php:92
-#: includes/elementor/directorypress-categories.php:1054
-#: includes/elementor/directorypress-listing.php:627
-#: includes/elementor/directorypress-listing.php:803
-#: includes/elementor/directorypress-search.php:843
-#: includes/elementor/directorypress-search.php:1184
-#: includes/elementor/directorypress-search.php:1527
-#: includes/elementor/directorypress-search.php:1853
-#: includes/elementor/directorypress-search.php:2200
-#: includes/elementor/directorypress-terms.php:237
+#: includes/elementor/directorypress-categories.php:1034
+#: includes/elementor/directorypress-listing.php:623
+#: includes/elementor/directorypress-listing.php:791
+#: includes/elementor/directorypress-search.php:819
+#: includes/elementor/directorypress-search.php:1132
+#: includes/elementor/directorypress-search.php:1447
+#: includes/elementor/directorypress-search.php:1745
+#: includes/elementor/directorypress-search.php:2084
+#: includes/elementor/directorypress-terms.php:233
 msgid "Hover"
 msgstr ""
 
@@ -4101,20 +4101,20 @@ msgid "Add More"
 msgstr ""
 
 #: admin/redux-core/inc/fields/nav_color/field_nav_color.php:96
-#: includes/elementor/directorypress-categories.php:1032
-#: includes/elementor/directorypress-categories.php:1076
-#: includes/elementor/directorypress-listing.php:781
-#: includes/elementor/directorypress-listing.php:825
-#: includes/elementor/directorypress-search.php:814
-#: includes/elementor/directorypress-search.php:849
-#: includes/elementor/directorypress-search.php:1159
-#: includes/elementor/directorypress-search.php:1190
-#: includes/elementor/directorypress-search.php:1485
-#: includes/elementor/directorypress-search.php:1533
-#: includes/elementor/directorypress-search.php:1828
-#: includes/elementor/directorypress-search.php:1859
-#: includes/elementor/directorypress-terms.php:217
-#: includes/elementor/directorypress-terms.php:274
+#: includes/elementor/directorypress-categories.php:1012
+#: includes/elementor/directorypress-categories.php:1052
+#: includes/elementor/directorypress-listing.php:769
+#: includes/elementor/directorypress-listing.php:809
+#: includes/elementor/directorypress-search.php:794
+#: includes/elementor/directorypress-search.php:825
+#: includes/elementor/directorypress-search.php:1111
+#: includes/elementor/directorypress-search.php:1138
+#: includes/elementor/directorypress-search.php:1409
+#: includes/elementor/directorypress-search.php:1453
+#: includes/elementor/directorypress-search.php:1724
+#: includes/elementor/directorypress-search.php:1751
+#: includes/elementor/directorypress-terms.php:213
+#: includes/elementor/directorypress-terms.php:266
 msgid "Background Color"
 msgstr ""
 
@@ -4350,7 +4350,7 @@ msgstr ""
 
 #: admin/redux-core/inc/fields/typography/class-redux-typography.php:591
 #: admin/redux-core/inc/fields/typography/class-redux-typography.php:596
-#: includes/elementor/directorypress-categories.php:795
+#: includes/elementor/directorypress-categories.php:787
 msgid "Line Height"
 msgstr ""
 
@@ -6643,10 +6643,10 @@ msgid "Map Icon"
 msgstr ""
 
 #: includes/core/terms/categories-functions.php:87
-#: includes/elementor/directorypress-categories.php:1061
-#: includes/elementor/directorypress-listing.php:810
+#: includes/elementor/directorypress-categories.php:1041
+#: includes/elementor/directorypress-listing.php:798
 #: includes/elementor/directorypress-terms.php:195
-#: includes/elementor/directorypress-terms.php:252
+#: includes/elementor/directorypress-terms.php:248
 msgid "Color"
 msgstr ""
 
@@ -8578,14 +8578,14 @@ msgid "Column Height "
 msgstr ""
 
 #: includes/directorypress_vc_config.php:1331
-#: includes/elementor/directorypress-categories.php:1173
-#: includes/elementor/directorypress-listing.php:884
-#: includes/elementor/directorypress-locations.php:445
-#: includes/elementor/directorypress-search.php:878
-#: includes/elementor/directorypress-search.php:1215
-#: includes/elementor/directorypress-search.php:1574
-#: includes/elementor/directorypress-search.php:1884
-#: includes/elementor/directorypress-terms.php:341
+#: includes/elementor/directorypress-categories.php:1149
+#: includes/elementor/directorypress-listing.php:868
+#: includes/elementor/directorypress-locations.php:421
+#: includes/elementor/directorypress-search.php:850
+#: includes/elementor/directorypress-search.php:1159
+#: includes/elementor/directorypress-search.php:1490
+#: includes/elementor/directorypress-search.php:1772
+#: includes/elementor/directorypress-terms.php:333
 msgid "Padding"
 msgstr ""
 
@@ -8978,294 +8978,294 @@ msgstr ""
 
 #: includes/elementor/directorypress-categories.php:595
 #: includes/elementor/directorypress-listing.php:598
-#: includes/elementor/directorypress-listing.php:634
+#: includes/elementor/directorypress-listing.php:630
 #: includes/elementor/directorypress-locations.php:267
-#: includes/elementor/directorypress-locations.php:323
+#: includes/elementor/directorypress-locations.php:315
 msgid "Title Color"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:609
-#: includes/elementor/directorypress-locations.php:281
-#: includes/elementor/directorypress-locations.php:337
+#: includes/elementor/directorypress-categories.php:605
+#: includes/elementor/directorypress-locations.php:277
+#: includes/elementor/directorypress-locations.php:325
 msgid "Title Color Hover"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:623
+#: includes/elementor/directorypress-categories.php:615
 msgid "Item Typography"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:632
-#: includes/elementor/directorypress-search.php:1035
-#: includes/elementor/directorypress-search.php:1054
-#: includes/elementor/directorypress-search.php:1364
-#: includes/elementor/directorypress-search.php:1381
-#: includes/elementor/directorypress-search.php:1707
-#: includes/elementor/directorypress-search.php:1724
+#: includes/elementor/directorypress-categories.php:624
+#: includes/elementor/directorypress-search.php:1007
+#: includes/elementor/directorypress-search.php:1026
+#: includes/elementor/directorypress-search.php:1308
+#: includes/elementor/directorypress-search.php:1325
+#: includes/elementor/directorypress-search.php:1623
+#: includes/elementor/directorypress-search.php:1640
+#: includes/elementor/directorypress-search.php:1921
+#: includes/elementor/directorypress-search.php:1938
 #: includes/elementor/directorypress-search.php:2033
-#: includes/elementor/directorypress-search.php:2050
-#: includes/elementor/directorypress-search.php:2145
 msgid "Typography"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:656
+#: includes/elementor/directorypress-categories.php:648
 msgid "Box Shadow Hover"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:671
-#: includes/elementor/directorypress-categories.php:680
-#: includes/elementor/directorypress-categories.php:698
+#: includes/elementor/directorypress-categories.php:663
+#: includes/elementor/directorypress-categories.php:672
+#: includes/elementor/directorypress-categories.php:690
 msgid "Box Background"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:681
-#: includes/elementor/directorypress-categories.php:699
+#: includes/elementor/directorypress-categories.php:673
+#: includes/elementor/directorypress-categories.php:691
 msgid "Category Box Background"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:689
+#: includes/elementor/directorypress-categories.php:681
 msgid "Box Background Hover"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:710
+#: includes/elementor/directorypress-categories.php:702
 #: includes/elementor/directorypress-locations.php:231
-#: includes/elementor/directorypress-locations.php:362
+#: includes/elementor/directorypress-locations.php:346
 msgid "Icon"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:717
+#: includes/elementor/directorypress-categories.php:709
 msgid "Icon Width"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:735
+#: includes/elementor/directorypress-categories.php:727
 msgid "Icon Height"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:753
+#: includes/elementor/directorypress-categories.php:745
 msgid "Margin Top/Bottom"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:765
+#: includes/elementor/directorypress-categories.php:757
 msgid "Margin Left/Right"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:777
+#: includes/elementor/directorypress-categories.php:769
 msgid "Icon Font Size"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:813
-#: includes/elementor/directorypress-categories.php:822
+#: includes/elementor/directorypress-categories.php:805
+#: includes/elementor/directorypress-categories.php:814
 msgid "Icon Box Border"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:829
-#: includes/elementor/directorypress-categories.php:838
+#: includes/elementor/directorypress-categories.php:821
+#: includes/elementor/directorypress-categories.php:830
 msgid "Icon Box Border Hover"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:863
+#: includes/elementor/directorypress-categories.php:855
 msgid "Icon Box Shadow"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:878
+#: includes/elementor/directorypress-categories.php:870
 msgid "Icon Box Shadow Hover"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:893
-#: includes/elementor/directorypress-categories.php:1010
-#: includes/elementor/directorypress-listing.php:759
-#: includes/elementor/directorypress-search.php:782
-#: includes/elementor/directorypress-search.php:1131
-#: includes/elementor/directorypress-search.php:1457
-#: includes/elementor/directorypress-search.php:1800
+#: includes/elementor/directorypress-categories.php:885
+#: includes/elementor/directorypress-categories.php:994
+#: includes/elementor/directorypress-listing.php:751
+#: includes/elementor/directorypress-search.php:770
+#: includes/elementor/directorypress-search.php:1091
+#: includes/elementor/directorypress-search.php:1389
+#: includes/elementor/directorypress-search.php:1704
 msgid "Icon Color"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:907
+#: includes/elementor/directorypress-categories.php:895
 msgid "Icon Color Hover"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:921
+#: includes/elementor/directorypress-categories.php:905
 msgid "Icon Box Background"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:930
+#: includes/elementor/directorypress-categories.php:914
 msgid "Icon Background"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:938
+#: includes/elementor/directorypress-categories.php:922
 msgid "Icon Box Background Hover"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:947
+#: includes/elementor/directorypress-categories.php:931
 msgid "Icon Background Hover"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:963
-#: includes/elementor/directorypress-listing.php:666
+#: includes/elementor/directorypress-categories.php:947
+#: includes/elementor/directorypress-listing.php:658
 msgid "Slider Arrows"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:970
-#: includes/elementor/directorypress-listing.php:719
+#: includes/elementor/directorypress-categories.php:954
+#: includes/elementor/directorypress-listing.php:711
 msgid "Previous Arrow Icon"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:981
-#: includes/elementor/directorypress-listing.php:730
+#: includes/elementor/directorypress-categories.php:965
+#: includes/elementor/directorypress-listing.php:722
 msgid "Next Arrow Icon"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:993
+#: includes/elementor/directorypress-categories.php:977
 #: includes/elementor/directorypress-listing.php:581
-#: includes/elementor/directorypress-listing.php:742
+#: includes/elementor/directorypress-listing.php:734
 #: includes/elementor/directorypress-locations.php:255
-#: includes/elementor/directorypress-locations.php:315
+#: includes/elementor/directorypress-locations.php:307
 #: includes/elementor/directorypress-terms.php:187
-#: includes/elementor/directorypress-terms.php:244
+#: includes/elementor/directorypress-terms.php:240
 msgid "Title Typography"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1003
+#: includes/elementor/directorypress-categories.php:987
 #: includes/elementor/directorypress-listing.php:591
-#: includes/elementor/directorypress-listing.php:752
+#: includes/elementor/directorypress-listing.php:744
 #: includes/elementor/directorypress-search.php:732
-#: includes/elementor/directorypress-search.php:1080
-#: includes/elementor/directorypress-search.php:1406
-#: includes/elementor/directorypress-search.php:1749
-#: includes/elementor/directorypress-search.php:2159
+#: includes/elementor/directorypress-search.php:1052
+#: includes/elementor/directorypress-search.php:1350
+#: includes/elementor/directorypress-search.php:1665
+#: includes/elementor/directorypress-search.php:2047
 #: includes/elementor/directorypress-terms.php:180
 msgid "Normal"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1096
-#: includes/elementor/directorypress-listing.php:845
-#: includes/elementor/directorypress-terms.php:293
+#: includes/elementor/directorypress-categories.php:1072
+#: includes/elementor/directorypress-listing.php:829
+#: includes/elementor/directorypress-terms.php:285
 msgid "Border Color"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1116
-#: includes/elementor/directorypress-listing.php:865
-#: includes/elementor/directorypress-locations.php:296
-#: includes/elementor/directorypress-locations.php:352
-#: includes/elementor/directorypress-locations.php:412
-#: includes/elementor/directorypress-search.php:1016
-#: includes/elementor/directorypress-search.php:1347
-#: includes/elementor/directorypress-search.php:1690
-#: includes/elementor/directorypress-search.php:2016
-#: includes/elementor/directorypress-search.php:2256
-#: includes/elementor/directorypress-terms.php:308
+#: includes/elementor/directorypress-categories.php:1092
+#: includes/elementor/directorypress-listing.php:849
+#: includes/elementor/directorypress-locations.php:288
+#: includes/elementor/directorypress-locations.php:336
+#: includes/elementor/directorypress-locations.php:388
+#: includes/elementor/directorypress-search.php:988
+#: includes/elementor/directorypress-search.php:1291
+#: includes/elementor/directorypress-search.php:1606
+#: includes/elementor/directorypress-search.php:1904
+#: includes/elementor/directorypress-search.php:2132
+#: includes/elementor/directorypress-terms.php:300
 msgid "Border"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1123
-#: includes/elementor/directorypress-listing.php:872
-#: includes/elementor/directorypress-terms.php:315
+#: includes/elementor/directorypress-categories.php:1099
+#: includes/elementor/directorypress-listing.php:856
+#: includes/elementor/directorypress-terms.php:307
 msgid "Border Radius"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1135
+#: includes/elementor/directorypress-categories.php:1111
 msgid "Arrow Width"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1154
+#: includes/elementor/directorypress-categories.php:1130
 msgid "Arrow Height"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1191
-#: includes/elementor/directorypress-listing.php:902
-#: includes/elementor/directorypress-terms.php:358
+#: includes/elementor/directorypress-categories.php:1167
+#: includes/elementor/directorypress-listing.php:886
+#: includes/elementor/directorypress-terms.php:350
 msgid "Margin"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1209
-#: includes/elementor/directorypress-listing.php:920
+#: includes/elementor/directorypress-categories.php:1185
+#: includes/elementor/directorypress-listing.php:904
 msgid "Position"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1213
-#: includes/elementor/directorypress-listing.php:924
+#: includes/elementor/directorypress-categories.php:1189
+#: includes/elementor/directorypress-listing.php:908
 msgid "Relative"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1214
-#: includes/elementor/directorypress-listing.php:925
+#: includes/elementor/directorypress-categories.php:1190
+#: includes/elementor/directorypress-listing.php:909
 msgid "Absolute"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1215
-#: includes/elementor/directorypress-listing.php:926
+#: includes/elementor/directorypress-categories.php:1191
+#: includes/elementor/directorypress-listing.php:910
 msgid "Static"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1223
-#: includes/elementor/directorypress-listing.php:934
+#: includes/elementor/directorypress-categories.php:1199
+#: includes/elementor/directorypress-listing.php:918
 msgid "Previous Arrow Position Top"
+msgstr ""
+
+#: includes/elementor/directorypress-categories.php:1202
+#: includes/elementor/directorypress-categories.php:1250
+#: includes/elementor/directorypress-listing.php:921
+#: includes/elementor/directorypress-listing.php:969
+#: includes/elementor/directorypress-locations.php:441
+msgid "Position From Top"
+msgstr ""
+
+#: includes/elementor/directorypress-categories.php:1211
+#: includes/elementor/directorypress-listing.php:930
+msgid "Previous Arrow Position Left"
+msgstr ""
+
+#: includes/elementor/directorypress-categories.php:1214
+#: includes/elementor/directorypress-categories.php:1262
+#: includes/elementor/directorypress-listing.php:933
+#: includes/elementor/directorypress-listing.php:981
+#: includes/elementor/directorypress-locations.php:453
+msgid "Position From Left"
+msgstr ""
+
+#: includes/elementor/directorypress-categories.php:1223
+#: includes/elementor/directorypress-listing.php:942
+msgid "Previous Arrow Position Bottom"
 msgstr ""
 
 #: includes/elementor/directorypress-categories.php:1226
 #: includes/elementor/directorypress-categories.php:1274
-#: includes/elementor/directorypress-listing.php:937
-#: includes/elementor/directorypress-listing.php:985
+#: includes/elementor/directorypress-listing.php:945
+#: includes/elementor/directorypress-listing.php:993
 #: includes/elementor/directorypress-locations.php:465
-msgid "Position From Top"
+msgid "Position From Bottom"
 msgstr ""
 
 #: includes/elementor/directorypress-categories.php:1235
-#: includes/elementor/directorypress-listing.php:946
-msgid "Previous Arrow Position Left"
+#: includes/elementor/directorypress-listing.php:954
+msgid "Previous Arrow Position Right"
 msgstr ""
 
 #: includes/elementor/directorypress-categories.php:1238
 #: includes/elementor/directorypress-categories.php:1286
-#: includes/elementor/directorypress-listing.php:949
-#: includes/elementor/directorypress-listing.php:997
+#: includes/elementor/directorypress-listing.php:957
+#: includes/elementor/directorypress-listing.php:1005
 #: includes/elementor/directorypress-locations.php:477
-msgid "Position From Left"
-msgstr ""
-
-#: includes/elementor/directorypress-categories.php:1247
-#: includes/elementor/directorypress-listing.php:958
-msgid "Previous Arrow Position Bottom"
-msgstr ""
-
-#: includes/elementor/directorypress-categories.php:1250
-#: includes/elementor/directorypress-categories.php:1298
-#: includes/elementor/directorypress-listing.php:961
-#: includes/elementor/directorypress-listing.php:1009
-#: includes/elementor/directorypress-locations.php:489
-msgid "Position From Bottom"
-msgstr ""
-
-#: includes/elementor/directorypress-categories.php:1259
-#: includes/elementor/directorypress-listing.php:970
-msgid "Previous Arrow Position Right"
-msgstr ""
-
-#: includes/elementor/directorypress-categories.php:1262
-#: includes/elementor/directorypress-categories.php:1310
-#: includes/elementor/directorypress-listing.php:973
-#: includes/elementor/directorypress-listing.php:1021
-#: includes/elementor/directorypress-locations.php:501
 msgid "Position From Right"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1271
-#: includes/elementor/directorypress-listing.php:982
+#: includes/elementor/directorypress-categories.php:1247
+#: includes/elementor/directorypress-listing.php:966
 msgid "Next Arrow Position Top"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1283
-#: includes/elementor/directorypress-listing.php:994
+#: includes/elementor/directorypress-categories.php:1259
+#: includes/elementor/directorypress-listing.php:978
 msgid "Next Arrow Position Left"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1295
-#: includes/elementor/directorypress-listing.php:1006
+#: includes/elementor/directorypress-categories.php:1271
+#: includes/elementor/directorypress-listing.php:990
 msgid "Next Arrow Position Bottom"
 msgstr ""
 
-#: includes/elementor/directorypress-categories.php:1307
-#: includes/elementor/directorypress-listing.php:1018
+#: includes/elementor/directorypress-categories.php:1283
+#: includes/elementor/directorypress-listing.php:1002
 msgid "Next Arrow Position Right"
 msgstr ""
 
@@ -9458,8 +9458,8 @@ msgstr ""
 msgid "Grid Column margin bottom"
 msgstr ""
 
-#: includes/elementor/directorypress-listing.php:613
-#: includes/elementor/directorypress-listing.php:649
+#: includes/elementor/directorypress-listing.php:609
+#: includes/elementor/directorypress-listing.php:641
 msgid "Content wrapper Background"
 msgstr ""
 
@@ -9493,31 +9493,31 @@ msgstr ""
 msgid "Parent"
 msgstr ""
 
-#: includes/elementor/directorypress-locations.php:306
+#: includes/elementor/directorypress-locations.php:298
 msgid "Sub Locations"
 msgstr ""
 
-#: includes/elementor/directorypress-locations.php:384
+#: includes/elementor/directorypress-locations.php:364
 msgid "Background Color Hover"
 msgstr ""
 
-#: includes/elementor/directorypress-locations.php:401
+#: includes/elementor/directorypress-locations.php:377
 msgid "Type your title here"
 msgstr ""
 
-#: includes/elementor/directorypress-locations.php:462
+#: includes/elementor/directorypress-locations.php:438
 msgid "Icon Position Top"
 msgstr ""
 
-#: includes/elementor/directorypress-locations.php:474
+#: includes/elementor/directorypress-locations.php:450
 msgid "Icon Position Left"
 msgstr ""
 
-#: includes/elementor/directorypress-locations.php:486
+#: includes/elementor/directorypress-locations.php:462
 msgid "Icon Position Bottom"
 msgstr ""
 
-#: includes/elementor/directorypress-locations.php:498
+#: includes/elementor/directorypress-locations.php:474
 msgid "Icon Position Right"
 msgstr ""
 
@@ -9689,144 +9689,144 @@ msgid "Common Fields"
 msgstr ""
 
 #: includes/elementor/directorypress-search.php:738
-#: includes/elementor/directorypress-search.php:1086
-#: includes/elementor/directorypress-search.php:1412
-#: includes/elementor/directorypress-search.php:1755
-#: includes/elementor/directorypress-search.php:2165
+#: includes/elementor/directorypress-search.php:1058
+#: includes/elementor/directorypress-search.php:1356
+#: includes/elementor/directorypress-search.php:1671
+#: includes/elementor/directorypress-search.php:2053
 msgid "Text Color"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:753
-#: includes/elementor/directorypress-search.php:1100
-#: includes/elementor/directorypress-search.php:1426
-#: includes/elementor/directorypress-search.php:1769
+#: includes/elementor/directorypress-search.php:749
+#: includes/elementor/directorypress-search.php:1068
+#: includes/elementor/directorypress-search.php:1366
+#: includes/elementor/directorypress-search.php:1681
 msgid "Placeholder Text Color"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:768
-#: includes/elementor/directorypress-search.php:1117
-#: includes/elementor/directorypress-search.php:1443
-#: includes/elementor/directorypress-search.php:1786
+#: includes/elementor/directorypress-search.php:760
+#: includes/elementor/directorypress-search.php:1081
+#: includes/elementor/directorypress-search.php:1379
+#: includes/elementor/directorypress-search.php:1694
 msgid "Label Color"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:798
-#: includes/elementor/directorypress-search.php:1145
-#: includes/elementor/directorypress-search.php:1471
-#: includes/elementor/directorypress-search.php:1814
+#: includes/elementor/directorypress-search.php:782
+#: includes/elementor/directorypress-search.php:1101
+#: includes/elementor/directorypress-search.php:1399
+#: includes/elementor/directorypress-search.php:1714
 msgid "Icon Background Color"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:897
-#: includes/elementor/directorypress-search.php:1232
-#: includes/elementor/directorypress-search.php:1591
-#: includes/elementor/directorypress-search.php:1901
+#: includes/elementor/directorypress-search.php:869
+#: includes/elementor/directorypress-search.php:1176
+#: includes/elementor/directorypress-search.php:1507
+#: includes/elementor/directorypress-search.php:1789
 msgid "Icon Margin"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:914
-#: includes/elementor/directorypress-search.php:1249
-#: includes/elementor/directorypress-search.php:1608
-#: includes/elementor/directorypress-search.php:1918
+#: includes/elementor/directorypress-search.php:886
+#: includes/elementor/directorypress-search.php:1193
+#: includes/elementor/directorypress-search.php:1524
+#: includes/elementor/directorypress-search.php:1806
 msgid "Icon box width"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:932
-#: includes/elementor/directorypress-search.php:1267
-#: includes/elementor/directorypress-search.php:1626
-#: includes/elementor/directorypress-search.php:1936
+#: includes/elementor/directorypress-search.php:904
+#: includes/elementor/directorypress-search.php:1211
+#: includes/elementor/directorypress-search.php:1542
+#: includes/elementor/directorypress-search.php:1824
 msgid "Icon box height"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:950
-#: includes/elementor/directorypress-search.php:1285
-#: includes/elementor/directorypress-search.php:1644
-#: includes/elementor/directorypress-search.php:1954
+#: includes/elementor/directorypress-search.php:922
+#: includes/elementor/directorypress-search.php:1229
+#: includes/elementor/directorypress-search.php:1560
+#: includes/elementor/directorypress-search.php:1842
 msgid "Icon Box Border Radius"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:967
-#: includes/elementor/directorypress-search.php:1302
-#: includes/elementor/directorypress-search.php:1661
-#: includes/elementor/directorypress-search.php:1971
+#: includes/elementor/directorypress-search.php:939
+#: includes/elementor/directorypress-search.php:1246
+#: includes/elementor/directorypress-search.php:1577
+#: includes/elementor/directorypress-search.php:1859
 msgid "Field Icon Font Size"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:1007
-#: includes/elementor/directorypress-search.php:1338
-#: includes/elementor/directorypress-search.php:1681
-#: includes/elementor/directorypress-search.php:2007
+#: includes/elementor/directorypress-search.php:979
+#: includes/elementor/directorypress-search.php:1282
+#: includes/elementor/directorypress-search.php:1597
+#: includes/elementor/directorypress-search.php:1895
 msgid "Field Border"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:1026
-#: includes/elementor/directorypress-search.php:1355
-#: includes/elementor/directorypress-search.php:1698
-#: includes/elementor/directorypress-search.php:2024
+#: includes/elementor/directorypress-search.php:998
+#: includes/elementor/directorypress-search.php:1299
+#: includes/elementor/directorypress-search.php:1614
+#: includes/elementor/directorypress-search.php:1912
 msgid "Field Typography"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:1045
-#: includes/elementor/directorypress-search.php:1372
-#: includes/elementor/directorypress-search.php:1715
-#: includes/elementor/directorypress-search.php:2041
+#: includes/elementor/directorypress-search.php:1017
+#: includes/elementor/directorypress-search.php:1316
+#: includes/elementor/directorypress-search.php:1631
+#: includes/elementor/directorypress-search.php:1929
 msgid "Field Label Typography"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:1068
+#: includes/elementor/directorypress-search.php:1040
 msgid "Keyword Field"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:1394
+#: includes/elementor/directorypress-search.php:1338
 msgid "Category Field"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:1555
+#: includes/elementor/directorypress-search.php:1471
 msgid "Field Border Radius on focus"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:1737
+#: includes/elementor/directorypress-search.php:1653
 msgid "Address Field"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:2062
+#: includes/elementor/directorypress-search.php:1950
 msgid "Location Field"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:2074
+#: includes/elementor/directorypress-search.php:1962
 msgid "Button"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:2081
+#: includes/elementor/directorypress-search.php:1969
 msgid "Search Button Type"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:2097
+#: includes/elementor/directorypress-search.php:1985
 #: includes/elementor/directorypress-terms.php:137
 msgid "Alignment"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:2123
+#: includes/elementor/directorypress-search.php:2011
 msgid "Search Icon"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:2136
+#: includes/elementor/directorypress-search.php:2024
 msgid "Button Typography"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:2180
+#: includes/elementor/directorypress-search.php:2064
 msgid "Button Background"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:2206
+#: includes/elementor/directorypress-search.php:2090
 msgid "Text Hover Color"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:2221
+#: includes/elementor/directorypress-search.php:2101
 msgid "Button Background Hover"
 msgstr ""
 
-#: includes/elementor/directorypress-search.php:2229
+#: includes/elementor/directorypress-search.php:2109
 msgid "Border Hover Color"
 msgstr ""
 
@@ -9858,8 +9858,8 @@ msgstr ""
 msgid "Justified"
 msgstr ""
 
-#: includes/elementor/directorypress-terms.php:210
-#: includes/elementor/directorypress-terms.php:267
+#: includes/elementor/directorypress-terms.php:206
+#: includes/elementor/directorypress-terms.php:259
 msgid "Text Shadow"
 msgstr ""
 

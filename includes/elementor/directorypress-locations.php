@@ -266,10 +266,6 @@ class DirectoryPress_Elementor_Location_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Title Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .directorypress-parent-location a, .directorypress-parent-location a .location-icon-wrapper' => 'color: {{VALUE}} !important',
 				],
@@ -280,10 +276,6 @@ class DirectoryPress_Elementor_Location_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Title Color Hover', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .directorypress-parent-location a:hover, .directorypress-parent-location a:hover .location-icon-wrapper' => 'color: {{VALUE}} !important',
 				],
@@ -322,10 +314,6 @@ class DirectoryPress_Elementor_Location_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Title Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .sublocations a' => 'color: {{VALUE}} !important',
 				],
@@ -336,10 +324,6 @@ class DirectoryPress_Elementor_Location_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Title Color Hover', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .sublocations a:hover, .directorypress-parent-location a:hover .location-icon-wrapper' => 'color: {{VALUE}} !important',
 				],
@@ -369,10 +353,6 @@ class DirectoryPress_Elementor_Location_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Background', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .location-icon-wrapper' => 'background-color: {{VALUE}} !important',
 				],
@@ -383,10 +363,6 @@ class DirectoryPress_Elementor_Location_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Background Color Hover', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .directorypress-elementor-locations-widget:hover .location-icon-wrapper' => 'background-color: {{VALUE}} !important',
 				],

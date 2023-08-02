@@ -594,10 +594,6 @@ class DirectoryPress_Elementor_Category_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Title Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .directorypress-category-holder .directorypress-parent-category a' => 'color: {{VALUE}}',
 				],
@@ -608,10 +604,6 @@ class DirectoryPress_Elementor_Category_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Title Color Hover', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .directorypress-category-holder:hover .directorypress-parent-category a' => 'color: {{VALUE}}',
 				],
@@ -892,10 +884,6 @@ class DirectoryPress_Elementor_Category_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .directorypress-category-item .cat-icon.font-icon' => 'color: {{VALUE}}',
 				],
@@ -906,10 +894,6 @@ class DirectoryPress_Elementor_Category_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Icon Color Hover', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .directorypress-category-item:hover .cat-icon.font-icon' => 'color: {{VALUE}}',
 				],
@@ -1009,10 +993,6 @@ class DirectoryPress_Elementor_Category_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .listing-pre' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .listing-next' => 'color: {{VALUE}}',
@@ -1060,10 +1040,6 @@ class DirectoryPress_Elementor_Category_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .listing-pre:hover' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .listing-next:hover' => 'color: {{VALUE}}',

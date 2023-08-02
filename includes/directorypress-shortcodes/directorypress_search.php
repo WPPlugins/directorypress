@@ -3,7 +3,7 @@
 class directorypress_search_handler extends directorypress_public {
 
 	public function init($args = array()) {
-		global $directorypress_object;
+		global $directorypress_object, $DIRECTORYPRESS_ADIMN_SETTINGS;
 
 		parent::init($args);
 
@@ -24,7 +24,7 @@ class directorypress_search_handler extends directorypress_public {
 				'keywords_search_examples' => '',
 				'what_search' => '',
 				'show_radius_search' =>  1,
-				'radius' =>  0,
+				'radius' =>  (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_radius_search_default'],
 				'show_locations_search' =>  1,
 				'locations_search_depth' =>  1,
 				'show_address_search' =>  1,

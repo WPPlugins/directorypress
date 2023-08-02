@@ -194,10 +194,6 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .terms-list-item a' => 'color: {{VALUE}} !important',
 				],
@@ -251,10 +247,6 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .terms-list-item:hover a' => 'color: {{VALUE}}',
 				],

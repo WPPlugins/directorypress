@@ -309,7 +309,7 @@ class directorypress_fields_admin {
 		
 			if (($field = $directorypress_object->fields->get_field_by_id($id))){
 				
-				$field->configure($id, $action);
+					$field->configure($id, $action);
 			}else {
 				directorypress_add_notification(esc_attr__("This content field can't be configured", 'DIRECTORYPRESS'), 'error');
 				

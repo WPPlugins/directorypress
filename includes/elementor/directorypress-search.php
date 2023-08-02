@@ -737,10 +737,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Text Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control' => 'color: {{VALUE}}',
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .select2-container--default .select2-selection--single:focus .select2-selection__rendered' => 'color: {{VALUE}}',
@@ -752,10 +748,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control::placeholder, .directorypress-search-form .directorypress-search-holder .form-control::-webkit-input-placeholder, .directorypress-search-form .directorypress-search-holder .form-control::-moz-placeholder, .directorypress-search-form .directorypress-search-holder .form-control:-moz-placeholder' => 'color: {{VALUE}}',
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .select2-container--default .select2-selection--single .select2-selection__rendered' => 'color: {{VALUE}}',
@@ -767,10 +759,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Label Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form label' => 'color: {{VALUE}}',
 					],
@@ -781,10 +769,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-form-control-feedback' => 'color: {{VALUE}}',
 						'{{WRAPPER}} .directorypress-search-holder .select2-selection--single .select2-selection__arrow' => 'color: {{VALUE}}',
@@ -797,10 +781,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Icon Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-form-control-feedback' => 'background-color: {{VALUE}}',
 						'{{WRAPPER}} .directorypress-search-holder .select2-selection--single .select2-selection__arrow' => 'background-color: {{VALUE}}',
@@ -813,10 +793,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control' => 'background-color: {{VALUE}}',
 						'{{WRAPPER}} .directorypress-search-holder .select2-selection--single' => 'background-color: {{VALUE}}',
@@ -848,10 +824,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control:focus' => 'background-color: {{VALUE}}',
 						'{{WRAPPER}} .directorypress-search-holder .select2-selection--single:focus' => 'background-color: {{VALUE}}',
@@ -1085,10 +1057,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Text Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .keyword-search .form-control' => 'color: {{VALUE}}'
 					],
@@ -1099,10 +1067,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-holder .keyword-search .form-control::placeholder' => 'color: {{VALUE}}',
 						'{{WRAPPER}} .directorypress-search-holder .keyword-search .form-control::-webkit-input-placeholder' => 'color: {{VALUE}}',
@@ -1116,10 +1080,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Label Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .keyword-search label' => 'color: {{VALUE}}',
 					],
@@ -1130,10 +1090,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form  .keyword-search .directorypress-form-control-feedback' => 'color: {{VALUE}}',
 					],
@@ -1144,10 +1100,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Icon Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .keyword-search .directorypress-form-control-feedback' => 'background-color: {{VALUE}}'
 					],
@@ -1158,10 +1110,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .keyword-search .form-control' => 'background-color: {{VALUE}}'
 					],
@@ -1189,10 +1137,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder  .keyword-search .form-control:focus' => 'background-color: {{VALUE}}'
 					],
@@ -1411,10 +1355,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Text Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .category-search .form-control' => 'color: {{VALUE}}'
 						],
@@ -1425,10 +1365,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-holder .category-search .form-control::placeholder' => 'color: {{VALUE}}',
 							'{{WRAPPER}} .directorypress-search-holder .category-search .form-control::-webkit-input-placeholder' => 'color: {{VALUE}}',
@@ -1442,10 +1378,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Label Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .category-search label' => 'color: {{VALUE}}',
 						],
@@ -1456,10 +1388,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form  .category-search .directorypress-form-control-feedback' => 'color: {{VALUE}}',
 						],
@@ -1470,10 +1398,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Icon Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .category-search .directorypress-form-control-feedback' => 'background-color: {{VALUE}}'
 						],
@@ -1484,10 +1408,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .category-search .form-control' => 'background-color: {{VALUE}}'
 						],
@@ -1532,10 +1452,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder  .category-search .form-control:focus' => 'background-color: {{VALUE}}'
 						],
@@ -1754,10 +1670,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Text Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .address-search .form-control' => 'color: {{VALUE}}'
 						],
@@ -1768,10 +1680,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-holder .address-search .form-control::placeholder' => 'color: {{VALUE}}',
 							'{{WRAPPER}} .directorypress-search-holder .address-search .form-control::-webkit-input-placeholder' => 'color: {{VALUE}}',
@@ -1785,10 +1693,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Label Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .address-search label' => 'color: {{VALUE}}',
 						],
@@ -1799,10 +1703,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form  .address-search .directorypress-form-control-feedback' => 'color: {{VALUE}}',
 						],
@@ -1813,10 +1713,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Icon Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .address-search .directorypress-form-control-feedback' => 'background-color: {{VALUE}}'
 						],
@@ -1827,10 +1723,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .address-search .form-control' => 'background-color: {{VALUE}}'
 						],
@@ -1858,10 +1750,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					[
 						'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
-						'scheme' => [
-							'type' => \Elementor\Core\Schemes\Color::get_type(),
-							'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-						],
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder  .address-search .form-control:focus' => 'background-color: {{VALUE}}'
 						],
@@ -2164,10 +2052,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Text Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn' => 'color: {{VALUE}}',
 					],
@@ -2205,10 +2089,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Text Hover Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn:hover' => 'color: {{VALUE}}',
 					],
@@ -2228,10 +2108,6 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => __( 'Border Hover Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
-					'scheme' => [
-						'type' => \Elementor\Core\Schemes\Color::get_type(),
-						'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-					],
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn:hover' => 'border-color: {{VALUE}}',
 					],

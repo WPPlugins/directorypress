@@ -597,10 +597,6 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Title Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} header.directorypress-listing-title' => 'color: {{VALUE}}',
 					'{{WRAPPER}} header.directorypress-listing-title' => 'color: {{VALUE}}',
@@ -633,10 +629,6 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Title Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .directorypress-listing-item-holder:hover header.directorypress-listing-title' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .directorypress-listing-item-holder:hover header.directorypress-listing-title' => 'color: {{VALUE}}',
@@ -758,10 +750,6 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .listing-pre' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .listing-next' => 'color: {{VALUE}}',
@@ -809,10 +797,6 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
-				'scheme' => [
-					'type' => \Elementor\Core\Schemes\Color::get_type(),
-					'value' => \Elementor\Core\Schemes\Color::COLOR_1,
-				],
 				'selectors' => [
 					'{{WRAPPER}} .listing-pre:hover' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .listing-next:hover' => 'color: {{VALUE}}',
@@ -1059,7 +1043,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 				'custom_category_link_text' => $settings['custom_category_link_text'],
 				'listings_view_type' => $settings['listings_view_type'],
 				'listing_post_style' => $settings['listing_post_style'],
-				'listing_post_style_mobile' => $settings['listing_post_style_mobile'],
+				//'listing_post_style_mobile' => $settings['listing_post_style_mobile'],
 				'listing_has_featured_tag_style' => $settings['listing_has_featured_tag_style'],
 				'grid_padding' => $settings['grid_padding'],
 				'onepage' => $settings['onepage'],
