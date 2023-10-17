@@ -388,8 +388,8 @@ class directorypress_field {
 	public $is_ordered;
 	public $is_hide_name;
 	public $is_field_in_line;
-	public $is_hide_name_on_grid;
-	public $is_hide_name_on_list;
+	public $is_hide_name_on_grid = 'hide';
+	public $is_hide_name_on_list = 'hide';
 	public $is_hide_name_on_search;
 	public $on_exerpt_page = 1;
 	public $on_exerpt_page_list = 1;

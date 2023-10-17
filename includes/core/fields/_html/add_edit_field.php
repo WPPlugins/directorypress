@@ -117,7 +117,12 @@
 				<?php if ($field->is_slug()) :?>
 					<div class="field-holder">
 						<div><?php _e('Slug', 'DIRECTORYPRESS'); ?><span class="directorypress-red-asterisk">*</span></div>
-						<input name="slug" id="field_slug" type="text" <?php if($field->slug == 'price'){echo esc_attr('disabled'); } ?> class="regular-text" value="<?php echo esc_attr($field->slug); ?>" />
+						<?php if($field->slug == 'price'): ?>
+							<div class="alert alert-info"><?php echo esc_html__('core price filed slug can not be changed!', 'DIRECTORYPRESS'); ?></div>
+							<input name="slug" id="field_slug" type="hidden" class="regular-text" value="<?php echo esc_attr($field->slug); ?>" />
+						<?php else: ?>
+							<input name="slug" id="field_slug" type="text" class="regular-text" value="<?php echo esc_attr($field->slug); ?>" />
+						<?php endif; ?>
 					</div>
 				<?php endif; ?>
 				<div class="field-holder">
@@ -196,7 +201,7 @@
 				<div class="field-holder">
 					<div><?php _e('Label on Grid view', 'DIRECTORYPRESS'); ?></div>
 					<select name="is_hide_name_on_grid" id="is_hide_name_on_grid">
-						<option value=""><?php _e('Select Option', 'DIRECTORYPRESS'); ?></option>
+						
 						<option value="hide" <?php selected($field->is_hide_name_on_grid, 'hide'); ?> ><?php _e("Hide", 'DIRECTORYPRESS'); ?></option>
 						<option value="show_only_label" <?php selected($field->is_hide_name_on_grid, 'show_only_label'); ?> ><?php _e("Show only label", 'DIRECTORYPRESS'); ?></option>
 						<option value="show_icon_label" <?php selected($field->is_hide_name_on_grid, 'show_icon_label'); ?> ><?php _e("Show icon and label", 'DIRECTORYPRESS'); ?></option>
@@ -206,7 +211,7 @@
 				<div class="field-holder">
 					<div><?php _e('Label on List view', 'DIRECTORYPRESS'); ?></div>
 					<select name="is_hide_name_on_list" id="is_hide_name_on_list">
-						<option value=""><?php _e('Select Option', 'DIRECTORYPRESS'); ?></option>
+						
 						<option value="hide" <?php selected($field->is_hide_name_on_list, 'hide'); ?> ><?php _e("Hide", 'DIRECTORYPRESS'); ?></option>
 						<option value="show_only_label" <?php selected($field->is_hide_name_on_list, 'show_only_label'); ?> ><?php _e("Show only label", 'DIRECTORYPRESS'); ?></option>
 						<option value="show_icon_label" <?php selected($field->is_hide_name_on_list, 'show_icon_label'); ?> ><?php _e("Show icon and label", 'DIRECTORYPRESS'); ?></option>

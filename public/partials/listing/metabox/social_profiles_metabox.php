@@ -2,7 +2,7 @@
 	<div class="field-wrap social-media-field clearfix">
 		<p class="directorypress-submit-section-label directorypress-submit-field-title">
 			<?php _e('Social Media', 'directorypress-frontend'); ?>
-			<?php do_action('directorypress_listing_submit_user_info', esc_attr__('By checking this option you allow registered users to claim this listing.', 'directorypress-frontend')); ?>
+			<?php do_action('directorypress_listing_submit_user_info', esc_attr__('Add your social media profiles', 'directorypress-frontend')); ?>
 			<?php do_action('directorypress_listing_submit_admin_info', 'listing_field_social_links'); ?>
 		</p>
 		<div class="input-group">

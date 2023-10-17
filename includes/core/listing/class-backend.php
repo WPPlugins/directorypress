@@ -12,7 +12,9 @@ class directorypress_listings_admin {
 		if (isset($DIRECTORYPRESS_ADIMN_SETTINGS['message_system']) && ($DIRECTORYPRESS_ADIMN_SETTINGS['message_system'] == 'email_messages' && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_custom_contact_email'])){
 			add_action('add_meta_boxes', array($this, 'add_contact_metabox'));
 		}
-		add_action('add_meta_boxes', array($this, 'add_listing_social_profile_metabox'));
+		if (isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_social_links']) && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_social_links']){
+			add_action('add_meta_boxes', array($this, 'add_listing_social_profile_metabox'));
+		}
 		
 		add_action('admin_init', array($this, 'get_current_listing'));
 

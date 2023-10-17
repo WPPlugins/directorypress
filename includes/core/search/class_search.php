@@ -30,7 +30,7 @@ class directorypress_search_form {
 				'category' => 0,
 				'exact_categories' => array(),
 				'show_default_filed_label' =>'',
-				'show_keywords_category_combo' => 0,
+				'show_keywords_category_combo' => 1,
 				'show_keywords_search' => 1,
 				'keywords_ajax_search' => 1,
 				'keywords_search_examples' => '',

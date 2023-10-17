@@ -92,6 +92,7 @@ class directorypress_directory_handler extends directorypress_public {
 		$common_search_args = array(
 				'show_radius_search' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_radius_search'],
 				'radius' =>  (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_radius_search_default'],
+				'show_keywords_category_combo' => 1,
 				'show_categories_search' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_categories_search'],
 				'categories_search_depth' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_categories_search_depth'],
 				'show_keywords_search' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_keywords_search'],

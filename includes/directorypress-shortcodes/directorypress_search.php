@@ -14,6 +14,7 @@ class directorypress_search_handler extends directorypress_public {
 				'gap_in_fields' => 10,
 				'advanced_open' => false,
 				'uid' => null,
+				'show_keywords_category_combo' => 1,
 				'show_categories_search' =>  1,
 				'categories_search_depth' =>  2,
 				'category' => 0,

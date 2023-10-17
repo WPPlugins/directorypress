@@ -116,7 +116,17 @@ class directorypress_field_price extends directorypress_field {
 	}
 	
 	public function renderInput() {
+		if(!isset($this->data['value'])){
+			$this->data['value'] = '';
+		}
+		if(!isset($this->data['frontend_currency'])){
+			$this->data['frontend_currency'] = '';
+		}
+		if(!isset($this->data['option_selection'])){
+			$this->data['option_selection'] = '';
+		}
 		$field = $this;
+		
 		if($this->price_field_type == 1){
 			include('_html/input.php');
 		}else{
@@ -170,6 +180,7 @@ class directorypress_field_price extends directorypress_field {
 	}
 	
 	public function load_field_value($post_id) {
+		
 		$this->data['value'] = get_post_meta($post_id, '_field_' . $this->id, true);
 		$this->data['value_2'] = get_post_meta($post_id, '_field_' . $this->id . '_max', true);
 		$this->data['range_options'] = get_post_meta($post_id, '_field_' . $this->id . '_range_options', true);

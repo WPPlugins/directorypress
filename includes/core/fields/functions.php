@@ -429,7 +429,7 @@ if( !function_exists('directorypress_fields_group_delete_action') ){
 		$response .= '<input type="hidden" name="id" value="'.$id.'" />';
 		$response .= $directorypress_object->fields_handler_property->delete_field_group(esc_attr($id), $action);
 		
-		echo wp_kses_post($response); 
+		echo $response; 
 		die();
 		
 	}

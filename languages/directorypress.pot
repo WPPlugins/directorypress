@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: DirectoryPress Modified\n"
-"POT-Creation-Date: 2023-08-02 09:43+0500\n"
+"POT-Creation-Date: 2023-10-17 22:47+0500\n"
 "PO-Revision-Date: 2020-02-20 16:00+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -3866,7 +3866,7 @@ msgstr ""
 
 #: admin/redux-core/inc/fields/background/class-redux-background.php:203
 #: includes/core/fields/price/_html/input.php:40
-#: includes/core/fields/price/price.php:325 includes/core/fields/price/price.php:333
+#: includes/core/fields/price/price.php:336 includes/core/fields/price/price.php:344
 msgid "Fixed"
 msgstr ""
 
@@ -4088,7 +4088,7 @@ msgid "Visited"
 msgstr ""
 
 #: admin/redux-core/inc/fields/link_color/class-redux-link-color.php:131
-#: includes/core/listing/class-backend.php:254
+#: includes/core/listing/class-backend.php:256
 msgid "Active"
 msgstr ""
 
@@ -4254,7 +4254,7 @@ msgid "inherit"
 msgstr ""
 
 #: admin/redux-core/inc/fields/typography/class-redux-typography.php:460
-#: includes/core/listing/class-backend.php:193
+#: includes/core/listing/class-backend.php:195
 msgid "left"
 msgstr ""
 
@@ -4799,7 +4799,7 @@ msgstr ""
 
 #: includes/class-directorypress-ajax.php:652
 #: includes/class-directorypress-ajax.php:733
-#: includes/core/listing/class-backend.php:88
+#: includes/core/listing/class-backend.php:90
 msgid "Contact email"
 msgstr ""
 
@@ -4943,112 +4943,111 @@ msgstr ""
 msgid "Slug"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:125
+#: includes/core/fields/_html/add_edit_field.php:121
+msgid "core price filed slug can not be changed!"
+msgstr ""
+
+#: includes/core/fields/_html/add_edit_field.php:130
 msgid "Field Type"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:127
+#: includes/core/fields/_html/add_edit_field.php:132
 msgid "- Select field type -"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:146
+#: includes/core/fields/_html/add_edit_field.php:151
 msgid "Field description"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:153
+#: includes/core/fields/_html/add_edit_field.php:158
 msgid "Field width on Search Form"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:157
+#: includes/core/fields/_html/add_edit_field.php:162
 msgid "Field width on Archive Search Form"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:161
+#: includes/core/fields/_html/add_edit_field.php:166
 msgid "Field Icon"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:164
+#: includes/core/fields/_html/add_edit_field.php:169
 msgid "Add an icon class e.g fas fa-heart"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:167
+#: includes/core/fields/_html/add_edit_field.php:172
 msgid "Display inline on Grid/List view"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:174
+#: includes/core/fields/_html/add_edit_field.php:179
 msgid "Show On Grid view"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:181
+#: includes/core/fields/_html/add_edit_field.php:186
 msgid "Show On List view"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:188
+#: includes/core/fields/_html/add_edit_field.php:193
 msgid "Show On Detail Page"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:197
+#: includes/core/fields/_html/add_edit_field.php:202
 msgid "Label on Grid view"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:199
-#: includes/core/fields/_html/add_edit_field.php:209
-msgid "Select Option"
-msgstr ""
-
-#: includes/core/fields/_html/add_edit_field.php:200
-#: includes/core/fields/_html/add_edit_field.php:210
+#: includes/core/fields/_html/add_edit_field.php:205
+#: includes/core/fields/_html/add_edit_field.php:215
 msgid "Hide"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:201
-#: includes/core/fields/_html/add_edit_field.php:211
+#: includes/core/fields/_html/add_edit_field.php:206
+#: includes/core/fields/_html/add_edit_field.php:216
 msgid "Show only label"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:202
-#: includes/core/fields/_html/add_edit_field.php:212
+#: includes/core/fields/_html/add_edit_field.php:207
+#: includes/core/fields/_html/add_edit_field.php:217
 msgid "Show icon and label"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:203
-#: includes/core/fields/_html/add_edit_field.php:213
+#: includes/core/fields/_html/add_edit_field.php:208
+#: includes/core/fields/_html/add_edit_field.php:218
 msgid "Show only icon"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:207
+#: includes/core/fields/_html/add_edit_field.php:212
 msgid "Label on List view"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:217
+#: includes/core/fields/_html/add_edit_field.php:222
 msgid "Hide Label on Detail page"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:224
+#: includes/core/fields/_html/add_edit_field.php:229
 msgid "Hide Label on Search"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:233
+#: includes/core/fields/_html/add_edit_field.php:238
 msgid "Is required?"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:240
+#: includes/core/fields/_html/add_edit_field.php:245
 msgid "Show in Sorting"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:247
+#: includes/core/fields/_html/add_edit_field.php:252
 msgid "Show on Map"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:254
+#: includes/core/fields/_html/add_edit_field.php:259
 msgid "Show on Search Form"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:261
+#: includes/core/fields/_html/add_edit_field.php:266
 msgid "Show in Advanced filters?"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:273
+#: includes/core/fields/_html/add_edit_field.php:278
 #: includes/core/fields/class_fields.php:462
 msgid "Assigned categories"
 msgstr ""
@@ -5594,7 +5593,7 @@ msgid "Group"
 msgstr ""
 
 #: includes/core/fields/class_fields_backend.php:480
-#: includes/core/listing/class-backend.php:154
+#: includes/core/listing/class-backend.php:156
 msgid "ID"
 msgstr ""
 
@@ -5868,12 +5867,12 @@ msgid "Price Options"
 msgstr ""
 
 #: includes/core/fields/price/_html/input.php:41
-#: includes/core/fields/price/price.php:327
+#: includes/core/fields/price/price.php:338
 msgid "Negotiable"
 msgstr ""
 
 #: includes/core/fields/price/_html/input.php:42
-#: includes/core/fields/price/price.php:313 includes/core/fields/price/price.php:390
+#: includes/core/fields/price/price.php:324 includes/core/fields/price/price.php:401
 msgid "On Call"
 msgstr ""
 
@@ -5885,7 +5884,7 @@ msgstr ""
 msgid "Has Frontend Currency"
 msgstr ""
 
-#: includes/core/fields/price/price.php:329
+#: includes/core/fields/price/price.php:340
 msgid "Oncall"
 msgstr ""
 
@@ -5937,235 +5936,235 @@ msgstr ""
 msgid "Shortcodes processing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:53
+#: includes/core/listing/class-backend.php:55
 msgid "Listing Info"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:66
+#: includes/core/listing/class-backend.php:68
 msgid "Listing expiration date"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:77
+#: includes/core/listing/class-backend.php:79
 msgid "Listing Social Profiles"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:120
+#: includes/core/listing/class-backend.php:122
 msgid "Renew listing first!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:121
-#: includes/core/listing/class-backend.php:190
+#: includes/core/listing/class-backend.php:123
+#: includes/core/listing/class-backend.php:192
 #: public/partials/listing/metabox/info_metabox.php:50
 msgid "renew listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:150
+#: includes/core/listing/class-backend.php:152
 msgid "Package"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:150
+#: includes/core/listing/class-backend.php:152
 #: includes/directorypress_vc_config.php:249
 #: includes/elementor/directorypress-main.php:19
 #: public/partials/listing/metabox/info_metabox.php:16
 msgid "Directory"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:151
+#: includes/core/listing/class-backend.php:153
 msgid "Expiry"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:152 includes/panel-functions.php:76
+#: includes/core/listing/class-backend.php:154 includes/panel-functions.php:76
 msgid "Status"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:153
-#: includes/core/listing/class-backend.php:572
-#: includes/core/listing/class-backend.php:573
+#: includes/core/listing/class-backend.php:155
+#: includes/core/listing/class-backend.php:574
+#: includes/core/listing/class-backend.php:575
 msgid "Author Note"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:167
-#: includes/core/listing/class-backend.php:532
-#: includes/core/listing/class-backend.php:533
+#: includes/core/listing/class-backend.php:169
+#: includes/core/listing/class-backend.php:534
+#: includes/core/listing/class-backend.php:535
 #: public/partials/listing/metabox/upgrade.php:23
 #: public/partials/listing/metabox/upgrade_bulk.php:25
 msgid "Change package"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:182
+#: includes/core/listing/class-backend.php:184
 msgid "No Expiry"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:185
+#: includes/core/listing/class-backend.php:187
 msgid "change expiration date"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:201
+#: includes/core/listing/class-backend.php:203
 #: public/partials/listing/metabox/info_metabox.php:47
 msgid "active"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:203
+#: includes/core/listing/class-backend.php:205
 #: public/partials/listing/metabox/info_metabox.php:49
 msgid "expired"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:205
+#: includes/core/listing/class-backend.php:207
 msgid "unpaid"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:207
+#: includes/core/listing/class-backend.php:209
 #: public/partials/listing/metabox/info_metabox.php:54
 msgid "stopped"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:215
+#: includes/core/listing/class-backend.php:217
 msgid "Note"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:232
+#: includes/core/listing/class-backend.php:234
 #: public/partials/listing/metabox/info_metabox.php:80
 msgid "raise up listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:246
+#: includes/core/listing/class-backend.php:248
 msgid "Any post status"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:247 includes/panel-functions.php:84
+#: includes/core/listing/class-backend.php:249 includes/panel-functions.php:84
 msgid "Published"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:248
+#: includes/core/listing/class-backend.php:250
 #: includes/core/listing/class-listing.php:713 includes/panel-functions.php:86
 msgid "Pending"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:249
+#: includes/core/listing/class-backend.php:251
 msgid "Draft"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:253
+#: includes/core/listing/class-backend.php:255
 msgid "Any listing status"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:255 includes/panel-functions.php:87
+#: includes/core/listing/class-backend.php:257 includes/panel-functions.php:87
 msgid "Expired"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:256
+#: includes/core/listing/class-backend.php:258
 msgid "Unpaid"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:262
+#: includes/core/listing/class-backend.php:264
 msgid "All directorytypes"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:269
+#: includes/core/listing/class-backend.php:271
 msgid "All listings packages"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:332
-#: includes/core/listing/class-backend.php:333
+#: includes/core/listing/class-backend.php:334
+#: includes/core/listing/class-backend.php:335
 msgid "BumpUp listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:347
+#: includes/core/listing/class-backend.php:349
 msgid "Listing was raised up successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:349
+#: includes/core/listing/class-backend.php:351
 msgid "An error has occurred and listing was not raised up"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:363
-#: includes/core/listing/class-backend.php:364
+#: includes/core/listing/class-backend.php:365
+#: includes/core/listing/class-backend.php:366
 #: public/partials/listing/metabox/renew.php:2
 #: public/partials/listing/metabox/renew.php:10
 msgid "Renew listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:378
+#: includes/core/listing/class-backend.php:380
 msgid "Listing was renewed successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:380
+#: includes/core/listing/class-backend.php:382
 msgid "An error has occurred and listing was not renewed"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:396
-#: includes/core/listing/class-backend.php:397
+#: includes/core/listing/class-backend.php:398
+#: includes/core/listing/class-backend.php:399
 msgid "Change expiry"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:425
+#: includes/core/listing/class-backend.php:427
 msgid "Expiration date"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:426
+#: includes/core/listing/class-backend.php:428
 msgid "Expiration hour"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:427
+#: includes/core/listing/class-backend.php:429
 msgid "Expiration minute"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:432
+#: includes/core/listing/class-backend.php:434
 msgid "Expiration date of listing was changed successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:441
-#: includes/core/listing/class-backend.php:442
+#: includes/core/listing/class-backend.php:443
+#: includes/core/listing/class-backend.php:444
 msgid "Change package of listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:458
-#: includes/core/listing/class-backend.php:499
+#: includes/core/listing/class-backend.php:460
+#: includes/core/listing/class-backend.php:501
 msgid "New package ID"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:462
+#: includes/core/listing/class-backend.php:464
 msgid "Listing package was changed successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:465
+#: includes/core/listing/class-backend.php:467
 msgid "New package must be selected!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:479
-#: includes/core/listing/class-backend.php:480
+#: includes/core/listing/class-backend.php:481
+#: includes/core/listing/class-backend.php:482
 #: public/partials/listing/metabox/upgrade_bulk.php:2
 msgid "Change package of listings"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:512
+#: includes/core/listing/class-backend.php:514
 #, php-format
 msgid "%d listing has changed package successfully!"
 msgid_plural "%d listings have changed packages successfully!"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/core/listing/class-backend.php:666
+#: includes/core/listing/class-backend.php:668
 msgid "Listing directorytype was changed!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:685
+#: includes/core/listing/class-backend.php:687
 msgid "Auto Draft"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:686
+#: includes/core/listing/class-backend.php:688
 msgid "Listing title field required"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:711
+#: includes/core/listing/class-backend.php:713
 msgid "Contact email is invalid"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:771
+#: includes/core/listing/class-backend.php:773
 msgid "Listing was saved successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:836
+#: includes/core/listing/class-backend.php:838
 msgid "You can't publish listing until it has expired status! Renew listing first!"
 msgstr ""
 
@@ -7802,7 +7801,7 @@ msgstr ""
 msgid "Repeat"
 msgstr ""
 
-#: includes/directorypress-shortcodes/directorypress_main.php:259
+#: includes/directorypress-shortcodes/directorypress_main.php:260
 #: includes/pages/bookmark.php:41 includes/pages/category.php:81
 #: includes/pages/location.php:86 includes/pages/search.php:78
 #: includes/pages/tags.php:79
@@ -10779,7 +10778,7 @@ msgid "Social Media"
 msgstr ""
 
 #: public/partials/listing/metabox/social_profiles_metabox.php:5
-msgid "By checking this option you allow registered users to claim this listing."
+msgid "Add your social media profiles"
 msgstr ""
 
 #: public/partials/listing/metabox/social_profiles_metabox.php:10
