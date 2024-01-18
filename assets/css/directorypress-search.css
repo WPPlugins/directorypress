@@ -34,6 +34,7 @@
 	padding-top: 0!important;
 	padding-bottom: 0!important
 }
+
 .main-search-bar {
 	overflow: visible!important
 }
@@ -564,7 +565,9 @@ div:not(.search-result) .search-form-style2.directorypress-content-wrap.director
 	color:#777;
     border-radius: 3px;
 }
-
+.parent .directorypress-dropmenubox-count {
+    right: 30px;
+}
 .directorypress-search-innerlab-dropmenubox {
   display: block;
   font-size:11px;
@@ -576,6 +579,7 @@ div:not(.search-result) .search-form-style2.directorypress-content-wrap.director
 .directorypress-dropmenubox .ui-menu-item{
 	position:relative;
 }
+
 .directorypress-search-parent-dropmenubox.directorypress-search-term-dropmenubox {
 	display: inline-flex;
 	align-items: center;
@@ -670,7 +674,19 @@ div:not(.search-result) .search-form-style2.directorypress-content-wrap.director
   border: none;
   border-bottom: 1px solid #eee;
 }
-
+.sibling-wrapper{
+	position:relative;
+}
+.sibling-wrapper .parent{
+	padding-right:25px !important
+}
+.search-sub-term-handle {
+  position: absolute;
+  top: 13px;
+  right: 8px;
+  display: inline-block;
+  font-size: 18px;
+}
 .directorypress-dropmenubox.ui-menu .ui-menu-item:hover{
   background: none;
   background-color: #ecf1f5;

@@ -676,7 +676,7 @@ function directorypress_listing_submit_admin_info_modal_function(){
 add_action('directorypress_listing_submit_required_lable', 'directorypress_listing_submit_required_lable_function');
 function directorypress_listing_submit_required_lable_function($field){
 	if ($field->is_this_field_requirable() && $field->is_required){
-		echo '<span class="lable label-danger">'. __('Required', 'directorypress-frontend').'</span>';
+		echo '<span class="lable label-danger">*</span>';
 	}
 
 }

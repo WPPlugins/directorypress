@@ -52,6 +52,7 @@ class directorypress_packages {
 		$insert_update_args = array(
 				'name' => directorypress_get_input_value($array, 'name'),
 				'description' => directorypress_get_input_value($array, 'description'),
+				'who_can_submit' => serialize(directorypress_get_input_value($array, 'who_can_submit', array())),
 				'package_duration' => directorypress_get_input_value($array, 'package_duration', 1),
 				'package_duration_unit' => directorypress_get_input_value($array, 'package_duration_unit', 'day'),
 				'package_no_expiry' => directorypress_get_input_value($array, 'package_no_expiry', 0),
@@ -99,6 +100,7 @@ class directorypress_packages {
 		$insert_update_args = array(
 				'name' => directorypress_get_input_value($array, 'name'),
 				'description' => directorypress_get_input_value($array, 'description'),
+				'who_can_submit' => serialize(directorypress_get_input_value($array, 'who_can_submit', array())),
 				'package_duration' => directorypress_get_input_value($array, 'package_duration'),
 				'package_duration_unit' => directorypress_get_input_value($array, 'package_duration_unit'),
 				'package_no_expiry' => directorypress_get_input_value($array, 'package_no_expiry'),
@@ -171,6 +173,7 @@ class directorypress_package {
 	public $order_num;
 	public $name;
 	public $description;
+	public $who_can_submit = array();
 	public $package_duration;
 	public $package_duration_unit;
 	public $package_no_expiry = 1;
@@ -198,6 +201,7 @@ class directorypress_package {
 		$this->order_num = directorypress_get_input_value($array, 'order_num');
 		$this->name = directorypress_get_input_value($array, 'name');
 		$this->description = directorypress_get_input_value($array, 'description');
+		$this->who_can_submit = directorypress_get_input_value($array, 'who_can_submit');
 		$this->package_duration = directorypress_get_input_value($array, 'package_duration');
 		$this->package_duration_unit = directorypress_get_input_value($array, 'package_duration_unit');
 		$this->package_no_expiry = directorypress_get_input_value($array, 'package_no_expiry');
@@ -218,6 +222,7 @@ class directorypress_package {
 		$this->options = directorypress_get_input_value($array, 'options');
 		$this->upgrade_meta = (directorypress_get_input_value($array, 'upgrade_meta')) ? unserialize(directorypress_get_input_value($array, 'upgrade_meta')) : array();
 		
+		$this->directorypress_process_user_roles();
 		$this->directorypress_process_categories();
 		$this->directorypress_process_locations();
 		$this->convert_fields();
@@ -244,7 +249,19 @@ class directorypress_package {
 		}
 		return array();
 	}
-	
+	public function directorypress_process_user_roles() {
+		
+		if ($this->who_can_submit) {
+			$unserialized_who_can_submit = maybe_unserialize($this->who_can_submit);
+			if (count($unserialized_who_can_submit) > 1 || $unserialized_who_can_submit != array('')) {
+				$this->who_can_submit = $unserialized_who_can_submit;
+			} else {
+				$this->who_can_submit = array();
+			}
+		} else {
+			$this->who_can_submit = array();
+		}
+	}
 	public function directorypress_process_categories() {
 		if ($this->selected_categories) {
 			$unserialized_categories = maybe_unserialize($this->selected_categories);

@@ -49,13 +49,14 @@ class directorypress_field_search {
 	}
 	
 	public function field_label($search_form) {
+		$label = (isset($this->field->field_search_label) && !empty($this->field->field_search_label))? $this->field->field_search_label: $this->field->name;
 		if($this->field->is_hide_name_on_search && $search_form->form_layout == 'vertical'){
 			echo '<div class="search-content-field-label">';
-				echo '<label>'. esc_html($this->field->name) .'</label>';
+				echo '<label>'. esc_html($label) .'</label>';
 			echo '</div>';
 		}elseif(!$this->field->is_hide_name_on_search){
 			echo '<div class="search-content-field-label">';
-				echo '<label>'. esc_html($this->field->name) .'</label>';
+				echo '<label>'. esc_html($label) .'</label>';
 			echo '</div>';
 		}
 	}

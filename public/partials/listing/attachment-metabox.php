@@ -128,12 +128,17 @@
 					'height' => 100,
 					'crop' => true
 				);
+				if(is_admin()){
+					$thumbnail_url = admin_url('/post.php?post='.esc_attr($attachment_id).'&action=edit');
+				}else{
+					$thumbnail_url = $src_full[0];
+				}
 		?>
 		
 		<div class="directorypress-attached-item gallary_images">
 			
 			<input class="attachment-id" type="hidden" name="attached_image_id[]" value="<?php echo esc_attr($attachment_id); ?>" />
-			<a href="<?php echo esc_url($src_full[0]); ?>" data-lightbox="listing_images" class="directorypress-attached-item-img"><img src="<?php echo esc_url(bfi_thumb($image_src, $param)); ?>" width="126" height="100" alt="<?php echo esc_attr_e($attachment['post_title']); ?>" /></a>
+			<a href="<?php echo esc_url($thumbnail_url); ?>" target="_blank" data-lightbox="listing_images" class="directorypress-attached-item-img"><img src="<?php echo esc_url(bfi_thumb($image_src, $param)); ?>" width="126" height="100" alt="<?php echo esc_attr_e($attachment['post_title']); ?>" /></a>
 			<div class="thumb-links clearfix">
 				<div class="directorypress-attached-item-logo directorypress-radio checkbox">
 					<label title="<?php _e("Set as Thumbnail Image", "DIRECTORYPRESS"); ?>">

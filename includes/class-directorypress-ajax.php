@@ -47,7 +47,7 @@ class directorypress_ajax {
 							'hide_paginator' => 0,
 							'scrolling_paginator' => 0,
 							'show_views_switcher' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher'],
-							'listings_view_type' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher_default'],
+							'listings_view_type' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher_default'],
 							'listings_view_grid_columns' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher_grid_columns'],
 							'grid_padding' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_grid_padding'],
 							'summary_on_logo_hover' => 0,
@@ -143,10 +143,11 @@ class directorypress_ajax {
 				} else {
 					$perpage = $shortcode_atts['perpage'];
 				}
-				
+				$default_post_status = 'publish';
+				$post_status = apply_filters('directorypress_search_post_status', $default_post_status);
 				$args = array(
 						'post_type' => DIRECTORYPRESS_POST_TYPE,
-						'post_status' => 'publish',
+						'post_status' => $post_status,
 						'posts_per_page' => $perpage,
 						'paged' => $shortcode_atts['paged'],
 				);

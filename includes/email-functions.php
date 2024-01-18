@@ -35,24 +35,24 @@ function directorypress_mail($email, $subject, $body, $headers = null) {
 }
 
 function directorypress_send_sms($to, $message) {
-	$api_details = get_option('di-twilio');
+	$api_details = get_option('directorypress-twilio');
 	if(is_array($api_details) AND count($api_details) != 0) {
         $TWILIO_SID = $api_details['api_sid'];
         $TWILIO_TOKEN = $api_details['api_auth_token'];
 		$sender_id = $api_details['sender_id'];
     }
 
-	try{
-        $to = explode(',', $to);
-		if(class_exists('Twilio')){
+	//try{
+       // $to = explode(',', $to);
+		//if(class_exists('Twilio')){
         $client = new Twilio\Rest\Client($TWILIO_SID, $TWILIO_TOKEN);
-        $response = $client->messages->create($to, array('from' => $sender_id, 'body' => $message));
-		$return = $response;
-		}
-    } 
-	catch(Exception $e){
-        $return = new WP_Error( 'api-error', $e->getMessage(), $e );
-    }           
+        $client->messages->create($to, array('from' => $sender_id, 'body' => $message));
+		//$return = $response;
+		//}
+ //   } 
+	//catch(Exception $e){
+       // $return = new WP_Error( 'api-error', $e->getMessage(), $e );
+   // }           
 }
 
 function directorypress_set_html_mail_content_type() {

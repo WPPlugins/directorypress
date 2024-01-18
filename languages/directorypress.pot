@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: DirectoryPress Modified\n"
-"POT-Creation-Date: 2023-10-17 22:47+0500\n"
+"POT-Creation-Date: 2024-01-18 21:59+0500\n"
 "PO-Revision-Date: 2020-02-20 16:00+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1205,12 +1205,12 @@ msgid "Loadmore Button Border colors"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1596
-#: admin/redux-core/directorypress-settings.php:3739
+#: admin/redux-core/directorypress-settings.php:3746
 msgid "button box shadow"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:1612
-#: admin/redux-core/directorypress-settings.php:3755
+#: admin/redux-core/directorypress-settings.php:3762
 msgid "button box shadow (hover)"
 msgstr ""
 
@@ -1965,11 +1965,11 @@ msgid "Show keywords search?"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3017
-#: admin/redux-core/directorypress-settings.php:3045
-#: admin/redux-core/directorypress-settings.php:3083
-#: admin/redux-core/directorypress-settings.php:3098
-#: admin/redux-core/directorypress-settings.php:3120
-#: admin/redux-core/directorypress-settings.php:3142
+#: admin/redux-core/directorypress-settings.php:3052
+#: admin/redux-core/directorypress-settings.php:3090
+#: admin/redux-core/directorypress-settings.php:3105
+#: admin/redux-core/directorypress-settings.php:3127
+#: admin/redux-core/directorypress-settings.php:3149
 msgid "This setting is actual for both: main search block and widget"
 msgstr ""
 
@@ -1986,503 +1986,36 @@ msgid "Search Form KeyWordField Width"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3044
-msgid "Show categories search"
+msgid "Show categories and Keywords combo field"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3045
+msgid "if turned off keyword and category fields will render separately"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3051
+msgid "Show categories search"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3058
 msgid "Search Category Icon Type"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3053
-#: admin/redux-core/directorypress-settings.php:3887
-#: admin/redux-core/directorypress-settings.php:3954
-#: admin/redux-core/directorypress-settings.php:4021
-#: admin/redux-core/directorypress-settings.php:4095
-#: admin/redux-core/directorypress-settings.php:4162
-#: admin/redux-core/directorypress-settings.php:4229
-#: admin/redux-core/directorypress-settings.php:4296
-#: admin/redux-core/directorypress-settings.php:4363
-#: admin/redux-core/directorypress-settings.php:4430
-#: admin/redux-core/directorypress-settings.php:4497
+#: admin/redux-core/directorypress-settings.php:3060
+#: admin/redux-core/directorypress-settings.php:3894
+#: admin/redux-core/directorypress-settings.php:3961
+#: admin/redux-core/directorypress-settings.php:4028
+#: admin/redux-core/directorypress-settings.php:4102
+#: admin/redux-core/directorypress-settings.php:4169
+#: admin/redux-core/directorypress-settings.php:4236
+#: admin/redux-core/directorypress-settings.php:4303
+#: admin/redux-core/directorypress-settings.php:4370
+#: admin/redux-core/directorypress-settings.php:4437
+#: admin/redux-core/directorypress-settings.php:4504
 msgid "Font"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3054
-#: admin/redux-core/directorypress-settings.php:3888
-#: admin/redux-core/directorypress-settings.php:3955
-#: admin/redux-core/directorypress-settings.php:4022
-#: admin/redux-core/directorypress-settings.php:4096
-#: admin/redux-core/directorypress-settings.php:4163
-#: admin/redux-core/directorypress-settings.php:4230
-#: admin/redux-core/directorypress-settings.php:4297
-#: admin/redux-core/directorypress-settings.php:4364
-#: admin/redux-core/directorypress-settings.php:4431
-#: admin/redux-core/directorypress-settings.php:4498
-msgid "Image"
-msgstr ""
-
 #: admin/redux-core/directorypress-settings.php:3061
-msgid "Show Category Search Level"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3069
-msgid "Show listings counts in categories search dropboxes?"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3075
-msgid "Hide empty categories in search Form?"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3082
-#: includes/core/widgets/directorypress_search.php:104
-#: includes/directorypress_vc_config.php:1483
-msgid "Show locations search?"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3089
-msgid "Show Location Search Level"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3097
-#: includes/core/widgets/directorypress_search.php:129
-#: includes/directorypress_vc_config.php:1508
-msgid "Show address search?"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3104
-msgid "Show listings counts in locations search dropboxes?"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3110
-msgid "Search Form Location Field Width"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3119
-#: includes/core/widgets/directorypress_search.php:140
-#: includes/directorypress_vc_config.php:1519
-msgid "Show locations radius search?"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3126
-msgid "Search Form Radius Width"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3134
-msgid "Show locations radius Tooltip Rather than label?"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3141
-msgid "Dimension in radius search"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3144
-msgid "miles"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3145
-msgid "kilometers"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3152
-msgid "Minimum radius search"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3159
-msgid "Maximum radius search"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3166
-#: includes/core/widgets/directorypress_search.php:145
-#: includes/directorypress_vc_config.php:1524
-msgid "Default radius search"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3173
-msgid "Radius Slider Background Color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3179
-msgid "Radius Slider Range Background Color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3185
-msgid "Radius Slider Handle Background Color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3191
-msgid "Radius Slider Border Color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3197
-msgid "Radius Slider Handle Border Color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3203
-msgid "Radius Slider Border Width"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3211
-msgid "Radius Slider Handle Border Width"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3220
-msgid "Radius Slider height"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3229
-msgid "Radius Slider Range Height"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3238
-msgid "Radius Slider Range top/left margin"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3247
-msgid "Radius Slider Handle height"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3256
-msgid "Radius Slider Hnadle Margin Top"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3265
-msgid "Radius Slider Handle Width"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3278
-msgid "Radius Slider Border Radius"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3279
-msgid "Set Border Radius for Search Radius Slider"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3295
-msgid "Radius Slider Range Border Radius"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3296
-msgid "Set Border Radius for Search Radius Slider Range"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3312
-msgid "Radius Slider Handle Border Radius"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3313
-msgid "Set Border Radius for Search Radius Slider Handle"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3325
-msgid "Radius Slider ToolTip Width"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3334
-msgid "Radius Slider ToolTip margin left in (-)"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3343
-msgid "Radius Slider ToolTip margin top in (-)"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3352
-msgid "Radius Slider ToolTip Background Color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3358
-msgid "Radius Slider ToolTip Border Color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3364
-msgid "Radius Slider ToolTip text Color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3371
-msgid "Field Labels"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3379
-msgid "Show Default fields Label? (horizontal forms only)"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3385
-msgid "field label"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3408
-msgid "Field Label Transform"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3415
-msgid "Field Label Background (vertical form only)"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3421
-msgid "Fields Label Border (Vertical form only)"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3434
-msgid "Field Label Color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3442
-msgid "Field Placeholders"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3450
-msgid "field placeholder"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3473
-msgid "Main Search Form Field placeholder Transform"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3480
-msgid "Placeholder Color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3488
-msgid "Fields Colors"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3495
-msgid "Field content Background (vertical form only)"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3502
-msgid "Field container Box Shadow (vertical form only)"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3517
-msgid "Search Form Fields Border"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3531
-msgid "Field input/select Box Shadow"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3546
-msgid "Input/select Background"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3552
-msgid "Input text Color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3559
-msgid "Search Select Box and Geolocation selector icon background"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3565
-msgid "Search Select Box and Geolocation selector icon border"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3571
-msgid "Search Select Box and Geolocation selector icon color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3578
-msgid "Search Button"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3585
-msgid "Form button"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3608
-msgid "Main Search Form Button Text Transform"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3615
-#: includes/elementor/directorypress-search.php:2156
-msgid "Button Height"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3626
-msgid "button wrapper padding (vertical form only)"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3641
-msgid "button padding"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3653
-#: includes/elementor/directorypress-search.php:2139
-msgid "Button Border Radius"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3662
-msgid "Search Form Button Border Width"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3670
-msgid "Search Form Button Style"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3672
-#: includes/elementor/directorypress-search.php:1974
-msgid "Text + Icon Left"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3673
-#: includes/elementor/directorypress-search.php:1975
-msgid "Text + Icon Right"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3674
-#: includes/elementor/directorypress-search.php:1976
-msgid "Text Only"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3675
-#: includes/elementor/directorypress-search.php:1977
-msgid "Icon Only"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3682
-msgid "Search Form Button Icon"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3688
-msgid "Hide Search Button to work with ajax?"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3696
-msgid "Search Form Button Width"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3704
-msgid "Search Form Button Margin Top"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3705
-msgid ""
-"Search Form Button Margin Top in PX (May be required if button is not in first row)"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3713
-msgid "Main Search Form Button Colors"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3726
-msgid "Main search bar button background"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3732
-msgid "Main search bar button background on hover"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3770
-msgid "Main search bar button border color"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3776
-msgid "Main search bar button border color on hover"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3786
-msgid "Address Settings"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3792
-msgid "Default Location"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3798
-msgid "Order of address lines on single listing page"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3801
-msgid "Address Line 1"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3802
-#: admin/redux-core/directorypress-settings.php:3805
-#: admin/redux-core/directorypress-settings.php:3808
-msgid "-- Comma (,) --"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3803
-#: admin/redux-core/directorypress-settings.php:3806
-#: admin/redux-core/directorypress-settings.php:3809
-msgid "-- Space ( ) --"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3804
-msgid "Address Line 2"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3807
-msgid "Selected location"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3810
-msgid "Zip code or postal index"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3811
-#: admin/redux-core/directorypress-settings.php:3812
-msgid "-- Line Break --"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3816
-msgid ""
-"Order address elements as you wish, commas and spaces help to build address line."
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3822
-msgid "Enable address line 1 field"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3828
-msgid "Enable address line 2 field"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3834
-msgid "Enable zip code"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3840
-msgid "Enable additional info field"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3846
-msgid "Enable manual coordinates fields"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3852
-msgid "Enable autocomplete on addresses fields"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3858
-msgid ""
-"Enable \"Get my location\" button on addresses fields (Directorypress Maps Addon "
-"required)"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3868
-msgid "Icon Settings"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3873
-msgid "Single Listing Meta Icons"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3879
-msgid "Meta Date Icon"
-msgstr ""
-
-#: admin/redux-core/directorypress-settings.php:3885
-#: admin/redux-core/directorypress-settings.php:4093
-#: admin/redux-core/directorypress-settings.php:4160
-#: admin/redux-core/directorypress-settings.php:4227
-#: admin/redux-core/directorypress-settings.php:4294
-#: admin/redux-core/directorypress-settings.php:4361
-#: admin/redux-core/directorypress-settings.php:4428
-#: admin/redux-core/directorypress-settings.php:4495
-msgid "icon type"
-msgstr ""
-
 #: admin/redux-core/directorypress-settings.php:3895
 #: admin/redux-core/directorypress-settings.php:3962
 #: admin/redux-core/directorypress-settings.php:4029
@@ -2493,7 +2026,469 @@ msgstr ""
 #: admin/redux-core/directorypress-settings.php:4371
 #: admin/redux-core/directorypress-settings.php:4438
 #: admin/redux-core/directorypress-settings.php:4505
-msgid "Icon class"
+msgid "Image"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3068
+msgid "Show Category Search Level"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3076
+msgid "Show listings counts in categories search dropboxes?"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3082
+msgid "Hide empty categories in search Form?"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3089
+#: includes/core/widgets/directorypress_search.php:104
+#: includes/directorypress_vc_config.php:1483
+msgid "Show locations search?"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3096
+msgid "Show Location Search Level"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3104
+#: includes/core/widgets/directorypress_search.php:129
+#: includes/directorypress_vc_config.php:1508
+msgid "Show address search?"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3111
+msgid "Show listings counts in locations search dropboxes?"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3117
+msgid "Search Form Location Field Width"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3126
+#: includes/core/widgets/directorypress_search.php:140
+#: includes/directorypress_vc_config.php:1519
+msgid "Show locations radius search?"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3133
+msgid "Search Form Radius Width"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3141
+msgid "Show locations radius Tooltip Rather than label?"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3148
+msgid "Dimension in radius search"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3151
+msgid "miles"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3152
+msgid "kilometers"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3159
+msgid "Minimum radius search"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3166
+msgid "Maximum radius search"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3173
+#: includes/core/widgets/directorypress_search.php:145
+#: includes/directorypress_vc_config.php:1524
+msgid "Default radius search"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3180
+msgid "Radius Slider Background Color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3186
+msgid "Radius Slider Range Background Color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3192
+msgid "Radius Slider Handle Background Color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3198
+msgid "Radius Slider Border Color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3204
+msgid "Radius Slider Handle Border Color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3210
+msgid "Radius Slider Border Width"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3218
+msgid "Radius Slider Handle Border Width"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3227
+msgid "Radius Slider height"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3236
+msgid "Radius Slider Range Height"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3245
+msgid "Radius Slider Range top/left margin"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3254
+msgid "Radius Slider Handle height"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3263
+msgid "Radius Slider Hnadle Margin Top"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3272
+msgid "Radius Slider Handle Width"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3285
+msgid "Radius Slider Border Radius"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3286
+msgid "Set Border Radius for Search Radius Slider"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3302
+msgid "Radius Slider Range Border Radius"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3303
+msgid "Set Border Radius for Search Radius Slider Range"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3319
+msgid "Radius Slider Handle Border Radius"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3320
+msgid "Set Border Radius for Search Radius Slider Handle"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3332
+msgid "Radius Slider ToolTip Width"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3341
+msgid "Radius Slider ToolTip margin left in (-)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3350
+msgid "Radius Slider ToolTip margin top in (-)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3359
+msgid "Radius Slider ToolTip Background Color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3365
+msgid "Radius Slider ToolTip Border Color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3371
+msgid "Radius Slider ToolTip text Color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3378
+msgid "Field Labels"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3386
+msgid "Show Default fields Label? (horizontal forms only)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3392
+msgid "field label"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3415
+msgid "Field Label Transform"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3422
+msgid "Field Label Background (vertical form only)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3428
+msgid "Fields Label Border (Vertical form only)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3441
+msgid "Field Label Color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3449
+msgid "Field Placeholders"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3457
+msgid "field placeholder"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3480
+msgid "Main Search Form Field placeholder Transform"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3487
+msgid "Placeholder Color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3495
+msgid "Fields Colors"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3502
+msgid "Field content Background (vertical form only)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3509
+msgid "Field container Box Shadow (vertical form only)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3524
+msgid "Search Form Fields Border"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3538
+msgid "Field input/select Box Shadow"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3553
+msgid "Input/select Background"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3559
+msgid "Input text Color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3566
+msgid "Search Select Box and Geolocation selector icon background"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3572
+msgid "Search Select Box and Geolocation selector icon border"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3578
+msgid "Search Select Box and Geolocation selector icon color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3585
+msgid "Search Button"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3592
+msgid "Form button"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3615
+msgid "Main Search Form Button Text Transform"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3622
+#: includes/elementor/directorypress-search.php:2156
+msgid "Button Height"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3633
+msgid "button wrapper padding (vertical form only)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3648
+msgid "button padding"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3660
+#: includes/elementor/directorypress-search.php:2139
+msgid "Button Border Radius"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3669
+msgid "Search Form Button Border Width"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3677
+msgid "Search Form Button Style"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3679
+#: includes/elementor/directorypress-search.php:1974
+msgid "Text + Icon Left"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3680
+#: includes/elementor/directorypress-search.php:1975
+msgid "Text + Icon Right"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3681
+#: includes/elementor/directorypress-search.php:1976
+msgid "Text Only"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3682
+#: includes/elementor/directorypress-search.php:1977
+msgid "Icon Only"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3689
+msgid "Search Form Button Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3695
+msgid "Hide Search Button to work with ajax?"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3703
+msgid "Search Form Button Width"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3711
+msgid "Search Form Button Margin Top"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3712
+msgid ""
+"Search Form Button Margin Top in PX (May be required if button is not in first row)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3720
+msgid "Main Search Form Button Colors"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3733
+msgid "Main search bar button background"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3739
+msgid "Main search bar button background on hover"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3777
+msgid "Main search bar button border color"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3783
+msgid "Main search bar button border color on hover"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3793
+msgid "Address Settings"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3799
+msgid "Default Location"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3805
+msgid "Order of address lines on single listing page"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3808
+msgid "Address Line 1"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3809
+#: admin/redux-core/directorypress-settings.php:3812
+#: admin/redux-core/directorypress-settings.php:3815
+msgid "-- Comma (,) --"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3810
+#: admin/redux-core/directorypress-settings.php:3813
+#: admin/redux-core/directorypress-settings.php:3816
+msgid "-- Space ( ) --"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3811
+msgid "Address Line 2"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3814
+msgid "Selected location"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3817
+msgid "Zip code or postal index"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3818
+#: admin/redux-core/directorypress-settings.php:3819
+msgid "-- Line Break --"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3823
+msgid ""
+"Order address elements as you wish, commas and spaces help to build address line."
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3829
+msgid "Enable address line 1 field"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3835
+msgid "Enable address line 2 field"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3841
+msgid "Enable zip code"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3847
+msgid "Enable additional info field"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3853
+msgid "Enable manual coordinates fields"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3859
+msgid "Enable autocomplete on addresses fields"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3865
+msgid ""
+"Enable \"Get my location\" button on addresses fields (Directorypress Maps Addon "
+"required)"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3875
+msgid "Icon Settings"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3880
+msgid "Single Listing Meta Icons"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3886
+msgid "Meta Date Icon"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3892
+#: admin/redux-core/directorypress-settings.php:4100
+#: admin/redux-core/directorypress-settings.php:4167
+#: admin/redux-core/directorypress-settings.php:4234
+#: admin/redux-core/directorypress-settings.php:4301
+#: admin/redux-core/directorypress-settings.php:4368
+#: admin/redux-core/directorypress-settings.php:4435
+#: admin/redux-core/directorypress-settings.php:4502
+msgid "icon type"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3902
@@ -2506,7 +2501,7 @@ msgstr ""
 #: admin/redux-core/directorypress-settings.php:4378
 #: admin/redux-core/directorypress-settings.php:4445
 #: admin/redux-core/directorypress-settings.php:4512
-msgid "Icon Size (px)"
+msgid "Icon class"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3909
@@ -2519,7 +2514,7 @@ msgstr ""
 #: admin/redux-core/directorypress-settings.php:4385
 #: admin/redux-core/directorypress-settings.php:4452
 #: admin/redux-core/directorypress-settings.php:4519
-msgid "Icon line height (px)"
+msgid "Icon Size (px)"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3916
@@ -2532,21 +2527,20 @@ msgstr ""
 #: admin/redux-core/directorypress-settings.php:4392
 #: admin/redux-core/directorypress-settings.php:4459
 #: admin/redux-core/directorypress-settings.php:4526
-msgid "Icon colour"
+msgid "Icon line height (px)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3924
-#: admin/redux-core/directorypress-settings.php:3991
-#: admin/redux-core/directorypress-settings.php:4058
-#: admin/redux-core/directorypress-settings.php:4132
-#: admin/redux-core/directorypress-settings.php:4199
-#: admin/redux-core/directorypress-settings.php:4266
-#: admin/redux-core/directorypress-settings.php:4333
-#: admin/redux-core/directorypress-settings.php:4400
-#: admin/redux-core/directorypress-settings.php:4467
-#: admin/redux-core/directorypress-settings.php:4534
-#: includes/core/fields/class_fields.php:444
-msgid "Icon image"
+#: admin/redux-core/directorypress-settings.php:3923
+#: admin/redux-core/directorypress-settings.php:3990
+#: admin/redux-core/directorypress-settings.php:4057
+#: admin/redux-core/directorypress-settings.php:4131
+#: admin/redux-core/directorypress-settings.php:4198
+#: admin/redux-core/directorypress-settings.php:4265
+#: admin/redux-core/directorypress-settings.php:4332
+#: admin/redux-core/directorypress-settings.php:4399
+#: admin/redux-core/directorypress-settings.php:4466
+#: admin/redux-core/directorypress-settings.php:4533
+msgid "Icon colour"
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:3931
@@ -2559,79 +2553,92 @@ msgstr ""
 #: admin/redux-core/directorypress-settings.php:4407
 #: admin/redux-core/directorypress-settings.php:4474
 #: admin/redux-core/directorypress-settings.php:4541
+#: includes/core/fields/class_fields.php:447
+msgid "Icon image"
+msgstr ""
+
+#: admin/redux-core/directorypress-settings.php:3938
+#: admin/redux-core/directorypress-settings.php:4005
+#: admin/redux-core/directorypress-settings.php:4072
+#: admin/redux-core/directorypress-settings.php:4146
+#: admin/redux-core/directorypress-settings.php:4213
+#: admin/redux-core/directorypress-settings.php:4280
+#: admin/redux-core/directorypress-settings.php:4347
+#: admin/redux-core/directorypress-settings.php:4414
+#: admin/redux-core/directorypress-settings.php:4481
+#: admin/redux-core/directorypress-settings.php:4548
 msgid "Icon image width (px)"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3946
+#: admin/redux-core/directorypress-settings.php:3953
 msgid "Meta Views Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:3952
-#: admin/redux-core/directorypress-settings.php:4019
+#: admin/redux-core/directorypress-settings.php:3959
+#: admin/redux-core/directorypress-settings.php:4026
 msgid "Icon type"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4013
+#: admin/redux-core/directorypress-settings.php:4020
 msgid "Meta ID Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4080
+#: admin/redux-core/directorypress-settings.php:4087
 msgid "Single Listing Buttons Icons"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4087
+#: admin/redux-core/directorypress-settings.php:4094
 msgid "Report Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4154
+#: admin/redux-core/directorypress-settings.php:4161
 msgid "Download Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4221
+#: admin/redux-core/directorypress-settings.php:4228
 msgid "Print Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4288
+#: admin/redux-core/directorypress-settings.php:4295
 msgid "Bookmark Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4355
+#: admin/redux-core/directorypress-settings.php:4362
 msgid "Share Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4422
+#: admin/redux-core/directorypress-settings.php:4429
 msgid "Claim Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4489
+#: admin/redux-core/directorypress-settings.php:4496
 msgid "Edit Button Icon"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4557
+#: admin/redux-core/directorypress-settings.php:4564
 msgid "Email notifications"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4563
+#: admin/redux-core/directorypress-settings.php:4570
 msgid "Days before pre-expiration notification will be sent"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4569
+#: admin/redux-core/directorypress-settings.php:4576
 msgid ""
 "This email will be used for notifications to admin and in \"From\" field. Required "
 "to send emails."
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4575
+#: admin/redux-core/directorypress-settings.php:4582
 msgid "This Phone Number will be used for notifications to Admin on Mobile."
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4581
+#: admin/redux-core/directorypress-settings.php:4588
 msgid "Pre-expiration notification"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4582
 #: admin/redux-core/directorypress-settings.php:4589
-#: admin/redux-core/directorypress-settings.php:4603
+#: admin/redux-core/directorypress-settings.php:4596
 #: admin/redux-core/directorypress-settings.php:4610
 #: admin/redux-core/directorypress-settings.php:4617
 #: admin/redux-core/directorypress-settings.php:4624
@@ -2641,98 +2648,99 @@ msgstr ""
 #: admin/redux-core/directorypress-settings.php:4652
 #: admin/redux-core/directorypress-settings.php:4659
 #: admin/redux-core/directorypress-settings.php:4666
+#: admin/redux-core/directorypress-settings.php:4673
 msgid "Tags allowed: "
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4588
+#: admin/redux-core/directorypress-settings.php:4595
 #: includes/class-directorypress.php:853 includes/class-directorypress.php:933
 msgid "Expiration notification"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4595
+#: admin/redux-core/directorypress-settings.php:4602
 msgid "Registration of new user notification"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4596
+#: admin/redux-core/directorypress-settings.php:4603
 msgid "You can use following parameters, #password_set_link, #username, #blogname"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4602
+#: admin/redux-core/directorypress-settings.php:4609
 msgid "Notification to admin about new listing creation"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4609
+#: admin/redux-core/directorypress-settings.php:4616
 msgid "Notification to admin about listing modification and pending status"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4616
+#: admin/redux-core/directorypress-settings.php:4623
 msgid "Notification to author about new listing Submission"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4623
+#: admin/redux-core/directorypress-settings.php:4630
 msgid "Notification to author about listing pending approval"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4630
+#: admin/redux-core/directorypress-settings.php:4637
 msgid "Notification to author about successful listing approval"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4637
+#: admin/redux-core/directorypress-settings.php:4644
 msgid "Notification of claim to current listing owner"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4644
+#: admin/redux-core/directorypress-settings.php:4651
 msgid "Notification of successful approval of claim"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4651
+#: admin/redux-core/directorypress-settings.php:4658
 msgid "Notification of claim decline"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4658
+#: admin/redux-core/directorypress-settings.php:4665
 msgid "Notification of new invoice"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4665
+#: admin/redux-core/directorypress-settings.php:4672
 msgid "Notification of paid invoice"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4676
+#: admin/redux-core/directorypress-settings.php:4683
 msgid "reCaptcha settings"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4682
+#: admin/redux-core/directorypress-settings.php:4689
 msgid "Enable reCaptcha"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4688
+#: admin/redux-core/directorypress-settings.php:4695
 msgid "reCaptcha public key"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4689
+#: admin/redux-core/directorypress-settings.php:4696
 #, php-format
 msgid "get your reCAPTCHA API Keys <a href=\"%s\" target=\"_blank\">here</a>"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4695
+#: admin/redux-core/directorypress-settings.php:4702
 msgid "reCaptcha private key"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4705
+#: admin/redux-core/directorypress-settings.php:4712
 msgid "WPML Option"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4711
+#: admin/redux-core/directorypress-settings.php:4718
 msgid "Force WPML language on maps"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4712
+#: admin/redux-core/directorypress-settings.php:4719
 msgid ""
 "Ignore the browser's language setting and force it to display information in a "
 "particular WPML language"
 msgstr ""
 
-#: admin/redux-core/directorypress-settings.php:4718
+#: admin/redux-core/directorypress-settings.php:4725
 msgid "Enable frontend translations"
 msgstr ""
 
@@ -2987,7 +2995,6 @@ msgstr ""
 
 #: admin/redux-core/inc/classes/class-redux-field.php:47
 #: includes/core/fields/class_fields_backend.php:478
-#: includes/core/listing/functions.php:679
 msgid "Required"
 msgstr ""
 
@@ -4788,65 +4795,65 @@ msgstr ""
 msgid "Featured"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:645
+#: includes/class-directorypress-ajax.php:646
 msgid "The type of message required!"
-msgstr ""
-
-#: includes/class-directorypress-ajax.php:651
-#: includes/class-directorypress-ajax.php:732
-msgid "Contact name"
 msgstr ""
 
 #: includes/class-directorypress-ajax.php:652
 #: includes/class-directorypress-ajax.php:733
+msgid "Contact name"
+msgstr ""
+
+#: includes/class-directorypress-ajax.php:653
+#: includes/class-directorypress-ajax.php:734
 #: includes/core/listing/class-backend.php:90
 msgid "Contact email"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:654
-#: includes/class-directorypress-ajax.php:735
+#: includes/class-directorypress-ajax.php:655
+#: includes/class-directorypress-ajax.php:736
 msgid "Listing ID"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:655
-#: includes/class-directorypress-ajax.php:736
+#: includes/class-directorypress-ajax.php:656
+#: includes/class-directorypress-ajax.php:737
 msgid "Message"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:685
+#: includes/class-directorypress-ajax.php:686
 #, php-format
 msgid "%s contacted you about your listing \"%s\""
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:702
-#: includes/class-directorypress-ajax.php:776
+#: includes/class-directorypress-ajax.php:703
+#: includes/class-directorypress-ajax.php:777
 msgid "You message was sent successfully!"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:704
-#: includes/class-directorypress-ajax.php:778
+#: includes/class-directorypress-ajax.php:705
+#: includes/class-directorypress-ajax.php:779
 msgid "An error occurred and your message wasn't sent!"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:712
-#: includes/class-directorypress-ajax.php:786
+#: includes/class-directorypress-ajax.php:713
+#: includes/class-directorypress-ajax.php:787
 msgid "Anti-bot test wasn't passed!"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:759
+#: includes/class-directorypress-ajax.php:760
 #, php-format
 msgid "%s contacted you about \"%s\""
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:801
+#: includes/class-directorypress-ajax.php:802
 msgid "Search term"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:802
+#: includes/class-directorypress-ajax.php:803
 msgid "Directorytypes IDs"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:840
+#: includes/class-directorypress-ajax.php:841
 msgid "open listing"
 msgstr ""
 
@@ -4939,116 +4946,120 @@ msgstr ""
 msgid "Field Title"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:119
+#: includes/core/fields/_html/add_edit_field.php:118
+msgid "Custom title for search form"
+msgstr ""
+
+#: includes/core/fields/_html/add_edit_field.php:124
 msgid "Slug"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:121
+#: includes/core/fields/_html/add_edit_field.php:126
 msgid "core price filed slug can not be changed!"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:130
+#: includes/core/fields/_html/add_edit_field.php:135
 msgid "Field Type"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:132
+#: includes/core/fields/_html/add_edit_field.php:137
 msgid "- Select field type -"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:151
+#: includes/core/fields/_html/add_edit_field.php:156
 msgid "Field description"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:158
+#: includes/core/fields/_html/add_edit_field.php:163
 msgid "Field width on Search Form"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:162
+#: includes/core/fields/_html/add_edit_field.php:167
 msgid "Field width on Archive Search Form"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:166
+#: includes/core/fields/_html/add_edit_field.php:171
 msgid "Field Icon"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:169
+#: includes/core/fields/_html/add_edit_field.php:174
 msgid "Add an icon class e.g fas fa-heart"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:172
+#: includes/core/fields/_html/add_edit_field.php:177
 msgid "Display inline on Grid/List view"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:179
+#: includes/core/fields/_html/add_edit_field.php:184
 msgid "Show On Grid view"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:186
+#: includes/core/fields/_html/add_edit_field.php:191
 msgid "Show On List view"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:193
+#: includes/core/fields/_html/add_edit_field.php:198
 msgid "Show On Detail Page"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:202
+#: includes/core/fields/_html/add_edit_field.php:207
 msgid "Label on Grid view"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:205
-#: includes/core/fields/_html/add_edit_field.php:215
+#: includes/core/fields/_html/add_edit_field.php:210
+#: includes/core/fields/_html/add_edit_field.php:220
 msgid "Hide"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:206
-#: includes/core/fields/_html/add_edit_field.php:216
+#: includes/core/fields/_html/add_edit_field.php:211
+#: includes/core/fields/_html/add_edit_field.php:221
 msgid "Show only label"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:207
-#: includes/core/fields/_html/add_edit_field.php:217
+#: includes/core/fields/_html/add_edit_field.php:212
+#: includes/core/fields/_html/add_edit_field.php:222
 msgid "Show icon and label"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:208
-#: includes/core/fields/_html/add_edit_field.php:218
+#: includes/core/fields/_html/add_edit_field.php:213
+#: includes/core/fields/_html/add_edit_field.php:223
 msgid "Show only icon"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:212
+#: includes/core/fields/_html/add_edit_field.php:217
 msgid "Label on List view"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:222
+#: includes/core/fields/_html/add_edit_field.php:227
 msgid "Hide Label on Detail page"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:229
+#: includes/core/fields/_html/add_edit_field.php:234
 msgid "Hide Label on Search"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:238
+#: includes/core/fields/_html/add_edit_field.php:243
 msgid "Is required?"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:245
+#: includes/core/fields/_html/add_edit_field.php:250
 msgid "Show in Sorting"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:252
+#: includes/core/fields/_html/add_edit_field.php:257
 msgid "Show on Map"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:259
+#: includes/core/fields/_html/add_edit_field.php:264
 msgid "Show on Search Form"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:266
+#: includes/core/fields/_html/add_edit_field.php:271
 msgid "Show in Advanced filters?"
 msgstr ""
 
-#: includes/core/fields/_html/add_edit_field.php:278
-#: includes/core/fields/class_fields.php:462
+#: includes/core/fields/_html/add_edit_field.php:283
+#: includes/core/fields/class_fields.php:468
 msgid "Assigned categories"
 msgstr ""
 
@@ -5238,85 +5249,89 @@ msgstr ""
 msgid "Hide from anonymous"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:438
+#: includes/core/fields/class_fields.php:439
 msgid "Content field name"
 msgstr ""
 
 #: includes/core/fields/class_fields.php:440
-msgid "Content field slug"
-msgstr ""
-
-#: includes/core/fields/class_fields.php:441
-msgid "Content field description"
+msgid "Content field search label"
 msgstr ""
 
 #: includes/core/fields/class_fields.php:442
+msgid "Content field slug"
+msgstr ""
+
+#: includes/core/fields/class_fields.php:444
+msgid "Content field description"
+msgstr ""
+
+#: includes/core/fields/class_fields.php:445
 msgid "Content field fieldwidth on custom search form"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:443
+#: includes/core/fields/class_fields.php:446
 msgid "Content field fieldwidth on Archive search form"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:446
+#: includes/core/fields/class_fields.php:449
 msgid "Content field required"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:448
+#: includes/core/fields/class_fields.php:452
 msgid "Order by field"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:449
+#: includes/core/fields/class_fields.php:454
 msgid "Hide name on single listing"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:450
+#: includes/core/fields/class_fields.php:455
 msgid "Hide name grid style"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:451
+#: includes/core/fields/class_fields.php:456
 msgid "Hide name on list style"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:452
+#: includes/core/fields/class_fields.php:457
 msgid "Hide name in search forms"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:453
+#: includes/core/fields/class_fields.php:458
 msgid "Display field in line"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:454
+#: includes/core/fields/class_fields.php:459
 msgid "On grid view"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:455
+#: includes/core/fields/class_fields.php:460
 msgid "On list view"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:456
+#: includes/core/fields/class_fields.php:461
 msgid "On listing page"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:457
+#: includes/core/fields/class_fields.php:462
 #: includes/core/fields/class_fields_backend.php:558
 msgid "In map marker InfoWindow"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:460
+#: includes/core/fields/class_fields.php:465
 msgid "Content field type"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:464
+#: includes/core/fields/class_fields.php:471
 #: includes/core/fields/class_fields_backend.php:560
 msgid "On search form"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:465
+#: includes/core/fields/class_fields.php:472
 msgid "On advanced search panel"
 msgstr ""
 
-#: includes/core/fields/class_fields.php:492
+#: includes/core/fields/class_fields.php:499
 msgid "Can't use this slug"
 msgstr ""
 
@@ -6332,8 +6347,8 @@ msgid "Per day"
 msgstr ""
 
 #: includes/core/listing/payment-functions.php:27
-#: includes/core/packages/class-packages.php:305
-#: includes/directorypress_functions.php:150
+#: includes/core/packages/class-packages.php:322
+#: includes/directorypress_functions.php:169
 msgid "day"
 msgid_plural "days"
 msgstr[0] ""
@@ -6344,8 +6359,8 @@ msgid "Per week"
 msgstr ""
 
 #: includes/core/listing/payment-functions.php:31
-#: includes/core/packages/class-packages.php:307
-#: includes/directorypress_functions.php:151
+#: includes/core/packages/class-packages.php:324
+#: includes/directorypress_functions.php:170
 msgid "week"
 msgid_plural "weeks"
 msgstr[0] ""
@@ -6356,8 +6371,8 @@ msgid "Per month"
 msgstr ""
 
 #: includes/core/listing/payment-functions.php:35
-#: includes/core/packages/class-packages.php:309
-#: includes/directorypress_functions.php:152
+#: includes/core/packages/class-packages.php:326
+#: includes/directorypress_functions.php:171
 msgid "month"
 msgid_plural "months"
 msgstr[0] ""
@@ -6368,8 +6383,8 @@ msgid "Per Year"
 msgstr ""
 
 #: includes/core/listing/payment-functions.php:39
-#: includes/core/packages/class-packages.php:311
-#: includes/directorypress_functions.php:153
+#: includes/core/packages/class-packages.php:328
+#: includes/directorypress_functions.php:172
 msgid "year"
 msgid_plural "years"
 msgstr[0] ""
@@ -6438,7 +6453,7 @@ msgstr ""
 msgid "Location ID"
 msgstr ""
 
-#: includes/core/packages/class-packages.php:302
+#: includes/core/packages/class-packages.php:319
 msgid "Never expire"
 msgstr ""
 
@@ -6746,11 +6761,11 @@ msgstr ""
 msgid "View all listings in %s"
 msgstr ""
 
-#: includes/core/terms/functions.php:493 includes/core/terms/functions.php:532
+#: includes/core/terms/functions.php:495 includes/core/terms/functions.php:534
 msgid "Select term"
 msgstr ""
 
-#: includes/core/terms/functions.php:600 includes/directorypress_vc_config.php:155
+#: includes/core/terms/functions.php:602 includes/directorypress_vc_config.php:155
 #: includes/directorypress_vc_config.php:195
 msgid "- Select All -"
 msgstr ""
@@ -7840,55 +7855,55 @@ msgstr ""
 msgid "Sidebar"
 msgstr ""
 
-#: includes/directorypress_functions.php:126
+#: includes/directorypress_functions.php:145
 msgid "ago"
 msgstr ""
 
-#: includes/directorypress_functions.php:136
+#: includes/directorypress_functions.php:155
 msgid "seconds"
 msgstr ""
 
-#: includes/directorypress_functions.php:137
+#: includes/directorypress_functions.php:156
 msgid "minutes"
 msgstr ""
 
-#: includes/directorypress_functions.php:138
+#: includes/directorypress_functions.php:157
 msgid "hours"
 msgstr ""
 
-#: includes/directorypress_functions.php:139
+#: includes/directorypress_functions.php:158
 msgid "days"
 msgstr ""
 
-#: includes/directorypress_functions.php:140
+#: includes/directorypress_functions.php:159
 msgid "weeks"
 msgstr ""
 
-#: includes/directorypress_functions.php:141
+#: includes/directorypress_functions.php:160
 msgid "months"
 msgstr ""
 
-#: includes/directorypress_functions.php:142
+#: includes/directorypress_functions.php:161
 msgid "years"
 msgstr ""
 
-#: includes/directorypress_functions.php:143
+#: includes/directorypress_functions.php:162
 msgid "decades"
 msgstr ""
 
-#: includes/directorypress_functions.php:147
+#: includes/directorypress_functions.php:166
 msgid "second"
 msgstr ""
 
-#: includes/directorypress_functions.php:148
+#: includes/directorypress_functions.php:167
 msgid "minute"
 msgstr ""
 
-#: includes/directorypress_functions.php:149
+#: includes/directorypress_functions.php:168
 msgid "hour"
 msgstr ""
 
-#: includes/directorypress_functions.php:154
+#: includes/directorypress_functions.php:173
 msgid "decade"
 msgstr ""
 
@@ -10523,11 +10538,11 @@ msgstr ""
 msgid "You can upload up to %s Images"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:139
+#: public/partials/listing/attachment-metabox.php:144
 msgid "Set as Thumbnail Image"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:144
+#: public/partials/listing/attachment-metabox.php:149
 #: public/partials/listing/company-cover-metabox.php:113
 #: public/partials/listing/company-logo-metabox.php:113
 #: public/partials/listing/video-attachment-metabox.php:12
@@ -10535,30 +10550,30 @@ msgstr ""
 msgid "delete"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:157
+#: public/partials/listing/attachment-metabox.php:162
 msgid "Drag and Drop Images Here"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:158
+#: public/partials/listing/attachment-metabox.php:163
 msgid "Photos must be JPEG or PNG format with ideal Aspect Ratio 16:9 "
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:159
+#: public/partials/listing/attachment-metabox.php:164
 msgid "Browse Files"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:176
+#: public/partials/listing/attachment-metabox.php:181
 #, php-format
 msgid "Upload image (%d maximum)"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:179
+#: public/partials/listing/attachment-metabox.php:184
 #: public/partials/listing/company-cover-metabox.php:143
 #: public/partials/listing/company-logo-metabox.php:143
 msgid "Insert"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:225
+#: public/partials/listing/attachment-metabox.php:230
 #: public/partials/listing/company-cover-metabox.php:123
 #: public/partials/listing/company-cover-metabox.php:188
 #: public/partials/listing/company-logo-metabox.php:123
@@ -10883,12 +10898,14 @@ msgstr ""
 #: public/partials/search/form-horizontal.php:22
 #: public/partials/search/form-horizontal.php:58
 #: public/partials/search/form-vertical.php:29
+#: public/partials/search/form-vertical.php:65
 msgid "Select category"
 msgstr ""
 
 #: public/partials/search/form-horizontal.php:22
 #: public/partials/search/form-horizontal.php:58
 #: public/partials/search/form-vertical.php:29
+#: public/partials/search/form-vertical.php:65
 msgid "Enter Keyword"
 msgstr ""
 
@@ -10896,7 +10913,8 @@ msgstr ""
 #: public/partials/search/form-horizontal.php:50
 #: public/partials/search/form-horizontal.php:81
 #: public/partials/search/form-vertical.php:32
-#: public/partials/search/form-vertical.php:52
+#: public/partials/search/form-vertical.php:57
+#: public/partials/search/form-vertical.php:88
 #, php-format
 msgid "Try to search: %s"
 msgstr ""
@@ -10905,6 +10923,8 @@ msgstr ""
 #: public/partials/search/form-horizontal.php:56
 #: public/partials/search/form-horizontal.php:68
 #: public/partials/search/form-vertical.php:44
+#: public/partials/search/form-vertical.php:63
+#: public/partials/search/form-vertical.php:75
 msgid "Search In:"
 msgstr ""
 
@@ -10913,46 +10933,49 @@ msgstr ""
 #: public/partials/search/form-horizontal.php:71
 #: public/partials/search/form-horizontal.php:73
 #: public/partials/search/form-vertical.php:47
+#: public/partials/search/form-vertical.php:49
+#: public/partials/search/form-vertical.php:78
+#: public/partials/search/form-vertical.php:80
 msgid "Enter keywords"
 msgstr ""
 
 #: public/partials/search/form-horizontal.php:92
-#: public/partials/search/form-vertical.php:66
+#: public/partials/search/form-vertical.php:102
 msgid "Search in Location"
 msgstr ""
 
 #: public/partials/search/form-horizontal.php:95
-#: public/partials/search/form-vertical.php:69
+#: public/partials/search/form-vertical.php:105
 msgid "Select Location"
 msgstr ""
 
 #: public/partials/search/form-horizontal.php:95
-#: public/partials/search/form-vertical.php:69
+#: public/partials/search/form-vertical.php:105
 msgid "Enter Address"
 msgstr ""
 
 #: public/partials/search/form-horizontal.php:98
-#: public/partials/search/form-vertical.php:72
+#: public/partials/search/form-vertical.php:108
 msgid "Enter address"
 msgstr ""
 
 #: public/partials/search/form-horizontal.php:107
-#: public/partials/search/form-vertical.php:82
+#: public/partials/search/form-vertical.php:118
 msgid "Mi"
 msgstr ""
 
 #: public/partials/search/form-horizontal.php:108
-#: public/partials/search/form-vertical.php:83
+#: public/partials/search/form-vertical.php:119
 msgid "Mile"
 msgstr ""
 
 #: public/partials/search/form-horizontal.php:110
-#: public/partials/search/form-vertical.php:85
+#: public/partials/search/form-vertical.php:121
 msgid "Km"
 msgstr ""
 
 #: public/partials/search/form-horizontal.php:111
-#: public/partials/search/form-vertical.php:86
+#: public/partials/search/form-vertical.php:122
 msgid "Kilometer"
 msgstr ""
 
@@ -10965,7 +10988,7 @@ msgid "Search In Radius"
 msgstr ""
 
 #: public/partials/search/form-horizontal.php:163
-#: public/partials/search/form-vertical.php:139
+#: public/partials/search/form-vertical.php:175
 msgid "Advanced Filters"
 msgstr ""
 

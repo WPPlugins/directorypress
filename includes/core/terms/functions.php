@@ -316,9 +316,11 @@ function directorypress_tax_dropdowns_menu_init($params) {
 			}
 			
 			$option_id_inc = uniqid();
-			echo '<option id="' . esc_attr($term->slug) . esc_attr($option_id_inc) . '" value="' . esc_attr($term->term_id) . '" data-fonticolor="'. esc_attr($icon_color) .'" data-name="' . esc_attr($term->name)  . '" data-sublabel="" ' . wp_kses_post($selected) . ' ' . wp_kses_post($icon) . ' data-icontype="'. esc_attr($icon_type) .'" ' . wp_kses_post($term_count) . '>' . esc_html($term->name) . '</option>';
+			echo '<option id="' . esc_attr($term->slug) . esc_attr($option_id_inc) . '" value="' . esc_attr($term->term_id) . '" data-level="1" data-fonticolor="'. esc_attr($icon_color) .'" data-name="' . esc_attr($term->name)  . '" data-sublabel="" ' . wp_kses_post($selected) . ' ' . wp_kses_post($icon) . ' data-icontype="'. esc_attr($icon_type) .'" ' . wp_kses_post($term_count) . '>' . esc_html($term->name) . '</option>';
 			if ($depth > 1) {
+				//echo '<optgroup label="Scripts">';
 				echo _directorypress_tax_dropdowns_menu($tax, $term->term_id, $depth, 1, $term_id, $count, $exact_terms, $hide_empty); // phpcs:ignore WordPress.Security.EscapeOutput
+			//echo '</optgroup>';
 			}
 		}
 		echo '</select>';
@@ -407,7 +409,7 @@ function _directorypress_tax_dropdowns_menu($tax, $parent = 0, $depth = 2, $curr
 				$icon = 'directorypress-theme-icon-search';
 			}
 			$option_id_inc = uniqid();
-				echo '<option id="' . esc_attr($term->slug) . esc_attr($option_id_inc) . '" value="' . esc_attr($term->term_id) . '" data-fonticolor="'. esc_attr($icon_color) .'" data-name="' . esc_attr($term->name)  . '" data-sublabel="' . esc_attr($sublabel) . '" ' . wp_kses_post($selected) . ' ' . wp_kses_post($icon) . ' data-icontype="' . esc_attr($icon_type) . '" ' . wp_kses_post($term_count) . '>' . esc_html($term->name) . '</option>';
+				echo '<option id="' . esc_attr($term->slug) . esc_attr($option_id_inc) . '" value="' . esc_attr($term->term_id) . '" data-level="'. $current_level .'" data-parent="'. $parent .'" data-fonticolor="'. esc_attr($icon_color) .'" data-name="' . esc_attr($term->name)  . '" data-sublabel="' . esc_attr($sublabel) . '" ' . wp_kses_post($selected) . ' ' . wp_kses_post($icon) . ' data-icontype="' . esc_attr($icon_type) . '" ' . wp_kses_post($term_count) . '>' . esc_html($term->name) . '</option>';
 				if ($depth > $current_level) {
 					echo _directorypress_tax_dropdowns_menu($tax, $term->term_id, $depth, $current_level, $term_id, $count, $exact_terms, $hide_empty); // phpcs:ignore WordPress.Security.EscapeOutput
 				}
@@ -807,4 +809,3 @@ function directorypress_displayLocationsTable($location_id = 0) {
 	$locations = new DirectoryPress_Location_Terms($params);
 	$locations->display();
 }
-?>

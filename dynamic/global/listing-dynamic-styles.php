@@ -1788,6 +1788,10 @@ if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['fup_custom_skin']) && $DIRECTORYPRESS_A
 			{$fup_content_area_background}
 			{$fup_content_area_border_color }
 		}
+		#directorypress-panel-sidebar-wrapper{
+			{$fup_content_area_background}
+			{$fup_content_area_border_color }
+		}
 		#panel-content-wrapper,
 		.profile-img-inner,
 		.dpfl-dashboad-profile-card,

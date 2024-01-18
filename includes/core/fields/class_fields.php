@@ -378,6 +378,7 @@ class directorypress_field {
 	public $is_core_field = 0;
 	public $order_num;
 	public $name;
+	public $field_search_label;
 	public $slug;
 	public $description;
 	public $fieldwidth;
@@ -436,16 +437,20 @@ class directorypress_field {
 		
 		$validation = new directorypress_form_validation();
 		$validation->set_rules('name', __('Content field name', 'DIRECTORYPRESS'), 'required');
-		if ($process_field->is_slug())
+		$validation->set_rules('field_search_label', __('Content field search label', 'DIRECTORYPRESS'));
+		if ($process_field->is_slug()){
 			$validation->set_rules('slug', __('Content field slug', 'DIRECTORYPRESS'), 'required|alpha_dash');
+		}
 		$validation->set_rules('description', __('Content field description', 'DIRECTORYPRESS'));
 		$validation->set_rules('fieldwidth', __('Content field fieldwidth on custom search form', 'DIRECTORYPRESS'));
 		$validation->set_rules('fieldwidth_archive', __('Content field fieldwidth on Archive search form', 'DIRECTORYPRESS'));
 		$validation->set_rules('icon_image', __('Icon image', 'DIRECTORYPRESS'));
-		if ($process_field->is_this_field_requirable())
+		if ($process_field->is_this_field_requirable()){
 			$validation->set_rules('is_required', __('Content field required', 'DIRECTORYPRESS'), 'is_checked');
-		if ($process_field->is_this_field_orderable())
+		}
+		if ($process_field->is_this_field_orderable()){
 			$validation->set_rules('is_ordered', __('Order by field', 'DIRECTORYPRESS'), 'is_checked');
+		}
 		$validation->set_rules('is_hide_name', __('Hide name on single listing', 'DIRECTORYPRESS'), 'is_checked');
 		$validation->set_rules('is_hide_name_on_grid', __('Hide name grid style', 'DIRECTORYPRESS'), 'required');
 		$validation->set_rules('is_hide_name_on_list', __('Hide name on list style', 'DIRECTORYPRESS'), 'required');
@@ -456,10 +461,12 @@ class directorypress_field {
 		$validation->set_rules('on_listing_page', __('On listing page', 'DIRECTORYPRESS'), 'is_checked');
 		$validation->set_rules('on_map', __('In map marker InfoWindow', 'DIRECTORYPRESS'), 'is_checked');
 		// core fields can't change type
-		if (!$this->is_core_field)
+		if (!$this->is_core_field){
 			$validation->set_rules('type', __('Content field type', 'DIRECTORYPRESS'), 'required');
-		if ($process_field->is_categories())
+		}
+		if ($process_field->is_categories()){
 			$validation->set_rules('categories', __('Assigned categories', 'DIRECTORYPRESS'));
+		}
 		if ($process_field->is_this_field_searchable()) {
 			$validation->set_rules('on_search_form', __('On search form', 'DIRECTORYPRESS'), 'is_checked');
 			$validation->set_rules('advanced_search_form', __('On advanced search panel', 'DIRECTORYPRESS'), 'is_checked');
@@ -500,6 +507,7 @@ class directorypress_field {
 
 		$insert_update_args = array(
 				'name' => directorypress_get_input_value($array, 'name'),
+				'field_search_label' => directorypress_get_input_value($array, 'field_search_label'),
 				'description' => directorypress_get_input_value($array, 'description'),
 				'fieldwidth' => directorypress_get_input_value($array, 'fieldwidth'),
 				'fieldwidth_archive' => directorypress_get_input_value($array, 'fieldwidth_archive'),
@@ -565,6 +573,7 @@ class directorypress_field {
 		
 		$insert_update_args = array(
 				'name' => directorypress_get_input_value($array, 'name'),
+				'field_search_label' => directorypress_get_input_value($array, 'field_search_label'),
 				'description' => directorypress_get_input_value($array, 'description'),
 				'fieldwidth' => directorypress_get_input_value($array, 'fieldwidth'),
 				'fieldwidth_archive' => directorypress_get_input_value($array, 'fieldwidth_archive'),
@@ -641,6 +650,7 @@ class directorypress_field {
 		$this->is_core_field = directorypress_get_input_value($array, 'is_core_field');
 		$this->order_num = directorypress_get_input_value($array, 'order_num');
 		$this->name = directorypress_get_input_value($array, 'name');
+		$this->field_search_label = directorypress_get_input_value($array, 'field_search_label');
 		$this->slug = directorypress_get_input_value($array, 'slug');
 		$this->description = directorypress_get_input_value($array, 'description');
 		$this->fieldwidth = directorypress_get_input_value($array, 'fieldwidth');
@@ -770,6 +780,7 @@ function directorypress_fields_names_into_strings() {
 	if (function_exists('wpml_object_id_filter') && $sitepress) {
 		foreach ($directorypress_object->fields->fields_array AS &$field) {
 			$field->name = apply_filters('wpml_translate_single_string', $field->name, 'DirectoryPress', 'field name #' . $field->id);
+			$field->field_search_label = apply_filters('wpml_translate_single_string', $field->field_search_label, 'DirectoryPress', 'field search label #' . $field->id);
 			$field->description = apply_filters('wpml_translate_single_string', $field->description, 'DirectoryPress', 'field description #' . $field->id);
 		}
 		foreach ($directorypress_object->fields->fields_groups_array AS &$fields_group) {
@@ -788,9 +799,12 @@ function directorypress_filter_field_fields($insert_update_args, $field, $array)
 				$field_id = sanitize_text_field($_GET['field_id']);
 				if ($name_string_id = icl_st_is_registered_string('DirectoryPress', 'field name #' . $field_id))
 					icl_add_string_translation($name_string_id, ICL_LANGUAGE_CODE, $insert_update_args['name'], ICL_TM_COMPLETE);
+				if ($search_label_string_id = icl_st_is_registered_string('DirectoryPress', 'field search label #' . $field_id))
+					icl_add_string_translation($name_string_id, ICL_LANGUAGE_CODE, $insert_update_args['field_search_label'], ICL_TM_COMPLETE);
 				if ($description_string_id = icl_st_is_registered_string('DirectoryPress', 'field description #' . $field_id))
 					icl_add_string_translation($description_string_id, ICL_LANGUAGE_CODE, $insert_update_args['description'], ICL_TM_COMPLETE);
 				unset($insert_update_args['name']);
+				unset($insert_update_args['field_search_label']);
 				unset($insert_update_args['description']);
 				unset($insert_update_args['slug']);
 
@@ -814,6 +828,7 @@ function directorypress_save_field($field_id, $field, $array) {
 		
 		if ($sitepress->get_default_language() == ICL_LANGUAGE_CODE) {
 			do_action('wpml_register_single_string', 'DirectoryPress', 'field name #' . $field_id, directorypress_get_input_value($array, 'name'));
+			do_action('wpml_register_single_string', 'DirectoryPress', 'field search label #' . $field_id, directorypress_get_input_value($array, 'field_search_label'));
 			do_action('wpml_register_single_string', 'DirectoryPress', 'field description #' . $field_id, directorypress_get_input_value($array, 'description'));
 		}
 	}

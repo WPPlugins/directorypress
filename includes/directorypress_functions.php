@@ -13,6 +13,25 @@ if (!function_exists('directorypress_get_input_value')) {
 		return $value;
 	}
 }
+/**
+ * Is user allowed to do something according to provided user roles settings
+ * 
+ * @param array $user_roles_setting
+ * @return boolean
+ */
+function directorypress_is_user_allowed($user_roles_setting) {
+	$user_allowed = true;
+	
+	if ($user_roles_setting) {
+		$user = wp_get_current_user();
+			
+		if (!array_intersect($user->roles, $user_roles_setting)) {
+			$user_allowed = false;
+		}
+	}
+	
+	return $user_allowed;
+}
 
 if (!function_exists('directorypress_init_session')) {
 	function directorypress_init_session() {

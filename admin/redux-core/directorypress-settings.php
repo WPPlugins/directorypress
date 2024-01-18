@@ -3040,6 +3040,13 @@ if(!function_exists('remove_redux_menu2')){
 			// categories field
 			array(
 				'type' => 'switch',
+				'id' => 'show_keywords_category_combo',
+				'title' => __('Show categories and Keywords combo field', 'DIRECTORYPRESS'),
+				'desc' => __('if turned off keyword and category fields will render separately', 'DIRECTORYPRESS'),
+				'default' => true,
+			),
+			array(
+				'type' => 'switch',
 				'id' => 'directorypress_show_categories_search',
 				'title' => __('Show categories search', 'DIRECTORYPRESS'),
 				'desc' => __('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),

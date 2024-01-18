@@ -21,7 +21,7 @@
 					echo '<div class="default-search-fields-content-box clearfix">';
 						if ($search_form->is_categories_or_Keywords_field()){
 							do_action('pre_search_what_form_html', $search_form->form_id);
-							if ($search_form->is_categories()) { 
+							if ($search_form->is_categories() && $search_form->args['show_keywords_category_combo']) { 
 								echo '<div class="keyword-search search-element-col pull-left directorypress-search-input-field-wrap" style="width:'. esc_attr($keyword_field_width) .'%; padding:0 '. esc_attr($search_form->args['gap_in_fields']) .'px;">';
 									if($search_form->is_default_fields_label()){
 										echo '<label>'.esc_html__('Search By:', 'DIRECTORYPRESS').'</label>';
@@ -33,20 +33,56 @@
 										echo '</p>';
 									}
 								echo '</div>';
+							}elseif($search_form->is_categories() && !$search_form->args['show_keywords_category_combo']){
+								if ($search_form->is_keywords_field_with_ajax()){
+									$keywords_autocomplete_class = 'directorypress-keywords-autocomplete';
+								}else{
+									$keywords_autocomplete_class = '';
+								}
+								echo '<div class="keyword-search search-element-col pull-left directorypress-search-input-field-wrap" style="width:'. esc_attr($keyword_field_width).'%; padding:0 '. esc_attr($search_form->args['gap_in_fields']).'px;">';
+									if($search_form->is_default_fields_label()){
+										echo '<label>'.esc_html__('Search In:', 'DIRECTORYPRESS').'</label>';
+									}
+									echo '<div class="has-feedback">';
+										echo '<input name="what_search" value="'.esc_attr($search_form->get_keyword_value()).'" placeholder="'. esc_attr__('Enter keywords', 'DIRECTORYPRESS') .'" class="'. esc_attr($keywords_autocomplete_class) .' form-control directorypress-default-field" autocomplete="off" />';
+										if($search_form->args['default_fields_icon_type'] == 'img'){
+											echo '<span class="directorypress-dropmenubox-button directorypress-form-control-feedback"><img src="'. esc_url($search_form->args['keyword_field_icon']) .'" alt="'. esc_attr__('Enter keywords', 'DIRECTORYPRESS') .'" /></span>';
+										}else{
+											echo '<span class="directorypress-dropmenubox-button directorypress-form-control-feedback '. esc_attr($search_form->args['keyword_field_icon']) .'"></span>';
+										}
+									echo '</div>';
+									
+									if ($search_form->is_keyword_field_examples()){
+										echo '<p class="directorypress-search-suggestions">';
+											echo printf(__("Try to search: %s", "DIRECTORYPRESS"), wp_kses_post($search_form->get_keywords_examples()));
+										echo '</p>';
+									}
+								echo '</div>';
+								echo '<div class="category-search search-element-col pull-left directorypress-search-input-field-wrap" style="width:'. esc_attr($keyword_field_width) .'%; padding:0 '. esc_attr($search_form->args['gap_in_fields']) .'px;">';
+									if($search_form->is_default_fields_label()){
+										echo '<label>'.esc_html__('Search In:', 'DIRECTORYPRESS').'</label>';
+									}
+									directorypress_tax_dropdowns_menu_init($search_form->get_categories_dropmenu_params(__('Select category', 'DIRECTORYPRESS'), __('Enter Keyword', 'DIRECTORYPRESS')));
+								echo '</div>';
 							}else{
 								if ($search_form->is_keywords_field_with_ajax()){
 									$keywords_autocomplete_class = 'directorypress-keywords-autocomplete';
 								}else{
 									$keywords_autocomplete_class = '';
 								}
-								echo '<div class="keyword-search search-element-col pull-left directorypress-search-input-field-wrap" style="width:'. esc_attr($keyword_field_width) .'%; padding:0 '. esc_attr($search_form->args['gap_in_fields']) .'px;">';
+								echo '<div class="keyword-search search-element-col pull-left directorypress-search-input-field-wrap" style="width:'. esc_attr($keyword_field_width).'%; padding:0 '. esc_attr($search_form->args['gap_in_fields']).'px;">';
 									if($search_form->is_default_fields_label()){
-										echo '<label>'. esc_html__('Search In:', 'DIRECTORYPRESS') .'</label>';
+										echo '<label>'.esc_html__('Search In:', 'DIRECTORYPRESS').'</label>';
 									}
 									echo '<div class="has-feedback">';
-										echo '<input name="what_search" value="'. esc_attr($search_form->get_keyword_value()) .'" placeholder="'. esc_attr__('Enter keywords', 'DIRECTORYPRESS') .'" class="'. esc_attr($keywords_autocomplete_class) .' form-control directorypress-default-field" autocomplete="off" />';
-										echo '<span class="directorypress-dropmenubox-button glyphicon directorypress-form-control-feedback glyphicon-search"></span>';
+										echo '<input name="what_search" value="'.esc_attr($search_form->get_keyword_value()).'" placeholder="'. esc_attr__('Enter keywords', 'DIRECTORYPRESS') .'" class="'. esc_attr($keywords_autocomplete_class) .' form-control directorypress-default-field" autocomplete="off" />';
+										if($search_form->args['default_fields_icon_type'] == 'img'){
+											echo '<span class="directorypress-dropmenubox-button directorypress-form-control-feedback"><img src="'. esc_url($search_form->args['keyword_field_icon']) .'" alt="'. esc_attr__('Enter keywords', 'DIRECTORYPRESS') .'" /></span>';
+										}else{
+											echo '<span class="directorypress-dropmenubox-button directorypress-form-control-feedback '. esc_attr($search_form->args['keyword_field_icon']) .'"></span>';
+										}
 									echo '</div>';
+									
 									if ($search_form->is_keyword_field_examples()){
 										echo '<p class="directorypress-search-suggestions">';
 											echo printf(__("Try to search: %s", "DIRECTORYPRESS"), wp_kses_post($search_form->get_keywords_examples()));

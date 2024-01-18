@@ -114,6 +114,11 @@
 					<input name="name" id="field_name" type="text" class="regular-text" value="<?php echo esc_attr($field->name); ?>" />
 					<?php directorypress_wpml_translation_notification_string(); ?>
 				</div>
+				<div class="field-holder">
+					<div><?php _e('Custom title for search form', 'DIRECTORYPRESS'); ?></div>
+					<input name="field_search_label" id="field_search_label" type="text" class="regular-text" value="<?php echo esc_attr($field->field_search_label); ?>" />
+					<?php directorypress_wpml_translation_notification_string(); ?>
+				</div>
 				<?php if ($field->is_slug()) :?>
 					<div class="field-holder">
 						<div><?php _e('Slug', 'DIRECTORYPRESS'); ?><span class="directorypress-red-asterisk">*</span></div>

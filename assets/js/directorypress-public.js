@@ -1674,6 +1674,23 @@ function directorypress_find_get_parameter(parameterName) {
         e.preventDefault();
     });
 	
+	$(document).on('click', '.directorypress-tax-dropdowns-wrap', function(){
+		
+		
+		$('.parent').each(function() {
+			
+			$(this).nextUntil(':not(.child)').addBack().wrapAll('<div class="sibling-wrapper" />');
+		});
+		$(document).find('.child').parent().append('<span class="search-sub-term-handle dicode-material-icons dicode-material-icons-chevron-down"></span>');
+		$(document).find('.sibling-wrapper .child').hide();
+	});
+	$(document).on('click','.search-sub-term-handle', function (event) {
+	//$('.has_children').click(function(e){
+		//alert('fff');
+		$(this).toggleClass('dicode-material-icons-chevron-down dicode-material-icons-chevron-up');
+		$(this).siblings('.child').slideToggle();
+		$(".directorypress-dropmenubox").getNiceScroll().resize();
+	});
 	window.directorypress_login = function(){
 		$('.directorypress-login-button').on('click', function(e) {
 			e.preventDefault();

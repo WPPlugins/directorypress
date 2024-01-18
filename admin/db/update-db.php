@@ -61,3 +61,23 @@ function directorypress_db_update_3_6_0(){
 	
 	update_option('directorypress_db_update_3_6_0', 'updated');
 }
+if(!get_option('directorypress_db_update_3_6_1') || get_option('directorypress_db_update_3_6_1') != 'updated'){
+	directorypress_db_update_3_6_1();
+}
+function directorypress_db_update_3_6_1(){
+	global $DIRECTORYPRESS_ADIMN_SETTINGS, $wpdb;
+	$prefix = $wpdb->prefix;
+	
+	$wpdb->query("ALTER TABLE `".$prefix."directorypress_packages` ADD `who_can_submit` text NOT NULL AFTER `description`");
+	update_option('directorypress_db_update_3_6_1', 'updated');
+}
+if(!get_option('directorypress_db_update_3_6_2') || get_option('directorypress_db_update_3_6_2') != 'updated'){
+	directorypress_db_update_3_6_2();
+}
+function directorypress_db_update_3_6_2(){
+	global $DIRECTORYPRESS_ADIMN_SETTINGS, $wpdb;
+	$prefix = $wpdb->prefix;
+	
+	$wpdb->query("ALTER TABLE `".$prefix."directorypress_fields` ADD `field_search_label` varchar(255) NOT NULL AFTER `name`");
+	update_option('directorypress_db_update_3_6_2', 'updated');
+}

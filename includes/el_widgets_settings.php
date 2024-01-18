@@ -72,11 +72,7 @@ class DirectoryPress_Elementor_Widget_Settings {
 	
 	private function parse_options_simple($item) {
 
-		if (
-			
-			$item['widgetType'] === $this->widget_type
-			
-		) {
+		if (array_key_exists('widgetType', $item) && $item['widgetType'] === $this->widget_type) {
 			$this->widget = $item;
 		}
 	}

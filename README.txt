@@ -3,8 +3,8 @@ Contributors: Designinvento
 Donate link: https://designinvento.net/
 Tags: business directory, classified, car dealer, directories, directory listing
 Requires at least: 6.0
-Tested up to: 6.3.2
-Stable tag: 3.6.5
+Tested up to: 6.4.2
+Stable tag: 3.6.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -235,6 +235,18 @@ Yes DirectoryPress offer most robust front-end user panel with listing managemen
 2. Activate the plugin through the 'Plugins' screen in WordPress
 
 == Changelog ==
+
+= 3.6.6 =
+* User role based packages feature added.
+* Search keyword/category filed list nested dropdowns feature added.
+* Separate search label option added to custom fields.
+* Option added to directorypress setting to turn on/off keyword/category field combobox on search result page.
+* language template updated
+* Elementor latest version support.
+* Elementor widget null warning fixed.
+* Minor fixes
+
+
 = 3.6.5 =
 * Field's Group was not deleting.
 * Price Field slug removed upon updating field from backend.

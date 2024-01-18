@@ -79,7 +79,7 @@
 				this._createAutocomplete();
 				this._createShowAllButton();
 			},
-
+			
 			_appendWrapper: function() {
 				// when combobox is placed on has_sticky map or has_sticky search - append to its wrapper
 				if (this.wrapper.parents(".directorypress-maps-container.directorypress-has-stickyscroll, .directorypress-search-form.directorypress-has-stickyscroll").length) {
@@ -122,8 +122,15 @@
 					if (typeof item.is_listing != "undefined" && item.is_listing) {
 						item_class = item_class + " directorypress-search-listing-dropmenubox";
 					}
-
-					var li = $("<li>"),
+					var item_parent_class = 'parent';
+					if(item.parent_id){
+						item_parent_class = 'child'
+					}
+					
+					
+					var li = $("<li>", {
+						class: item_parent_class
+					}),
 					wrapper = $("<div>", {
 						html: label + counter_markup,
 						class: item_class
@@ -167,8 +174,9 @@
 					} else {
 						wrapper.addClass("directorypress-search-parent-dropmenubox");
 					}
-		
+					
 					return li.append(wrapper).appendTo(ul);
+					
 				};
 			},
 			
@@ -315,6 +323,8 @@
 					icontype = $(this).data("icontype"),
 					count = $(this).data("count"),
 					sublabel = $(this).data("sublabel"),
+					level = $(this).data("level"),
+					parent_id = $(this).data("parent"),
 					term_in_name = matcher.test(name),
 					term_in_sublabel = matcher.test(sublabel);
 					if (this.value && (!term || term_in_name || term_in_sublabel)) {
@@ -328,6 +338,8 @@
 							fonticolor: fonticolor,
 							icontype: icontype,
 							sublabel: sublabel,
+							level: level,
+							parent_id: parent_id,
 							option: this,
 							is_term: true,
 							is_listing: false,
@@ -568,8 +580,15 @@
 					if (typeof item.is_listing != "undefined" && item.is_listing) {
 						item_class = item_class + " directorypress-search-listing-dropmenubox";
 					}
-
-					var li = $("<li>"),
+					var item_parent_class = 'parent';
+					if(item.parent_id){
+						item_parent_class = 'child'
+					}
+					
+					
+					var li = $("<li>", {
+						class: item_parent_class
+					}),
 					wrapper = $("<div>", {
 						html: label + counter_markup,
 						class: item_class
@@ -611,6 +630,8 @@
 					name = $(this).data("name"),
 					icon = $(this).data("icon"),
 					count = $(this).data("count"),
+					level = $(this).data("level"),
+					parent_id = $(this).data("parent"),
 					sublabel = $(this).data("sublabel"),
 					term_in_name = matcher.test(name),
 					term_in_sublabel = matcher.test(sublabel);
@@ -622,6 +643,8 @@
 							full_value: name + ', ' + sublabel,
 							icon: icon,
 							count: count,
+							level: level,
+							parent_id: parent_id,
 							sublabel: sublabel,
 							option: this,
 							is_term: true,

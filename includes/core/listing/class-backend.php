@@ -856,8 +856,9 @@ class directorypress_listings_admin {
 		$directorypress_object->locations_handler->delete_locations($post_id);
 		
 		$ids = $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_parent = $post_id AND post_type = 'attachment'");
-		foreach ($ids as $id)
-			wp_delete_attachment($id);
+		foreach ($ids as $id){
+			wp_delete_attachment($id, true);
+		}
 			
 	}
 
