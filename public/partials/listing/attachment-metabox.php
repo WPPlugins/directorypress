@@ -119,7 +119,7 @@
 			<div class="items">
 		<?php } ?>
 		<?php foreach ($listing->images AS $attachment_id=>$attachment): ?>
-		<?php $src = wp_get_attachment_image_src($attachment_id, array(250, 250)); ?>
+		<?php //$src = wp_get_attachment_image_src($attachment_id, array(250, 250)); ?>
 		<?php $src_full = wp_get_attachment_image_src($attachment_id, 'full');
 				$image_src_array = wp_get_attachment_image_src($attachment_id, 'full');
 				$image_src  = $image_src_array[0]; 
@@ -133,6 +133,7 @@
 				}else{
 					$thumbnail_url = $src_full[0];
 				}
+				
 		?>
 		
 		<div class="directorypress-attached-item gallary_images">

@@ -12,9 +12,13 @@ class directorypress_listings_admin {
 		if (isset($DIRECTORYPRESS_ADIMN_SETTINGS['message_system']) && ($DIRECTORYPRESS_ADIMN_SETTINGS['message_system'] == 'email_messages' && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_custom_contact_email'])){
 			add_action('add_meta_boxes', array($this, 'add_contact_metabox'));
 		}
+		if (isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_status_field']) && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_status_field']){
+			add_action('add_meta_boxes', array($this, 'add_listing_status_field_metabox'));
+		}
 		if (isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_social_links']) && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_social_links']){
 			add_action('add_meta_boxes', array($this, 'add_listing_social_profile_metabox'));
 		}
+		
 		
 		add_action('admin_init', array($this, 'get_current_listing'));
 
@@ -83,6 +87,17 @@ class directorypress_listings_admin {
 					'high');
 		}
 	}
+	public function add_listing_status_field_metabox($post_type) {
+		if ($post_type == DIRECTORYPRESS_POST_TYPE) {
+			add_meta_box('listing_status_field',
+					__('Status', 'DIRECTORYPRESS'),
+					array($this, 'listing_status_metabox'),
+					DIRECTORYPRESS_POST_TYPE,
+					'normal',
+					'high');
+		}
+	}
+	
 	
 	public function add_contact_metabox($post_type) {
 		if ($post_type == DIRECTORYPRESS_POST_TYPE) {
@@ -136,6 +151,14 @@ class directorypress_listings_admin {
 	public function listing_social_profile_metabox($post) {
 		$listing = directorypress_pull_current_listing_admin();
 		directorypress_display_template('partials/listing/metabox/social_profiles_metabox.php', array('listing' => $listing));
+	}
+	
+	public function listing_status_metabox($post) {
+		global $directorypress_object;
+		$listing = directorypress_pull_current_listing_admin();
+		if ($directorypress_object->fields->is_this_field_slug('status')):
+			$directorypress_object->fields_handler_property->directorypress_fields_metabox_by_slug_type('status', 'status', $listing);
+		endif; 
 	}
 	
 	

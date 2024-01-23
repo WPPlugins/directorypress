@@ -106,6 +106,7 @@ class DirectoryPress_Admin {
 		// Register Admin Styles
 		
 		wp_register_style('bootstrap', DIRECTORYPRESS_RESOURCES_URL . 'lib/bootstrap/css/bootstrap.min.css');
+		wp_register_style('fontawesome', DIRECTORYPRESS_RESOURCES_URL . 'lib/fontawesome/css/all.min.css');
 		wp_register_style('directorypress-select2', DIRECTORYPRESS_RESOURCES_URL . 'lib/select2/css/select2.css');
 		wp_register_style('jquery-ui-style', DIRECTORYPRESS_RESOURCES_URL .'css/jqueryui/themes/smoothness/jquery-ui.min.css');
 		wp_register_style('directorypress-backend-listing', DIRECTORYPRESS_URL . 'admin/assets/css/backend-listing.min.css');
@@ -125,6 +126,7 @@ class DirectoryPress_Admin {
 			wp_enqueue_style('jquery-ui-style');
 			wp_enqueue_style('directorypress_backend_panel');
 			wp_enqueue_style('material-icons');
+			wp_enqueue_style('fontawesome');
 		}
 		if(directorypress_is_listing_admin_edit_page()){    
 				

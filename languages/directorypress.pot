@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: DirectoryPress Modified\n"
-"POT-Creation-Date: 2024-01-18 21:59+0500\n"
+"POT-Creation-Date: 2024-01-23 16:14+0500\n"
 "PO-Revision-Date: 2020-02-20 16:00+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -4095,7 +4095,7 @@ msgid "Visited"
 msgstr ""
 
 #: admin/redux-core/inc/fields/link_color/class-redux-link-color.php:131
-#: includes/core/listing/class-backend.php:256
+#: includes/core/listing/class-backend.php:279
 msgid "Active"
 msgstr ""
 
@@ -4261,7 +4261,7 @@ msgid "inherit"
 msgstr ""
 
 #: admin/redux-core/inc/fields/typography/class-redux-typography.php:460
-#: includes/core/listing/class-backend.php:195
+#: includes/core/listing/class-backend.php:218
 msgid "left"
 msgstr ""
 
@@ -4806,7 +4806,7 @@ msgstr ""
 
 #: includes/class-directorypress-ajax.php:653
 #: includes/class-directorypress-ajax.php:734
-#: includes/core/listing/class-backend.php:90
+#: includes/core/listing/class-backend.php:105
 msgid "Contact email"
 msgstr ""
 
@@ -5608,7 +5608,7 @@ msgid "Group"
 msgstr ""
 
 #: includes/core/fields/class_fields_backend.php:480
-#: includes/core/listing/class-backend.php:156
+#: includes/core/listing/class-backend.php:179
 msgid "ID"
 msgstr ""
 
@@ -5951,235 +5951,236 @@ msgstr ""
 msgid "Shortcodes processing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:55
+#: includes/core/listing/class-backend.php:59
 msgid "Listing Info"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:68
+#: includes/core/listing/class-backend.php:72
 msgid "Listing expiration date"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:79
+#: includes/core/listing/class-backend.php:83
 msgid "Listing Social Profiles"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:122
+#: includes/core/listing/class-backend.php:93
+#: includes/core/listing/class-backend.php:177 includes/panel-functions.php:76
+msgid "Status"
+msgstr ""
+
+#: includes/core/listing/class-backend.php:137
 msgid "Renew listing first!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:123
-#: includes/core/listing/class-backend.php:192
+#: includes/core/listing/class-backend.php:138
+#: includes/core/listing/class-backend.php:215
 #: public/partials/listing/metabox/info_metabox.php:50
 msgid "renew listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:152
+#: includes/core/listing/class-backend.php:175
 msgid "Package"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:152
+#: includes/core/listing/class-backend.php:175
 #: includes/directorypress_vc_config.php:249
 #: includes/elementor/directorypress-main.php:19
 #: public/partials/listing/metabox/info_metabox.php:16
 msgid "Directory"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:153
+#: includes/core/listing/class-backend.php:176
 msgid "Expiry"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:154 includes/panel-functions.php:76
-msgid "Status"
-msgstr ""
-
-#: includes/core/listing/class-backend.php:155
-#: includes/core/listing/class-backend.php:574
-#: includes/core/listing/class-backend.php:575
+#: includes/core/listing/class-backend.php:178
+#: includes/core/listing/class-backend.php:597
+#: includes/core/listing/class-backend.php:598
 msgid "Author Note"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:169
-#: includes/core/listing/class-backend.php:534
-#: includes/core/listing/class-backend.php:535
+#: includes/core/listing/class-backend.php:192
+#: includes/core/listing/class-backend.php:557
+#: includes/core/listing/class-backend.php:558
 #: public/partials/listing/metabox/upgrade.php:23
 #: public/partials/listing/metabox/upgrade_bulk.php:25
 msgid "Change package"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:184
+#: includes/core/listing/class-backend.php:207
 msgid "No Expiry"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:187
+#: includes/core/listing/class-backend.php:210
 msgid "change expiration date"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:203
+#: includes/core/listing/class-backend.php:226
 #: public/partials/listing/metabox/info_metabox.php:47
 msgid "active"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:205
+#: includes/core/listing/class-backend.php:228
 #: public/partials/listing/metabox/info_metabox.php:49
 msgid "expired"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:207
+#: includes/core/listing/class-backend.php:230
 msgid "unpaid"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:209
+#: includes/core/listing/class-backend.php:232
 #: public/partials/listing/metabox/info_metabox.php:54
 msgid "stopped"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:217
+#: includes/core/listing/class-backend.php:240
 msgid "Note"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:234
+#: includes/core/listing/class-backend.php:257
 #: public/partials/listing/metabox/info_metabox.php:80
 msgid "raise up listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:248
+#: includes/core/listing/class-backend.php:271
 msgid "Any post status"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:249 includes/panel-functions.php:84
+#: includes/core/listing/class-backend.php:272 includes/panel-functions.php:84
 msgid "Published"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:250
+#: includes/core/listing/class-backend.php:273
 #: includes/core/listing/class-listing.php:713 includes/panel-functions.php:86
 msgid "Pending"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:251
+#: includes/core/listing/class-backend.php:274
 msgid "Draft"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:255
+#: includes/core/listing/class-backend.php:278
 msgid "Any listing status"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:257 includes/panel-functions.php:87
+#: includes/core/listing/class-backend.php:280 includes/panel-functions.php:87
 msgid "Expired"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:258
+#: includes/core/listing/class-backend.php:281
 msgid "Unpaid"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:264
+#: includes/core/listing/class-backend.php:287
 msgid "All directorytypes"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:271
+#: includes/core/listing/class-backend.php:294
 msgid "All listings packages"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:334
-#: includes/core/listing/class-backend.php:335
+#: includes/core/listing/class-backend.php:357
+#: includes/core/listing/class-backend.php:358
 msgid "BumpUp listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:349
+#: includes/core/listing/class-backend.php:372
 msgid "Listing was raised up successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:351
+#: includes/core/listing/class-backend.php:374
 msgid "An error has occurred and listing was not raised up"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:365
-#: includes/core/listing/class-backend.php:366
+#: includes/core/listing/class-backend.php:388
+#: includes/core/listing/class-backend.php:389
 #: public/partials/listing/metabox/renew.php:2
 #: public/partials/listing/metabox/renew.php:10
 msgid "Renew listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:380
+#: includes/core/listing/class-backend.php:403
 msgid "Listing was renewed successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:382
+#: includes/core/listing/class-backend.php:405
 msgid "An error has occurred and listing was not renewed"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:398
-#: includes/core/listing/class-backend.php:399
+#: includes/core/listing/class-backend.php:421
+#: includes/core/listing/class-backend.php:422
 msgid "Change expiry"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:427
+#: includes/core/listing/class-backend.php:450
 msgid "Expiration date"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:428
+#: includes/core/listing/class-backend.php:451
 msgid "Expiration hour"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:429
+#: includes/core/listing/class-backend.php:452
 msgid "Expiration minute"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:434
+#: includes/core/listing/class-backend.php:457
 msgid "Expiration date of listing was changed successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:443
-#: includes/core/listing/class-backend.php:444
+#: includes/core/listing/class-backend.php:466
+#: includes/core/listing/class-backend.php:467
 msgid "Change package of listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:460
-#: includes/core/listing/class-backend.php:501
+#: includes/core/listing/class-backend.php:483
+#: includes/core/listing/class-backend.php:524
 msgid "New package ID"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:464
+#: includes/core/listing/class-backend.php:487
 msgid "Listing package was changed successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:467
+#: includes/core/listing/class-backend.php:490
 msgid "New package must be selected!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:481
-#: includes/core/listing/class-backend.php:482
+#: includes/core/listing/class-backend.php:504
+#: includes/core/listing/class-backend.php:505
 #: public/partials/listing/metabox/upgrade_bulk.php:2
 msgid "Change package of listings"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:514
+#: includes/core/listing/class-backend.php:537
 #, php-format
 msgid "%d listing has changed package successfully!"
 msgid_plural "%d listings have changed packages successfully!"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/core/listing/class-backend.php:668
+#: includes/core/listing/class-backend.php:691
 msgid "Listing directorytype was changed!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:687
+#: includes/core/listing/class-backend.php:710
 msgid "Auto Draft"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:688
+#: includes/core/listing/class-backend.php:711
 msgid "Listing title field required"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:713
+#: includes/core/listing/class-backend.php:736
 msgid "Contact email is invalid"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:773
+#: includes/core/listing/class-backend.php:796
 msgid "Listing was saved successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:838
+#: includes/core/listing/class-backend.php:861
 msgid "You can't publish listing until it has expired status! Renew listing first!"
 msgstr ""
 
@@ -10538,11 +10539,11 @@ msgstr ""
 msgid "You can upload up to %s Images"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:144
+#: public/partials/listing/attachment-metabox.php:145
 msgid "Set as Thumbnail Image"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:149
+#: public/partials/listing/attachment-metabox.php:150
 #: public/partials/listing/company-cover-metabox.php:113
 #: public/partials/listing/company-logo-metabox.php:113
 #: public/partials/listing/video-attachment-metabox.php:12
@@ -10550,30 +10551,30 @@ msgstr ""
 msgid "delete"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:162
+#: public/partials/listing/attachment-metabox.php:163
 msgid "Drag and Drop Images Here"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:163
+#: public/partials/listing/attachment-metabox.php:164
 msgid "Photos must be JPEG or PNG format with ideal Aspect Ratio 16:9 "
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:164
+#: public/partials/listing/attachment-metabox.php:165
 msgid "Browse Files"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:181
+#: public/partials/listing/attachment-metabox.php:182
 #, php-format
 msgid "Upload image (%d maximum)"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:184
+#: public/partials/listing/attachment-metabox.php:185
 #: public/partials/listing/company-cover-metabox.php:143
 #: public/partials/listing/company-logo-metabox.php:143
 msgid "Insert"
 msgstr ""
 
-#: public/partials/listing/attachment-metabox.php:230
+#: public/partials/listing/attachment-metabox.php:231
 #: public/partials/listing/company-cover-metabox.php:123
 #: public/partials/listing/company-cover-metabox.php:188
 #: public/partials/listing/company-logo-metabox.php:123
