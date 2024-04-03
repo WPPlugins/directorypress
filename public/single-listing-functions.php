@@ -141,7 +141,7 @@ function directorypress_edit_listing_button($listing_id,  $button_text = false, 
 	global $current_user;
 	if ($listing = directorypress_get_listing($listing_id)) {
 		$text_string = ($button_text)? esc_html__('Edit Listing', 'DIRECTORYPRESS'): '';
-		$tooltip = (!$button_text)? 'data-toggle="tooltip" title="'.esc_attr__('Edit Listing', 'DIRECTORYPRESS').'"':'';
+		$tooltip = (!$button_text)? 'data-bs-toggle="tooltip" title="'.esc_attr__('Edit Listing', 'DIRECTORYPRESS').'"':'';
 		
 		if ( is_user_logged_in() &&  $current_user->ID == $listing->post->post_author) {
 			echo '<a class="edit-button button-style-'. esc_attr($button_style) .'" href="'. esc_url(directorypress_edit_post_url($listing_id)) .'" '. wp_kses_post($tooltip) .'>';

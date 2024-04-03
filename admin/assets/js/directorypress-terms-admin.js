@@ -18,10 +18,10 @@
             success: function (response) {
                jQuery('#listing_action_modal .modal-body').find(loader_wrapper).remove();
                 if (response.type == 'success') {
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');									
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');									
 					jQuery('#listing_action_modal .modal-footer').find('.action-button').remove();
 				} else {			
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');  
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');  
                 }
 				jQuery('#listing_action_modal').removeClass('listing_admin_notice_modal');
             }
@@ -42,10 +42,10 @@
             success: function (response) {
                jQuery('#listing_action_modal .modal-body').find(loader_wrapper).remove();
                 if (response.type == 'success') {
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');									
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');									
 					jQuery('#listing_action_modal .modal-footer').find('.action-button').remove();
 				} else {			
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');  
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');  
                 }
 				jQuery('#listing_action_modal').removeClass('listing_delete_modal');
             }
@@ -66,10 +66,10 @@
             success: function (response) {
                jQuery('#listing_action_modal .modal-body').find(loader_wrapper).remove();
                 if (response.type == 'success') {
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');									
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');									
 					jQuery('#listing_action_modal .modal-footer').find('.action-button').remove();
 				} else {			
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');  
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');  
                 }
 				jQuery('#listing_action_modal').removeClass('listing_bumpup_modal');
             }
@@ -90,10 +90,10 @@
             success: function (response) {
                jQuery('#listing_action_modal .modal-body').find(loader_wrapper).remove();
                 if (response.type == 'success') {
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');									
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');									
 					jQuery('#listing_action_modal .modal-footer').find('.action-button').remove();
 				} else {			
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');  
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');  
                 }
             }
         });
@@ -113,10 +113,10 @@
             success: function (response) {
 				jQuery('#listing_action_modal .modal-body').find(loader_wrapper).remove();
                 if (response.type == 'success') {
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');									
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');									
 					jQuery('#listing_action_modal .modal-footer').find('.action-button').remove();
 				} else {			
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');  
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');  
                 }
 				jQuery('#listing_action_modal').removeClass('listing_change_package_modal');
             }
@@ -140,10 +140,10 @@
             success: function (response) {
 				jQuery('.single-claim  .directorypress-popup-content').find('.dpfl-loader-wrapper').remove();
                 if (response.type == 'success') {
-					jQuery('.single-claim  .directorypress-popup-content').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');									
+					jQuery('.single-claim  .directorypress-popup-content').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');									
 					//jQuery('.dashboard-listings-claim .listing-claim-action').html('N/A');
 				} else{			
-					jQuery('.single-claim  .directorypress-popup-content').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');  
+					jQuery('.single-claim  .directorypress-popup-content').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');  
                 }
 				//jQuery('#listing_action_modal').removeClass('listing_claim_modal');
             }
@@ -164,13 +164,13 @@
             success: function (response) {
 				jQuery('#listing_action_modal .modal-body').find(loader_wrapper).remove();
                 if (response.type == 'success') {
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');									
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');									
 					jQuery('.dashboard-listings-claim .listing-claim-action').html('N/A');
 				} else if (response.type == 'decline') {
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-warning alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');									
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-warning alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');									
 					jQuery('.dashboard-listings-claim .listing-claim-action').html('N/A');
 				} else{			
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');  
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');  
                 }
 				jQuery('#listing_action_modal').removeClass('listing_claim_modal');
             }
@@ -266,10 +266,10 @@ jQuery(document).ready(function($) {
             success: function(response) {
 				jQuery('.modal .modal-body').find(loader_wrapper).remove();
 				if (response.type == 'success') {
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');									
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-success alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');									
 					jQuery('#listing_action_modal .modal-footer').find('.action-button').remove();
 				} else {			
-					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a></div>');  
+					jQuery('#listing_action_modal .modal-body').html('<div class="alert alert-danger alert-dismissible">'+response.message+'<a href="#" class="close" data-bs-dismiss="alert" aria-label="close">&times;</a></div>');  
                 }
 				jQuery('#listing_action_modal').removeClass('change_listing_status_modal');
             }

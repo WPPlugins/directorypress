@@ -58,11 +58,11 @@ $field_ids = $wpdb->get_results('SELECT id, type, slug, options FROM '.$wpdb->pr
 					</div>
 				</div>
 				<div class="row directorypress-directory-head-section-content-bottom clearfix">
-					<div class="col-md-8 col-sm-8 col-xs-12">
+					<div class="col-lg-8 col-md-8 col-sm-12">
 						<?php do_action('directorypress-breadcrumb', $listing, $hash); ?>
 						<?php do_action('single-listing-title', $listing); ?>
 					</div>
-					<div class="col-md-4 col-sm-4 col-xs-12">
+					<div class="col-lg-4 col-md-4 col-sm-12">
 						<?php do_action('directorypress-business-hours', $listing); ?>
 					</div>
 				</div>

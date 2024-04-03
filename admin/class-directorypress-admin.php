@@ -93,7 +93,7 @@ class DirectoryPress_Admin {
 						<div class="topline"></div>
 						<div class="modal-body"></div>
 						<div class="modal-footer">
-							<button type="button" class="btn btn-default cancel-btn" data-dismiss="modal"><?php echo esc_html__('Cancel', 'directorypress-extended-locations'); ?></button>
+							<button type="button" class="btn btn-default cancel-btn" data-bs-dismiss="modal"><?php echo esc_html__('Cancel', 'directorypress-extended-locations'); ?></button>
 						</div>
 					</div>
 				</div>

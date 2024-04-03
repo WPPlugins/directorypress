@@ -43,10 +43,10 @@ else
 			<div class="directorypress-container-fluid entry-content">
 				<?php if (!$pdflisting): ?>
 				<div class="directorypress-print-buttons row clearfix">
-					<div class="col-sm-2">
+					<div class="col-md-2">
 						<input type="button" class="btn btn-primary" onclick="window.print();" value="<?php esc_attr_e('Print listing', 'DIRECTORYPRESS'); ?>" />
 					</div>
-					<div class="col-sm-2">
+					<div class="col-md-2">
 						<input type="button" class="btn btn-primary" onclick="window.close();" value="<?php esc_attr_e('Close window', 'DIRECTORYPRESS'); ?>" />
 					</div>
 				</div>
@@ -57,7 +57,7 @@ else
 				<?php $listing = $public_handler->listings[get_the_ID()]; ?>
 				<?php if (get_the_title()): ?>
 				<div class="row clearfix directorypress-listing-title">
-					<div class="col-sm-12">
+					<div class="col-md-12">
 						<h2><?php the_title(); ?> <?php do_action('directorypress_listing_title_html', $listing, false); ?></h2>
 					</div>
 				</div>
@@ -121,10 +121,10 @@ else
 
 				<?php if (!$pdflisting): ?>
 				<div class="directorypress-print-buttons row">
-					<div class="col-sm-2">
+					<div class="col-md-2">
 						<input type="button" class="btn btn-primary" onclick="window.print();" value="<?php esc_attr_e('Print listing', 'DIRECTORYPRESS'); ?>" />
 					</div>
-					<div class="col-sm-2">
+					<div class="col-md-2">
 						<input type="button" class="btn btn-primary" onclick="window.close();" value="<?php esc_attr_e('Close window', 'DIRECTORYPRESS'); ?>" />
 					</div>
 				</div>

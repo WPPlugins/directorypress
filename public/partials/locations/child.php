@@ -66,7 +66,7 @@
 			</div>
 			<?php if(directorypress_has_map()): ?>
 				<div class="row clearfix">
-					<div class="col-md-12 directorypress-manual-coords-wrapper clearfix" <?php if (!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_manual_coords']): ?>style="display: none;"<?php endif; ?>>
+					<div class="col-lg-12 directorypress-manual-coords-wrapper clearfix" <?php if (!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_manual_coords']): ?>style="display: none;"<?php endif; ?>>
 						<!-- manual_coords - required in google_maps.js -->
 						<div class="input-checkbox directorypress-location-input">
 							<label>

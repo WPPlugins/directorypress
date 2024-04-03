@@ -7,7 +7,7 @@
 */
 global $DIRECTORYPRESS_ADIMN_SETTINGS;
 $text_string = ($button_text)? esc_html__('Report', 'DIRECTORYPRESS'): '';
-$tooltip = (!$button_text)? 'data-toggle="tooltip" title="'.esc_attr__('Report listing', 'DIRECTORYPRESS').'"':'';
+$tooltip = (!$button_text)? 'data-bs-toggle="tooltip" title="'.esc_attr__('Report listing', 'DIRECTORYPRESS').'"':'';
 ?>
 <?php if($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_report_button']): ?>
 	<a class="report-button button-style-<?php echo esc_attr($button_style); ?>" href="#" data-popup-open="single_report_form" <?php echo wp_kses_post($tooltip); ?>>

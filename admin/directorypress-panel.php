@@ -40,10 +40,10 @@ class DirectoryPress_Admin_Panel {
 		echo '</div>';
 		echo '<div class="directorypress-admin-header-after">';
 			echo '<div class="row">';
-				echo '<div class="col-md-6 col-sm-6 col-xs-12 mt-30">';
+				echo '<div class="col-lg-6 col-md-6 col-sm-12 mt-30">';
 						echo '<a href="https://designinvento.net/themes/" target="_blank"><img src="'. esc_url(DIRECTORYPRESS_URL .'admin/assets/images/themes-banner.png') .'" alt="Premium Themes" /></a>';
 				echo '</div>';
-				echo '<div class="col-md-6 col-sm-6 col-xs-12 mt-30">';
+				echo '<div class="col-lg-6 col-md-6 col-sm-12 mt-30">';
 						echo '<a href="https://designinvento.net/directorypress-extentions/" target="_blank"><img src="'. esc_url(DIRECTORYPRESS_URL .'admin/assets/images/extensions-banner.png') .'" alt="Premium Extensions" /></a>';
 				echo '</div>';
 			echo '</div>';
@@ -128,7 +128,7 @@ class DirectoryPress_Admin_Panel {
 		if( ! empty( $data ) ) {
 			echo '<div class="row directorypress-extension-items">';
 				foreach( $data->products as $product ) {
-					echo '<div class="directorypress-extension-item col-md-3 col-sm-4 col-xs-12">';
+					echo '<div class="directorypress-extension-item col-lg-3 col-md-4 col-sm-12">';
 						echo '<div class="directorypress-extension-item-holder">';
 							echo '<a class="title" href="' . esc_url( $product->info->link ) . '" target="_blank"><img src="'. esc_url( $product->info->thumbnail ) .'" alt="'. esc_attr($product->info->title) .'"/></a>';
 							echo '<div class="price">';

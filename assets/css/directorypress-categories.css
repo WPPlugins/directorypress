@@ -81,7 +81,7 @@
 	text-transform: uppercase;
 	line-height: 1
 }
-
+.col-lg-inline,
 .col-md-inline,
 .col-sm-inline,
 .col-xs-inline {
@@ -89,6 +89,7 @@
 	padding: 3px;
 	margin-bottom: 0
 }
+.col-lg-inline:not(.slick-slide),
 .col-md-inline:not(.slick-slide),
 .col-sm-inline:not(.slick-slide),
 .col-xs-inline:not(.slick-slide) {
@@ -196,6 +197,7 @@
 	.directorypress-category-item {
 		display: block
 	}
+	.col-lg-inline,
 	.col-md-inline,
 	.col-sm-inline,
 	.col-xs-inline {

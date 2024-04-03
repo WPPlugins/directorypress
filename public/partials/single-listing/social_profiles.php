@@ -10,7 +10,7 @@ global $DIRECTORYPRESS_ADIMN_SETTINGS;
 $post_id = $listing->post->ID;
 
 //$text_string = ($button_text)? esc_html__('Share', 'DIRECTORYPRESS'): '';
-//$tooltip = (!$button_text)? 'data-toggle="tooltip" title="'.esc_attr__('Share', 'DIRECTORYPRESS').'"':'';
+//$tooltip = (!$button_text)? 'data-bs-toggle="tooltip" title="'.esc_attr__('Share', 'DIRECTORYPRESS').'"':'';
 $facebook = (metadata_exists('post', $post_id, 'facebook_link') && !empty(get_post_meta($post_id, 'facebook_link', true)))? get_post_meta($post_id, 'facebook_link', true):'';
 $twitter = (metadata_exists('post', $post_id, 'twitter_link') && !empty(get_post_meta($post_id, 'twitter_link', true)))? get_post_meta($post_id, 'twitter_link', true):'';
 $linkedin = (metadata_exists('post', $post_id, 'linkedin_link') && !empty(get_post_meta($post_id, 'linkedin_link', true)))? get_post_meta($post_id, 'linkedin_link', true):'';

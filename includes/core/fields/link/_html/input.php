@@ -6,7 +6,7 @@
  * @author     Designinvento <developers@designinvento.net>
  */
  
-$classes = ($field->use_link_text)? 'col-md-6 col-sm-6 col-xs-12': 'col-md-12 col-sm-12 col-xs-12';
+$classes = ($field->use_link_text)? 'col-lg-6 col-md-6 col-sm-12': 'col-12';
 ?>
 <div class="field-wrap field-input-item submit_field_id_<?php echo esc_attr($field->id); ?> field-type-<?php echo esc_attr($field->type); ?>">
 	<p class="directorypress-submit-field-title">

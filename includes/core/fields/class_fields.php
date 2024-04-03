@@ -439,11 +439,11 @@ class directorypress_field {
 		$validation->set_rules('name', __('Content field name', 'DIRECTORYPRESS'), 'required');
 		$validation->set_rules('field_search_label', __('Content field search label', 'DIRECTORYPRESS'));
 		if ($process_field->is_slug()){
-			$validation->set_rules('slug', __('Content field slug', 'DIRECTORYPRESS'), 'required|alpha_dash');
+			$validation->set_rules('slug', __('slug', 'DIRECTORYPRESS'), 'required|alpha_dash');
 		}
-		$validation->set_rules('description', __('Content field description', 'DIRECTORYPRESS'));
-		$validation->set_rules('fieldwidth', __('Content field fieldwidth on custom search form', 'DIRECTORYPRESS'));
-		$validation->set_rules('fieldwidth_archive', __('Content field fieldwidth on Archive search form', 'DIRECTORYPRESS'));
+		$validation->set_rules('description', __('description', 'DIRECTORYPRESS'));
+		$validation->set_rules('fieldwidth', __('fieldwidth on custom search form', 'DIRECTORYPRESS'));
+		$validation->set_rules('fieldwidth_archive', __('fieldwidth on Archive search form', 'DIRECTORYPRESS'));
 		$validation->set_rules('icon_image', __('Icon image', 'DIRECTORYPRESS'));
 		if ($process_field->is_this_field_requirable()){
 			$validation->set_rules('is_required', __('Content field required', 'DIRECTORYPRESS'), 'is_checked');
@@ -462,7 +462,7 @@ class directorypress_field {
 		$validation->set_rules('on_map', __('In map marker InfoWindow', 'DIRECTORYPRESS'), 'is_checked');
 		// core fields can't change type
 		if (!$this->is_core_field){
-			$validation->set_rules('type', __('Content field type', 'DIRECTORYPRESS'), 'required');
+			$validation->set_rules('type', __('type', 'DIRECTORYPRESS'), 'required');
 		}
 		if ($process_field->is_categories()){
 			$validation->set_rules('categories', __('Assigned categories', 'DIRECTORYPRESS'));

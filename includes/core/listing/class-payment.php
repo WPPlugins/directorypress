@@ -95,7 +95,11 @@ class directorypress_listings_packages {
 			
 			$this->process_listing_creation_for_user($package_id, $user_id);
 		}
-		update_user_meta($user_id, '_renew_count_package_'.$package_id, $purchase_count + 1);
+		if ( metadata_exists( 'user', $user_id, '_renew_count_package_'.$package_id ) ) {
+			update_user_meta($user_id, '_renew_count_package_'.$package_id, $purchase_count + 1);
+		}else{
+			add_user_meta($user_id, '_renew_count_package_'.$package_id, $purchase_count + 1);
+		}
 	}
 	
 	public function add_user_profile_fields($user) {
@@ -247,4 +251,3 @@ class directorypress_listings_packages {
 		return $continue;
 	}
 }
-?>

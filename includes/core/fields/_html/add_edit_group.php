@@ -1,3 +1,4 @@
+<?php directorypress_renderMessages(); ?>
 <div class="directorypress-modal-content wp-clearfix">
 	<form class="add-edit" method="POST" action="">
 		<?php wp_nonce_field(DIRECTORYPRESS_PATH, 'directorypress_fields_nonce');?>

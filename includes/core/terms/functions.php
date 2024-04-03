@@ -486,11 +486,11 @@ function directorypress_tax_dropdowns_init($tax = 'category', $field_name = null
 				echo '<div id="wrap_chainlist_' . esc_attr($level_num) . '_' . esc_attr($uID) . '" class="'. esc_attr($tax) .'-input clearfix">';
 					echo '<div class="row">';
 						if (isset($labels[$key])) {
-							echo '<div class="col-md-12">';
+							echo '<div class="col-12">';
 								echo '<label class="directorypress-submit-field-title" for="chainlist_' . esc_attr($level_num) . '_' . esc_attr($uID) . '">' . esc_html($labels[$key]) . '</label>';
 							echo '</div>';
 						}
-						echo '<div class="col-md-12">';
+						echo '<div class="col-12">';
 							echo '<select id="chainlist_' . esc_attr($level_num) . '_' . esc_attr($uID) . '" name="' . esc_attr($tax) . '[]" class="directorypress-form-control '. esc_attr($select2_class) .'">';
 								echo '<option value="">' . ((isset($titles[$key])) ? esc_html($titles[$key]) : esc_html__('Select term', 'DIRECTORYPRESS')) . '</option>';
 								foreach ($terms AS $term) {
@@ -557,11 +557,11 @@ function directorypress_tax_dropdowns_updateterms() {
 			echo '<div id="wrap_chainlist_' . esc_attr($next_level) . '_' . esc_attr($uID) . '" class="'. esc_attr($tax) .'-input">';
 				echo '<div class="row">';
 					if ($label) {
-						echo '<div class="col-md-12">';
+						echo '<div class="col-12">';
 						echo '<label class="directorypress-submit-field-title" for="chainlist_' . esc_attr($next_level) . '_' . esc_attr($uID) . '">' . esc_html($label) . '</label>';
 						echo '</div>';
 					}
-					echo '<div class="col-md-12">';
+					echo '<div class="col-12">';
 						echo '<select id="chainlist_' . esc_attr($next_level) . '_' . esc_attr($uID) . '" name="' . esc_attr($tax) . '[]" class="'. esc_attr($select2_class) .' tax-level-'. esc_attr($next_level) .'">';
 							echo '<option value="">' . esc_html($title) . '</option>';
 							foreach ($terms as $term) {

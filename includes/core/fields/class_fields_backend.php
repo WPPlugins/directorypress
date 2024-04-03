@@ -53,9 +53,10 @@ class directorypress_fields_admin {
 		wp_enqueue_script('jquery-ui-sortable');
 		$items_list = $this->table($items);
 		
-		echo wp_kses_post($items_list);
+		echo $items_list;
 		die();
 	}
+	
 	public function fields_group_list_ajax() {
 		global $directorypress_object;
 		$items = $directorypress_object->fields;
@@ -65,32 +66,36 @@ class directorypress_fields_admin {
 		echo wp_kses_post($group_items_list);
 		die();
 	}
+	
 	public function fields_list_order($new_order, $action = '') {
 		global $directorypress_object;
 		$items = $directorypress_object->fields;
-		
+		$response = array();
 			if ($action == 'reorder') {
 				if (current_user_can( 'manage_options' ) ) {
 					if ($items->saveOrder($new_order)){
-						directorypress_add_notification(__('fields order updated!', 'DIRECTORYPRESS'), 'updated');
+						$response = array(__('fields order updated!', 'DIRECTORYPRESS'), 'success');
 					}
 				}else{
-					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
+					$response = array(__('no permission!', 'DIRECTORYPRESS'), 'error');
 				}
 			}
-		
+		return $response;
 	}
+	
 	public function assign_field_group($id, $group_id) {
 		global $directorypress_object;
 		$items = $directorypress_object->fields;
 		if (current_user_can( 'manage_options' ) ) {
 			if ($items->save_field_group_relations($id, $group_id)){
-				directorypress_add_notification(__('fields relations updated!', 'DIRECTORYPRESS'), 'updated');
+				$result = array(__('field group updated!', 'DIRECTORYPRESS'), 'updated');
 			}
 		}else{
-			directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
+			$result = array(__('no permission!', 'DIRECTORYPRESS'), 'error');
 		}
+		return $result;
 	}
+	
 	public function field_ajax_vars($id) {
 		global $directorypress_object;
 		$items = $directorypress_object->fields;
@@ -98,87 +103,33 @@ class directorypress_fields_admin {
 		echo '<script>';
 			echo 'var directorypress_fields_data = ' . json_encode(
 				array(
-					'setting_button' => ($item->has_setting_support())? '<button type="button" class="btn btn-primary field_config" data-id="'. esc_attr($id) .'">'.__('Field Settings', 'directorypress-payment-manager').'</button>' : '',
-					'search_setting_button' => ($item->has_search_support())? '<button type="button" class="btn btn-primary field_search_config" data-id="'.esc_attr($id).'">'.__('Search Settings', 'directorypress-payment-manager').'</button>' : '',
+					'setting_button' => ($item->has_setting_support())? '<button type="button" class="btn btn-primary field_config" data-id="'. esc_attr($id) .'">'.__('Field Settings', 'DIRECTORYPRESS').'</button>' : '',
+					'search_setting_button' => ($item->has_search_support())? '<button type="button" class="btn btn-primary field_search_config" data-id="'.esc_attr($id).'">'.__('Search Settings', 'DIRECTORYPRESS').'</button>' : '',
 				)
 			).';
 		';
 		echo '</script>';
 	}
-	public function configure($id) {
-		global $directorypress_object;
-		$items = $directorypress_object->fields;
-		$item = $items->get_field_by_id($id);
-		$this->field_ajax_vars($id);
-		$on_listing_page = ($item->on_listing_page)? __('yes', 'directorypress-payment-manager') : __('No', 'directorypress-payment-manager');
-		$on_map = ($item->on_map)? __('yes', 'directorypress-payment-manager') : __('No', 'directorypress-payment-manager');
-		$searchable = ($item->on_search_form)? __('yes', 'directorypress-payment-manager') : __('No', 'directorypress-payment-manager');
-		$is_ordered = ($item->is_ordered)? __('yes', 'directorypress-payment-manager') : __('No', 'directorypress-payment-manager');
-		$on_exerpt_page = ($item->on_exerpt_page)? __('yes', 'directorypress-payment-manager') : __('No', 'directorypress-payment-manager');
-		$on_listing_page = ($item->on_listing_page)? __('yes', 'directorypress-payment-manager') : __('No', 'directorypress-payment-manager');
-		$on_exerpt_page_list = ($item->on_exerpt_page_list)? __('yes', 'directorypress-payment-manager') : __('No', 'directorypress-payment-manager');
-		$is_required = ($item->is_required)? __('yes', 'directorypress-payment-manager') : __('No', 'directorypress-payment-manager');
-		
-		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Id', 'directorypress-payment-manager').'</label><span>'. esc_html($item->id) .'</span>';
-		echo '</div>';
-		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Name', 'directorypress-payment-manager').'</label><span>'. esc_html($item->name) .'</span>';
-		echo '</div>';
-		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Type', 'directorypress-payment-manager').'</label><span>'. esc_html($item->type).'</span>';
-		echo '</div>';
-		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Required?', 'directorypress-payment-manager').'</label><span>'. esc_html($is_required).'</span>';
-		echo '</div>';
-		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Sortable?', 'directorypress-payment-manager').'</label><span>'. esc_html($is_ordered) .'</span>';
-		echo '</div>';
-		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Searchable?', 'directorypress-payment-manager').'</label><span>'. esc_html($searchable) .'</span>';
-		echo '</div>';
-		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Show on Map?', 'directorypress-payment-manager').'</label><span>'. esc_html($on_map) .'</span>';
-		echo '</div>';
-		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Show on Detail Page?', 'directorypress-payment-manager').'</label><span>'. esc_html($on_listing_page) .'</span>';
-		echo '</div>';
-		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Show on Grid View?', 'directorypress-payment-manager').'</label><span>'. esc_html($on_exerpt_page) .'</span>';
-		echo '</div>';
-		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Show on List View?', 'directorypress-payment-manager').'</label><span>'. esc_html($on_exerpt_page_list) .'</span>';
-		echo '</div>';
-		echo '<div class="directorypress-data-list assign_field_group">';
-			echo '<label>'.__('Assign A Group', 'directorypress-payment-manager').'</label><span>';
-			echo '<select id="assign_field_group" data-id="' . esc_attr($item->id) . '" name="group_id_' . esc_attr($item->id) . '">';
-			echo '<option value=0>' . __('- No Group -', 'DIRECTORYPRESS') . '</option>';
-			foreach ($items->fields_groups_array AS $group)
-				echo '<option value=' . esc_attr($group->id) . ' ' . selected(esc_attr($item->group_id), esc_attr($group->id)) . '>' . esc_html($group->name) . '</option>';
-			echo '</select></span>';
-		echo '</div>';
-		echo '<div class="assign_field_group_response"></div>';
-		die();
-	}
+	
 	public function group_configure($id) {
 		global $directorypress_object;
 		$items = $directorypress_object->fields;
 		$item = $items->get_fields_group_by_id($id);
 		
-		$on_listing_page = ($item->on_listing_page)? __('yes', 'directorypress-payment-manager') : __('No', 'directorypress-payment-manager');
-		$on_tab = ($item->on_tab)? __('yes', 'directorypress-payment-manager') : __('No', 'directorypress-payment-manager');
+		$on_listing_page = ($item->on_listing_page)? __('yes', 'DIRECTORYPRESS') : __('No', 'DIRECTORYPRESS');
+		$on_tab = ($item->on_tab)? __('yes', 'DIRECTORYPRESS') : __('No', 'DIRECTORYPRESS');
 		
 		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Id', 'directorypress-payment-manager').'</label><span>'. esc_html($item->id) .'</span>';
+			echo '<label>'.__('Id', 'DIRECTORYPRESS').'</label><span>'. esc_html($item->id) .'</span>';
 		echo '</div>';
 		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Name', 'directorypress-payment-manager').'</label><span>'. esc_html($item->name) .'</span>';
+			echo '<label>'.__('Name', 'DIRECTORYPRESS').'</label><span>'. esc_html($item->name) .'</span>';
 		echo '</div>';
 		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Show in Tabs?', 'directorypress-payment-manager').'</label><span>'. esc_html($on_tab) .'</span>';
+			echo '<label>'.__('Show in Tabs?', 'DIRECTORYPRESS').'</label><span>'. esc_html($on_tab) .'</span>';
 		echo '</div>';
 		echo '<div class="directorypress-data-list">';
-			echo '<label>'.__('Group Style', 'directorypress-payment-manager').'</label><span>'. __('Style', 'directorypress-payment-manager'). ' ' . esc_html($item->group_style) .'</span>';
+			echo '<label>'.__('Group Style', 'DIRECTORYPRESS').'</label><span>'. __('Style', 'DIRECTORYPRESS'). ' ' . esc_html($item->group_style) .'</span>';
 		echo '</div>';
 		
 		die();
@@ -193,8 +144,46 @@ class directorypress_fields_admin {
 			foreach ($items->fields_array as $id=>$item) {
 				$output .= '<div class="row dp-list-row">';
 					$output .= '<input type="hidden" class="field_weight_id" value="'. esc_attr($item->id) .'" />';
-					$output .= '<div class="col-md-10 txt-left dp-list-item"><i class="fas fa-arrows-alt"></i><span class="badge badge-default">' . esc_attr($item->id) .'</span> ' . esc_html($item->name) . ' <span class="label label-default">' . esc_html($item->type) .'</span></div>';
-					$output .= '<div class="col-md-2 text-right dp-list-item"><a class="fields_configure" href="#" data-toggle="modal" data-target="#fields_configure" data-id="'. esc_attr($item->id) .'" data-type="'. esc_attr($item->type) .'"><i class="fas fa-cog"></i>'. esc_html__('Configure', 'directorypress-payment-manager').'</a></div>';
+					$output .= '<div class="col-10 txt-left dp-list-item clearfix">';
+						$output .= '<div class="directorypress-fields-order-button">';
+							$output .= '<i class="fas fa-arrows-alt"></i>';
+						$output .= '</div>';
+						$output .= '<div class="directorypress-fields-content">';
+							$output .= '<span class="dp-list-label">'. esc_html($item->name) .'</span>';
+							$output .= ' | ';
+							$output .= '<span class="badge bg-primary">' . esc_html($item->type) .'</span>';
+							$output .= '<div class="directorypress-fields-action-buttons">';
+								$output .= '<a class="directorypress-field-action-link" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" data-id="'. esc_attr($item->id) .'" data-action="field_edit" data-title="'. esc_attr__('Edit Field:', 'DIRECTORYPRESS') .' '. esc_attr($item->name) .'" data-type="'. esc_attr($item->type) .'">'. esc_html__('edit', 'DIRECTORYPRESS').'</a>';
+								$output .= ' | ';
+								$output .= '<a class="directorypress-field-action-link" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" data-id="'. esc_attr($item->id) .'" data-action="field_options" data-title="'. esc_attr__('Options Setting Field:', 'DIRECTORYPRESS') .' '. esc_attr($item->name) .'" data-type="'. esc_attr($item->type) .'">'. esc_html__('Options', 'DIRECTORYPRESS').'</a>';
+								$output .= ' | ';
+								$output .= '<a class="directorypress-field-action-link" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" data-id="'. esc_attr($item->id) .'" data-action="field_search_settings" data-title="'. esc_attr__('Search Setting Field:', 'DIRECTORYPRESS') .' '. esc_attr($item->name) .'" data-type="'. esc_attr($item->type) .'">'. esc_html__('Search Settings', 'DIRECTORYPRESS').'</a>';
+								if(!$item->is_core_field){
+									$output .= ' | ';
+									$output .= '<a class="directorypress-field-action-link delete" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" data-id="'. esc_attr($item->id) .'" data-action="field_delete" data-title="'. esc_attr__('Delete Field:', 'DIRECTORYPRESS') .' '. esc_attr($item->name) .'" data-type="'. esc_attr($item->type) .'">'. esc_html__('Delete', 'DIRECTORYPRESS').'</a>';
+								}
+								$output .= ' | ';
+								$output .= '<span>'. esc_html__('ID', 'DIRECTORYPRESS') .' : ' . esc_attr($item->id) .'</span>';
+								$output .= ' | ';
+								$output .= '<span>'. esc_html__('Order', 'DIRECTORYPRESS') .' : '. esc_attr($item->order_num) .'</span>';
+							$output .= '</div>';
+						$output .= '</div>';
+					$output .= '</div>';
+					$output .= '<div class="col-2 txt-left dp-list-item clearfix">';
+						$output .= '<div class="directorypress-data-list assign_field_group">';
+							$output .= '<label>'.__('Assign A Group', 'DIRECTORYPRESS').'</label>';
+								$output .= '<div class="assign-group-selectbox"><select id="assign_field_group" data-id="' . esc_attr($item->id) . '" name="group_id_' . esc_attr($item->id) . '">';
+									$output .= '<option value=0>' . __('- No Group -', 'DIRECTORYPRESS') . '</option>';
+									ob_start();
+									foreach ($items->fields_groups_array AS $group){
+										echo '<option value=' . esc_attr($group->id) . ' ' . selected(esc_attr($item->group_id), esc_attr($group->id)) . '>' . esc_html($group->name) . '</option>';
+									}
+									$output .= ob_get_contents();
+									ob_clean();
+								$output .= '</select></div>';
+						$output .= '</div>';
+						$output .= '<div class="assign_field_group_response"></div>';
+					$output .= '</div>';
 				$output .= '</div>';
 			}
 		$output .= '</div>';
@@ -210,8 +199,22 @@ class directorypress_fields_admin {
 			foreach ($items->fields_groups_array as $id=>$item) {
 				$output .= '<div class="row dp-list-row">';
 					$output .= '<input type="hidden" class="field_group_weight_id" value="'. esc_attr($item->id) .'" />';
-					$output .= '<div class="col-md-10 txt-left dp-list-item"><i class="fas fa-arrows-alt"></i>'. esc_html($item->id) .' - ' . esc_html($item->name) . '</div>';
-					$output .= '<div class="col-md-2 text-right dp-list-item"><a class="groups_configure" href="#" data-toggle="modal" data-target="#groups_configure" data-id="'. esc_attr($item->id) .'"><i class="fas fa-cog"></i>'. esc_html__('Configure', 'directorypress-payment-manager').'</a></div>';
+					$output .= '<div class="col-10 txt-left dp-list-item clearfix">';
+						$output .= '<div class="directorypress-fields-order-button">';
+							$output .= '<i class="fas fa-arrows-alt"></i>';
+						$output .= '</div>';
+						$output .= '<div class="directorypress-fields-content">';
+							$output .= '<span class="directorypress-fields-backend-list-label">'. esc_html($item->name) .'</span>';
+							$output .= ' | ';
+							$output .= '<div class="directorypress-fields-action-buttons">';
+								$output .= '<a class="directorypress-field-action-link" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" data-id="'. esc_attr($item->id) .'" data-action="group_edit" data-title="'. esc_attr__('Edit Group:', 'DIRECTORYPRESS') .' '. esc_attr($item->name) .'">'. esc_html__('edit', 'DIRECTORYPRESS').'</a>';
+								$output .= ' | ';
+								$output .= '<a class="directorypress-field-action-link delete" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" data-id="'. esc_attr($item->id) .'" data-action="group_delete" data-title="'. esc_attr__('Delete Group:', 'DIRECTORYPRESS') .' '. esc_attr($item->name) .'">'. esc_html__('Delete', 'DIRECTORYPRESS').'</a>';
+								$output .= ' | ';
+								$output .= '<span>'. esc_html__('ID', 'DIRECTORYPRESS') .' : ' . esc_attr($item->id) .'</span>';
+							$output .= '</div>';
+						$output .= '</div>';
+					$output .= '</div>';
 				$output .= '</div>';
 			}
 		$output .= '</div>';
@@ -246,7 +249,8 @@ class directorypress_fields_admin {
 					if ($field->id) {
 						if ($fields->save_field_from_array($id, $validation->result_array())) {
 							directorypress_add_notification(__('field updated successfully!', 'DIRECTORYPRESS'));
-							//include('_html/add_edit_field.php');
+							$field->build_fields_from_array($validation->result_array());
+							include('_html/add_edit_field.php');
 						}
 					} else {
 						if ($fields->create_field_from_array($validation->result_array())) {
@@ -263,6 +267,7 @@ class directorypress_fields_admin {
 			}else{
 				directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
 			}
+			
 		} else {
 			include('_html/add_edit_field.php');
 		}
@@ -286,6 +291,7 @@ class directorypress_fields_admin {
 					if ($fields_group->id) {
 						if ($fields->save_fields_group_from_array($id, $validation->result_array())) {
 							directorypress_add_notification(__('updated successfully!', 'DIRECTORYPRESS'));
+							include('_html/add_edit_group.php');
 						}
 					} else {
 						if ($fields->create_fields_group_from_array($validation->result_array())) {
@@ -296,6 +302,7 @@ class directorypress_fields_admin {
 					directorypress_add_notification($validation->error_array(), 'error');
 					include('_html/add_edit_group.php');
 				}
+				
 			}else{
 				directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
 			}	

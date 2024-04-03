@@ -16,7 +16,7 @@ class directorypress_field_price extends directorypress_field {
 	protected $can_be_searched = true;
 	
 	public function is_field_not_empty($listing) {
-		if ($this->data && !empty($this->data['value'])) {
+		if ($this->data && (!empty($this->data['value']) || $this->data['option_selection'] == 'oncall')) {
 			return true;
 		} else {
 			return false;
@@ -146,12 +146,16 @@ class directorypress_field_price extends directorypress_field {
 		$validation->set_rules($field_options, $this->name);
 		$validation->set_rules($field_frontend_currency, $this->name);
 		$validation->set_rules($range_options, $this->name);
-		$rules = 'numeric';
-		if ($this->is_this_field_requirable() && $this->is_required)
-			$rules .= '|required';
-		$validation->set_rules($field_index, $this->name, $rules);
-		if($this->price_field_type == 2){
-			$validation->set_rules($field_index_2, $this->name, $rules);
+		if($data[$field_options] != 'oncall'){
+			$rules = 'numeric';
+			if ($this->is_this_field_requirable() && $this->is_required){
+				$rules .= '|required';
+				$validation->set_rules($field_index, $this->name, $rules);
+			}
+		
+			if($this->price_field_type == 2){
+				$validation->set_rules($field_index_2, $this->name, $rules);
+			}
 		}
 		if (!$validation->run()) {
 			$errors[] = implode("", $validation->error_array());

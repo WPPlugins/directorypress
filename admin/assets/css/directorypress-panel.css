@@ -339,6 +339,56 @@ span.round-tab:hover {
 #fields_group #groups-ajax-response .dpbackend-loader-wrapper{
 	position:relative;
 }
+.directorypress-backend-offcanvas .offcanvas-body{
+	position:relative;
+}
+.dpbackend-backdrop{
+	position:absolute;
+	top:0;
+	bottom:0;
+	left:0;
+	right:0;
+	width:100%;
+	height:100%;
+	background:rgba(0,0,0,0.3);
+}
+.dp-backend-button-loader {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 16px 0 #fff, -16px 0 #fff;
+  position: relative;
+  animation: flash 0.5s ease-out infinite alternate;
+  display:inline-block;
+}
+
+@keyframes flash {
+  0% {
+    background-color: #FFF2;
+    box-shadow: 16px 0 #FFF2, -16px 0 #FFF;
+  }
+  50% {
+    background-color: #FFF;
+    box-shadow: 16px 0 #FFF2, -16px 0 #FFF2;
+  }
+  100% {
+    background-color: #FFF2;
+    box-shadow: 16px 0 #FFF, -16px 0 #FFF2;
+  }
+}
+.field_callback_link,
+.location_callback_link,
+.directory_callback_link,
+.package_callback_link{
+	min-width:100px;
+	min-height:32px;
+	text-align:center;
+}
+.assign-group-selectbox{
+	position:relative;
+	display:inline-block;
+}
 .about-wrap .order-response .updated{
 	display:block !important;
 }
@@ -656,48 +706,48 @@ table.packages i{
 .directorypress-admin-modal .modal-footer{
 	margin-bottom:0;
 }
-.directorypress-admin-modal .directorypress-data-list{
+.offcanvas .directorypress-data-list{
 	display:black;
 	padding:5px 15px;
 	
 }
-.directorypress-admin-modal .directorypress-data-list:nth-child(2n+1){
+.offcanvas .directorypress-data-list:nth-child(2n+1){
 	background:#f6f6f6;
 }
-.directorypress-admin-modal .directorypress-data-list label{
+.offcanvas .directorypress-data-list label{
 	display:inline-block;
 	width:50%;
 }
-.directorypress-admin-modal .directorypress-data-list span{
+.offcanvas .directorypress-data-list span{
 	display:inline-block;
 	width:50%;
 }
 @media only screen and (max-width: 480px) {
-	.directorypress-admin-modal .directorypress-data-list label{
+	.offcanvas .directorypress-data-list label{
 	display:block;
 	width:100%;
 }
-.directorypress-admin-modal .directorypress-data-list span{
+.offcanvas .directorypress-data-list span{
 	display:block;
 	width:100%;
 }
 }
-.directorypress-admin-modal .field-holder{
+.offcanvas .field-holder{
 	margin-bottom:10px;
 }
-.directorypress-admin-modal .field-holder:last-child{
+.offcanvas .field-holder:last-child{
 	margin-bottom:0;
 }
-.directorypress-admin-modal .field-holder .selection_item{
+.offcanvas .field-holder .selection_item{
 	position: relative;
 	overflow: hidden;
 	margin-bottom:5px;
 }
-.directorypress-admin-modal .field-holder .selection_item input{
+.offcanvas .field-holder .selection_item input{
 	padding-left:38px;
 }
-.directorypress-admin-modal .field-holder .selection_item .directorypress-delete-selection-item,
-.directorypress-admin-modal .field-holder .selection_item .delete_section_item {
+.offcanvas .field-holder .selection_item .directorypress-delete-selection-item,
+.offcanvas .field-holder .selection_item .delete_section_item {
     position: absolute;
     right: 1px;
     top: 1px;
@@ -707,7 +757,7 @@ table.packages i{
     text-align: center;
     line-height: 28px;
 }
-.directorypress-admin-modal .field-holder .selection_item .directorypress-move-label{
+.offcanvas .field-holder .selection_item .directorypress-move-label{
 	position: absolute;
     left: 1px;
     top: 1px;
@@ -780,9 +830,53 @@ table.packages i{
     opacity: 0;
   }
 }
+.dp-offcanvas-loader {
+  width: 100%;
+  height: 100%;
+  display: block;
+  margin: auto;
+  position: relative;
+  background: #FFF;
+  box-sizing: border-box;
+}
+.dp-offcanvas-loader::after {
+  content: '';
+  width: calc(100% - 30px);
+  height: calc(100% - 15px);
+  top: 15px;
+  left: 15px;
+  position: absolute;
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+   linear-gradient(#DDD 150px, transparent 0),
+   linear-gradient(#DDD 50px, transparent 0),
+   linear-gradient(#DDD 100px, transparent 0),
+   linear-gradient(#DDD 150px, transparent 0);
+  background-repeat: no-repeat;
+  background-size: 75px 495px, 100% 150px, 100% 50px, 100% 100px, 100% 150px;
+  background-position: -185px 0, center 0, center 165px, center 230px, center 345px;
+  box-sizing: border-box;
+  animation: animloader 1s linear infinite;
+}
 
+@keyframes animloader {
+  to {
+    background-position: 185px 0, center 0, center 165px, center 230px, center 345px;
+  }
+}
 /* dp-list-section */
-
+.directorypress-backend-offcanvas{
+	padding-top:32px;
+}
+.directorypress-backend-offcanvas .offcanvas-header{
+	background:#eee;
+}
+.directorypress-backend-offcanvas .offcanvas-footer{
+	padding:15px;
+	background:#eee;
+}
+.directorypress-backend-offcanvas .offcanvas-footer .btn{
+	border-radius:0;
+}
 .dp-list-section{
 	background:#f9f9f9;
 	padding:15px 30px;
@@ -805,14 +899,51 @@ table.packages i{
 .dp-list-item{
 	padding:5px 0;
 	text-transform:capitalize;
+	color:#666;
+	font-size:12px;
+}
+.dp-list-item .dp-list-label{
+	color:#222;
+	font-weight:bold;
+}
+.dp-list-item .directorypress-fields-order-button{
+	width:50px;
+	float:left;
+	display:flex;
+	justify-content:center;
+	align-items: center;
+	height:100%;
+	border-right:2px solid #eee;
+	margin-right:20px;
+}
+.dp-list-item .directorypress-fields-order-button i{
+	color:#888;
+}
+.dp-list-item .directorypress-fields-content{
+	width:calc(100% - 70px);
+	float:left;
+	display:inline-block;
+}
+.dp-list-item a{
+	font-size:12px;
+	font-weight:normal;
 }
 .dp-list-item a i{
 	font-family:FontAwesome;
 	font-style:normal;
-	margin-right:5px;
+	margin-right:0;
 }
 
-
+.dp-list-item .delete{
+	color:#b32d2e;
+}
+.dp-list-item .success{
+	color:#32ba7c;
+}
+.offcanvas .nav-item{
+	font-size:14px;
+	font-weight:normal;
+}
 /* hamburger */
 
 .directorypress-qucik-help-icon{padding:0;display:inline-block;cursor:pointer;transition-property:opacity,filter;transition-duration:.15s;transition-timing-function:linear;font:inherit;color:inherit;text-transform:none;background:#008aff;background:linear-gradient(95deg,#36a2ff 0,#008aff 40%,#0368e4 100%);box-shadow:0 5px 23px -3px #008aff;border:0;border-radius:50%;width:40px;height:40px;line-height:40px;text-align:center;margin:0 15px 10px;overflow:visible;color:#fff; font-size:24px;}

@@ -40,7 +40,7 @@
 								<div class="panel panel-default">
 									<div class="panel-heading">
 										<h4 class="panel-title">
-											<a data-toggle="collapse" data-parent="#faq-wrapper" href="#collapse<?php echo esc_attr($j); ?>" data-faq-heading="Faq"><?php echo sprintf(esc_html__('Faq %s', 'DIRECTORYPRESS'), $j); ?></a>
+											<a data-bs-toggle="collapse" data-parent="#faq-wrapper" href="#collapse<?php echo esc_attr($j); ?>" data-faq-heading="Faq"><?php echo sprintf(esc_html__('Faq %s', 'DIRECTORYPRESS'), $j); ?></a>
 										</h4>
 									</div>
 									<div id="collapse<?php echo esc_attr($j); ?>" class="panel-collapse collapse">
@@ -58,7 +58,7 @@
 						<div class="panel panel-default">
 							<div class="panel-heading">
 								<h4 class="panel-title">
-									<a data-toggle="collapse" data-parent="#faq-wrapper" href="#collapse1" data-faq-heading="Faq"><?php echo esc_html__('Faq 1', 'DIRECTORYPRESS'); ?></a>
+									<a data-bs-toggle="collapse" data-parent="#faq-wrapper" href="#collapse1" data-faq-heading="Faq"><?php echo esc_html__('Faq 1', 'DIRECTORYPRESS'); ?></a>
 								</h4>
 							</div>
 							<div id="collapse1" class="panel-collapse collapse in">
@@ -73,7 +73,7 @@
 					<div class="panel panel-default">
 						<div class="panel-heading">
 							<h4 class="panel-title">
-								<a data-toggle="collapse" data-parent="#faq-wrapper" href="#collapse1" data-faq-heading="Faq"><?php echo esc_html__('Faq 1', 'DIRECTORYPRESS'); ?></a>
+								<a data-bs-toggle="collapse" data-parent="#faq-wrapper" href="#collapse1" data-faq-heading="Faq"><?php echo esc_html__('Faq 1', 'DIRECTORYPRESS'); ?></a>
 							</h4>
 						</div>
 						<div id="collapse1" class="panel-collapse collapse in">

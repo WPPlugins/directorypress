@@ -29,17 +29,17 @@ $select2_class = (!is_admin())? 'directorypress-select2': '';
 	</p>
 	<div class="row">
 		<?php if($field->has_frontend_currency): ?>
-			<div class="col-md-3 col-sm-6 col-xs-12">
+			<div class="col-lg-3 col-md-6 col-sm-12">
 				<input type="text" name="directorypress-field-price-frontend-currency-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-currency form-control" placeholder="<?php echo _e('Currency Symbol', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->data['frontend_currency']); ?>" size="4" />
 			</div>
 		<?php endif; ?>
-		<div class="col-md-3 col-sm-6 col-xs-12">
+		<div class="col-lg-3 col-md-6 col-sm-12">
 			<input type="text" name="directorypress-field-input-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-price form-control" placeholder="<?php echo _e('From', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->data['value']); ?>" size="4" />
 		</div>
-		<div class="col-md-3 col-sm-6 col-xs-12">
+		<div class="col-lg-3 col-md-6 col-sm-12">
 			<input type="text" name="directorypress-field-input-max-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-price form-control" placeholder="<?php echo _e('To', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->data['value_2']); ?>" size="4" />
 		</div>
-		<div class="col-md-3 col-sm-6 col-xs-12">
+		<div class="col-lg-3 col-md-6 col-sm-12">
 			<select name="directorypress-field-price-range-options-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-select form-control <?php echo esc_attr($select2_class); ?>">
 				<option value=""><?php printf(__('%s Range Options', 'DIRECTORYPRESS'), $field->name); ?></option>
 				<?php foreach ($field->range_options AS $key=>$item): ?>

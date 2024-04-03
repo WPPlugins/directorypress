@@ -1,380 +1,274 @@
 var loader = '<div class="dpbackend-loader-wrapper"><div class="dpbackend-loader"><div class="dpbackend-ripple"><div></div><div></div></div></div></div>';
+var dp_offcanvas_loader = '<div class="dp-offcanvas-loader"></div>';
+var backdrop = '<div class="dpbackend-backdrop"></div>';
+var button_loader = '<div class="dp-backend-button-loader"></div>';
 var loader_wrapper = ".dpbackend-loader-wrapper";
+var dp_offcanvas_loader_wrapper = ".dp-offcanvas-loader";
+var backdrop_wrapper = '.dpbackend-backdrop';
+var button_loader_wrapper = '.dp-backend-button-loader';
 (function( $ ) {
 	'use strict';
 	
-	// create new field
-	jQuery(document).on('click', 'a.create', function (e) { 
-		jQuery('#create_new_field .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_create_new_action'},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#create_new_field .modal-body').find(loader_wrapper).remove();
-				jQuery('#create_new_field .modal-body').html(response);
-				$('.directorypress-select2').select2();
-			}
-		});
-    });
 	
-	jQuery(document).on('click', '.new-field-action-button', function (e) {
-        e.preventDefault();  
-        var _this = jQuery('#create_new_field form');
-		var Form = _this.serialize();
-        jQuery('#create_new_field .modal-body').append(loader);
-		//console.log(Form);
-        jQuery.ajax({
-            type: "POST",
-            url: directorypress_js_instance.ajaxurl,
-			data: Form + '&action=directorypress_fields_create_new',
-            dataType: "html",
-            success: function (response) {
-				jQuery('#create_new_field .modal-body').find(loader_wrapper).remove();
-				jQuery('#create_new_field .modal-body').html(response);
-				//if(response.type == 'success'){
-				//jQuery('#create_new_field .modal-footer').find('.new-field-action-button').remove();
-				//}
-				jQuery('#create_new_field .modal-footer').find('.cancel-btn').text('Close');
-				$('.directorypress-select2').select2();
-				fields_list();
-            }
-        });
-    });
+	$(function() {
+		directorypress_fields_backend_action();
+		directorypress_fields_backend_callback();
+		directorypress_fields_assign_group();
+	});
+	/* ============ Get Field/Group data into offcanvas ============== */
 	
-	// delete field
-	jQuery(document).on('click', '#fields_configure .delete', function (e) { 
-        var _this = jQuery(this);
-		var id = _this.attr('data-id');
-		var footer = '<button type="button" class="btn btn-primary delete-field-action-button" data-id="'+id+'">Delete</button><button type="button" class="btn btn-default cancel-btn" data-dismiss="modal">Cancel</button>';
-		
-		jQuery('#fields_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_delete_action', 'id': id},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#fields_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#fields_configure .modal-body').html(response);	
-				jQuery('#fields_configure .modal-footer').html(footer);	
+	window.directorypress_fields_backend_action = function () {
+		jQuery(document).on('click', '.directorypress-field-action-link', function (e) { 
+			
+			var _this = jQuery(this);
+			var callback = '';
+			
+			// get field/group id from link
+			var id = _this.attr('data-id');
+			
+			//get offcanvas title from action link
+			var field_title = _this.attr('data-title');
+			
+			// link action to decide callback
+			var action = _this.attr('data-action');
+			
+			// set offcanvas title
+			jQuery('#directorypress-offcanvas-title').text(field_title);
+			
+			// set callback link id
+			jQuery('.field_callback_link').attr("data-id", id);
+			
+			// set callback link action
+			jQuery('.field_callback_link').attr("data-callback", action);
+			
+			// declare callback based on action link data
+			if(action == 'field_edit'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-success').text('Update');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-success');
+				callback = 'directorypress_fields_edit_form';
+			}else if(action == 'field_options'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-success').text('Update');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-success');
+				callback = 'directorypress_fields_config_form';
+			}else if(action == 'field_search_settings'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-success').text('Update');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-success');
+				callback = 'directorypress_fields_search_settings_form';
+			}else if(action == 'field_delete'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-success').addClass('btn-danger').text('Delete');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-danger');
+				callback = 'directorypress_fields_delete_form';
+			}else if(action == 'create_field'){
+				id = '';
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-success').addClass('btn-primary').text('Create');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-primary');
+				callback = 'directorypress_fields_create_new_form';
+			}else if(action == 'create_group'){
+				id = '';
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-success').addClass('btn-primary').text('Create');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-primary');
+				callback = 'directorypress_fields_group_create_new_form';
+			}else if(action == 'group_edit'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-success').text('Update');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-success');
+				callback = 'directorypress_fields_group_edit_form';
+			}else if(action == 'group_delete'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-success').addClass('btn-danger').text('Delete');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-danger');
+				callback = 'directorypress_fields_group_delete_form';
 			}
+			
+			
+			// add preloader
+			jQuery('.offcanvas-body').html(dp_offcanvas_loader);
+			
+			// start ajax call
+			jQuery.ajax({
+				type: "POST",
+				url: directorypress_js_instance.ajaxurl,
+				data: { 'action': callback, 'id': id},
+				dataType: "html",
+				success: function (response) {
+					jQuery('.offcanvas-body').find(dp_offcanvas_loader_wrapper).remove();
+					jQuery('.offcanvas-body').html(response);
+					jQuery('.offcanvas-body form .id').html('<input type="hidden" name="id" value="'+id+'">');
+					$('.directorypress-select2').select2();
+				}
+			});
 		});
-    });
-	jQuery(document).on('click', '#fields_configure .delete-field-action-button', function (e) { 
-		var id = jQuery(".delete-field-action-button"). attr('data-id');
-		jQuery('#fields_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_delete', 'id': id},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#fields_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#fields_configure .modal-body').html(response);
-				jQuery('#fields_configure .modal-footer').find('.delete-field-action-button').remove();
-				jQuery('#fields_configure .modal-footer').find('.cancel-btn').text('Close');
-				fields_list();
-			}
-		});
-    });
+	};
 	
-	// edit field
-	jQuery(document).on('click', '#fields_configure .edit', function (e) { 
-        var _this = jQuery(this);
-		var id = _this.attr('data-id');
-		var footer = '<button type="button" class="btn btn-primary edit-field-action-button" data-id="'+id+'">Save</button><button type="button" class="btn btn-primary fields_configure" data-id="'+id+'">Back</button><button type="button" class="btn btn-default cancel-btn" data-dismiss="modal">Cancel</button>';
-		jQuery('#fields_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_edit_action', 'id': id},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#fields_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#fields_configure .modal-body').html(response);
-				jQuery('#fields_configure .modal-body form .id').html('<input type="hidden" name="id" value="'+id+'">');
-				$('.directorypress-select2').select2();
-				jQuery('#fields_configure .modal-footer').html(footer);
-			}
-		});
-    });
-	jQuery(document).on('click', '#fields_configure .edit-field-action-button', function (e) {
-		var _this = jQuery(this);
-		var id = _this.attr('data-id');
-		var Form = jQuery('#fields_configure form.add-edit').serialize();	
-		jQuery('#fields_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: Form + '&action=directorypress_fields_edit',
-			dataType: "html",
-			success: function (response) {
-				jQuery('#fields_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#fields_configure .modal-body').html(response);
-				$('.directorypress-select2').select2();
-				jQuery('#fields_configure .modal-body form .id').html('<input type="hidden" name="id" value="'+id+'">');
-				jQuery('#fields_configure .modal-footer').find('.cancel-btn').text('Close');
-				//jQuery('#fields_configure .modal-footer').find('.edit-field-action-button').text('Saved');
-				fields_list();
-			}
-		});
-    });
 	
-	// field settings
-	jQuery(document).on('click', '#fields_configure .field_config', function (e) { 
-        var _this = jQuery(this);
-		var id = _this.attr('data-id');
-		var footer = '<button type="button" class="btn btn-primary config-field-action-button" data-id="'+id+'">Save</button><button type="button" class="btn btn-primary fields_configure" data-id="'+id+'">Back</button><button type="button" class="btn btn-default cancel-btn" data-dismiss="modal">Cancel</button>';
-		jQuery('#fields_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_config_action', 'id': id},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#fields_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#fields_configure .modal-body').html(response);
-				jQuery('#fields_configure .modal-body form .id').html('<input type="hidden" name="id" value="'+id+'">');
-				$('.directorypress-select2').select2();
-				jQuery('#fields_configure .modal-footer').html(footer);
+	// update field data
+	window.directorypress_fields_backend_callback = function () {
+		jQuery(document).on('click', '.field_callback_link', function (e) {
+			
+			var _this = jQuery(this);
+			var callback = '';
+			var id = _this.attr('data-id');
+			var data = '';
+			var action = _this.attr('data-callback');
+			var after_ajax_text = '';
+			//var field_title = _this.attr('data-title');
+			var Form = jQuery('.offcanvas-body form').serialize();	
+			
+			
+			// declare callback based on action link data
+			if(action == 'field_edit'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-success').text('Update');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-success');
+				callback = 'directorypress_fields_edit_callback';
+				after_ajax_text = 'Updated';
+			}else if(action == 'field_options'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-success').text('Update');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-success');
+				callback = 'directorypress_fields_options_callback';
+				after_ajax_text = 'Updated';
+			}else if(action == 'field_search_settings'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-success').text('Update');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-success');
+				callback = 'directorypress_fields_search_settings_callback';
+				after_ajax_text = 'Updated';
+			}else if(action == 'field_delete'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-success').addClass('btn-danger').text('Delete');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-danger');
+				callback = 'directorypress_fields_delete_callback';
+				after_ajax_text = 'Deleted';
+			}else if(action == 'create_field'){
+				id = '';
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-success').addClass('btn-primary').text('Create');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-primary');
+				callback = 'directorypress_fields_create_new_callback';
+				after_ajax_text = 'Created';
+			}else if(action == 'create_group'){
+				id = '';
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-success').addClass('btn-primary').text('Create');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-primary');
+				callback = 'directorypress_fields_group_create_new_callback';
+				after_ajax_text = 'Created';
+			}else if(action == 'group_edit'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-danger').addClass('btn-success').text('Update');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-success');
+				callback = 'directorypress_fields_group_edit_callback';
+				after_ajax_text = 'Updated';
+			}else if(action == 'group_delete'){
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-success').addClass('btn-danger').text('Delete');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-danger');
+				jQuery('.offcanvas-footer .field_callback_link').removeClass('btn-primary').addClass('btn-danger');
+				callback = 'directorypress_fields_group_delete_callback';
+				after_ajax_text = 'Deleted';
 			}
-		});
-    });
-	jQuery(document).on('click', '#fields_configure .config-field-action-button', function (e) {
-		var Form = jQuery('#fields_configure form.config').serialize();	
-		jQuery('#fields_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: Form + '&action=directorypress_fields_config',
-			dataType: "html",
-			success: function (response) {
-				jQuery('#fields_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#fields_configure .modal-body').html(response);
-				//$('.directorypress-select2').select2();
-				//jQuery('#fields_configure .modal-footer').find('.edit-field-action-button').remove();
-				jQuery('#fields_configure .modal-footer').find('.cancel-btn').text('Close');
-				//fields_list();
+			
+			
+			if(action == 'field_delete' || action == 'group_delete'){
+				data = { 'action': callback, 'id': id};
+			}else{
+				data = Form + '&action='+callback;
 			}
+			
+			jQuery('.offcanvas-body').html(dp_offcanvas_loader);
+			_this.html(button_loader).prop('disabled', true);
+			
+			jQuery.ajax({
+				type: "POST",
+				url: directorypress_js_instance.ajaxurl,
+				data: data,
+				dataType: "html",
+				cache: false,
+				success: function (response) {
+					
+					jQuery('.offcanvas-body').find(dp_offcanvas_loader_wrapper).remove();
+					_this.find(button_loader_wrapper).remove();
+					jQuery('.offcanvas-body').html(response);
+					$('.directorypress-select2').select2();
+					jQuery('.offcanvas-body form .id').html('<input type="hidden" name="id" value="'+id+'">');
+					if(action == 'create_field' || action == 'create_group'){
+						if(jQuery('.offcanvas-body').find('.alert-danger').length != 0){
+							_this.prop('disabled', false).text('Create');
+						}else{
+							_this.prop('disabled', true).text(after_ajax_text);
+						}
+						
+					}else if(action == 'field_edit' || action == 'field_options' || action == 'field_search_settings' || action == 'group_edit'){
+						_this.prop('disabled', false).text(after_ajax_text);
+					}else{
+						_this.prop('disabled', true).text(after_ajax_text);
+					}
+					if(action == 'create_group' || action == 'group_edit' || action == 'group_delete'){
+						fields_group_list();
+					}else{
+						fields_list();
+					}
+					$('.directorypress-select2').select2();
+					
+				}
+			});
 		});
-    });
+	};
 	
-	// field search setting
-	jQuery(document).on('click', '#fields_configure .field_search_config', function (e) { 
-        var _this = jQuery(this);
-		var id = _this.attr('data-id');
-		var footer = '<button type="button" class="btn btn-primary search-config-field-action-button" data-id="'+id+'">Save</button><button type="button" class="btn btn-primary fields_configure" data-id="'+id+'">Back</button><button type="button" class="btn btn-default cancel-btn" data-dismiss="modal">Cancel</button>';
-		jQuery('#fields_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_search_config_action', 'id': id},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#fields_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#fields_configure .modal-body').html(response);
-				jQuery('#fields_configure .modal-body form .id').html('<input type="hidden" name="id" value="'+id+'">');
-				$('.directorypress-select2').select2();
-				jQuery('#fields_configure .modal-footer').html(footer);
-			}
+	// assign field group
+	window.directorypress_fields_assign_group = function(){
+		jQuery(document).on('change', '#assign_field_group', function (e) { 
+			var id = jQuery(this).attr('data-id');
+			var group_id = jQuery(this).children("option:selected").val();
+			//console.log(group_id);
+			jQuery(this).parent('.assign-group-selectbox').append(backdrop);
+			jQuery.ajax({
+				type: "POST",
+				url: directorypress_js_instance.ajaxurl,
+				data: { 'action': 'directorypress_fields_assign_group', 'id': id, 'group_id': group_id},
+				dataType: "json",
+				success: function (response) {
+					jQuery('.toast-body').html(response.message);	
+					const toastLiveExample = document.getElementById('directorypress-backend-toast-success')
+					  const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample, {'autohide': true})
+					toastBootstrap.show();
+					jQuery('.assign-group-selectbox').find(backdrop_wrapper).remove();
+					
+
+				}
+			});
 		});
-    });
-	jQuery(document).on('click', '#fields_configure .search-config-field-action-button', function (e) {
-		var Form = jQuery('#fields_configure form.search-config').serialize();	
-		jQuery('#fields_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: Form + '&action=directorypress_fields_search_config',
-			dataType: "html",
-			success: function (response) {
-				jQuery('#fields_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#fields_configure .modal-body').html(response);
-				//$('.directorypress-select2').select2();
-				//jQuery('#fields_configure .modal-footer').find('.edit-field-action-button').remove();
-				jQuery('#fields_configure .modal-footer').find('.cancel-btn').text('Close');
-				//fields_list();
-			}
+	}
+	window.fields_list = function (id) {
+
+		jQuery(document).on('hide.bs.offcanvas', '.offcanvas', function () {
+			jQuery('.field_callback_link').prop('disabled', false);
+			jQuery('#fields_list .fields_list_wrapper').html(loader);
+			jQuery.ajax({
+				type: "POST",
+				url: directorypress_js_instance.ajaxurl,
+				data: { 'action': 'directorypress_fields_list'},
+				dataType: "html",
+				cache: false,
+				success: function (response) {
+					jQuery('#fields_list .fields_list_wrapper').find(loader_wrapper).remove();
+					jQuery('#fields_list .fields_list_wrapper').html(response);
+					$('.directorypress-select2').select2();
+				}
+			});
 		});
-    });
+		 
+	};
+	window.fields_group_list = function () {
+		jQuery(document).on('hide.bs.offcanvas', '.offcanvas', function () {
+			jQuery('.field_callback_link').prop('disabled', false);
+			jQuery('#fields_group .fields_group_list_wrapper').html(loader);
+			jQuery.ajax({
+				type: "POST",
+				url: directorypress_js_instance.ajaxurl,
+				data: { 'action': 'directorypress_fields_group_list'},
+				dataType: "html",
+				success: function (response) {
+					jQuery('#fields_group .fields_group_list_wrapper').find(loader_wrapper).remove();
+					jQuery('#fields_group .fields_group_list_wrapper').html(response);	
+				}
+			});
+		});
+		 
+	};
 	
-	// asign field group
-	jQuery(document).on('change', '#assign_field_group', function (e) { 
-		var id = jQuery(this).attr('data-id');
-		var group_id = jQuery(this).children("option:selected").val();
-		console.log(group_id);
-		jQuery('#fields_configure .modal-body .assign_field_group_response').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_assign_group', 'id': id, 'group_id': group_id},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#fields_configure .modal-body .assign_field_group_response').find('.dpbackend-loader-wrapper').remove();
-				jQuery('#fields_configure .modal-body .assign_field_group_response').html(response);	
-				//jQuery('#fields_configure .modal-footer').find('.cancel-btn').text('Close');
-				//fields_group_list();
-			}
-		});
-    });
 	
-	// configure field
-	jQuery(document).on('click', '.fields_configure', function (e) {
-		var _this = jQuery(this);
-		var id = _this.attr('data-id');
-		
-		var field_type = _this.attr('data-type');
-		//console.log(field_type);
-		if(field_type == 'content' || field_type == 'tags' || field_type == 'address' || field_type == 'categories' || field_type == 'summary'){
-			var delete_button = '';
-		}else{
-			var delete_button = '<button type="button" class="btn btn-danger delete" data-id="'+id+'">Delete</button>';
-		}
-		jQuery('#fields_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_configure', 'id': id},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#fields_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#fields_configure .modal-body').html(response);
-				var footer = directorypress_fields_data.search_setting_button+directorypress_fields_data.setting_button+'<button type="button" class="btn btn-primary edit" data-id="'+id+'">Edit</button>'+delete_button+'<button type="button" class="btn btn-default cancel-btn" data-dismiss="modal">Cancel</button>';
-				jQuery('#fields_configure .modal-footer').html(footer);
-				
-			}
-		});
-    });
-	
-	// groups
-	
-	jQuery(document).on('click', 'a.create_group', function (e) { 
-		jQuery('#create_new_group .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_group_create_new_action'},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#create_new_group .modal-body').find(loader_wrapper).remove();
-				jQuery('#create_new_group .modal-body').html(response);
-				$('.directorypress-select2').select2();
-			}
-		});
-    });
-	jQuery(document).on('click', '.new-group-action-button', function (e) {
-        e.preventDefault();  
-        var _this = jQuery('#create_new_group form');
-		var Form = _this.serialize();
-        jQuery('#create_new_group .modal-body').append(loader);
-		//console.log(Form);
-        jQuery.ajax({
-            type: "POST",
-            url: directorypress_js_instance.ajaxurl,
-			data: Form + '&action=directorypress_fields_group_create_new',
-            dataType: "html",
-            success: function (response) {
-				jQuery('#create_new_group .modal-body').find(loader_wrapper).remove();
-				jQuery('#create_new_group .modal-body').html(response);
-				jQuery('#create_new_group .modal-footer').find('.cancel-btn').text('Close');
-				$('.directorypress-select2').select2();
-				fields_group_list();
-            }
-        });
-    });
-	
-	jQuery(document).on('click', '#groups_configure .delete', function (e) { 
-        var _this = jQuery(this);
-		var id = _this.attr('data-id');
-		var footer = '<button type="button" class="btn btn-primary delete-group-action-button" data-id="'+id+'">Delete</button><button type="button" class="btn btn-default cancel-btn" data-dismiss="modal">Cancel</button>';
-		
-		jQuery('#groups_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_group_delete_action', 'id': id},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#groups_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#groups_configure .modal-body').html(response);	
-				jQuery('#groups_configure .modal-footer').html(footer);	
-			}
-		});
-    });
-	jQuery(document).on('click', '#groups_configure .delete-group-action-button', function (e) { 
-		var id = jQuery("#groups_configure input[name='id']"). val();
-		jQuery('#groups_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_group_delete', 'id': id},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#groups_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#groups_configure .modal-body').html(response);	
-				jQuery('#groups_configure .modal-footer').find('.cancel-btn').text('Close');
-				fields_group_list();
-			}
-		});
-    });
-	jQuery(document).on('click', '#groups_configure .edit_group', function (e) { 
-        var _this = jQuery(this);
-		var id = _this.attr('data-id');
-		var footer = '<button type="button" class="btn btn-primary edit-group-action-button" data-id="'+id+'">Save</button><button type="button" class="btn btn-default cancel-btn" data-dismiss="modal">Cancel</button>';
-		jQuery('#groups_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_group_edit_action', 'id': id},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#groups_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#groups_configure .modal-body').html(response);
-				jQuery('#groups_configure .modal-body form .id').html('<input type="hidden" name="id" value="'+id+'">');
-				$('.directorypress-select2').select2();
-				jQuery('#groups_configure .modal-footer').html(footer);
-			}
-		});
-    });
-	jQuery(document).on('click', '#groups_configure .edit-group-action-button', function (e) {
-		var Form = jQuery('#groups_configure form.add-edit').serialize();	
-		jQuery('#groups_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: Form + '&action=directorypress_fields_group_edit',
-			dataType: "html",
-			success: function (response) {
-				jQuery('#groups_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#groups_configure .modal-body').html(response);
-				$('.directorypress-select2').select2();
-				//jQuery('#groups_configure .modal-footer').find('.edit-field-action-button').remove();
-				jQuery('#groups_configure .modal-footer').find('.cancel-btn').text('Close');
-				fields_group_list();
-			}
-		});
-    });
-	jQuery(document).on('click', 'a.groups_configure', function (e) {
-		var _this = jQuery(this);
-		var id = _this.attr('data-id');
-		var footer = '<button type="button" class="btn btn-primary edit_group" data-id="'+id+'">Edit</button><button type="button" class="btn btn-primary delete" data-id="'+id+'">Delete</button><button type="button" class="btn btn-default cancel-btn" data-dismiss="modal">Cancel</button>';
-		jQuery('#groups_configure .modal-body').append(loader);
-		jQuery.ajax({
-			type: "POST",
-			url: directorypress_js_instance.ajaxurl,
-			data: { 'action': 'directorypress_fields_group_configure', 'id': id},
-			dataType: "html",
-			success: function (response) {
-				jQuery('#groups_configure .modal-body').find(loader_wrapper).remove();
-				jQuery('#groups_configure .modal-body').html(response);
-				jQuery('#groups_configure .modal-footer').html(footer);
-				
-			}
-		});
-    });
-	// create new field
 	jQuery(document).on('click', 'a.directorypress-terms-admin-configuration', function (e) { 
 		jQuery('#directorypress_terms_configure .modal-body').append(loader);
 		var term_id = jQuery(this).attr('term_id');
@@ -406,40 +300,7 @@ var loader_wrapper = ".dpbackend-loader-wrapper";
 			}
 		});
     });
-	window.fields_list = function () {
-		jQuery(document).on('hide.bs.modal', '.directorypress-admin-modal', function () {
-			jQuery('#fields-ajax-response').html(loader);
-			jQuery.ajax({
-				type: "POST",
-				url: directorypress_js_instance.ajaxurl,
-				data: { 'action': 'directorypress_fields_list'},
-				dataType: "html",
-				cache: false,
-				success: function (response) {
-					jQuery('#fields-ajax-response').find(loader_wrapper).remove();
-					jQuery('#fields_list .fields_list_wrapper').html(response);
-					
-				}
-			});
-		});
-		 
-	};
-	window.fields_group_list = function () {
-		jQuery(document).on('hide.bs.modal', '.directorypress-admin-modal', function () {
-			jQuery('#groups-ajax-response').html(loader);
-			jQuery.ajax({
-				type: "POST",
-				url: directorypress_js_instance.ajaxurl,
-				data: { 'action': 'directorypress_fields_group_list'},
-				dataType: "html",
-				success: function (response) {
-					jQuery('#groups-ajax-response').find(loader_wrapper).remove();
-					jQuery('#fields_group .fields_group_list_wrapper').html(response);	
-				}
-			});
-		});
-		 
-	};
+	
 	window.directorypress_widget_color_picker = function () {
 		$('.color-picker').wpColorPicker({
 			change: _.throttle( function() { // For Customizer
@@ -473,15 +334,18 @@ var loader_wrapper = ".dpbackend-loader-wrapper";
 				stop: function( event, ui ) {
 					var new_order = $("#fields_order").val();
 					//console.log(new_order);
-					$('#fields-ajax-response').append(loader);
+					//$('#fields-ajax-response').append(loader);
 					$.ajax({
 						type: "POST",
 						url: directorypress_js_instance.ajaxurl,
 						data: { 'action': 'directorypress_fields_reorder', 'new_order': new_order},
-						dataType: "html",
+						dataType: "json",
 						success: function (response) {
-							$('#fields-ajax-response').find(loader_wrapper).remove();
-							$('#fields-ajax-response').html(response);	
+							//$('#fields-ajax-response').find(loader_wrapper).remove();
+							$('.toast-body').html(response.message);
+							const toastLiveExample = document.getElementById('directorypress-backend-toast-success')
+							const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample, {'autohide': true})
+							toastBootstrap.show()
 						}
 					});
 				}

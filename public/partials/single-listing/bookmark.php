@@ -8,8 +8,8 @@
 global $DIRECTORYPRESS_ADIMN_SETTINGS;
 $add_string = ($button_text)? esc_html__('Bookmark', 'DIRECTORYPRESS'): '';
 $remove_string = ($button_text)? esc_html__('Bookmarked', 'DIRECTORYPRESS'): '';
-$tooltip_add = (!$button_text)? 'data-toggle="tooltip" title="'.esc_attr__('Bookmark', 'DIRECTORYPRESS').'"':'';
-$tooltip_remove = (!$button_text)? 'data-toggle="tooltip" title="'.esc_attr__('Remove Bookmark', 'DIRECTORYPRESS').'"':'';
+$tooltip_add = (!$button_text)? 'data-bs-toggle="tooltip" title="'.esc_attr__('Bookmark', 'DIRECTORYPRESS').'"':'';
+$tooltip_remove = (!$button_text)? 'data-bs-toggle="tooltip" title="'.esc_attr__('Remove Bookmark', 'DIRECTORYPRESS').'"':'';
 $in_favourites_icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon'] : 'dicode-material-icons dicode-material-icons-heart';
 $not_in_favourites_icon = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon_type']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon']))? $DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_button_bookmark_icon'] : 'dicode-material-icons dicode-material-icons-heart-outline';
 ?>

@@ -41,7 +41,7 @@
 <div class="directorypress-content-wrap-fields-metabox">
 	<div class="row directorypress-field directorypress-form-group directorypress-form-horizontal">
 		
-		<div class="col-md-4 col-sm-4 col-xs-12">
+		<div class="col-lg-4 col-md-4 col-sm-12">
 			<label class="directorypress-col-md-1 directorypress-control-label">
 				<?php _e('Date:', 'DIRECTORYPRESS'); ?>
 			</label>
@@ -49,7 +49,7 @@
 				<input type="text" id="expiration_date" class="form-control" />
 			</div>
 		</div>
-		<div class="col-md-4 col-sm-4 col-xs-12">
+		<div class="col-lg-4 col-md-4 col-sm-12">
 			<?php $hour = date('H', intval($listing->expiration_date)); ?>
 			<?php $minute = date('i', intval($listing->expiration_date)); ?>
 			<input type="hidden" name="expiration_date_tmstmp" value="<?php echo esc_attr(intval($listing->expiration_date) - ($hour*3600) - ($minute*60)); ?>"/>
@@ -83,7 +83,7 @@
 				<option value="23" <?php if ($hour == '23') echo 'selected'; ?>>23</option>
 			</select>
 		</div>
-		<div class="col-md-4 col-sm-4 col-xs-12">
+		<div class="col-lg-4 col-md-4 col-sm-12">
 			<label class="directorypress-col-md-1 directorypress-control-label">
 				<?php _e('Minutes:', 'DIRECTORYPRESS'); ?>
 			</label>

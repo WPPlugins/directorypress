@@ -85,11 +85,11 @@ if (!function_exists('directorypress_renderMessages')) {
 			}elseif($type == 'info'){
 				$type_class = 'info';
 			}
-			$message_class = (is_admin()) ? $type : "alert alert-" . $type_class;
+			$message_class = 'alert alert-' . $type_class;
 
 			echo '<div class="' . esc_attr($message_class) . '">';
 			foreach ($messages AS $message) {
-				echo '<p>' . trim(preg_replace("/<p>(.*?)<\/p>/", "$1", $message)) . '</p>';
+				echo '<div>' . trim(preg_replace("/<p>(.*?)<\/p>/", "$1", $message)) . '</div>';
 			}
 			echo '</div>';
 		}

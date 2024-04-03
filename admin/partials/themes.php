@@ -20,7 +20,7 @@ $DirectoryPress_Admin_Panel = new DirectoryPress_Admin_Panel();
 					</p>
 				</div>
 				<div class="directorypress-box-content clearfix">
-					<div class="col-md-12 col-sm-12 col-xs-12">
+					<div class="col-12">
 						<div class="directorypress-extensions-content">
 							<?php DirectoryPress_Admin_Panel::dicode_products('category=themes&number=-1'); ?>
 						</div>

@@ -244,10 +244,11 @@ function directorypress_sorting_links($base_url, $defaults = array(), $return = 
 	}
 
 	$ordering['array'] = array();
-	$ordering['array']['rand'] = __('Random', 'DIRECTORYPRESS');
+	
 	if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_orderby_date']){
 		$ordering['array']['post_date'] = __('Sort By Date', 'DIRECTORYPRESS');
 	}
+	$ordering['array']['rand'] = __('Random', 'DIRECTORYPRESS');
 	if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_orderby_title']){
 		if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_orderby_title_az_za']){
 			$ordering['array']['az'] = __('A-Z', 'DIRECTORYPRESS');
@@ -471,8 +472,11 @@ if (!function_exists('directorypress_pagination_display')) {
 function directorypress_social_sharing_display($post_id, $button) {
 	global $directorypress_social_services, $DIRECTORYPRESS_ADIMN_SETTINGS;
 	$post_title = urlencode(get_the_title($post_id));
-	$thumb_url = wp_get_attachment_image_src(get_post_thumbnail_id($post_id), array(200, 200));
-	$post_thumbnail = urlencode($thumb_url[0]);
+	$post_thumbnail = '';
+	if (has_post_thumbnail( $post_id ) ){
+		$thumb_url = wp_get_attachment_image_src(get_post_thumbnail_id($post_id), array(200, 200));
+		$post_thumbnail = urlencode($thumb_url[0]);
+	}
 	if (get_post_type($post_id) == DIRECTORYPRESS_POST_TYPE) {
 		$listing = new directorypress_listing;
 		if ($listing->directorypress_init_lpost_listing($post_id))
@@ -521,7 +525,7 @@ function directorypress_social_sharing_display($post_id, $button) {
 				$share_url = 'https://t.me/share/url?url={url}&text=' . $post_url;
 		}
 
-		echo '<a href="'. esc_url($share_url) .'" data-toggle="tooltip" title="'.sprintf(__('Share on %s', 'DIRECTORYPRESS'), esc_attr($button)).'" target="_blank"><img src="'. DIRECTORYPRESS_RESOURCES_URL .'images/social/directorypress/'. esc_attr($button) .'.png" /></a>';
+		echo '<a href="'. esc_url($share_url) .'" data-bs-toggle="tooltip" title="'.sprintf(__('Share on %s', 'DIRECTORYPRESS'), esc_attr($button)).'" target="_blank"><img src="'. DIRECTORYPRESS_RESOURCES_URL .'images/social/directorypress/'. esc_attr($button) .'.png" /></a>';
 
 	}
 }
@@ -588,7 +592,7 @@ function directorypress_business_hours_status($listing, $time_string = false){
 add_action('directorypress_listing_submit_user_info', 'directorypress_listing_submit_user_info_function');
 function directorypress_listing_submit_user_info_function($content = ''){
 	if(!empty($content)){
-		echo '<a data-toggle="popover" data-placement="top" data-content="'.$content.'" data-trigger="click"><i class="far fa-question-circle"></i></a>';	
+		echo '<a data-bs-toggle="popover" data-placement="top" data-content="'.$content.'" data-trigger="click"><i class="far fa-question-circle"></i></a>';	
 	}
 }
 
@@ -596,7 +600,7 @@ add_action('directorypress_listing_submit_admin_info', 'directorypress_listing_s
 function directorypress_listing_submit_admin_info_function($field = ''){
 	global $directorypress_admin_info_strings;
 	if(!empty($field) && current_user_can('administrator')){
-		echo '<a class="admin_info_link" href="#" data-toggle="modal" data-target="#admin_info_modal" data-field="'. esc_attr($field).'"><i class="dicode-material-icons dicode-material-icons-information-variant"></i> '.esc_html__('Admin Docs', 'DIRECTORYPRESS').'</a>';	
+		echo '<a class="admin_info_link" href="#" data-bs-toggle="modal" data-bs-target="#admin_info_modal" data-field="'. esc_attr($field).'"><i class="dicode-material-icons dicode-material-icons-information-variant"></i> '.esc_html__('Admin Docs', 'DIRECTORYPRESS').'</a>';	
 	}
 }
 
@@ -660,12 +664,12 @@ function directorypress_listing_submit_admin_info_modal_function(){
 				echo '<div class="modal-content">';
 					echo '<div class="directorypress-modal-top-border"></div>';
 					echo '<div class="modal-header">';
-						echo '<button type="button" class="close" data-dismiss="modal">&times;</button>';
 						echo '<h4 class="modal-title">'. esc_html__('Help Docs For Admin', 'DIRECTORYPRESS') .'</h4>';
+						echo '<button type="button" class="btn-close" data-bs-dismiss="modal">&times;</button>';
 					echo '</div>';
 					echo '<div class="modal-body"></div>';
 					echo '<div class="modal-footer">';
-						echo '<button type="button" class="btn btn-default" data-dismiss="modal">'. esc_html__('Close', 'DIRECTORYPRESS') .'</button>';
+						echo '<button type="button" class="btn btn-default" data-bs-dismiss="modal">'. esc_html__('Close', 'DIRECTORYPRESS') .'</button>';
 					echo '</div>';
 				echo '</div>';
 			echo '</div>';
@@ -701,6 +705,7 @@ function directorypress_listing_sorting_panel($public_handler, $listing_style_to
 		echo '<div class="directorypress-listings-block-header switcher-panel-style-'. esc_attr($view_swither_panel_style) .' clearfix">';
 			do_action('directorypress_sorting_panel_before', $public_handler);
 			directorypress_found_listing_function($public_handler, $listing_style_to_show);
+			//echo '<div class="mobile-filter"><a data-bs-toggle="modal" data-bs-target="#offcanvas-mobile-search" role="button" aria-controls="offcanvas-mobile-search"><i class="dicode-material-icons dicode-material-icons-tune-vertical"></i></a></div>';
 			if ($public_handler->args['show_views_switcher'] || !$public_handler->args['hide_order']){
 				echo '<div class="'. esc_attr($view_swither_panel_style_class) .' directorypress-options-links clearfix">';
 					directorypress_listing_ordering_function($public_handler);
@@ -774,7 +779,7 @@ function directorypress_found_listing_function($public_handler){
 	}else{
 		if (!$public_handler->args['hide_count'] && !$public_handler->args['scroll']){
 			echo '<div class="directorypress-found-listings">';
-				echo esc_html__('Result Found', "DIRECTORYPRESS").'<span class="badge">'. esc_attr($public_handler->query->found_posts) .'</span>';
+				echo esc_html__('Result Found', "DIRECTORYPRESS").'<span class="badge text-bg-secondary">'. esc_attr($public_handler->query->found_posts) .'</span>';
 			echo '</div>';
 		}
 	}

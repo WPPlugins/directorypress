@@ -14,7 +14,7 @@
 			$term_count = ($instance->count) ? '('. $instance->getCount($term) .')': '';
 			$icon_image = '<span class="location-icon"><i class="dicode-material-icons dicode-material-icons-map-marker-outline"></i></span>';
 			
-			echo '<div class="directorypress-location-item col-md-' . esc_attr($instance->col) . ' col-sm-' . esc_attr($instance->col_tab) . ' col-xs-' . esc_attr($instance->col_mobile) . '">';	
+			echo '<div class="directorypress-location-item col-lg-' . esc_attr($instance->col) . ' col-md-' . esc_attr($instance->col_tab) . ' col-sm-' . esc_attr($instance->col_mobile) . '">';	
 				echo '<div class="directorypress-location-item-holder">';
 					echo '<div class="directorypress-parent-location">';
 						echo '<a href="' . get_term_link($term) . '" title="' . esc_attr($term->name) . esc_attr($term_count) . '"><span class="location-icon"><i class="dicode-material-icons dicode-material-icons-map-marker-outline"></i></span><span class="loaction-name">' . esc_html($term->name) .'</span><span class="location-item-numbers">'. esc_html($term_count) .'</span></a>';

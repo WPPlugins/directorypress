@@ -556,8 +556,8 @@ class DirectoryPress_Elementor_Category_Widget extends \Elementor\Widget_Base {
 					'size' => 100,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .directorypress-category-item.col-md-inline' => 'width: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .directorypress-category-item.col-md-inline .directorypress-category-holder' => 'width: 100%;',
+					'{{WRAPPER}} .directorypress-category-item.col-lg-inline' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .directorypress-category-item.col-lg-inline .directorypress-category-holder' => 'width: 100%;',
 				],
 			]
 		);
@@ -584,8 +584,8 @@ class DirectoryPress_Elementor_Category_Widget extends \Elementor\Widget_Base {
 					'size' => 100,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .directorypress-category-item.col-md-inline' => 'height: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .directorypress-category-item.col-md-inline .directorypress-category-holder' => 'height: 100%;',
+					'{{WRAPPER}} .directorypress-category-item.col-lg-inline' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .directorypress-category-item.col-lg-inline .directorypress-category-holder' => 'height: 100%;',
 				],
 			]
 		);

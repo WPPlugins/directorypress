@@ -80,15 +80,15 @@ function directorypress_terms_configuration_html($term_id) {
 	?>
 	<div class="directorypress-modal-content wp-clearfix">
 		<ul class="nav nav-tabs" id="tabContent">
-			<li class="active"><a href="#term-icon" data-toggle="tab"><?php _e('Term Icon', 'DIRECTORYPRESS'); ?></a></li>
-			<li><a href="#listing-icon" data-toggle="tab"><?php _e('Listing Icon', 'DIRECTORYPRESS'); ?></a></li>
-			<li><a href="#map-icon" data-toggle="tab"><?php _e('Map Icon', 'DIRECTORYPRESS'); ?></a></li>
-			<li><a href="#backgroubd-image" data-toggle="tab"><?php _e('Background', 'DIRECTORYPRESS'); ?></a></li>
-			<li><a href="#term-color" data-toggle="tab"><?php _e('Color', 'DIRECTORYPRESS'); ?></a></li>
+			<li class="nav-item"><a class="nav-link active" href="#term-icon" data-bs-toggle="tab"><?php _e('Term Icon', 'DIRECTORYPRESS'); ?></a></li>
+			<li class="nav-item"><a class="nav-link" href="#listing-icon" data-bs-toggle="tab"><?php _e('Listing Icon', 'DIRECTORYPRESS'); ?></a></li>
+			<li class="nav-item"><a class="nav-link" href="#map-icon" data-bs-toggle="tab"><?php _e('Map Icon', 'DIRECTORYPRESS'); ?></a></li>
+			<li class="nav-item"><a class="nav-link" href="#backgroubd-image" data-bs-toggle="tab"><?php _e('Background', 'DIRECTORYPRESS'); ?></a></li>
+			<li class="nav-item"><a class="nav-link" href="#term-color" data-bs-toggle="tab"><?php _e('Color', 'DIRECTORYPRESS'); ?></a></li>
 		</ul>
 		<div class="tab-content">
 			<form class="directorypress-terms-configuration-form" method="POST" action="">
-				<div class="tab-pane fade active in" id="term-icon">
+				<div class="tab-pane fade active show" id="term-icon">
 					<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
 						<div scope="row"><label for="directorypress_category_icon"><?php _e( 'Image Icon (Display on Category)', 'DIRECTORYPRESS' ); ?></label></div>
 						 <div><?php echo directorypress_render_cat_icon( $directorypress_category_icon ); ?></div>
@@ -196,7 +196,7 @@ function directorypress_category_edit_fields($term, $taxonomy ) {
 				$output .= '<div class="modal-body"></div>';
 				$output .= '<div class="modal-footer">';
 					$output .= '<button type="button" class="btn btn-primary update-btn">'. esc_html__('Update', 'DIRECTORYPRESS') .'</button>';
-					$output .= '<button type="button" class="btn btn-default cancel-btn" data-dismiss="modal">'. esc_html__('Close', 'DIRECTORYPRESS') .'</button>';
+					$output .= '<button type="button" class="btn btn-default cancel-btn" data-bs-dismiss="modal">'. esc_html__('Close', 'DIRECTORYPRESS') .'</button>';
 				$output .= '</div>';
 			$output .= '</div>';
 		$output .= '</div>';

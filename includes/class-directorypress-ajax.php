@@ -42,14 +42,14 @@ class directorypress_ajax {
 							'has_sticky_has_featured' => 0,
 							'order_by' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_orderby'],
 							'order' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_order'],
-							'hide_order' => (int)(!($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_orderby_links'])),
+							'hide_order' => (!($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_orderby_links'])),
 							'hide_count' => 0,
 							'hide_paginator' => 0,
 							'scrolling_paginator' => 0,
-							'show_views_switcher' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher'],
+							'show_views_switcher' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher'],
 							'listings_view_type' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher_default'],
-							'listings_view_grid_columns' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher_grid_columns'],
-							'grid_padding' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_grid_padding'],
+							'listings_view_grid_columns' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_views_switcher_grid_columns'],
+							'grid_padding' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_grid_padding'],
 							'summary_on_logo_hover' => 0,
 							'listing_post_style' => apply_filters('directorypress_archive_page_grid_style', $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style']),
 							'author' => 0,
@@ -67,7 +67,8 @@ class directorypress_ajax {
 							'autoplay_speed' => '1000' ,
 							'gutter' => '30' , 
 							'scroller_nav_style' => 2,
-							'2col_responsive' => 0,
+							'2col_responsive' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_responsive_grid'],
+							'masonry_layout' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_grid_masonry_display'],
 							'template' => 'partials/listing/wrapper.php',
 					), $_POST);
 				}else{
@@ -103,7 +104,7 @@ class directorypress_ajax {
 							'autoplay_speed' => '1000' , //cz custom
 							'gutter' => '30' , //cz custom
 							'scroller_nav_style' => 2,
-							'2col_responsive' => 0,
+							'2col_responsive' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_responsive_grid'],
 							'template' => array('partials/listing/wrapper.php'),
 					), $_POST);
 				}
@@ -117,12 +118,13 @@ class directorypress_ajax {
 				}
 				
 				if (isset($_POST['order_by'])) {
-					$_REQUEST['order_by'] = directorypress_get_input_value($_POST, 'order_by', $shortcode_atts['order_by']);
-					$_REQUEST['order'] = directorypress_get_input_value($_POST, 'order', $shortcode_atts['order']);
-				} elseif ($address && $radius) {
-					$shortcode_atts['order_by'] = 'distance';
-					$shortcode_atts['order'] = 'ASC';
+					$_REQUEST['order_by'] = $shortcode_atts['order_by'] = directorypress_get_input_value($_POST, 'order_by', $shortcode_atts['order_by']);
+					$_REQUEST['order'] = $shortcode_atts['order'] = directorypress_get_input_value($_POST, 'order', $shortcode_atts['order']);
 				}
+				//elseif ($address && $radius) {
+					//$shortcode_atts['order_by'] = 'distance';
+					//$shortcode_atts['order'] = 'ASC';
+				//}
 
 				
 				set_query_var('page', $shortcode_atts['paged']);

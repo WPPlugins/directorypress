@@ -611,7 +611,7 @@ function directorypress_GDouglasPeucker(source, kink) {
 		$(".directorypress-token").tokenize({ }); 
 	}
 	window.directorypress_popover = function() {
-		 $('[data-toggle="popover"]').popover();  
+		 $('[data-bs-toggle="popover"]').popover(); 
 	}
 	window.directorypress_sendGeoPolyAJAX = function(map_id, geo_poly_ajax) {
 		var map_attrs_array;
@@ -776,7 +776,7 @@ function directorypress_GDouglasPeucker(source, kink) {
 			}
 			directorypress_listing_rattings();
 			$('.directorypress-sorting').select2();
-			$('[data-toggle="tooltip"]').tooltip();
+			//$('[data-bs-toggle="tooltip"]').tooltip();
 			directorypress_ajax_loader_target_hide("directorypress-handler-"+responce_hash);
 			if (response_from_the_action_function.map_markers && typeof directorypress_maps[responce_hash] != 'undefined') {
 				if (do_replace) {
@@ -1188,6 +1188,7 @@ function directorypress_GDouglasPeucker(source, kink) {
 			} else {
 				form.find('button.directorypress-submit-button-hidden').trigger('click');
 			}
+			directorypress_mobile_search_modal_close();
 		}
 		var directorypress_search_requests_counter = 0;
 		var directorypress_startAJAXSearch = function(post_params, search_button_obj) {
@@ -1455,6 +1456,10 @@ function directorypress_GDouglasPeucker(source, kink) {
 			search_container.slideToggle();
 		});
 	}
+	window.directorypress_mobile_search_modal_close = function() {
+		
+		//$('#offcanvas-mobile-search').modal('hide');
+	}
 	window.directorypress_nicescroll = function() {
 			if (!$("body").hasClass("directorypress-touch")) {
 
@@ -1674,6 +1679,9 @@ function directorypress_find_get_parameter(parameterName) {
         e.preventDefault();
     });
 	
+	 
+	
+	
 	$(document).on('click', '.directorypress-tax-dropdowns-wrap', function(){
 		
 		
@@ -1684,6 +1692,7 @@ function directorypress_find_get_parameter(parameterName) {
 		$(document).find('.child').parent().append('<span class="search-sub-term-handle dicode-material-icons dicode-material-icons-chevron-down"></span>');
 		$(document).find('.sibling-wrapper .child').hide();
 	});
+	
 	$(document).on('click','.search-sub-term-handle', function (event) {
 	//$('.has_children').click(function(e){
 		//alert('fff');
@@ -1744,7 +1753,10 @@ function directorypress_find_get_parameter(parameterName) {
 			}
 		});	
 	}
-	$('[data-toggle="tooltip"]').tooltip();
+	const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+	const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+
+	//$('[data-bs-toggle="tooltip"]').tooltip();
 
 }(jQuery));
 jQuery(window).load(function($) {
@@ -1757,5 +1769,10 @@ jQuery(window).load(function($) {
 					});
 		}, 500);
 	}
-	
+	var adminbar = 0;
+	adminbar = jQuery("#wpadminbar").outerHeight();
+	var padding_top = jQuery("header").outerHeight() + adminbar;
+	var padding_bottom = jQuery("footer").outerHeight();
+	var offcanvas_height = jQuery(window).outerHeight();
+	jQuery('#offcanvas-mobile-search').css({'padding-top': padding_top+'px', 'padding-bottom': padding_bottom+'px', 'height': offcanvas_height+'px'});
 });

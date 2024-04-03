@@ -496,7 +496,14 @@ h5.premium-listing-text span {
 .directorypress-found-listings .badge{
 	margin-left:5px;
 }
-
+.mobile-filter{
+  float: right;
+  line-height: 70px;
+  font-size: 24px;
+}
+.rtl .mobile-filter{
+  float: left;
+}
 /* sorting panel styling  */
 .directorypress-options-links{
 	background: none;

@@ -1,3 +1,6 @@
+.elementor-widget-directorypress-main{
+	z-index:9999;
+}
 .field-wrap .admin_info_link,
 .directorypress-submit-form-section-label  .admin_info_link{
 	float: right;
@@ -836,7 +839,7 @@ ul {
 
 @media screen and (device-width: 768px) {
 	
-	.directorypress-submit-section-adv .col-sm-4 {
+	.directorypress-submit-section-adv .col-md-4 {
 		width: 33.3333%!important;
 		float: left!important
 	}
@@ -1162,7 +1165,7 @@ only screen and (max-width: 767px) {
 	padding: 0;
 	width: 100%!important
 }
-.directorypress_search_widget .directorypress-search-holder .form-group .cz-datetime .col-md-12 {
+.directorypress_search_widget .directorypress-search-holder .form-group .cz-datetime .col-lg-12 {
 	padding: 0!important
 }
 .directorypress_search_widget .directorypress-search-holder .search-element-col-1,
@@ -1915,7 +1918,7 @@ only screen and (max-width: 599px) {
 	text-transform: uppercase;
 	line-height: 1
 }
-
+.col-lg-inline,
 .col-md-inline,
 .col-sm-inline,
 .col-xs-inline {
@@ -1923,6 +1926,7 @@ only screen and (max-width: 599px) {
 	padding: 3px;
 	margin-bottom: 0
 }
+.col-lg-inline:not(.slick-slide),
 .col-md-inline:not(.slick-slide),
 .col-sm-inline:not(.slick-slide),
 .col-xs-inline:not(.slick-slide) {
@@ -2149,6 +2153,7 @@ only screen and (max-width: 599px) {
 	.directorypress-category-item {
 		display: block
 	}
+	.col-lg-inline,
 	.col-md-inline,
 	.col-sm-inline,
 	.col-xs-inline {

@@ -35,7 +35,7 @@ solution for the directory listing.', 'DIRECTORYPRESS'); ?></p>
 				</div>
 		<div class="container">
 			<div class="row services-row">
-					<div class="col-md-4 col-sm-6 col-xs-12">
+					<div class="col-lg-4 col-md-6 col-sm-12">
 						<div class="panel-Service-box green">
 							<div class="panel-service-icon"><i class="directorypress-flaticon-document58"></i></div>
 							<div class="panel-service-title"><?php echo esc_html__('Documentation', 'DIRECTORYPRESS'); ?></div>
@@ -45,7 +45,7 @@ solution for the directory listing.', 'DIRECTORYPRESS'); ?></p>
 							</div>
 						</div>
 					</div>
-					<div class="col-md-4 col-sm-6 col-xs-12">
+					<div class="col-lg-4 col-md-6 col-sm-12">
 						<div class="panel-Service-box blue">
 							<div class="panel-service-icon"><i class="directorypress-flaticon-document58"></i></div>
 							<div class="panel-service-title"><?php echo esc_html__('Support Desk', 'DIRECTORYPRESS'); ?></div>
@@ -55,7 +55,7 @@ solution for the directory listing.', 'DIRECTORYPRESS'); ?></p>
 							</div>
 						</div>
 					</div>
-					<div class="col-md-4 col-sm-6 col-xs-12">
+					<div class="col-lg-4 col-md-6 col-sm-12">
 						<div class="panel-Service-box pink">
 							<div class="panel-service-icon"><i class="directorypress-flaticon-document58"></i></div>
 							<div class="panel-service-title"><?php echo esc_html__('Suggestions', 'DIRECTORYPRESS'); ?></div>
@@ -65,7 +65,7 @@ solution for the directory listing.', 'DIRECTORYPRESS'); ?></p>
 							</div>
 						</div>
 					</div>
-					<div class="col-md-4 col-sm-6 col-xs-12">
+					<div class="col-lg-4 col-md-6 col-sm-12">
 						<a href="" target="_blank"><img src="<?php echo esc_url(DIRECTORYPRESS_URL .'admin/assets/images/themes.png'); ?>" alt="premium themes" /></a>
 					</div>
 			</div>

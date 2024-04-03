@@ -18,11 +18,11 @@ class DirectoryPress {
 	public $fields_handler_property;
 	public $media_handler_property;
 	public $settings_manager;
-	public $directorytypes_manager; // remove in free version
+	public $directorytypes_manager;
 	public $demo_data_manager;
 	public $packages_manager;
 	public $csv_manager;
-	public $updater; // remove in free version
+	public $updater;
 
 	public $current_directorytype = null;
 	public $directorytypes;
@@ -52,7 +52,7 @@ class DirectoryPress {
 		if ( defined( 'DIRECTORYPRESS_VERSION' ) ) {
 			$this->version = DIRECTORYPRESS_VERSION;
 		}else{
-			$this->version = '3.6.7';
+			$this->version = '3.6.8';
 		}
 		$this->plugin_name = 'directorypress';
 		define("DIRECTORYPRESS_OPTIONS_BUILD", $this->plugin_name . '_dirctorypress_options_build');

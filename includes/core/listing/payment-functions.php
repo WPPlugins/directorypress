@@ -53,7 +53,7 @@ function directorypress_package_purchase_limit($packages){
 	$new_packages = array();
     foreach($packages as $package):
 		$package_count = get_user_meta($user_id, '_renew_count_package_'.$package->id, true);
-		if(($package->number_of_package_renew_allowed !='' && $package_count >= $package->number_of_package_renew_allowed) && (!get_user_meta($user_id, '_listings_unlimited_'.$package->id, true) && get_user_meta($user_id, '_listings_number_'.$package->id, true) == 0)){
+		if(($package->number_of_package_renew_allowed !='' && $package_count >= $package->number_of_package_renew_allowed) && (!get_user_meta($user_id, '_listings_unlimited_'.$package->id, true) && !get_user_meta($user_id, '_listings_number_'.$package->id, true) > 0)){
 			$new_packages[] = $package->id;
 		}
     endforeach; 

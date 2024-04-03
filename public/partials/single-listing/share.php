@@ -10,7 +10,7 @@ global $DIRECTORYPRESS_ADIMN_SETTINGS;
 $post_id = $listing->post->ID;
 
 $text_string = ($button_text)? esc_html__('Share', 'DIRECTORYPRESS'): '';
-$tooltip = (!$button_text)? 'data-toggle="tooltip" title="'.esc_attr__('Share', 'DIRECTORYPRESS').'"':'';
+$tooltip = (!$button_text)? 'data-bs-toggle="tooltip" title="'.esc_attr__('Share', 'DIRECTORYPRESS').'"':'';
 $enabled = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_share_buttons']['enabled'];
 unset($enabled['placebo']);
 ?>

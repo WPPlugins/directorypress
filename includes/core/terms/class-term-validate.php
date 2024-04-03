@@ -21,7 +21,7 @@ class directorypress_terms_validator {
 		
 		if ($column_name == 'directorypress_category_configuration') {
 			//$url = $this->get_featured_image_url($term_id);
-			return $row . '<a class="directorypress-terms-admin-configuration" href="#" term_id="'.$term_id.'" data-toggle="modal" data-target="#directorypress_terms_configure">'. __("Configure", "DIRECTORYPRESS") . '</a>';
+			return $row . '<a class="directorypress-terms-admin-configuration" href="#" term_id="'.$term_id.'" data-bs-toggle="modal" data-bs-target="#directorypress_terms_configure">'. __("Configure", "DIRECTORYPRESS") . '</a>';
 		}
 		
 		return $row;

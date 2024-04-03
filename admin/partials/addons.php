@@ -19,11 +19,11 @@ $DirectoryPress_Admin_Panel = new DirectoryPress_Admin_Panel();
 					</p>
 				</div>
 				<div class="directorypress-box-content clearfix">
-					<div class="col-md-12 col-sm-12 col-xs-12">
+					<div class="col-12">
 						<div class="directorypress-extensions-content">
 							<?php DirectoryPress_Admin_Panel::dicode_products('category=directorypress-addons&number=-1'); ?>
 							<div class="row">
-								<div class="col-md-3 col-sm-6 col-xs-12 mt-30">
+								<div class="col-lg-3 col-md-6 col-sm-12 mt-30">
 									<a href="https://designinvento.net/request-a-quote/" target="_blank"><img src="<?php echo esc_url(DIRECTORYPRESS_URL .'admin/assets/images/req-extension.png'); ?>" alt="Request Extensions" /></a>
 								</div>
 							</div>

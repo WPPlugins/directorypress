@@ -13,23 +13,23 @@
 							if(!$field->is_field_in_line){
 								echo '<span class="directorypress-field-title">'. esc_html($field->name) .':</span>';
 							}else{
-								echo '<span class="directorypress-field-title" data-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
+								echo '<span class="directorypress-field-title" data-bs-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
 							}
 						}elseif($field->is_hide_name_on_grid == 'show_icon_label'){
 							if ($field->icon_image){
 								if(!$field->is_field_in_line){
 									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'"></span>';
 								}else{
-									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'" data-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
+									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'" data-bs-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
 								}
 							}
-							echo '<span class="directorypress-field-title" data-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
+							echo '<span class="directorypress-field-title" data-bs-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
 						}elseif($field->is_hide_name_on_grid == 'show_only_icon'){
 							if ($field->icon_image){
 								if(!$field->is_field_in_line){
 									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'"></span>';
 								}else{
-									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'" data-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto"></span>';
+									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'" data-bs-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto"></span>';
 								}
 							}
 						}
@@ -38,23 +38,23 @@
 							if(!$field->is_field_in_line){
 								echo '<span class="directorypress-field-title">'. esc_html($field->name) .':</span>';
 							}else{
-								echo '<span class="directorypress-field-title" data-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
+								echo '<span class="directorypress-field-title" data-bs-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
 							}
 						}elseif($field->is_hide_name_on_list == 'show_icon_label'){
 							if ($field->icon_image){
 								if(!$field->is_field_in_line){
 									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'"></span>';
 								}else{
-									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'" data-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
+									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'" data-bs-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
 								}
 							}
-							echo '<span class="directorypress-field-title" data-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
+							echo '<span class="directorypress-field-title" data-bs-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto">'. esc_html($field->name) .':</span>';
 						}elseif($field->is_hide_name_on_list == 'show_only_icon'){
 							if ($field->icon_image){
 								if(!$field->is_field_in_line){
 									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'"></span>';
 								}else{
-									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'" data-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto"></span>';
+									echo '<span class="directorypress-field-icon '. esc_attr($field->icon_image) .'" data-bs-toggle="tooltip" title="'.antispambot($field->value).'" data-placement="auto"></span>';
 								}
 							}
 						}

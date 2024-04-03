@@ -174,18 +174,7 @@ add_action('wp_ajax_nopriv_directorypress_ajax_login', 'directorypress_ajax_logi
 function directorypress_registration_function() {
     $username = $password = $email = $website = $first_name = $last_name = $nickname = $bio = '';
 	if (isset($_POST['submit'])) {
-        directorypress_registration_validation(
-        $_POST['username'],
-        $_POST['password'],
-        $_POST['email'],
-        $_POST['website'],
-        $_POST['fname'],
-        $_POST['lname'],
-        $_POST['nickname'],
-        $_POST['bio']
-		);
-		
-		// sanitize user form input
+       // sanitize user form input
         global $username, $password, $email, $website, $first_name, $last_name, $nickname, $bio;
         $username	= 	sanitize_user($_POST['username']);
         $password 	= 	sanitize_text_field($_POST['password']);
@@ -195,59 +184,62 @@ function directorypress_registration_function() {
         $last_name 	= 	sanitize_text_field($_POST['lname']);
         $nickname 	= 	sanitize_text_field($_POST['nickname']);
         $bio 		= 	sanitize_textarea_field($_POST['bio']);
+	   directorypress_registration_validation(
+			$username,
+			$password,
+			$email,
+			$website,
+			$first_name,
+			$last_name,
+			$nickname,
+			$bio
+		);
+		
+		
 
 		// call @function complete_registration to create the user
 		// only when no WP_error is found
         directorypress_complete_registration(
-        $username,
-        $password,
-        $email,
-        $website,
-        $first_name,
-        $last_name,
-        $nickname,
-        $bio
+			$username,
+			$password,
+			$email,
+			$website,
+			$first_name,
+			$last_name,
+			$nickname,
+			$bio
 		);
     }
 
-    directorypress_registration_form(
-    	$username,
-        $password,
-        $email,
-        $website,
-        $first_name,
-        $last_name,
-        $nickname,
-        $bio
-		);
+    directorypress_registration_form();
 }
 
-function directorypress_registration_form( $username, $password, $email, $website, $first_name, $last_name, $nickname, $bio ) {
+function directorypress_registration_form() {
 
    
 	echo '<div class="directorypress-default-registration-form">';
 		echo '<h4>'. esc_html__('Register', 'DIRECTORYPRESS') .'</h4>';
 		echo '<form action="' . esc_url($_SERVER['REQUEST_URI']) . '" method="post">';
 			echo '<p class="form-group">';
-				echo '<input class="form-control" placeholder="'. esc_attr__('Username', 'DIRECTORYPRESS') .'" type="text" name="username" value="' . (isset($_POST['username']) ? $username : '') . '">';
+				echo '<input class="form-control" placeholder="'. esc_attr__('Username', 'DIRECTORYPRESS') .'" type="text" name="username">';
 			echo '</p>';
 			echo '<p class="form-group">';
-				echo '<input class="form-control" placeholder="'. esc_attr__('Email', 'DIRECTORYPRESS') .'" type="text" name="email" value="' . (isset($_POST['email']) ? $email : '') . '">';
+				echo '<input class="form-control" placeholder="'. esc_attr__('Email', 'DIRECTORYPRESS') .'" type="text" name="email">';
 			echo '</p>';
 			echo '<p class="form-group">';
-				echo '<input class="form-control" placeholder="'. esc_attr__('First Name', 'DIRECTORYPRESS') .'" type="text" name="fname" value="' . (isset($_POST['fname']) ? $first_name : '') . '">';
+				echo '<input class="form-control" placeholder="'. esc_attr__('First Name', 'DIRECTORYPRESS') .'" type="text" name="fname">';
 			echo '</p>';
 			echo '<p class="form-group">';
-				echo '<input class="form-control" placeholder="'. esc_attr__('Last Name', 'DIRECTORYPRESS') .'" type="text" name="lname" value="' . (isset($_POST['lname']) ? $last_name : '') . '">';
+				echo '<input class="form-control" placeholder="'. esc_attr__('Last Name', 'DIRECTORYPRESS') .'" type="text" name="lname">';
 			echo '</p>';
 			echo '<p class="form-group">';
-				echo '<input class="form-control" placeholder="'. esc_attr__('Nickname', 'DIRECTORYPRESS') .'" type="text" name="nickname" value="' . (isset($_POST['nickname']) ? $nickname : '') . '">';
+				echo '<input class="form-control" placeholder="'. esc_attr__('Nickname', 'DIRECTORYPRESS') .'" type="text" name="nickname">';
 			echo '</p>';
 			echo '<p class="form-group">';
-				echo '<input class="form-control" placeholder="'. esc_attr__('Website', 'DIRECTORYPRESS') .'" type="text" name="website" value="' . (isset($_POST['website']) ? $website : '') . '">';
+				echo '<input class="form-control" placeholder="'. esc_attr__('Website', 'DIRECTORYPRESS') .'" type="text" name="website">';
 			echo '</p>';
 			echo '<p class="form-group">';
-				echo '<input class="form-control" placeholder="'. esc_attr__('Password', 'DIRECTORYPRESS') .'" type="password" name="password" value="' . (isset($_POST['password']) ? $password :'') . '">';
+				echo '<input class="form-control" placeholder="'. esc_attr__('Password', 'DIRECTORYPRESS') .'" type="password" name="password">';
 			echo '</p>';
 			echo '<p class="register-submit">';
 				echo '<input class="directorypress-register-button" type="submit" name="submit" value="'. esc_attr__('Register', 'DIRECTORYPRESS') .'"/>';

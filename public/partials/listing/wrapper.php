@@ -107,7 +107,7 @@
 						directorypress_pagination_display($public_handler->query, $public_handler->hash, $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_more_button'], $public_handler);
 					}
 				}else{
-					printf(__('Found', "DIRECTORYPRESS") . ' <span class="badge">%d</span> %s', esc_attr($public_handler->query->found_posts), _n($public_handler->directorypress_get_directoytype_of_listing()->single, $public_handler->directorypress_get_directoytype_of_listing()->plural, $public_handler->query->found_posts));
+					printf(__('Found', "DIRECTORYPRESS") . ' <span class="badge text-bg-secondary">%d</span> %s', esc_attr($public_handler->query->found_posts), _n($public_handler->directorypress_get_directoytype_of_listing()->single, $public_handler->directorypress_get_directoytype_of_listing()->plural, $public_handler->query->found_posts));
 				}
 			echo '</div>';
 		}

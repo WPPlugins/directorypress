@@ -76,8 +76,8 @@
 .directorypress-widget .search-form-style3 {
 	margin-top: 0!important
 }
-.directorypress-widget .cz-datetime .col-xs-12,
-.directorypress-widget .cz-datetime .col-xs-6 {
+.directorypress-widget .cz-datetime .col-sm-12,
+.directorypress-widget .cz-datetime .col-sm-6 {
 	margin-bottom: 10px
 }
 .search-element-col {
@@ -431,7 +431,7 @@ div:not(.search-result) .search-form-style2.directorypress-content-wrap.director
 	.search-element-col {
 		width: 100% !important;
 	}
-	.cz-datetime .col-xs-12 {
+	.cz-datetime .col-sm-12 {
 		margin-bottom: 10px
 	}
 }
@@ -918,14 +918,14 @@ div:not(.search-result) .search-form-style2.directorypress-content-wrap.director
 
 
 .directorypress_search_widget .directorypress-search-holder .czprice-slider,
-.czprice-slider.col-md-3 {
+.czprice-slider.col-lg-3 {
 	padding: 0 6px!important
 }
-.cz-areaalider.col-md-3,
-.cz-datetime.col-md-6 .col-md-6 {
+.cz-areaalider.col-lg-3,
+.cz-datetime.col-lg-6 .col-lg-6 {
 	padding: 0 5px
 }
-.czprice-slider .col-md-12 {
+.czprice-slider .col-lg-12 {
 	float: none!important
 }
 @media screen and (device-width: 768px) {
