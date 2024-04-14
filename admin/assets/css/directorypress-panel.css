@@ -916,13 +916,28 @@ table.packages i{
 	border-right:2px solid #eee;
 	margin-right:20px;
 }
+.rtl .dp-list-item .directorypress-fields-order-button {
+  float: right;
+  border-left: 2px solid #eee;
+  margin-right: 0;
+  border-right: 0;
+  margin-left: 20px;
+}
 .dp-list-item .directorypress-fields-order-button i{
 	color:#888;
+}
+.rtl .dp-list-item .directorypress-fields-order-button i{
+	margin-right:0;
 }
 .dp-list-item .directorypress-fields-content{
 	width:calc(100% - 70px);
 	float:left;
 	display:inline-block;
+}
+.rtl .directorypress-fields-action-buttons{
+	direction:rtl;
+	display:flex;
+	white-space: pre-wrap;
 }
 .dp-list-item a{
 	font-size:12px;

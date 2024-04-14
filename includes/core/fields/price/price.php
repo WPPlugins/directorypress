@@ -150,9 +150,8 @@ class directorypress_field_price extends directorypress_field {
 			$rules = 'numeric';
 			if ($this->is_this_field_requirable() && $this->is_required){
 				$rules .= '|required';
-				$validation->set_rules($field_index, $this->name, $rules);
 			}
-		
+			$validation->set_rules($field_index, $this->name, $rules);
 			if($this->price_field_type == 2){
 				$validation->set_rules($field_index_2, $this->name, $rules);
 			}

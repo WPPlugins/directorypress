@@ -152,7 +152,8 @@ class directorypress_fields_admin {
 							$output .= '<span class="dp-list-label">'. esc_html($item->name) .'</span>';
 							$output .= ' | ';
 							$output .= '<span class="badge bg-primary">' . esc_html($item->type) .'</span>';
-							$output .= '<div class="directorypress-fields-action-buttons">';
+							$rtl_attr = (is_rtl())? 'dir=rtl': '';
+							$output .= '<div class="directorypress-fields-action-buttons" '. esc_attr($rtl_attr) .'>';
 								$output .= '<a class="directorypress-field-action-link" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" data-id="'. esc_attr($item->id) .'" data-action="field_edit" data-title="'. esc_attr__('Edit Field:', 'DIRECTORYPRESS') .' '. esc_attr($item->name) .'" data-type="'. esc_attr($item->type) .'">'. esc_html__('edit', 'DIRECTORYPRESS').'</a>';
 								$output .= ' | ';
 								$output .= '<a class="directorypress-field-action-link" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" data-id="'. esc_attr($item->id) .'" data-action="field_options" data-title="'. esc_attr__('Options Setting Field:', 'DIRECTORYPRESS') .' '. esc_attr($item->name) .'" data-type="'. esc_attr($item->type) .'">'. esc_html__('Options', 'DIRECTORYPRESS').'</a>';

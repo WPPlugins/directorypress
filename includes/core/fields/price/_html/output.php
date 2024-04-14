@@ -1,4 +1,4 @@
-<div class="directorypress-field-item directorypress-field-type-<?php echo esc_attr($field->type); ?>">
+<div class="directorypress-field-item directorypress-field-id-<?php echo esc_attr($field->id); ?> directorypress-field-type-<?php echo esc_attr($field->type); ?>">
 	<span class="field-label">
 		<?php
 		if(!directorypress_is_listing_page()){

@@ -44,7 +44,7 @@
 		</div>
 	</div>
 </div>
-<div class="directorypress-backend-offcanvas offcanvas offcanvas-end" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+<div class="directorypress-backend-offcanvas offcanvas <?php if(is_rtl()){ echo 'offcanvas-start'; }else{ echo 'offcanvas-end'; } ?>" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
 	<div class="offcanvas-header">
 		<h5 class="offcanvas-title" id="directorypress-offcanvas-title"></h5>
 		<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -55,7 +55,7 @@
 		<button type="button" class="btn btn-secondary" data-bs-dismiss="offcanvas"><?php echo esc_html__('Close', 'DIRECTORYPRESS'); ?></button>
 	</div>
 </div>
-<div class="toast-container position-fixed bottom-0 mb-4 mr-4 end-0">
+<div class="toast-container position-fixed bottom-0 mb-4 <?php if(is_rtl()){ echo 'ml-4 start-0'; }else{ echo 'mr-4 end-0'; } ?>">
 	<div id="directorypress-backend-toast-success" class="toast align-items-center text-bg-success mt-4border-0" role="alert" aria-live="assertive" aria-atomic="true">
 		<div class="d-flex">
 			<div class="toast-body"></div>
