@@ -36,35 +36,9 @@ class Directorypress_Widget_Price extends WP_Widget {
 			echo wp_kses_post($before_title . $title . $after_title);
 		}
 		if(class_exists('DirectoryPress') && has_shortcode($post->post_content, 'directorypress-listing')){
-			$field_ids = $wpdb->get_results('SELECT id, type, slug FROM '.$wpdb->prefix.'directorypress_fields');
-			foreach( $field_ids as $field_id ) {
-				$singlefield_id = $field_id->id;
-				if($field_id->type == 'price' && ($field_id->slug == 'price' || $field_id->slug == 'Price') ){			
-					$price_field_id = $singlefield_id;
-				}				
-			}
-			
-			if(!empty($price_field_id)){
-				 if($style == 1 && isset($listing->fields[$price_field_id])){
-					echo  '<div class="directorypress-price-style1 clearfix">';
-						 wp_kses_post($listing->display_content_field($price_field_id));
-						
-					echo '</div>';
-				}elseif($style == 2 && isset($listing->fields[$price_field_id])){
-					echo '<div class="directorypress-price-style2-range clearfix">';
-						echo '<span class="price-range-string">'. wp_kses_post($listing->fields[$price_field_id]->range_options_out($listing)) .'</span>';
-						echo '<span class="price-range-value">'. wp_kses_post($listing->fields[$price_field_id]->renderValueOutput($listing)) .'</span>';
-					echo '</div>';
-					
-				}elseif($style == 3 && isset($listing->fields[$price_field_id])){
-					echo  '<div class="directorypress-price-style3 clearfix">';
-						wp_kses_post($listing->display_content_field($price_field_id));
-						
-					echo '</div>';
-				}else{
-					
-				}
-			}
+				
+			directorypress_display_template('partials/widgets/price/default.php', array('instance' => $instance, 'listing' => $listing));	
+				
 		}
 		echo wp_kses_post($after_widget);
 	}
