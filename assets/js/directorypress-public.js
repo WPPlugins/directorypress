@@ -923,7 +923,7 @@ function directorypress_GDouglasPeucker(source, kink) {
 				existing_listings = $(this).attr("id").replace("post-", "") + "," + existing_listings;
 			});
 
-			var ajax_params = {'action': 'directorypress_handler_request', 'do_append': 1, 'paged': paged, 'existing_listings': existing_listings, 'hash': directorypress_handler_hash};
+			var ajax_params = {'action': 'directorypress_handler_request', 'do_append': 1, 'paged': paged, 'existing_listings': existing_listings, 'hash': directorypress_handler_hash, 'dp_ajax_nonce': directorypress_js_instance.nonce};
 			for (var attrname in ajax_params) { post_params[attrname] = ajax_params[attrname]; }
 
 			if ($("#directorypress-maps-canvas-"+directorypress_handler_hash).length) {
@@ -983,9 +983,9 @@ function directorypress_GDouglasPeucker(source, kink) {
 				if(form.find('.directorypress-archive-search .directorypress-autocomplete-dropmenubox-locations input.ui-autocomplete-input').val() != 'undefined'){
 					if (form.find('.directorypress-submit-button-hidden').length) {
 						form.find('.directorypress-autocomplete-dropmenubox-locations input.ui-autocomplete-input').trigger('keypress');
-					}else{
-						$('.directorypress-archive-search form.directorypress-search-form').find('.directorypress-search-form-button button').trigger('click');
-					}
+					}//else{
+						//$('.directorypress-archive-search form.directorypress-search-form').find('.directorypress-search-form-button button').trigger('click');
+					//}
 				}
 			});
 			
@@ -1058,7 +1058,7 @@ function directorypress_GDouglasPeucker(source, kink) {
 
 				post_params['hash'] = directorypress_handler_hash;
 
-				var ajax_params = {'action': 'directorypress_handler_request'};
+				var ajax_params = {'action': 'directorypress_handler_request', 'dp_ajax_nonce': directorypress_js_instance.nonce};
 				// collect needed params from listing block
 				var listings_args_array;
 				if (listings_args_array = directorypress_get_handler_args_array(directorypress_handler_hash)) {
@@ -1251,7 +1251,7 @@ function directorypress_GDouglasPeucker(source, kink) {
 			var listings_args_array;
 			if (listings_args_array = directorypress_get_handler_args_array(directorypress_handler_hash)) {
 				var post_params = $.extend({}, listings_args_array);
-				var ajax_params = {'action': 'directorypress_handler_request', 'order_by': _orderby, 'order': _order, 'paged': 1, 'hash': directorypress_handler_hash};
+				var ajax_params = {'action': 'directorypress_handler_request', 'order_by': _orderby, 'order': _order, 'paged': 1, 'hash': directorypress_handler_hash, 'dp_ajax_nonce': directorypress_js_instance.nonce};
 				for (var attrname in ajax_params) { post_params[attrname] = ajax_params[attrname]; }
 
 				if ($("#directorypress-maps-canvas-"+directorypress_handler_hash).length) {
@@ -1311,7 +1311,7 @@ function directorypress_GDouglasPeucker(source, kink) {
 						existing_listings = $(this).attr("id").replace("post-", "") + "," + existing_listings;
 					});
 
-					var ajax_params = {'action': 'directorypress_handler_request', 'paged': paged, 'existing_listings': existing_listings, 'hash': directorypress_handler_hash};
+					var ajax_params = {'action': 'directorypress_handler_request', 'paged': paged, 'existing_listings': existing_listings, 'hash': directorypress_handler_hash, 'dp_ajax_nonce': directorypress_js_instance.nonce};
 					for (var attrname in ajax_params) { post_params[attrname] = ajax_params[attrname]; }
 							
 					if ($("#directorypress-maps-canvas-"+directorypress_handler_hash).length) {
@@ -1366,7 +1366,7 @@ function directorypress_GDouglasPeucker(source, kink) {
 			var listings_args_array;
 			if (listings_args_array = directorypress_get_handler_args_array(directorypress_handler_hash)) {
 				var post_params = $.extend({}, listings_args_array);
-				var ajax_params = {'action': 'directorypress_handler_request', 'paged': 1, 'hash': directorypress_handler_hash};
+				var ajax_params = {'action': 'directorypress_handler_request', 'paged': 1, 'hash': directorypress_handler_hash, 'dp_ajax_nonce': directorypress_js_instance.nonce};
 				for (var attrname in ajax_params) { post_params[attrname] = ajax_params[attrname]; }
 				
 				//window.history.pushState("", "", href);
@@ -1393,7 +1393,7 @@ function directorypress_GDouglasPeucker(source, kink) {
 			var listings_args_array;
 			if (listings_args_array = directorypress_get_handler_args_array(directorypress_handler_hash)) {
 				var post_params = $.extend({}, listings_args_array);
-				var ajax_params = {'action': 'directorypress_handler_request', 'paged': 1, 'hash': directorypress_handler_hash};
+				var ajax_params = {'action': 'directorypress_handler_request', 'paged': 1, 'hash': directorypress_handler_hash, 'dp_ajax_nonce': directorypress_js_instance.nonce};
 				for (var attrname in ajax_params) { post_params[attrname] = ajax_params[attrname]; }
 				
 				//window.history.pushState("", "", href);
@@ -1495,7 +1495,7 @@ function directorypress_GDouglasPeucker(source, kink) {
 			var AnswerPlaceholder = jQuery('#collapse1').find('textarea').attr('placeholder');
 			var FaqHeading = jQuery('.panel').find('h4').children('a').data('faq-heading');
 			var FaqHeading = FaqHeading.replace(/[^A-Za-z]+/g, '');
-			var content = "<div id='directorypress-faq-"+ list +"' class='panel panel-default'><div class='panel-heading'><h4 class='panel-title'><a data-toggle='collapse' data-parent='#accordion' href='#collapse" + list + "'>" + FaqHeading + " " + list + "</a></h4></div><div id='collapse" +list+ "' class='panel-collapse collapse'><div class='panel-body'><input type='text' class='form-control' name='faqtitle[" + list + "]' id='faq-" + list + "' placeholder='" + TitlePlaceholder + "'><textarea class='form-control' name='faqanswer[" + list + "]' rows='8' id='faq-ans-" + list + "' placeholder='" + AnswerPlaceholder + "'></textarea><a class='directorypress-delete-faq' href='#_' data-faq-id='"+ list + "'>"+DeleteButtonText+"</a></div></div></div>";
+			var content = "<div id='directorypress-faq-"+ list +"' class='panel panel-default'><div class='panel-heading'><h4 class='panel-title'><a data-bs-toggle='collapse' data-parent='#accordion' href='#collapse" + list + "'>" + FaqHeading + " " + list + "</a></h4></div><div id='collapse" +list+ "' class='panel-collapse collapse'><div class='panel-body'><input type='text' class='form-control' name='faqtitle[" + list + "]' id='faq-" + list + "' placeholder='" + TitlePlaceholder + "'><textarea class='form-control' name='faqanswer[" + list + "]' rows='8' id='faq-ans-" + list + "' placeholder='" + AnswerPlaceholder + "'></textarea><a class='directorypress-delete-faq' href='#_' data-faq-id='"+ list + "'>"+DeleteButtonText+"</a></div></div></div>";
 			jQuery(content).appendTo(itemWapper);
 		});
 		jQuery('#faq-wrapper').on('click', '.directorypress-delete-faq', function(e) {
@@ -1685,12 +1685,12 @@ function directorypress_find_get_parameter(parameterName) {
 	$(document).on('click', '.directorypress-tax-dropdowns-wrap', function(){
 		
 		
-		$('.parent').each(function() {
+		$('.directorypress-dropmenubox .parent').each(function() {
 			
 			$(this).nextUntil(':not(.child)').addBack().wrapAll('<div class="sibling-wrapper" />');
 		});
-		$(document).find('.child').parent().append('<span class="search-sub-term-handle dicode-material-icons dicode-material-icons-chevron-down"></span>');
-		$(document).find('.sibling-wrapper .child').hide();
+		$(document).find('.directorypress-dropmenubox .child').parent().append('<span class="search-sub-term-handle dicode-material-icons dicode-material-icons-chevron-down"></span>');
+		$(document).find('.directorypress-dropmenubox .sibling-wrapper .child').hide();
 	});
 	
 	$(document).on('click','.search-sub-term-handle', function (event) {

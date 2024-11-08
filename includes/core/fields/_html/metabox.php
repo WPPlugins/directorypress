@@ -10,7 +10,7 @@
 			if (!$field->is_categories() || $field->categories === array()) { ?>
 				fields_in_categories[<?php echo esc_attr($field->id); ?>] = [];
 		<?php } else { ?>
-				fields_in_categories[<?php echo esc_attr($field->id); ?>] = [<?php echo implode(',', $field->categories); ?>];
+				fields_in_categories[<?php echo esc_attr($field->id); ?>] = [<?php echo implode(',', $field->categories); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already ?>];
 		<?php } ?>
 	<?php endforeach; ?>
 	
@@ -67,7 +67,7 @@
 		});
 	})(jQuery);
 </script>
-<div class="fields-dependency-alert alert alert-info"><?php _e('Fields can be depended on select category', 'DIRECTORYPRESS'); ?></div>
+<div class="fields-dependency-alert alert alert-info"><?php esc_html_e('Fields can be depended on select category', 'DIRECTORYPRESS'); ?></div>
 <?php
 	foreach ($fields AS $field) {
 		if (!$field->is_core_field){

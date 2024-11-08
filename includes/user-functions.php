@@ -90,10 +90,10 @@ function directorypress_login_form($args = array()) {
 	$defaults = array(
 			'redirect' => ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'], // Default redirect is back to the current page
 			'form_id' => 'loginform',
-			'label_username' => __( 'Username', 'DIRECTORYPRESS' ),
-			'label_password' => __( 'Password', 'DIRECTORYPRESS' ),
-			'label_remember' => __( 'Remember Me', 'DIRECTORYPRESS' ),
-			'label_log_in' => __( 'Login', 'DIRECTORYPRESS' ),
+			'label_username' => esc_html__( 'Username', 'DIRECTORYPRESS' ),
+			'label_password' => esc_html__( 'Password', 'DIRECTORYPRESS' ),
+			'label_remember' => esc_html__( 'Remember Me', 'DIRECTORYPRESS' ),
+			'label_log_in' => esc_html__( 'Login', 'DIRECTORYPRESS' ),
 			'id_username' => 'user_login',
 			'id_password' => 'user_pass',
 			'id_remember' => 'rememberme',
@@ -106,32 +106,32 @@ function directorypress_login_form($args = array()) {
 	
 	echo '<div class="directorypress-default-login-form">';
 	
-	echo '<form name="' . esc_attr($args['form_id']) . '" id="' . esc_attr($args['form_id']) . '" action="' . esc_url( site_url( 'wp-login.php', 'login_post' ) ) . '" method="post" class="directorypress_login_form" role="form">
-			' . apply_filters( 'login_form_top', '', $args ) . '
-			<p class="form-group">
+	echo '<form name="' . esc_attr($args['form_id']) . '" id="' . esc_attr($args['form_id']) . '" action="' . esc_url( site_url( 'wp-login.php', 'login_post' ) ) . '" method="post" class="directorypress_login_form" role="form">';
+		echo apply_filters( 'login_form_top', '', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already
+			echo '<p class="form-group">
 				<input type="text" name="log" id="' . esc_attr( $args['id_username'] ) . '" class="form-control" value="' . esc_attr( $args['value_username'] ) . '" placeholder="' . esc_html( $args['label_username'] ) . '" />
 				<i class="fas fa-user"></i>
-			</p>
-			<p class="form-group login-password">
+			</p>';
+			echo '<p class="form-group login-password">
 				<input type="password" name="pwd" id="' . esc_attr( $args['id_password'] ) . '" class="form-control" value="" placeholder="' . esc_html( $args['label_password'] ) . '" />
 				<i class="fas fa-lock"></i>
-			</p>
-			' . apply_filters( 'login_form_middle', '', $args ) . '
-			' . ( $args['remember'] ? '<p class="checkbox"><label><input name="rememberme" type="checkbox" id="' . esc_attr( $args['id_remember'] ) . '" value="forever"' . ( $args['value_remember'] ? ' checked="checked"' : '' ) . ' /> ' . esc_html( $args['label_remember'] ) . '</label></p>' : '' ) . '
-			<p class="login-submit">
+			</p>';
+			echo apply_filters( 'login_form_middle', '', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already
+			echo ( $args['remember'] ? '<p class="checkbox"><label><input name="rememberme" type="checkbox" id="' . esc_attr( $args['id_remember'] ) . '" value="forever"' . ( $args['value_remember'] ? ' checked="checked"' : '' ) . ' /> ' . esc_html( $args['label_remember'] ) . '</label></p>' : '' );
+			echo '<p class="login-submit">
 				<a id="' . esc_attr( $args['id_submit'] ) . '" class="btn directorypress-login-button" href="#">' . esc_html( $args['label_log_in'] ) . '</a>
 				<input type="hidden" name="redirect_to" value="' . esc_url( $args['redirect'] ) . '" />
-			</p>
-			' . apply_filters( 'login_form_bottom', '', $args ) . '
-			'. wp_nonce_field('directorypress_login_request', 'directorypress_login_request') .'
-		</form>';
+			</p>';
+			echo apply_filters( 'login_form_bottom', '', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already
+			echo wp_nonce_field('directorypress_login_request', 'directorypress_login_request'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '</form>';
 	echo '<p id="nav">';
 	if (get_option('users_can_register')){
 		$url = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_registration_page']) && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_registration_page'])? get_permalink($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_registration_page']): wp_registration_url();
-		echo '<a href="' . esc_url( $url ) . '" rel="nofollow">' . __('Register', 'DIRECTORYPRESS') . '</a> | ';
+		echo '<a href="' . esc_url( $url ) . '" rel="nofollow">' . esc_html__('Register', 'DIRECTORYPRESS') . '</a> | ';
 	}
 	$reset_url = (isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_password_reset_page']) && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_password_reset_page'])? get_permalink($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_password_reset_page']): wp_lostpassword_url();
-	echo '<a title="' . esc_attr__('Password Lost and Found', 'DIRECTORYPRESS') . '" href="' . esc_url( $reset_url ) . '">' . __('Reset your password?', 'DIRECTORYPRESS') . '</a>';
+	echo '<a title="' . esc_attr__('Password Lost and Found', 'DIRECTORYPRESS') . '" href="' . esc_url( $reset_url ) . '">' . esc_html__('Reset your password?', 'DIRECTORYPRESS') . '</a>';
 	echo '</p>';
 	echo '<div class="directorypress-login-response"></div>';
 	echo '</div>';

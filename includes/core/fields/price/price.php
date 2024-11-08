@@ -33,15 +33,15 @@ class directorypress_field_price extends directorypress_field {
 
 		if ($action == 'config') {
 			$validation = new directorypress_form_validation();
-			$validation->set_rules('currency_symbol', __('Currency symbol', 'DIRECTORYPRESS'), 'required');
-			$validation->set_rules('decimal_separator', __('Decimal separator', 'DIRECTORYPRESS'), 'required|max_length[1]');
-			$validation->set_rules('thousands_separator', __('Thousands separator', 'DIRECTORYPRESS'), 'max_length[1]');
-			$validation->set_rules('symbol_position', __('Currency symbol position', 'DIRECTORYPRESS'), 'integer');
-			$validation->set_rules('hide_decimals', __('Hide decimals', 'DIRECTORYPRESS'), 'required');
-			$validation->set_rules('has_input_options', __('Has input options', 'DIRECTORYPRESS'), 'is_checked');
-			$validation->set_rules('has_frontend_currency', __('Has Frontend Currency', 'DIRECTORYPRESS'), 'is_checked');
-			$validation->set_rules('price_field_type', __('Price Field Type', 'DIRECTORYPRESS'), 'integer');
-			$validation->set_rules('range_options[]', __('Range options', 'DIRECTORYPRESS'));
+			$validation->set_rules('currency_symbol', esc_html__('Currency symbol', 'DIRECTORYPRESS'), 'required');
+			$validation->set_rules('decimal_separator', esc_html__('Decimal separator', 'DIRECTORYPRESS'), 'required|max_length[1]');
+			$validation->set_rules('thousands_separator', esc_html__('Thousands separator', 'DIRECTORYPRESS'), 'max_length[1]');
+			$validation->set_rules('symbol_position', esc_html__('Currency symbol position', 'DIRECTORYPRESS'), 'integer');
+			$validation->set_rules('hide_decimals', esc_html__('Hide decimals', 'DIRECTORYPRESS'), 'required');
+			$validation->set_rules('has_input_options', esc_html__('Has input options', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('has_frontend_currency', esc_html__('Has Frontend Currency', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('price_field_type', esc_html__('Price Field Type', 'DIRECTORYPRESS'), 'integer');
+			$validation->set_rules('range_options[]', esc_html__('Range options', 'DIRECTORYPRESS'));
 			if ($validation->run()) {
 				if ( current_user_can( 'manage_options' ) ) {
 					$result = $validation->result_array();
@@ -58,10 +58,10 @@ class directorypress_field_price extends directorypress_field {
 									'range_options' => $result['range_options[]'],
 							)
 						)), array('id' => $id), null, array('%d'))) {
-							directorypress_add_notification(__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
+							directorypress_add_notification(esc_html__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
 					}
 				}else{
-					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
+					directorypress_add_notification(esc_html__('no permission!', 'DIRECTORYPRESS'), 'error');
 				}
 			} else {
 				$this->currency_symbol = $validation->result_array('currency_symbol');
@@ -235,7 +235,7 @@ class directorypress_field_price extends directorypress_field {
 	
 	/* public function validate_csv_values($value, &$errors) {
 		if (!is_numeric($value)) {
-			$errors[] = sprintf(__('The %s field must contain only numbers.', 'DIRECTORYPRESS'), $this->name);
+			$errors[] = sprintf(esc_html__('The %s field must contain only numbers.', 'DIRECTORYPRESS'), $this->name);
 		}
 
 		return $value;

@@ -14,7 +14,7 @@ function directorypress_package_price($package) {
 	$price = apply_filters('directorypress_submitlisting_package_price', null, $package);
 	if($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_pricing_plan_style'] == 'pplan-style-4'){
 		$spliter = '';
-		$for = __('For', 'DIRECTORYPRESS');
+		$for = esc_html__('For', 'DIRECTORYPRESS');
 	}else{
 		$spliter = '&#47;';
 		$for = '';
@@ -22,19 +22,19 @@ function directorypress_package_price($package) {
 	if (!is_null($price)) {
 		if (!$package->package_no_expiry) {
 			if ($package->package_duration_unit == 'day' && $package->package_duration == 1)
-				$price .= '<span class="directorypress-price-period">'.$spliter . __('Per day', 'DIRECTORYPRESS') . '</span>';
+				$price .= '<span class="directorypress-price-period">'.$spliter . esc_html__('Per day', 'DIRECTORYPRESS') . '</span>';
 			elseif ($package->package_duration_unit == 'day' && $package->package_duration > 1)
 				$price .= '<span class="directorypress-price-period">'.$spliter . $for.' '.  $package->package_duration . ' ' . _n('day', 'days', $package->package_duration, 'DIRECTORYPRESS') . '</span>';
 			elseif ($package->package_duration_unit == 'week' && $package->package_duration == 1)
-				$price .= '<span class="directorypress-price-period">'.$spliter . __('Per week', 'DIRECTORYPRESS');
+				$price .= '<span class="directorypress-price-period">'.$spliter . esc_html__('Per week', 'DIRECTORYPRESS');
 			elseif ($package->package_duration_unit == 'week' && $package->package_duration > 1)
 				$price .= '<span class="directorypress-price-period">'.$spliter . $for.' '. $package->package_duration . ' ' . _n('week', 'weeks', $package->package_duration, 'DIRECTORYPRESS') . '</span>';
 			elseif ($package->package_duration_unit == 'month' && $package->package_duration == 1)
-				$price .= '<span class="directorypress-price-period">'.$spliter . __('Per month', 'DIRECTORYPRESS');
+				$price .= '<span class="directorypress-price-period">'.$spliter . esc_html__('Per month', 'DIRECTORYPRESS');
 			elseif ($package->package_duration_unit == 'month' && $package->package_duration > 1)
 				$price .= '<span class="directorypress-price-period">'.$spliter . $for.' '. $package->package_duration . ' ' . _n('month', 'months', $package->package_duration, 'DIRECTORYPRESS') . '</span>';
 			elseif ($package->package_duration_unit == 'year' && $package->package_duration == 1)
-				$price .= '<span class="directorypress-price-period">'.$spliter . __('Per Year', 'DIRECTORYPRESS') . '</span>';
+				$price .= '<span class="directorypress-price-period">'.$spliter . esc_html__('Per Year', 'DIRECTORYPRESS') . '</span>';
 			elseif ($package->package_duration_unit == 'year' && $package->package_duration > 1)
 				$price .= '<span class="directorypress-price-period">'.$spliter . $for.' '. $package->package_duration . ' ' . _n('year', 'years', $package->package_duration, 'DIRECTORYPRESS') . '</span>';
 		}

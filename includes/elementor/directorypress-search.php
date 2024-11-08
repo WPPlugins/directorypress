@@ -42,7 +42,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget name.
 	 */
 	public function get_name() {
-		return 'search';
+		return 'dp_search';
 	}
 
 	/**
@@ -56,7 +56,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return __( 'Search Form', 'DIRECTORYPRESS' );
+		return esc_html__( 'Search Form', 'DIRECTORYPRESS' );
 	}
 
 
@@ -116,20 +116,20 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->start_controls_section(
 				'setting_section',
 				[
-					'label' => __( 'Setting', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Setting', 'DIRECTORYPRESS' ),
 					'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 				]
 			);
 			$this->add_control(
 				'show_keywords_search',
 				[
-					'label' => __( 'Turn On Keyword Search', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Turn On Keyword Search', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'0' => __( 'No', 'DIRECTORYPRESS' ),
-						'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+						'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+						'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 					],
 					'default' => 1,
 					//'condition' => [
@@ -140,13 +140,13 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keywords_ajax_search',
 				[
-					'label' => __( 'Turn On Ajax Keyword Search', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Turn On Ajax Keyword Search', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'0' => __( 'No', 'DIRECTORYPRESS' ),
-						'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+						'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+						'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 					],
 					'default' => 1,
 					'condition' => [
@@ -157,9 +157,9 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keywords_search_examples',
 				[
-					'label' => __( 'Keywords Examples', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Keywords Examples', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
-					'description' => __( 'Comma-separated list of suggestions to try to search', 'DIRECTORYPRESS' ),
+					'description' => esc_html__( 'Comma-separated list of suggestions to try to search', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::TEXT,
 					'default' => '',
 				]
@@ -167,7 +167,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'what_search',
 				[
-					'label' => __( 'Default keywords', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Default keywords', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::TEXT,
 					'default' => '',
@@ -176,13 +176,13 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'show_categories_search',
 				[
-					'label' => __( 'Turn On Category Search', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Turn On Category Search', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'0' => __( 'No', 'DIRECTORYPRESS' ),
-						'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+						'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+						'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 					],
 					'default' => 1,
 					//'condition' => [
@@ -193,14 +193,14 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'categories_search_depth',
 				[
-					'label' => __( 'Category Depth Level', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Category Depth Level', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'1' => __( 'Level 1', 'DIRECTORYPRESS' ),
-						'2' => __( 'Level 2', 'DIRECTORYPRESS' ),
-						//'3' => __( 'Level 3', 'DIRECTORYPRESS' ),
+						'1' => esc_html__( 'Level 1', 'DIRECTORYPRESS' ),
+						'2' => esc_html__( 'Level 2', 'DIRECTORYPRESS' ),
+						//'3' => esc_html__( 'Level 3', 'DIRECTORYPRESS' ),
 					],
 					'default' => 1,
 					'condition' => [
@@ -221,13 +221,13 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'show_locations_search',
 				[
-					'label' => __( 'Turn On Location Search', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Turn On Location Search', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'0' => __( 'No', 'DIRECTORYPRESS' ),
-						'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+						'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+						'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 					],
 					'default' => 1,
 					//'condition' => [
@@ -238,14 +238,14 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'locations_search_depth',
 				[
-					'label' => __( 'Locations Depth Level', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Locations Depth Level', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'1' => __( 'Level 1', 'DIRECTORYPRESS' ),
-						'2' => __( 'Level 2', 'DIRECTORYPRESS' ),
-						'3' => __( 'Level 3', 'DIRECTORYPRESS' ),
+						'1' => esc_html__( 'Level 1', 'DIRECTORYPRESS' ),
+						'2' => esc_html__( 'Level 2', 'DIRECTORYPRESS' ),
+						'3' => esc_html__( 'Level 3', 'DIRECTORYPRESS' ),
 					],
 					'default' => 1,
 					'condition' => [
@@ -256,13 +256,13 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'show_address_search',
 				[
-					'label' => __( 'Show Address Search?', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Show Address Search?', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'0' => __( 'No', 'DIRECTORYPRESS' ),
-						'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+						'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+						'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 					],
 					'default' => 1,
 					//'condition' => [
@@ -273,7 +273,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'address',
 				[
-					'label' => __( 'Default address', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Default address', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::TEXT,
 					'default' => '',
@@ -285,13 +285,13 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'show_radius_search',
 				[
-					'label' => __( 'Show Radius Search?', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Show Radius Search?', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'0' => __( 'No', 'DIRECTORYPRESS' ),
-						'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+						'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+						'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 					],
 					'default' => 1,
 					//'condition' => [
@@ -302,7 +302,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'radius',
 				[
-					'label' => __( 'Default Radius', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Default Radius', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::TEXT,
 					'default' => '',
@@ -314,13 +314,13 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'advanced_open',
 				[
-					'label' => __( 'Advanced Search Panel Always Open', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Advanced Search Panel Always Open', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'0' => __( 'No', 'DIRECTORYPRESS' ),
-						'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+						'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+						'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 					],
 					'default' => 0,
 				]
@@ -328,13 +328,13 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'hide_search_button',
 				[
-					'label' => __( 'Hide Search Button', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Hide Search Button', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'0' => __( 'No', 'DIRECTORYPRESS' ),
-						'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+						'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+						'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 					],
 					'default' => 0,
 				]
@@ -342,13 +342,13 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'show_default_field_label',
 				[
-					'label' => __( 'Turn On Default Field Labels', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Turn On Default Field Labels', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'0' => __( 'No', 'DIRECTORYPRESS' ),
-						'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+						'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+						'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 					],
 					'default' => 0,
 				]
@@ -356,7 +356,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'fields_height',
 				[
-					'label' => __( 'Fields Height', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Fields Height', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -379,7 +379,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'gap_in_fields',
 				[
-					'label' => __( 'Fields Gap', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Fields Gap', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -398,7 +398,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'fields_margin_top',
 				[
-					'label' => __( 'Fields Margin Top', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Fields Margin Top', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -420,7 +420,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'fields_margin_bottom',
 				[
-					'label' => __( 'Fields Margin Bottom', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Fields Margin Bottom', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -442,7 +442,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'keyword_field_width',
 				[
-					'label' => __( 'Keyword Field Width', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Keyword Field Width', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ '%' ],
 					'range' => [
@@ -464,7 +464,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'location_field_width',
 				[
-					'label' => __( 'Location Field Width', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Location Field Width', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ '%' ],
 					'range' => [
@@ -486,7 +486,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'custom_fields_width',
 				[
-					'label' => __( 'All Custom Fields Width', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'All Custom Fields Width', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ '%' ],
 					'range' => [
@@ -504,7 +504,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'radius_field_width',
 				[
-					'label' => __( 'Radius Field Width', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Radius Field Width', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ '%' ],
 					'range' => [
@@ -526,7 +526,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'button_field_width',
 				[
-					'label' => __( 'Search Button Width', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Search Button Width', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ '%' ],
 					'range' => [
@@ -548,7 +548,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'button_margin_top',
 				[
-					'label' => __( 'Button Margin Top', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Button Margin Top', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -579,14 +579,14 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->start_controls_section(
 				'content_section',
 				[
-					'label' => __( 'Content', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Content', 'DIRECTORYPRESS' ),
 					'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 				]
 			);
 			$this->add_control(
 				'directorytype',
 				[
-					'label' => __( 'Select Directory', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Select Directory', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
@@ -597,9 +597,9 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'uid',
 				[
-					'label' => __( 'Unique ID', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Unique ID', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
-					'description' => __( 'Insert unique id if you like to connect this module to a specific module like map or search(optional)', 'DIRECTORYPRESS' ),
+					'description' => esc_html__( 'Insert unique id if you like to connect this module to a specific module like map or search(optional)', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::TEXT,
 					'default' => '',
 				]
@@ -607,7 +607,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'categories',
 				[
-					'label' => __( 'Select Specific Categories', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Select Specific Categories', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => true,
@@ -618,7 +618,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'locations',
 				[
-					'label' => __( 'Select Specific Locations', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Select Specific Locations', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => true,
@@ -629,7 +629,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'search_fields',
 				[
-					'label' => __( 'Select Specific Fields', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Select Specific Fields', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => true,
@@ -640,7 +640,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'search_fields_advanced',
 				[
-					'label' => __( 'Select Specific Fields For Advanced Panel', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Select Specific Fields For Advanced Panel', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => true,
@@ -656,14 +656,14 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->start_controls_section(
 				'style_section',
 				[
-					'label' => __( 'From Style', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'From Style', 'DIRECTORYPRESS' ),
 					'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 				]
 			);
 			$this->add_responsive_control(
 				'form_padding',
 				[
-					'label' => __( 'Search Form Padding', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Search Form Padding', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px' ],
 					'selectors' => [
@@ -675,14 +675,14 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Border::get_type(),
 				[
 					'name' => 'form_border',
-					'label' => __( 'Search Form Border', 'plugin-domain' ),
+					'label' => esc_html__( 'Search Form Border', 'plugin-domain' ),
 					'selector' => '{{WRAPPER}} .directorypress-search-form',
 				]
 			);
 			$this->add_responsive_control(
 				'form_border_radius',
 				[
-					'label' => __( 'Search Form Border Radius', 'plugin-domain' ),
+					'label' => esc_html__( 'Search Form Border Radius', 'plugin-domain' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -702,8 +702,8 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Background::get_type(),
 				[
 					'name' => 'form_background',
-					'label' => __( 'Search Form Background', 'DIRECTORYPRESS' ),
-					'description' => __( 'Search Form Background', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Search Form Background', 'DIRECTORYPRESS' ),
+					'description' => esc_html__( 'Search Form Background', 'DIRECTORYPRESS' ),
 					'types' => [ 'classic', 'gradient' ],
 					'selector' => '{{WRAPPER}} .directorypress-search-form',
 				]
@@ -717,7 +717,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->start_controls_section(
 				'field_section',
 				[
-					'label' => __( 'Common Fields', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Common Fields', 'DIRECTORYPRESS' ),
 					'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 				]
 			);
@@ -735,7 +735,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'field_text_color',
 				[
-					'label' => __( 'Text Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Text Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control' => 'color: {{VALUE}}',
@@ -746,7 +746,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'field_placeholder_color',
 				[
-					'label' => __( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control::placeholder, .directorypress-search-form .directorypress-search-holder .form-control::-webkit-input-placeholder, .directorypress-search-form .directorypress-search-holder .form-control::-moz-placeholder, .directorypress-search-form .directorypress-search-holder .form-control:-moz-placeholder' => 'color: {{VALUE}}',
@@ -757,7 +757,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'field_label_color',
 				[
-					'label' => __( 'Label Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Label Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form label' => 'color: {{VALUE}}',
@@ -767,7 +767,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'field_icon_color',
 				[
-					'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-form-control-feedback' => 'color: {{VALUE}}',
@@ -779,7 +779,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'field_icon_bg_color',
 				[
-					'label' => __( 'Icon Background Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-form-control-feedback' => 'background-color: {{VALUE}}',
@@ -791,7 +791,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'field_background_color',
 				[
-					'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control' => 'background-color: {{VALUE}}',
@@ -804,7 +804,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Box_Shadow::get_type(),
 				[
 					'name' => 'field_box_shadow',
-					'label' => __( 'Box Shadow', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Box Shadow', 'DIRECTORYPRESS' ),
 					'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control,
 					{{WRAPPER}} .directorypress-search-holder .select2-selection--single,
 					{{WRAPPER}} .directorypress-search-holder .select2-container--default .select2-selection--single',
@@ -822,7 +822,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'field_background_color_focus',
 				[
-					'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control:focus' => 'background-color: {{VALUE}}',
@@ -835,7 +835,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Box_Shadow::get_type(),
 				[
 					'name' => 'field_box_shadow_hover',
-					'label' => __( 'Box Shadow', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Box Shadow', 'DIRECTORYPRESS' ),
 					'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control:focus,
 					{{WRAPPER}} .directorypress-search-holder .select2-selection--single:focus,
 					{{WRAPPER}} .directorypress-search-holder .select2-container--default .select2-selection--single:focus',
@@ -847,7 +847,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'field_padding',
 				[
-					'label' => __( 'Padding', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Padding', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px'],
 					'default' => [
@@ -866,7 +866,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'field_icon_box_margin',
 				[
-					'label' => __( 'Icon Margin', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon Margin', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px'],
 					'default' => [
@@ -883,7 +883,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'field_icon_box_width',
 				[
-					'label' => __( 'Icon box width', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon box width', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -901,7 +901,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'field_icon_box_height',
 				[
-					'label' => __( 'Icon box height', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon box height', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -919,7 +919,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'field_icon_box_border_radius',
 				[
-					'label' => __( 'Icon Box Border Radius', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon Box Border Radius', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px', '%'],
 					'default' => [
@@ -936,7 +936,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'field_icon_size',
 				[
-					'label' => __( 'Field Icon Font Size', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Field Icon Font Size', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -957,7 +957,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'field_border-radius',
 				[
-					'label' => __( 'Field Border Radius', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Field Border Radius', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px', '%'],
 					'default' => [
@@ -976,7 +976,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'field_border_title',
 				[
-					'label' => __( 'Field Border', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Field Border', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::HEADING,
 					'separator' => 'before',
 				]
@@ -985,7 +985,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Border::get_type(),
 				[
 					'name' => 'field_border',
-					'label' => __( 'Border', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Border', 'DIRECTORYPRESS' ),
 					'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control,
 					{{WRAPPER}} .directorypress-search-holder .select2-selection--single,
 					{{WRAPPER}} .directorypress-search-holder .select2-container--default .select2-selection--single',
@@ -995,7 +995,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'field_placeholder_typo_control_title',
 				[
-					'label' => __( 'Field Typography', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Field Typography', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::HEADING,
 					'separator' => 'before',
 				]
@@ -1004,7 +1004,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Typography::get_type(),
 				[
 					'name' => 'field_placehoder_typography',
-					'label' => __( 'Typography', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Typography', 'DIRECTORYPRESS' ),
 					'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 					'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .form-control,
 					{{WRAPPER}} .directorypress-search-holder .select2-selection--single,
@@ -1014,7 +1014,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'field_label_typo_control_title',
 				[
-					'label' => __( 'Field Label Typography', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Field Label Typography', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::HEADING,
 					'separator' => 'before',
 				]
@@ -1023,7 +1023,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Typography::get_type(),
 				[
 					'name' => 'field_label_typography',
-					'label' => __( 'Typography', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Typography', 'DIRECTORYPRESS' ),
 					'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 					'selector' => '{{WRAPPER}} .directorypress-search-form label',
 				]
@@ -1037,7 +1037,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'keyword_field_section',
 			[
-				'label' => __( 'Keyword Field', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Keyword Field', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1055,7 +1055,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keyword_field_text_color',
 				[
-					'label' => __( 'Text Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Text Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .keyword-search .form-control' => 'color: {{VALUE}}'
@@ -1065,7 +1065,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keyword_field_placeholder_color',
 				[
-					'label' => __( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-holder .keyword-search .form-control::placeholder' => 'color: {{VALUE}}',
@@ -1078,7 +1078,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keyword_field_label_color',
 				[
-					'label' => __( 'Label Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Label Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .keyword-search label' => 'color: {{VALUE}}',
@@ -1088,7 +1088,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keyword_field_icon_color',
 				[
-					'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form  .keyword-search .directorypress-form-control-feedback' => 'color: {{VALUE}}',
@@ -1098,7 +1098,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keyword_field_icon_bg_color',
 				[
-					'label' => __( 'Icon Background Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .keyword-search .directorypress-form-control-feedback' => 'background-color: {{VALUE}}'
@@ -1108,7 +1108,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keyword_field_background_color',
 				[
-					'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .keyword-search .form-control' => 'background-color: {{VALUE}}'
@@ -1119,7 +1119,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Box_Shadow::get_type(),
 				[
 					'name' => 'keyword_field_box_shadow',
-					'label' => __( 'Box Shadow', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Box Shadow', 'DIRECTORYPRESS' ),
 					'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder  .keyword-search .form-control',
 				]
 			);
@@ -1135,7 +1135,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keyword_field_background_color_focus',
 				[
-					'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder  .keyword-search .form-control:focus' => 'background-color: {{VALUE}}'
@@ -1146,7 +1146,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Box_Shadow::get_type(),
 				[
 					'name' => 'keyword_field_box_shadow_hover',
-					'label' => __( 'Box Shadow', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Box Shadow', 'DIRECTORYPRESS' ),
 					'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .keyword-search .form-control:focus',
 				]
 			);
@@ -1156,7 +1156,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'keyword_field_padding',
 				[
-					'label' => __( 'Padding', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Padding', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px'],
 					'default' => [
@@ -1173,7 +1173,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'keyword_field_icon_box_margin',
 				[
-					'label' => __( 'Icon Margin', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon Margin', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px'],
 					'default' => [
@@ -1190,7 +1190,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'keyword_field_icon_box_width',
 				[
-					'label' => __( 'Icon box width', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon box width', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -1208,7 +1208,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'keyword_field_icon_box_height',
 				[
-					'label' => __( 'Icon box height', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon box height', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -1226,7 +1226,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'keyword_field_icon_box_border_radius',
 				[
-					'label' => __( 'Icon Box Border Radius', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Icon Box Border Radius', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px', '%'],
 					'default' => [
@@ -1243,7 +1243,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'keyword_field_icon_size',
 				[
-					'label' => __( 'Field Icon Font Size', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Field Icon Font Size', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -1262,7 +1262,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'keyword_field_border-radius',
 				[
-					'label' => __( 'Field Border Radius', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Field Border Radius', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px', '%'],
 					'default' => [
@@ -1279,7 +1279,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keyword_field_border_title',
 				[
-					'label' => __( 'Field Border', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Field Border', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::HEADING,
 					'separator' => 'before',
 				]
@@ -1288,7 +1288,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Border::get_type(),
 				[
 					'name' => 'keyword_field_border',
-					'label' => __( 'Border', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Border', 'DIRECTORYPRESS' ),
 					'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .keyword-search .form-control',
 				]
 			);
@@ -1296,7 +1296,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keyword_field_placeholder_typo_control_title',
 				[
-					'label' => __( 'Field Typography', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Field Typography', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::HEADING,
 					'separator' => 'before',
 				]
@@ -1305,7 +1305,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Typography::get_type(),
 				[
 					'name' => 'keyword_field_placehoder_typography',
-					'label' => __( 'Typography', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Typography', 'DIRECTORYPRESS' ),
 					'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 					'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .keyword-search .form-control',
 				]
@@ -1313,7 +1313,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'keyword_field_label_typo_control_title',
 				[
-					'label' => __( 'Field Label Typography', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Field Label Typography', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::HEADING,
 					'separator' => 'before',
 				]
@@ -1322,7 +1322,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Typography::get_type(),
 				[
 					'name' => 'keyword_field_label_typography',
-					'label' => __( 'Typography', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Typography', 'DIRECTORYPRESS' ),
 					'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 					'selector' => '{{WRAPPER}} .directorypress-search-form .keyword-search label',
 				]
@@ -1335,7 +1335,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'category_field_section',
 			[
-				'label' => __( 'Category Field', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Category Field', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1353,7 +1353,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'category_field_text_color',
 					[
-						'label' => __( 'Text Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Text Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .category-search .form-control' => 'color: {{VALUE}}'
@@ -1363,7 +1363,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'category_field_placeholder_color',
 					[
-						'label' => __( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-holder .category-search .form-control::placeholder' => 'color: {{VALUE}}',
@@ -1376,7 +1376,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'category_field_label_color',
 					[
-						'label' => __( 'Label Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Label Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .category-search label' => 'color: {{VALUE}}',
@@ -1386,7 +1386,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'category_field_icon_color',
 					[
-						'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form  .category-search .directorypress-form-control-feedback' => 'color: {{VALUE}}',
@@ -1396,7 +1396,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'category_field_icon_bg_color',
 					[
-						'label' => __( 'Icon Background Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .category-search .directorypress-form-control-feedback' => 'background-color: {{VALUE}}'
@@ -1406,7 +1406,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'category_field_background_color',
 					[
-						'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .category-search .form-control' => 'background-color: {{VALUE}}'
@@ -1417,14 +1417,14 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					\Elementor\Group_Control_Box_Shadow::get_type(),
 					[
 						'name' => 'category_field_box_shadow',
-						'label' => __( 'Box Shadow', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Box Shadow', 'DIRECTORYPRESS' ),
 						'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder  .category-search .form-control',
 					]
 				);
 				$this->add_responsive_control(
 					'category_field_border-radius',
 					[
-						'label' => __( 'Field Border Radius', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Field Border Radius', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::DIMENSIONS,
 						'size_units' => [ 'px', '%'],
 						'default' => [
@@ -1450,7 +1450,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'category_field_background_color_focus',
 					[
-						'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder  .category-search .form-control:focus' => 'background-color: {{VALUE}}'
@@ -1461,14 +1461,14 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					\Elementor\Group_Control_Box_Shadow::get_type(),
 					[
 						'name' => 'category_field_box_shadow_hover',
-						'label' => __( 'Box Shadow', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Box Shadow', 'DIRECTORYPRESS' ),
 						'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .category-search .form-control:focus',
 					]
 				);
 				$this->add_responsive_control(
 					'category_field_border-radius-focus',
 					[
-						'label' => __( 'Field Border Radius on focus', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Field Border Radius on focus', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::DIMENSIONS,
 						'size_units' => [ 'px', '%'],
 						'default' => [
@@ -1487,7 +1487,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'category_field_padding',
 					[
-						'label' => __( 'Padding', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Padding', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::DIMENSIONS,
 						'size_units' => [ 'px'],
 						'default' => [
@@ -1504,7 +1504,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'category_field_icon_box_margin',
 					[
-						'label' => __( 'Icon Margin', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon Margin', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::DIMENSIONS,
 						'size_units' => [ 'px'],
 						'default' => [
@@ -1521,7 +1521,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'category_field_icon_box_width',
 					[
-						'label' => __( 'Icon box width', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon box width', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::SLIDER,
 						'size_units' => [ 'px' ],
 						'range' => [
@@ -1539,7 +1539,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'category_field_icon_box_height',
 					[
-						'label' => __( 'Icon box height', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon box height', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::SLIDER,
 						'size_units' => [ 'px' ],
 						'range' => [
@@ -1557,7 +1557,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'category_field_icon_box_border_radius',
 					[
-						'label' => __( 'Icon Box Border Radius', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon Box Border Radius', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::DIMENSIONS,
 						'size_units' => [ 'px', '%'],
 						'default' => [
@@ -1574,7 +1574,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'category_field_icon_size',
 					[
-						'label' => __( 'Field Icon Font Size', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Field Icon Font Size', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::SLIDER,
 						'size_units' => [ 'px' ],
 						'range' => [
@@ -1594,7 +1594,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'category_field_border_title',
 					[
-						'label' => __( 'Field Border', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Field Border', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::HEADING,
 						'separator' => 'before',
 					]
@@ -1603,7 +1603,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					\Elementor\Group_Control_Border::get_type(),
 					[
 						'name' => 'category_field_border',
-						'label' => __( 'Border', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Border', 'DIRECTORYPRESS' ),
 						'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .category-search .form-control',
 					]
 				);
@@ -1611,7 +1611,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'category_field_placeholder_typo_control_title',
 					[
-						'label' => __( 'Field Typography', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Field Typography', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::HEADING,
 						'separator' => 'before',
 					]
@@ -1620,7 +1620,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					\Elementor\Group_Control_Typography::get_type(),
 					[
 						'name' => 'category_field_placehoder_typography',
-						'label' => __( 'Typography', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Typography', 'DIRECTORYPRESS' ),
 						'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 						'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .category-search .form-control',
 					]
@@ -1628,7 +1628,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'category_field_label_typo_control_title',
 					[
-						'label' => __( 'Field Label Typography', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Field Label Typography', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::HEADING,
 						'separator' => 'before',
 					]
@@ -1637,7 +1637,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					\Elementor\Group_Control_Typography::get_type(),
 					[
 						'name' => 'category_field_label_typography',
-						'label' => __( 'Typography', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Typography', 'DIRECTORYPRESS' ),
 						'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 						'selector' => '{{WRAPPER}} .directorypress-search-form .category-search label',
 					]
@@ -1650,7 +1650,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'address_field_section',
 			[
-				'label' => __( 'Address Field', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Address Field', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1668,7 +1668,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'address_field_text_color',
 					[
-						'label' => __( 'Text Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Text Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .address-search .form-control' => 'color: {{VALUE}}'
@@ -1678,7 +1678,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'address_field_placeholder_color',
 					[
-						'label' => __( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Placeholder Text Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-holder .address-search .form-control::placeholder' => 'color: {{VALUE}}',
@@ -1691,7 +1691,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'address_field_label_color',
 					[
-						'label' => __( 'Label Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Label Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .address-search label' => 'color: {{VALUE}}',
@@ -1701,7 +1701,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'address_field_icon_color',
 					[
-						'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form  .address-search .directorypress-form-control-feedback' => 'color: {{VALUE}}',
@@ -1711,7 +1711,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'address_field_icon_bg_color',
 					[
-						'label' => __( 'Icon Background Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .address-search .directorypress-form-control-feedback' => 'background-color: {{VALUE}}'
@@ -1721,7 +1721,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'address_field_background_color',
 					[
-						'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .address-search .form-control' => 'background-color: {{VALUE}}'
@@ -1732,7 +1732,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					\Elementor\Group_Control_Box_Shadow::get_type(),
 					[
 						'name' => 'address_field_box_shadow',
-						'label' => __( 'Box Shadow', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Box Shadow', 'DIRECTORYPRESS' ),
 						'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder  .address-search .form-control',
 					]
 				);
@@ -1748,7 +1748,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'address_field_background_color_focus',
 					[
-						'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::COLOR,
 						'selectors' => [
 							'{{WRAPPER}} .directorypress-search-form .directorypress-search-holder  .address-search .form-control:focus' => 'background-color: {{VALUE}}'
@@ -1759,7 +1759,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					\Elementor\Group_Control_Box_Shadow::get_type(),
 					[
 						'name' => 'address_field_box_shadow_hover',
-						'label' => __( 'Box Shadow', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Box Shadow', 'DIRECTORYPRESS' ),
 						'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .address-search .form-control:focus',
 					]
 				);
@@ -1769,7 +1769,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'address_field_padding',
 					[
-						'label' => __( 'Padding', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Padding', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::DIMENSIONS,
 						'size_units' => [ 'px'],
 						'default' => [
@@ -1786,7 +1786,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'address_field_icon_box_margin',
 					[
-						'label' => __( 'Icon Margin', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon Margin', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::DIMENSIONS,
 						'size_units' => [ 'px'],
 						'default' => [
@@ -1803,7 +1803,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'address_field_icon_box_width',
 					[
-						'label' => __( 'Icon box width', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon box width', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::SLIDER,
 						'size_units' => [ 'px' ],
 						'range' => [
@@ -1821,7 +1821,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'address_field_icon_box_height',
 					[
-						'label' => __( 'Icon box height', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon box height', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::SLIDER,
 						'size_units' => [ 'px' ],
 						'range' => [
@@ -1839,7 +1839,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'address_field_icon_box_border_radius',
 					[
-						'label' => __( 'Icon Box Border Radius', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Icon Box Border Radius', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::DIMENSIONS,
 						'size_units' => [ 'px', '%'],
 						'default' => [
@@ -1856,7 +1856,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'address_field_icon_size',
 					[
-						'label' => __( 'Field Icon Font Size', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Field Icon Font Size', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::SLIDER,
 						'size_units' => [ 'px' ],
 						'range' => [
@@ -1875,7 +1875,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_responsive_control(
 					'address_field_border-radius',
 					[
-						'label' => __( 'Field Border Radius', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Field Border Radius', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::DIMENSIONS,
 						'size_units' => [ 'px', '%'],
 						'default' => [
@@ -1892,7 +1892,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'address_field_border_title',
 					[
-						'label' => __( 'Field Border', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Field Border', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::HEADING,
 						'separator' => 'before',
 					]
@@ -1901,7 +1901,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					\Elementor\Group_Control_Border::get_type(),
 					[
 						'name' => 'address_field_border',
-						'label' => __( 'Border', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Border', 'DIRECTORYPRESS' ),
 						'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .address-search .form-control',
 					]
 				);
@@ -1909,7 +1909,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'address_field_placeholder_typo_control_title',
 					[
-						'label' => __( 'Field Typography', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Field Typography', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::HEADING,
 						'separator' => 'before',
 					]
@@ -1918,7 +1918,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					\Elementor\Group_Control_Typography::get_type(),
 					[
 						'name' => 'address_field_placehoder_typography',
-						'label' => __( 'Typography', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Typography', 'DIRECTORYPRESS' ),
 						'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 						'selector' => '{{WRAPPER}} .directorypress-search-form .directorypress-search-holder .address-search .form-control',
 					]
@@ -1926,7 +1926,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				$this->add_control(
 					'address_field_label_typo_control_title',
 					[
-						'label' => __( 'Field Label Typography', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Field Label Typography', 'DIRECTORYPRESS' ),
 						'type' => \Elementor\Controls_Manager::HEADING,
 						'separator' => 'before',
 					]
@@ -1935,7 +1935,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 					\Elementor\Group_Control_Typography::get_type(),
 					[
 						'name' => 'address_field_label_typography',
-						'label' => __( 'Typography', 'DIRECTORYPRESS' ),
+						'label' => esc_html__( 'Typography', 'DIRECTORYPRESS' ),
 						'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 						'selector' => '{{WRAPPER}} .directorypress-search-form .address-search label',
 					]
@@ -1947,7 +1947,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'location_field_section',
 			[
-				'label' => __( 'Location Field', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Location Field', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1959,22 +1959,22 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->start_controls_section(
 				'button_section',
 				[
-					'label' => __( 'Button', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Button', 'DIRECTORYPRESS' ),
 					'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 				]
 			);
 			$this->add_control(
 				'search_button_type',
 				[
-					'label' => __( 'Search Button Type', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Search Button Type', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'multiple' => false,
 					'options' => [
-						'1'  => __( 'Text + Icon Left', 'DIRECTORYPRESS' ),
-						'2'  => __( 'Text + Icon Right', 'DIRECTORYPRESS' ),
-						'3'  => __( 'Text Only', 'DIRECTORYPRESS' ),
-						'4'  => __( 'Icon Only', 'DIRECTORYPRESS' ),
+						'1'  => esc_html__( 'Text + Icon Left', 'DIRECTORYPRESS' ),
+						'2'  => esc_html__( 'Text + Icon Right', 'DIRECTORYPRESS' ),
+						'3'  => esc_html__( 'Text Only', 'DIRECTORYPRESS' ),
+						'4'  => esc_html__( 'Icon Only', 'DIRECTORYPRESS' ),
 					],
 					'default' => ['none'],
 				]
@@ -2008,7 +2008,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'search_button_icon',
 				[
-					'label' => __( 'Search Icon', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Search Icon', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::ICONS,
 					'skin' => 'inline',
 					'exclude_inline_options' => 'svg',
@@ -2021,7 +2021,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'button_typo_control_title',
 				[
-					'label' => __( 'Button Typography', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Button Typography', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::HEADING,
 					'separator' => 'before',
 				]
@@ -2030,7 +2030,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Typography::get_type(),
 				[
 					'name' => 'button_typography',
-					'label' => __( 'Typography', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Typography', 'DIRECTORYPRESS' ),
 					'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 					'selector' => '{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn',
 				]
@@ -2050,7 +2050,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'button_text_color',
 				[
-					'label' => __( 'Text Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Text Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn' => 'color: {{VALUE}}',
@@ -2061,7 +2061,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Background::get_type(),
 				[
 					'name' => 'form_button_background',
-					'label' => __( 'Button Background', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Button Background', 'DIRECTORYPRESS' ),
 					'types' => [ 'classic', 'gradient' ],
 					'selector' => '{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn',
 				]
@@ -2071,7 +2071,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Box_Shadow::get_type(),
 				[
 					'name' => 'box_shadow',
-					'label' => __( 'Box Shadow', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Box Shadow', 'DIRECTORYPRESS' ),
 					'selector' => '{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn',
 				]
 			);
@@ -2087,7 +2087,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'button_text_color_hover',
 				[
-					'label' => __( 'Text Hover Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Text Hover Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn:hover' => 'color: {{VALUE}}',
@@ -2098,7 +2098,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Background::get_type(),
 				[
 					'name' => 'form_button_background_hover',
-					'label' => __( 'Button Background Hover', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Button Background Hover', 'DIRECTORYPRESS' ),
 					'types' => [ 'classic', 'gradient' ],
 					'selector' => '{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn:hover',
 				]
@@ -2106,7 +2106,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'button_border_color_hover',
 				[
-					'label' => __( 'Border Hover Color', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Border Hover Color', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
 						'{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn:hover' => 'border-color: {{VALUE}}',
@@ -2117,7 +2117,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Box_Shadow::get_type(),
 				[
 					'name' => 'box_shadow_hover',
-					'label' => __( 'Box Shadow', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Box Shadow', 'DIRECTORYPRESS' ),
 					'selector' => '{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn:hover',
 				]
 			);
@@ -2129,14 +2129,14 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				\Elementor\Group_Control_Border::get_type(),
 				[
 					'name' => 'button_border',
-					'label' => __( 'Border', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Border', 'DIRECTORYPRESS' ),
 					'selector' => '{{WRAPPER}} .directorypress-search-holder .directorypress-search-form-button button.btn',
 				]
 			);
 			$this->add_responsive_control(
 				'search_button_border',
 				[
-					'label' => __( 'Button Border Radius', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Button Border Radius', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px'],
 					'default' => [
@@ -2153,7 +2153,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control(
 				'search_button_height',
 				[
-					'label' => __( 'Button Height', 'DIRECTORYPRESS' ),
+					'label' => esc_html__( 'Button Height', 'DIRECTORYPRESS' ),
 					'type' => \Elementor\Controls_Manager::SLIDER,
 					'size_units' => [ 'px' ],
 					'range' => [
@@ -2235,7 +2235,7 @@ class DirectoryPress_Elementor_Search_Widget extends \Elementor\Widget_Base {
 				'search_button_type' => $settings['search_button_type'],
 				'keyword_field_width' => $settings['keyword_field_width']['size'],
 				'location_field_width' => $settings['location_field_width']['size'],
-				'radius_field_width' => $settings['radius_field_width']['size'],
+				'radius_field_width' => (isset($settings['radius_field_width']))? $settings['radius_field_width']['size']:'',
 				'button_field_width' => $settings['button_field_width']['size'],
 				'scroll_to' => 'listings', // '', 'listings', 'map'
 				

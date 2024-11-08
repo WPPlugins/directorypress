@@ -16,7 +16,7 @@ class directorypress_field_summary extends directorypress_field {
 	public function validate_field_values(&$errors, $data) {
 		$listing = directorypress_pull_current_listing_admin();
 		if (post_type_supports(DIRECTORYPRESS_POST_TYPE, 'excerpt') && $this->is_required && (!isset($data['post_excerpt']) || !$data['post_excerpt']))
-			$errors[] = __('Listing excerpt is required', 'DIRECTORYPRESS');
+			$errors[] = esc_html__('Listing excerpt is required', 'DIRECTORYPRESS');
 		else
 			return $listing->post->post_excerpt;
 	}

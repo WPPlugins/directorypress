@@ -89,7 +89,7 @@ if (!function_exists('directorypress_renderMessages')) {
 
 			echo '<div class="' . esc_attr($message_class) . '">';
 			foreach ($messages AS $message) {
-				echo '<div>' . trim(preg_replace("/<p>(.*?)<\/p>/", "$1", $message)) . '</div>';
+				echo '<div>' . trim(preg_replace("/<p>(.*?)<\/p>/", "$1", $message)) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			echo '</div>';
 		}

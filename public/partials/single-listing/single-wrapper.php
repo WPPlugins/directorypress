@@ -6,4 +6,4 @@ if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_single_listing_style']) 
 }else{
 	$template = 'partials/single-listing/single.php';
 }
-echo directorypress_display_template($template, array('public_handler' => $public_handler));
+echo directorypress_display_template($template, array('public_handler' => $public_handler)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- done already

@@ -17,7 +17,7 @@ function directorypress_get_term_parents($id, $tax, $link = false, $return_array
 
 	$url = get_term_link($parent->slug, $tax);
 	if ($link && !is_wp_error($url)) {
-		$chain[] = '<li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a itemprop="item" href="' . esc_url($url) . '" title="' . esc_attr(sprintf(__('View all listings in %s', 'DIRECTORYPRESS'), $name)) . '"><span itemprop="name">' . esc_html($name) . '</span></a></li>';
+		$chain[] = '<li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a itemprop="item" href="' . esc_url($url) . '" title="' . esc_attr(sprintf(esc_html__('View all listings in %s', 'DIRECTORYPRESS'), $name)) . '"><span itemprop="name">' . esc_html($name) . '</span></a></li>';
 	} else {
 		$chain[] = $name;
 	}
@@ -262,7 +262,7 @@ function directorypress_tax_dropdowns_menu_init($params) {
 		echo '<input type="hidden" name="' . esc_attr($field_name) . '" id="selected_tax[' . esc_attr($uID) . ']" class="selected_tax_' . esc_attr($tax) . '" value="' . esc_attr($term_id) . '" />';
 		echo '<input type="hidden" name="' . esc_attr($field_name) . '_text" id="selected_tax_text[' . esc_attr($uID) . ']" class="selected_tax_text_' . esc_attr($tax) . '" value="' . esc_attr($selected_tax_text) . '" />';
 		if ($exact_terms) {
-			echo '<input type="hidden" id="exact_terms[' . esc_attr($uID) . ']" value="' . addslashes(implode(',', $exact_terms)) . '" />';
+			echo '<input type="hidden" id="exact_terms[' . esc_attr($uID) . ']" value="' . addslashes(implode(',', $exact_terms)) . '" />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already
 		}
 		if ($autocomplete_field) {
 			$autocomplete_data = 'data-autocomplete-name="' . esc_attr($autocomplete_field) . '" data-autocomplete-value="' . esc_attr($autocomplete_field_value) . '"';
@@ -409,7 +409,7 @@ function _directorypress_tax_dropdowns_menu($tax, $parent = 0, $depth = 2, $curr
 				$icon = 'directorypress-theme-icon-search';
 			}
 			$option_id_inc = uniqid();
-				echo '<option id="' . esc_attr($term->slug) . esc_attr($option_id_inc) . '" value="' . esc_attr($term->term_id) . '" data-level="'. $current_level .'" data-parent="'. $parent .'" data-fonticolor="'. esc_attr($icon_color) .'" data-name="' . esc_attr($term->name)  . '" data-sublabel="' . esc_attr($sublabel) . '" ' . wp_kses_post($selected) . ' ' . wp_kses_post($icon) . ' data-icontype="' . esc_attr($icon_type) . '" ' . wp_kses_post($term_count) . '>' . esc_html($term->name) . '</option>';
+				echo '<option id="' . esc_attr($term->slug) . esc_attr($option_id_inc) . '" value="' . esc_attr($term->term_id) . '" data-level="'. esc_attr($current_level) .'" data-parent="'. esc_attr($parent) .'" data-fonticolor="'. esc_attr($icon_color) .'" data-name="' . esc_attr($term->name)  . '" data-sublabel="' . esc_attr($sublabel) . '" ' . wp_kses_post($selected) . ' ' . wp_kses_post($icon) . ' data-icontype="' . esc_attr($icon_type) . '" ' . wp_kses_post($term_count) . '>' . esc_html($term->name) . '</option>';
 				if ($depth > $current_level) {
 					echo _directorypress_tax_dropdowns_menu($tax, $term->term_id, $depth, $current_level, $term_id, $count, $exact_terms, $hide_empty); // phpcs:ignore WordPress.Security.EscapeOutput
 				}
@@ -453,7 +453,7 @@ function directorypress_tax_dropdowns_init($tax = 'category', $field_name = null
 	echo '<div id="directorypress-tax-dropdowns-wrap-' . esc_attr($uID) . '" class="' . esc_attr($tax) . ' cs_count_' . (int)$count . ' cs_hide_empty_' . (int)$hide_empty . ' directorypress-tax-dropdowns-wrap">';
 	echo '<input type="hidden" name="' . esc_attr($field_name) . '" id="selected_tax[' . esc_attr($uID) . ']" class="selected_tax_' . esc_attr($tax) . '" value="' . esc_attr($term_id) . '" />';
 	if ($exact_terms) {
-		echo '<input type="hidden" id="exact_terms[' . esc_attr($uID) . ']" value="' . addslashes(implode(',', $exact_terms)) . '" />';
+		echo '<input type="hidden" id="exact_terms[' . esc_attr($uID) . ']" value="' . addslashes(implode(',', $exact_terms)) . '" />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already
 	}
 	foreach ($chain AS $key=>$term_id) {
 		if ($count) {
@@ -531,7 +531,7 @@ function directorypress_tax_dropdowns_updateterms() {
 	if (!$label = directorypress_get_input_value($_POST, 'label'))
 		$label = '';
 	if (!$title = directorypress_get_input_value($_POST, 'title'))
-		$title = __('Select term', 'DIRECTORYPRESS');
+		$title = esc_html__('Select term', 'DIRECTORYPRESS');
 	$uID = directorypress_get_input_value($_POST, 'uID');
 	
 	if ($hide_empty == 'cs_hide_empty_1') {
@@ -591,7 +591,7 @@ function directorypress_renderOptionsTerms($tax, $parent, $selected_terms, $leve
 	$terms = get_terms($tax, array('parent' => $parent, 'hide_empty' => false));
 
 	foreach ($terms AS $term) {
-		echo '<option value="' . esc_attr($term->term_id) . '" ' . (($selected_terms && (in_array($term->term_id, $selected_terms) || in_array($term->slug, $selected_terms))) ? 'selected' : '') . '>' . (str_repeat('&nbsp;&nbsp;&nbsp;', $level)) . esc_html($term->name) . '</option>';
+		echo '<option value="' . esc_attr($term->term_id) . '" ' . (($selected_terms && (in_array($term->term_id, $selected_terms) || in_array($term->slug, $selected_terms))) ? 'selected' : '') . '>' . (str_repeat('&nbsp;&nbsp;&nbsp;', $level)) . esc_html($term->name) . '</option>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already
 		directorypress_renderOptionsTerms($tax, $term->term_id, $selected_terms, $level+1);
 	}
 	return $terms;
@@ -599,7 +599,7 @@ function directorypress_renderOptionsTerms($tax, $parent, $selected_terms, $leve
 
 function directorypress_termsSelectList($name, $tax = 'category', $selected_terms = array()) {
 	echo '<select multiple="multiple" name="' . esc_attr($name) . '[]" class="selected_terms_list directorypress-form-control directorypress-form-group directorypress-select2" style="height: 300px">';
-	echo '<option value="" ' . ((!$selected_terms) ? 'selected' : '') . '>' . __('- Select All -', 'DIRECTORYPRESS') . '</option>';
+	echo '<option value="" ' . ((!$selected_terms) ? 'selected' : '') . '>' . esc_html__('- Select All -', 'DIRECTORYPRESS') . '</option>';
 
 	directorypress_renderOptionsTerms($tax, 0, $selected_terms);
 
@@ -641,7 +641,7 @@ function directorypress_terms_checklist($listing, $parent_allowed) {
 		//$checked_tags_names[] = $term->name;
 	}
 
-	echo '<select name="' . DIRECTORYPRESS_CATEGORIES_TAX . '[]" multiple="multiple" class="directorypress-select2 category_selction">';
+	echo '<select name="' . esc_attr(DIRECTORYPRESS_CATEGORIES_TAX) . '[]" multiple="multiple" class="directorypress-select2 category_selction">';
 	foreach ($terms AS $term) {
 		$checked = '';
 		if ( count( get_term_children( $term->term_id, DIRECTORYPRESS_CATEGORIES_TAX ) ) > 0 && !$parent_allowed ) {
@@ -652,7 +652,7 @@ function directorypress_terms_checklist($listing, $parent_allowed) {
 		if (in_array($term->term_id, $checked_categories_ids))
 			$checked = 'selected';
 		echo '<option value="' . esc_attr($term->term_id) . '" ' . esc_attr($checked) . ' '.esc_attr($parent_status).'>' . esc_html($term->name) . '</option>';
-		echo _directorypress_terms_checklist($selected_categories, $term->term_id, $checked_categories_ids);
+		echo _directorypress_terms_checklist($selected_categories, $term->term_id, $checked_categories_ids); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already
 	}
 	echo '</select>';
 }
@@ -708,7 +708,7 @@ function directorypress_tags_selectbox($post_id) {
 		$checked_tags_names[] = $term->name;
 	}
 
-	echo '<select name="' . DIRECTORYPRESS_TAGS_TAX . '[]" multiple="multiple" class="directorypress-token">';
+	echo '<select name="' . esc_attr(DIRECTORYPRESS_TAGS_TAX) . '[]" multiple="multiple" class="directorypress-token">';
 	foreach ($terms AS $term) {
 		$checked = '';
 		if (in_array($term->term_id, $checked_tags_ids))

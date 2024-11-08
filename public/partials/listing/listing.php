@@ -41,7 +41,7 @@
 				'height' => $height,
 				'crop' => true
 			);
-			echo '<a class="listing-thumbnail" href="'.get_permalink().'"><img alt="'. esc_attr($listing->title()) .'" src="'. esc_url(bfi_thumb($image_src, $param)).'" width="'. esc_attr($width) .'" height="'. esc_attr($height) .'" /></a>';
+			echo '<a class="listing-thumbnail" href="'.esc_url(get_permalink()).'"><img alt="'. esc_attr($listing->title()) .'" src="'. esc_url(bfi_thumb($image_src, $param)).'" width="'. esc_attr($width) .'" height="'. esc_attr($height) .'" /></a>';
 		}
 	}
 	add_action('directorypress_listing_listview_thumbnail', 'directorypress_listing_listview_thumbnail', 1);
@@ -71,7 +71,7 @@
 				'height' => $height,
 				'crop' => true
 			);
-			echo '<a class="listing-thumbnail" href="'. get_permalink() .'"><img alt="'. esc_attr($listing->title()) .'" src="'. esc_url(bfi_thumb($image_src, $param)) .'" width="'. esc_attr($width) .'" height="'. esc_attr($height) .'" /></a>';
+			echo '<a class="listing-thumbnail" href="'. esc_url(get_permalink()) .'"><img alt="'. esc_attr($listing->title()) .'" src="'. esc_url(bfi_thumb($image_src, $param)) .'" width="'. esc_attr($width) .'" height="'. esc_attr($height) .'" /></a>';
 		}
 	}
 	add_action('directorypress_listing_grid_featured_tag', 'directorypress_listing_grid_featured_tag', 1);
@@ -212,9 +212,9 @@
 			
 			echo '<header class="directorypress-listing-title">';
 				if($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_exert_type'] == 'words'){
-					echo '<h2><a href="'. get_permalink().'" title="'. esc_attr($listing->title()) .'" '. wp_kses_post($nofollow) .'>'.wp_trim_words($listing->title(), $title_limit, '').'</a></h2>';
+					echo '<h2><a href="'. esc_url(get_permalink()).'" title="'. esc_attr($listing->title()) .'" '. wp_kses_post($nofollow) .'>'. esc_html(wp_trim_words($listing->title(), $title_limit, '')) .'</a></h2>';
 				}else{
-					echo '<h2><a href="'. get_permalink().'" title="'. esc_attr($listing->title()) .'" '. wp_kses_post($nofollow) .'>'.substr($listing->title(), 0, $title_limit).'</a></h2>';
+					echo '<h2><a href="'. esc_url(get_permalink()).'" title="'. esc_attr($listing->title()) .'" '. wp_kses_post($nofollow) .'>'. esc_html(substr($listing->title(), 0, $title_limit)).'</a></h2>';
 				}
 			echo '</header>';
 		}
@@ -368,7 +368,7 @@
 				}else{
 					echo '<div class="listing-rating grid-rating">';
 						echo '<span class="rating-numbers-empty"><i class="far fa-frown-open"></i></span>';
-						echo '&nbsp;<span class="review_rate-empty"><a class="simptip simptip-position-top simptip-movable" href="'. get_permalink() .'#comments-reviews" data-tooltip="'.esc_html__('Be first to rate', 'DIRECTORYPRESS').'">'.esc_html__('Rate Now', 'DIRECTORYPRESS').'</a></span>';
+						echo '&nbsp;<span class="review_rate-empty"><a class="simptip simptip-position-top simptip-movable" href="'. esc_url(get_permalink()) .'#comments-reviews" data-tooltip="'.esc_html__('Be first to rate', 'DIRECTORYPRESS').'">'.esc_html__('Rate Now', 'DIRECTORYPRESS').'</a></span>';
 					echo '</div>';
 				}
 			}
@@ -402,13 +402,13 @@
 		function directorypress_listing_grid_views($listing){
 			global $DIRECTORYPRESS_ADIMN_SETTINGS, $directorypress_object;
 			
-			echo '<p class="listing-views">'. sprintf(esc_html__('Views: %d', 'DIRECTORYPRESS'), (get_post_meta($listing->post->ID, '_total_clicks', true) ? get_post_meta($listing->post->ID, '_total_clicks', true) : 0)).'</p>';
+			echo '<p class="listing-views">'. sprintf(esc_html__('Views: %d', 'DIRECTORYPRESS'), (get_post_meta($listing->post->ID, '_total_clicks', true) ? esc_attr(get_post_meta($listing->post->ID, '_total_clicks', true)) : 0)).'</p>';
 		}
 	}
 	
 	if($listing_style_to_show == 'show_grid_style'){
 			if ($directorypress_object->directorypress_get_property_of_shortcode('directorypress-main', 'is_favourites') && directorypress_bookmark_list($listing->post->ID)){
-				echo '<div class="directorypress-remove-from-favourites-list" data-listingid="'. esc_attr($listing->post->ID) .'" title="'.esc_attr(__('Remove from favourites list', 'DIRECTORYPRESS')).'"></div>';
+				echo '<div class="directorypress-remove-from-favourites-list" data-listingid="'. esc_attr($listing->post->ID) .'" title="'.esc_attr(esc_html__('Remove from favourites list', 'DIRECTORYPRESS')).'"></div>';
 			}
 			if($listing->listing_post_style == 'default'){
 				directorypress_display_template('partials/listing/parts/template-grid-default.php', array('listing' => $listing));
@@ -419,7 +419,7 @@
 			}
 	}elseif($listing_style_to_show == 'show_list_style'){
 			if ($directorypress_object->directorypress_get_property_of_shortcode('directorypress-main', 'is_favourites') && directorypress_bookmark_list($listing->post->ID)){
-					echo '<div class="directorypress-remove-from-favourites-list" data-listingid="'. esc_attr($listing->post->ID) .'" title="'.esc_attr(__('Remove from favourites list', 'DIRECTORYPRESS')).'"></div>';
+					echo '<div class="directorypress-remove-from-favourites-list" data-listingid="'. esc_attr($listing->post->ID) .'" title="'.esc_attr(esc_html__('Remove from favourites list', 'DIRECTORYPRESS')).'"></div>';
 			}
 			directorypress_display_template('partials/listing/parts/template-list-1.php', array('listing' => $listing));	
 	}

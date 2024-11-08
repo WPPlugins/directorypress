@@ -18,6 +18,14 @@ class directorypress_directory_handler extends directorypress_public {
 	public $is_map_on_page = 1;
 	public $directorypress_client = 'directorypress_directory_handler';
 	public $form_layout = 'horizontal';
+	public $archive_top_banner;
+	public $archive_below_search_banner;
+	public $archive_below_category_banner;
+	public $archive_below_locations_banner;
+	public $archive_below_listings_banner;
+	public $listing_view;
+	public $listing;
+	public $category;
 
 	public function init($shortcode_atts = array(), $shortcode = 'directorypress-main') {
 		global $directorypress_object, $DIRECTORYPRESS_ADIMN_SETTINGS;
@@ -75,12 +83,6 @@ class directorypress_directory_handler extends directorypress_public {
 		}else{
 			$this->archive_below_listings_banner = '';
 		}
-		
-		//$this->archive_below_search_banner =  (isset($shortcode_atts['archive_below_search_banner']) && !empty($shortcode_atts['archive_below_search_banner']))? rawurldecode( base64_decode( $shortcode_atts['archive_below_search_banner'] ) ): '';
-		//$this->archive_below_category_banner = (isset($shortcode_atts['archive_below_category_banner']) && !empty($shortcode_atts['archive_below_category_banner']))? rawurldecode( base64_decode( $shortcode_atts['archive_below_category_banner'] ) ): '';
-		//$this->archive_below_locations_banner = (isset($shortcode_atts['archive_below_locations_banner']) && !empty($shortcode_atts['archive_below_locations_banner']))? rawurldecode( base64_decode( $shortcode_atts['archive_below_locations_banner'] ) ): '';
-		//$this->archive_below_listings_banner = (isset($shortcode_atts['archive_below_listings_banner']) && !empty($shortcode_atts['archive_below_listings_banner']))? rawurldecode( base64_decode( $shortcode_atts['archive_below_listings_banner'] ) ): '';
-		
 		if (get_query_var('page')) {
 			$paged = get_query_var('page');
 		} elseif (get_query_var('paged')) {
@@ -257,7 +259,7 @@ class directorypress_directory_handler extends directorypress_public {
 
 				if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_breadcrumbs']) {
 					if (!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_hide_home_link_breadcrumb'])
-						$this->breadcrumbs[] = '<li><a href="' . directorypress_directorytype_url() . '">' . __('Home', 'DIRECTORYPRESS') . '</a></li>';
+						$this->breadcrumbs[] = '<li><a href="' . directorypress_directorytype_url() . '">' . esc_html__('Home', 'DIRECTORYPRESS') . '</a></li>';
 					switch ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_breadcrumbs_mode']) {
 						case 'category':
 							if ($terms = get_the_terms($this->listing->post->ID, DIRECTORYPRESS_CATEGORIES_TAX)) {
@@ -509,7 +511,7 @@ class directorypress_directory_handler extends directorypress_public {
 
 	// rewrite canonical URL
 	public function rel_canonical_with_custom_tag_override() {
-		echo '<link rel="canonical" href="' . get_permalink($this->listing->post->ID) . '" />
+		echo '<link rel="canonical" href="' . esc_url(get_permalink($this->listing->post->ID)) . '" />
 ';
 	}
 	

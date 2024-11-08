@@ -1,16 +1,16 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: DirectoryPress Modified\n"
-"POT-Creation-Date: 2024-05-11 17:27+0500\n"
+"POT-Creation-Date: 2024-11-07 01:40+0500\n"
 "PO-Revision-Date: 2020-02-20 16:00+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.4.3\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: Poedit 3.5\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: directorypress.php\n"
@@ -26,6 +26,7 @@ msgid "Choose package of new listing"
 msgstr ""
 
 #: admin/class-directorypress-admin.php:96
+#: admin/redux-core/inc/extensions/widget_areas/class-redux-widget-areas.php:306
 #: admin/redux-core/inc/fields/color_rgba/class-redux-color-rgba.php:43
 #: public/partials/listing/metabox/change_date.php:148
 #: public/partials/listing/metabox/claim_process.php:16
@@ -42,7 +43,7 @@ msgstr ""
 
 #. Plugin Name of the plugin/theme
 #: admin/directorypress-panel.php:73 admin/directorypress-panel.php:74
-#: includes/class-directorypress.php:251
+#: includes/class-directorypress.php:258
 msgid "DirectoryPress"
 msgstr ""
 
@@ -56,21 +57,22 @@ msgstr ""
 msgid "Premium Themes"
 msgstr ""
 
-#: admin/directorypress-panel.php:135
+#. translators: %s: product price
+#: admin/directorypress-panel.php:136
 #, php-format
 msgid "From %s"
 msgstr ""
 
-#: admin/directorypress-panel.php:163 admin/directorypress-panel.php:171
-#: admin/directorypress-panel.php:184 admin/directorypress-panel.php:201
+#: admin/directorypress-panel.php:164 admin/directorypress-panel.php:172
+#: admin/directorypress-panel.php:185 admin/directorypress-panel.php:202
 msgid "How To Create New Filed"
 msgstr ""
 
-#: admin/directorypress-panel.php:176
+#: admin/directorypress-panel.php:177
 msgid "How To Edit Filed"
 msgstr ""
 
-#: admin/directorypress-panel.php:192
+#: admin/directorypress-panel.php:193
 msgid "How To Create New Package"
 msgstr ""
 
@@ -161,45 +163,51 @@ msgstr ""
 msgid "Explore our theme library and choose your desired one."
 msgstr ""
 
-#: admin/redux-core/class-redux-core.php:316
+#: admin/redux-core/class-redux-core.php:254
+msgid ""
+"Redux has detected the Redux Pro plugin is enabled. All featured of Redux Pro are "
+"now part of the entire Redux plugin and is no longer required. Please disable the "
+"Redux Pro plugin to avoid potential conflicts."
+msgstr ""
+
+#: admin/redux-core/class-redux-core.php:299
 msgid "The Redux upload directory"
 msgstr ""
 
-#: admin/redux-core/class-redux-core.php:322
+#: admin/redux-core/class-redux-core.php:305
 msgid "Redux Framework"
 msgstr ""
 
-#: admin/redux-core/class-redux-core.php:323
+#: admin/redux-core/class-redux-core.php:306
 msgid "Debug information specific to Redux Framework."
 msgstr ""
 
-#: admin/redux-core/class-redux-core.php:326
+#: admin/redux-core/class-redux-core.php:309
 #: admin/redux-core/inc/welcome/views/about.php:25
-#: admin/redux-core/inc/welcome/views/about.php:131
-#: admin/redux-core/inc/welcome/views/templates.php:23
+#: admin/redux-core/inc/welcome/views/about.php:130
 msgid "Version"
 msgstr ""
 
-#: admin/redux-core/class-redux-core.php:330
+#: admin/redux-core/class-redux-core.php:313
 msgid "Installation"
 msgstr ""
 
-#: admin/redux-core/class-redux-core.php:334
+#: admin/redux-core/class-redux-core.php:317
 msgid "Data directory"
 msgstr ""
 
-#: admin/redux-core/class-redux-core.php:338
+#: admin/redux-core/class-redux-core.php:321
 msgid "Browser"
 msgstr ""
 
 #. translators: %s = Instance name.
-#: admin/redux-core/class-redux-core.php:371
+#: admin/redux-core/class-redux-core.php:354
 #, php-format
 msgid "Redux Instance: %s"
 msgstr ""
 
 #. translators: %s = Instance name w/ HTML.
-#: admin/redux-core/class-redux-core.php:373
+#: admin/redux-core/class-redux-core.php:356
 #, php-format
 msgid "Debug information for the %s Redux instance."
 msgstr ""
@@ -559,8 +567,7 @@ msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:587
 #: admin/redux-core/directorypress-settings.php:2572
-#: admin/redux-core/inc/classes/class-redux-field.php:43
-#: admin/redux-core/inc/classes/class-redux-page-render.php:993
+#: admin/redux-core/inc/classes/class-redux-page-render.php:966
 #: includes/core/widgets/directorypress_widget.php:271
 #: includes/core/widgets/directorypress_widget.php:292
 #: includes/directorypress_filters.php:119 includes/directorypress_vc_config.php:42
@@ -2649,7 +2656,7 @@ msgid "Tags allowed: "
 msgstr ""
 
 #: admin/redux-core/directorypress-settings.php:4595
-#: includes/class-directorypress.php:853 includes/class-directorypress.php:933
+#: includes/class-directorypress.php:860 includes/class-directorypress.php:940
 msgid "Expiration notification"
 msgstr ""
 
@@ -2740,7 +2747,7 @@ msgstr ""
 msgid "Enable frontend translations"
 msgstr ""
 
-#: admin/redux-core/framework.php:407 admin/redux-core/framework.php:416
+#: admin/redux-core/framework.php:472 admin/redux-core/framework.php:481
 msgid "Cheatin&#8217; eh?"
 msgstr ""
 
@@ -2748,113 +2755,91 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-ajax-save.php:42
-#: admin/redux-core/inc/classes/class-redux-ajax-select2.php:38
+#: admin/redux-core/inc/classes/class-redux-ajax-save.php:45
+#: admin/redux-core/inc/classes/class-redux-ajax-select2.php:39
 msgid "Invalid security credential.  Please reload the page and try again."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-ajax-save.php:52
-#: admin/redux-core/inc/classes/class-redux-ajax-select2.php:42
+#: admin/redux-core/inc/classes/class-redux-ajax-save.php:55
+#: admin/redux-core/inc/classes/class-redux-ajax-select2.php:43
 msgid "Invalid user capability.  Please reload the page and try again."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-ajax-save.php:114
+#: admin/redux-core/inc/classes/class-redux-ajax-save.php:117
 msgid "Your panel has no fields. Nothing to save."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-api.php:144
+#: admin/redux-core/inc/classes/class-redux-api.php:147
 msgid "Warning, Premature Initialization"
 msgstr ""
 
 #. translators: This is only shown to developers, should not impact users.
-#: admin/redux-core/inc/classes/class-redux-api.php:147
+#: admin/redux-core/inc/classes/class-redux-api.php:150
 #, php-format
 msgid "was run before the %s hook and was delayed to avoid errors."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-api.php:376
+#: admin/redux-core/inc/classes/class-redux-api.php:380
 msgid "Redux Framework is not installed. Please install it."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-api.php:755
+#: admin/redux-core/inc/classes/class-redux-api.php:759
 msgid "Unable to create a section due to missing id and title."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-api.php:773
+#: admin/redux-core/inc/classes/class-redux-api.php:776
 #: admin/redux-core/inc/extensions/metaboxes/class-redux-metaboxes-api.php:448
+#: admin/redux-core/inc/extensions/taxonomy/class-redux-taxonomy-api.php:325
+#: admin/redux-core/inc/extensions/users/class-redux-users-api.php:337
 msgid ""
 "Unable to create a section due an empty section array or the section variable "
 "passed was not an array."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-args.php:134
+#: admin/redux-core/inc/classes/class-redux-args.php:135
 msgid "Regular 400"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-args.php:138
+#: admin/redux-core/inc/classes/class-redux-args.php:139
 msgid "Regular 400 Italic"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-args.php:142
+#: admin/redux-core/inc/classes/class-redux-args.php:143
 msgid "Bold 700"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-args.php:146
+#: admin/redux-core/inc/classes/class-redux-args.php:147
 msgid "Bold 700 Italic"
 msgstr ""
 
 #. translators: 1: Redux, 2: Link to plugin review
-#: admin/redux-core/inc/classes/class-redux-args.php:269
+#: admin/redux-core/inc/classes/class-redux-args.php:265
 #, php-format
 msgid ""
 "Enjoyed %1$s? Please leave us a %2$s rating. We really appreciate your support!"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-args.php:270
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:319
-#: admin/redux-core/inc/welcome/class-redux-welcome.php:113
+#: admin/redux-core/inc/classes/class-redux-args.php:266
+#: admin/redux-core/inc/welcome/class-redux-welcome.php:104
 msgid "Redux"
 msgstr ""
 
+#: admin/redux-core/inc/classes/class-redux-args.php:273
 #: admin/redux-core/inc/classes/class-redux-args.php:277
-#: admin/redux-core/inc/classes/class-redux-args.php:281
-#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:994
+#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1001
 #: includes/core/fields/class_fields_backend.php:159
 #: includes/core/fields/select/select.php:28
 msgid "Options"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-args.php:343
-msgid "Redux Framework Notice"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-args.php:344
-msgid "There are references to the Redux Framework support site in your config's "
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-args.php:345
-#: admin/redux-core/inc/classes/class-redux-args.php:362
-msgid ""
-"argument.  This is sample data.  Please change or remove this data before shipping "
-"your product."
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-args.php:360
-msgid "Redux Framework Notice:"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-args.php:361
-msgid "There are references to the Redux Framework support site in your config's"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-cdn.php:127
+#: admin/redux-core/inc/classes/class-redux-cdn.php:132
 msgid ""
 "Please wait a few minutes, then try refreshing the page. Unable to load some "
 "remotely hosted scripts."
 msgstr ""
 
 #. translators: %s: URL.
-#: admin/redux-core/inc/classes/class-redux-cdn.php:130
+#: admin/redux-core/inc/classes/class-redux-cdn.php:135
 #, php-format
 msgid ""
 "If you are developing offline, please download and install the %s plugin/extension "
@@ -2862,147 +2847,88 @@ msgid ""
 msgstr ""
 
 #. translators: %s: CDN handle.
-#: admin/redux-core/inc/classes/class-redux-cdn.php:134
+#: admin/redux-core/inc/classes/class-redux-cdn.php:139
 msgid "Redux Framework Warning"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-cdn.php:134
+#: admin/redux-core/inc/classes/class-redux-cdn.php:139
 #, php-format
 msgid "%s CDN unavailable.  Some controls may not render properly."
 msgstr ""
 
 #. translators: %s: Vendor support URL. %s: Admin plugins page.
-#: admin/redux-core/inc/classes/class-redux-cdn.php:182
+#: admin/redux-core/inc/classes/class-redux-cdn.php:188
 #, php-format
 msgid ""
 "The %1$s (or extension) is either not installed or not activated and thus, some "
 "controls may not render properly.  Please ensure that it is installed and %2$s"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-cdn.php:182
+#: admin/redux-core/inc/classes/class-redux-cdn.php:188
 msgid "activated."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-enqueue.php:628
-#: admin/redux-core/inc/extensions/customizer/class-redux-extension-customizer.php:726
+#: admin/redux-core/inc/classes/class-redux-enqueue.php:586
 msgid "You have changes that are not saved. Would you like to save them now?"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-enqueue.php:644
-#: admin/redux-core/inc/extensions/customizer/class-redux-extension-customizer.php:727
+#: admin/redux-core/inc/classes/class-redux-enqueue.php:602
 msgid "Are you sure? Resetting will lose all custom values."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-enqueue.php:660
+#: admin/redux-core/inc/classes/class-redux-enqueue.php:618
 msgid "Are you sure? Resetting will lose all custom values in this section."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-enqueue.php:676
-#: admin/redux-core/inc/extensions/customizer/class-redux-extension-customizer.php:728
+#: admin/redux-core/inc/classes/class-redux-enqueue.php:634
 msgid ""
 "Your current options will be replaced with the values of this preset. Would you "
 "like to proceed?"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-enqueue.php:692
+#: admin/redux-core/inc/classes/class-redux-enqueue.php:650
 msgid ""
 "Your current options will be replaced with the values of this import. Would you "
 "like to proceed?"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-enqueue.php:706
+#: admin/redux-core/inc/classes/class-redux-enqueue.php:664
 msgid "Please Wait"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-enqueue.php:719
+#: admin/redux-core/inc/classes/class-redux-enqueue.php:677
 msgid "There was an error saving. Here is the result of your action:"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-enqueue.php:723
+#: admin/redux-core/inc/classes/class-redux-enqueue.php:681
 msgid "There was a problem with your action. Please try again or reload the page."
 msgstr ""
 
 #. translators: %1$s Extension friendly name. %2$s: minimum Redux version.
-#: admin/redux-core/inc/classes/class-redux-extension-abstract.php:221
+#: admin/redux-core/inc/classes/class-redux-extension-abstract.php:215
 #, php-format
 msgid "The %1$s extension requires Redux Framework version %2$s or higher."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-extension-abstract.php:221
+#: admin/redux-core/inc/classes/class-redux-extension-abstract.php:215
 msgid "You are currently running Redux Framework version "
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-extension-abstract.php:221
+#: admin/redux-core/inc/classes/class-redux-extension-abstract.php:215
 msgid ""
 "This field will not render in your option panel, and features of this extension "
 "will not be available until the latest version of Redux Framework has been "
 "installed."
 msgstr ""
 
-#. translators: %s is the name of an extension
-#: admin/redux-core/inc/classes/class-redux-extensions.php:96
-#, php-format
-msgid "The `%s` extension was not located properly"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-field.php:37
-msgid "Field ID"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-field.php:38
-#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:143
-#: admin/redux-core/inc/extensions/social_profiles/social_profiles/inc/class-redux-social-profiles-widget.php:199
-#: admin/redux-core/inc/fields/slides/class-redux-slides.php:128
-#: admin/redux-core/inc/fields/slides/class-redux-slides.php:263
-#: includes/core/listing/functions.php:257 includes/core/listing/functions.php:327
-#: includes/core/widgets/directorypress-widgets-author.php:244
-#: includes/core/widgets/directorypress_widget.php:11
-msgid "Title"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-field.php:39
-msgid "Subtitle"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-field.php:40
-#: admin/redux-core/inc/fields/slides/class-redux-slides.php:140
-#: admin/redux-core/inc/fields/slides/class-redux-slides.php:276
-msgid "Description"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-field.php:41
-msgid "Class"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-field.php:42
-msgid "Compiler"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-field.php:44
-msgid "Disabled"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-field.php:45
-msgid "Hint"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-field.php:46
-msgid "Permissions"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-field.php:47
-#: includes/core/fields/class_fields_backend.php:486
-msgid "Required"
-msgstr ""
-
 #. translators: %1$s: Upload URL.  %2$s: Codex URL.
-#: admin/redux-core/inc/classes/class-redux-filesystem.php:142
-#: admin/redux-core/inc/classes/class-redux-filesystem.php:436
+#: admin/redux-core/inc/classes/class-redux-filesystem.php:152
+#: admin/redux-core/inc/classes/class-redux-filesystem.php:428
 msgid "File Permission Issues"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-filesystem.php:142
-#: admin/redux-core/inc/classes/class-redux-filesystem.php:436
+#: admin/redux-core/inc/classes/class-redux-filesystem.php:152
+#: admin/redux-core/inc/classes/class-redux-filesystem.php:428
 #, php-format
 msgid ""
 "We were unable to modify required files. Please ensure that %1$s has the proper "
@@ -3010,45 +2936,29 @@ msgid ""
 "credentials as %2$s."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-filesystem.php:142
-#: admin/redux-core/inc/classes/class-redux-filesystem.php:436
+#: admin/redux-core/inc/classes/class-redux-filesystem.php:152
+#: admin/redux-core/inc/classes/class-redux-filesystem.php:428
 msgid "outlined here"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-health.php:52
-msgid "Security token"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-health.php:87
-msgid "Data transmit"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-helpers.php:733
-msgid "version"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-helpers.php:733
-msgid "is out of date. The core version is"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-page-render.php:174
+#: admin/redux-core/inc/classes/class-redux-page-render.php:176
 msgid "Enable"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-page-render.php:179
+#: admin/redux-core/inc/classes/class-redux-page-render.php:181
 msgid "Disable"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-page-render.php:186
+#: admin/redux-core/inc/classes/class-redux-page-render.php:188
 msgid "moving the mouse over"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-page-render.php:188
+#: admin/redux-core/inc/classes/class-redux-page-render.php:190
 msgid "clicking"
 msgstr ""
 
 #. translators: %1$s: Mouse action.  %2$s: Hint status.
-#: admin/redux-core/inc/classes/class-redux-page-render.php:193
+#: admin/redux-core/inc/classes/class-redux-page-render.php:195
 #, php-format
 msgid ""
 "Hints are tooltips that popup when %1$s the hint icon, offering addition "
@@ -3056,188 +2966,267 @@ msgid ""
 "link below."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-page-render.php:198
+#: admin/redux-core/inc/classes/class-redux-page-render.php:200
 msgid "Hints"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-page-render.php:214
+#: admin/redux-core/inc/classes/class-redux-page-render.php:216
 msgid "Hint Tooltip Preferences"
 msgstr ""
 
 #. translators: %1$s is the field ID, %2$s is the field type.
-#: admin/redux-core/inc/classes/class-redux-page-render.php:517
+#: admin/redux-core/inc/classes/class-redux-page-render.php:505
 #, php-format
 msgid "Field %1$s could not be displayed. Field type %2$s was not found."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-panel.php:86
+#: admin/redux-core/inc/classes/class-redux-panel.php:87
 msgid "Warning- This options panel will not work properly without javascript!"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-panel.php:104
-msgid "Submit Support Information?"
-msgstr ""
-
-#. translators: %s = WP Site Health Screen URL.
-#: admin/redux-core/inc/classes/class-redux-panel.php:106
-#, php-format
-msgid ""
-"Redux will send the debug information found on the %s and your Redux config to our "
-"secure server.  Are you ready to proceed?"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-panel.php:106
-msgid "WordPress Site Health screen"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-panel.php:166
-#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1213
+#: admin/redux-core/inc/classes/class-redux-panel.php:156
+#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1212
+#: admin/redux-core/inc/extensions/taxonomy/class-redux-extension-taxonomy.php:890
+#: admin/redux-core/inc/extensions/users/class-redux-extension-users.php:890
 msgid "Settings Imported!"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-panel.php:187
+#: admin/redux-core/inc/classes/class-redux-panel.php:177
 msgid "All Defaults Restored!"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-panel.php:208
+#: admin/redux-core/inc/classes/class-redux-panel.php:198
 msgid "Section Defaults Restored!"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-panel.php:229
+#: admin/redux-core/inc/classes/class-redux-panel.php:219
 msgid "Settings Saved!"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-panel.php:256
-#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1217
+#: admin/redux-core/inc/classes/class-redux-panel.php:246
+#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1216
+#: admin/redux-core/inc/extensions/taxonomy/class-redux-extension-taxonomy.php:894
+#: admin/redux-core/inc/extensions/users/class-redux-extension-users.php:894
 msgid "Settings have changed, you should save them!"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-panel.php:270
-#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1221
-#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1527
+#: admin/redux-core/inc/classes/class-redux-panel.php:260
+#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1220
+#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1526
+#: admin/redux-core/inc/extensions/taxonomy/class-redux-extension-taxonomy.php:898
+#: admin/redux-core/inc/extensions/taxonomy/class-redux-extension-taxonomy.php:1178
+#: admin/redux-core/inc/extensions/users/class-redux-extension-users.php:898
+#: admin/redux-core/inc/extensions/users/class-redux-extension-users.php:1189
 msgid "error(s) were found!"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-panel.php:285
-#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1225
+#: admin/redux-core/inc/classes/class-redux-panel.php:275
+#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1224
+#: admin/redux-core/inc/extensions/taxonomy/class-redux-extension-taxonomy.php:902
+#: admin/redux-core/inc/extensions/users/class-redux-extension-users.php:902
 msgid "warning(s) were found!"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-panel.php:405
+#. translators: %1$s: template path.
+#: admin/redux-core/inc/classes/class-redux-panel.php:344
+#, php-format
+msgid ""
+"Redux Panel Template %1$s cannot be read. Please check the permissions for this "
+"file."
+msgstr ""
+
+#. translators: %1$s: template path.
+#: admin/redux-core/inc/classes/class-redux-panel.php:350
+#, php-format
+msgid ""
+"Redux Panel Template %1$s does not exist. Please reinstall Redux to replace this "
+"file."
+msgstr ""
+
+#: admin/redux-core/inc/classes/class-redux-panel.php:407
 msgid ""
 "Your panel has bundled copies of Redux Framework template files that are outdated!"
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-panel.php:405
-msgid "Please update them now as functionality issues could arise."
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-rest-api-builder.php:68
-#: admin/redux-core/inc/classes/class-redux-rest-api-builder.php:83
-msgid "The field type"
-msgstr ""
-
-#. translators: Number of years
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:99
-#, php-format
-msgid "%s years"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:101
-msgid "a year"
-msgstr ""
-
-#. translators: Number of weeks
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:108
-#, php-format
-msgid "%s weeks"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:110
-msgid "a week"
-msgstr ""
-
-#. translators: Number of days
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:117
-#, php-format
-msgid "%s days"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:119
-msgid "a day"
-msgstr ""
-
-#. translators: Number of hours
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:126
-#, php-format
-msgid "%s hours"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:128
-msgid "an hour"
-msgstr ""
-
-#. translators: Number of minutes
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:135
-#, php-format
-msgid "%s minutes"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:137
-msgid "a minute"
-msgstr ""
-
-#. translators: Number of seconds
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:144
-#, php-format
-msgid "%s seconds"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:146
-msgid "a second"
-msgstr ""
-
-#. translators: 1. Name
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:278
-#, php-format
-msgid "%s WordPress Plugin"
-msgstr ""
-
-#. translators: 1. Name
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:282
-#, php-format
-msgid "Are you enjoying %s?"
-msgstr ""
-
-#. translators: 1. Name, 2. Time
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:285
-#, php-format
+#: admin/redux-core/inc/classes/class-redux-panel.php:407
 msgid ""
-"You have been using %1$s for %2$s now. Would you mind leaving a review to let us "
-"know know what you think? We'd really appreciate it!"
+"Please ask the author of this theme to update them as functionality issues could "
+"arise."
 msgstr ""
 
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:289
-msgid "Leave a Review"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-user-feedback.php:290
-msgid "No thanks / I already have"
-msgstr ""
-
-#: admin/redux-core/inc/classes/class-redux-wordpress-data.php:358
+#: admin/redux-core/inc/classes/class-redux-wordpress-data.php:354
 msgid "[unassigned]"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/customizer/class-redux-extension-customizer.php:750
+#: admin/redux-core/inc/extensions/color_scheme/class-redux-extension-color-scheme.php:458
+msgid "Invalid Security Credentials.  Please reload the page and try again."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/color_scheme/class-redux-extension-color-scheme.php:478
+msgid "Import unsuccessful! Malformed JSON data detected."
+msgstr ""
+
+#. translators: %s = HTML content.
+#: admin/redux-core/inc/extensions/color_scheme/class-redux-extension-color-scheme.php:503
+#, php-format
+msgid "Import successful! Click %s to refresh."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/color_scheme/class-redux-extension-color-scheme.php:503
+msgid "OK"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/color_scheme/class-redux-extension-color-scheme.php:508
+msgid ""
+"Import unsuccessful! File permission error: Could not write import data to server."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/color_scheme/class-redux-extension-color-scheme.php:514
+msgid "Import unsuccessful! The selected file is not a valid color scheme file."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/color_scheme/class-redux-extension-color-scheme.php:520
+msgid "Import unsuccessful! No data detected in the import file."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/color_scheme/color_scheme/class-redux-color-scheme.php:192
+#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:244
+msgid "Add"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/color_scheme/color_scheme/class-redux-color-scheme.php:199
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:99
+#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:169
+#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:221
+#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:395
+#: admin/redux-core/inc/extensions/widget_areas/class-redux-widget-areas.php:304
+#: admin/redux-core/inc/fields/slides/class-redux-slides.php:215
+#: admin/redux-core/inc/fields/slides/class-redux-slides.php:351
+#: includes/core/fields/_html/delete-group.php:13
+#: includes/core/fields/_html/delete.php:13
+#: includes/core/fields/class_fields_backend.php:164
+#: includes/core/fields/class_fields_backend.php:213
+#: includes/core/fields/class_fields_backend.php:530
+#: includes/core/fields/class_fields_backend.php:638
+msgid "Delete"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/color_scheme/color_scheme/class-redux-color-scheme.php:210
+msgid "Export"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/color_scheme/color_scheme/class-redux-color-scheme.php:219
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:112
+msgid "Import"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:244
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:302
+msgid "Custom Fonts"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:319
+msgid "Unable to delete font file(s)."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:434
+msgid "Attachment does not exist."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:478
+msgid "Unzipping failed."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:555
+msgid "File type not recognized."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:563
+msgid "Unidentified error."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:607
+msgid "No valid font file was found."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:659
+msgid "Your font could not be converted at this time. Please try again later."
+msgstr ""
+
+#. translators: %s = font extension.
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:709
+#, php-format
+msgid "The font converter does not support %s fonts."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:714
+msgid ""
+"ZIP error. Your font could not be converted at this time. Please try again later."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:885
+#: admin/redux-core/inc/extensions/custom_fonts/class-redux-extension-custom-fonts.php:894
+msgid "Font Control"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:79
+msgid "Error"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:109
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:112
+msgid "Add Font"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:111
+msgid "No Custom Fonts Found"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:169
+msgid "There was an error deleting your font:"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:170
+msgid "Unzipping archive and generating any missing font files."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:171
+msgid "Converting font file(s)..."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:172
+msgid ""
+"The only file(s) imported were those uploaded.  Please refresh the page to continue "
+"(making note of any errors before doing so, please)."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:173
+msgid "An unknown error occurred. Please try again."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:174
+msgid "Conversion complete.  Refreshing page..."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:175
+msgid "Choose Font file or ZIP of font files."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:176
+#: includes/core/fields/_html/fields_backend.php:54
+#: includes/core/terms/categories-functions.php:198
+msgid "Update"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/customizer/class-redux-extension-customizer.php:747
 msgid "You have changes that are not saved.  Would you like to save them now?"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/customizer/class-redux-extension-customizer.php:751
+#: admin/redux-core/inc/extensions/customizer/class-redux-extension-customizer.php:748
 msgid "Are you sure?  Resetting will lose all custom values."
 msgstr ""
 
-#: admin/redux-core/inc/extensions/customizer/class-redux-extension-customizer.php:752
+#: admin/redux-core/inc/extensions/customizer/class-redux-extension-customizer.php:749
 msgid ""
 "Your current options will be replaced with the values of this preset.  Would you "
 "like to proceed?"
@@ -3281,83 +3270,219 @@ msgstr ""
 msgid "Press return or enter to open"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/datetime/datetime/class-redux-datetime.php:149
+#: admin/redux-core/inc/extensions/datetime/datetime/class-redux-datetime.php:147
 #: includes/core/listing/functions.php:326
 msgid "Date"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/datetime/datetime/class-redux-datetime.php:150
+#: admin/redux-core/inc/extensions/datetime/datetime/class-redux-datetime.php:148
 msgid "Time"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/datetime/datetime/class-redux-datetime.php:152
+#: admin/redux-core/inc/extensions/datetime/datetime/class-redux-datetime.php:150
 msgid "Date / Time"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:123
+msgid "Enter your address"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:124
+msgid "Left mouse down on top of me to move me!"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:125
+msgid "The returned place contains no geometric data."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:185
+#: admin/redux-core/inc/fields/border/class-redux-border.php:106
+#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:167
+#: includes/core/listing/functions.php:396
+#: includes/core/search/filters/select/class-select.php:54
+#: includes/directorypress_vc_config.php:13
+msgid "All"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:188
+msgid "Place"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:191
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:209
+#: includes/core/fields/class_fields.php:29
+#: includes/core/widgets/directorypress_adverts.php:81
+#: includes/directorypress_vc_config.php:490 public/partials/locations/child.php:28
+msgid "Address"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:194
+msgid "Geo"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:221
+msgid "Street"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:235
+msgid "City"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:249
+msgid "State"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:263
+msgid "ZIP Code"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:277
+msgid "Country"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:291
+#: includes/core/location/class-locations-core.php:73
+#: public/partials/locations/child.php:82
+msgid "Latitude"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:305
+#: includes/core/location/class-locations-core.php:74
+#: public/partials/locations/child.php:87
+msgid "Longitude"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:319
+msgid "Marker Info"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:332
+msgid "Google Map API Key"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:336
+msgid "Get an API Key"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:337
+msgid "Google Map Usage Limits"
+msgstr ""
+
+#. translators: %1$s: Google Maps API Key url. %2$s: Google Maps Usage URL.
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:340
+#, php-format
+msgid ""
+"Google Maps supports 25,000 free map loads per 24 hours for 90 consecutive days.  "
+"In the events you run a high volume site, you may need to obtain an API Key to "
+"continue using Google Map output beyond the free quota.  To sign up for an API Key, "
+"please visit the %1$s site.  For more information about Google Map usage limits, "
+"please visit the %2$s guide."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:340
+msgid ""
+"Once you have obtained an API Key, please enter it in the text box below and save "
+"the options panel."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/google_maps/google_maps/class-redux-google-maps.php:343
+msgid "API Key"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/icon_select/class-redux-extension-icon-select.php:62
+msgid "Error: Invalid nonce verification."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/icon_select/class-redux-extension-icon-select.php:118
+msgid "No data available."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/icon_select/icon_select/class-redux-icon-select.php:113
+#: admin/redux-core/inc/extensions/icon_select/icon_select/class-redux-icon-select.php:127
+msgid "Error retrieving stylesheet "
+msgstr ""
+
+#: admin/redux-core/inc/extensions/icon_select/icon_select/class-redux-icon-select.php:242
+#: admin/redux-core/inc/extensions/icon_select/icon_select/class-redux-icon-select.php:328
+msgid "Add Icon"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/icon_select/icon_select/class-redux-icon-select.php:243
+#: includes/core/terms/categories-functions.php:225
+#: includes/core/terms/categories-functions.php:250
+#: includes/core/terms/categories-functions.php:275
+#: includes/core/terms/categories-functions.php:300
+msgid "Remove Icon"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/icon_select/icon_select/class-redux-icon-select.php:336
+msgid "Search..."
 msgstr ""
 
 #: admin/redux-core/inc/extensions/import_export/class-redux-extension-import-export.php:84
 msgid "Import / Export"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:77
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:80
 msgid "Import Options"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:83
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:86
 msgid "Import from Clipboard"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:89
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:92
 msgid "Upload file"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:96
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:99
 msgid "Paste your clipboard data here."
 msgstr ""
 
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:109
-msgid "Import"
-msgstr ""
-
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:112
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:115
 msgid ""
 "WARNING! This will overwrite all existing option values, please proceed with "
 "caution!"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:120
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:123
 msgid "Export Options"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:124
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:127
 msgid ""
 "Here you can copy/download your current option settings. Keep this safe as you can "
 "use it as a backup should anything go wrong, or you can use it to restore your "
 "settings on this site (or any other site)."
 msgstr ""
 
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:131
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:133
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:134
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:136
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:132
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:135
 msgid "Copied!"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:136
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:139
 msgid "Export File"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:168
+#: admin/redux-core/inc/extensions/import_export/import_export/class-redux-import-export.php:171
 msgid "Your panel has unchanged values, would you like to save them now?"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1230
+#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1229
+#: admin/redux-core/inc/extensions/taxonomy/class-redux-extension-taxonomy.php:907
+#: admin/redux-core/inc/extensions/users/class-redux-extension-users.php:907
 #: admin/redux-core/templates/panel/header-stickybar.tpl.php:16
 msgid "Expand"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1533
+#: admin/redux-core/inc/extensions/metaboxes/class-redux-extension-metaboxes.php:1532
+#: admin/redux-core/inc/extensions/taxonomy/class-redux-extension-taxonomy.php:1184
+#: admin/redux-core/inc/extensions/users/class-redux-extension-users.php:1195
 msgid "warnings(s) were found!"
 msgstr ""
 
@@ -3389,8 +3514,8 @@ msgstr ""
 
 #: admin/redux-core/inc/extensions/multi_media/multi_media/class-redux-multi-media.php:148
 #: admin/redux-core/inc/extensions/multi_media/multi_media/class-redux-multi-media.php:230
-#: admin/redux-core/inc/fields/background/class-redux-background.php:337
-#: admin/redux-core/inc/fields/media/class-redux-media.php:249
+#: admin/redux-core/inc/fields/background/class-redux-background.php:336
+#: admin/redux-core/inc/fields/media/class-redux-media.php:248
 #: admin/redux-core/inc/fields/multi_text/class-redux-multi-text.php:60
 #: admin/redux-core/inc/fields/multi_text/class-redux-multi-text.php:77
 #: admin/redux-core/inc/fields/multi_text/class-redux-multi-text.php:99
@@ -3417,72 +3542,65 @@ msgid "Maximum upload limit of %s reached/exceeded."
 msgstr ""
 
 #: admin/redux-core/inc/extensions/options_object/class-redux-extension-options-object.php:72
-#: admin/redux-core/inc/extensions/options_object/options_object/class-redux-options-object.php:100
+#: admin/redux-core/inc/extensions/options_object/options_object/class-redux-options-object.php:102
 msgid "Options Object"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/options_object/options_object/class-redux-options-object.php:106
+#: admin/redux-core/inc/extensions/options_object/options_object/class-redux-options-object.php:108
 msgid "Show Object in Javascript Console Object"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:160
+#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:145
+#: admin/redux-core/inc/extensions/social_profiles/social_profiles/inc/class-redux-social-profiles-widget.php:199
+#: admin/redux-core/inc/fields/slides/class-redux-slides.php:128
+#: admin/redux-core/inc/fields/slides/class-redux-slides.php:263
+#: includes/core/listing/functions.php:257 includes/core/listing/functions.php:327
+#: includes/core/widgets/directorypress-widgets-author.php:244
+#: includes/core/widgets/directorypress_widget.php:11
+msgid "Title"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:162
+#: admin/redux-core/inc/extensions/tabbed/tabbed/class-redux-tabbed.php:63
 msgid "The"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:160
+#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:162
 msgid "field is not supported within the Repeater field."
 msgstr ""
 
-#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:167
-#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:219
-#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:393
-#: admin/redux-core/inc/fields/slides/class-redux-slides.php:215
-#: admin/redux-core/inc/fields/slides/class-redux-slides.php:351
-#: includes/core/fields/_html/delete-group.php:13
-#: includes/core/fields/_html/delete.php:13
-#: includes/core/fields/class_fields_backend.php:164
-#: includes/core/fields/class_fields_backend.php:213
-#: includes/core/fields/class_fields_backend.php:530
-#: includes/core/fields/class_fields_backend.php:638
-msgid "Delete"
-msgstr ""
-
-#: admin/redux-core/inc/extensions/repeater/repeater/class-redux-repeater.php:242
-msgid "Add"
-msgstr ""
-
-#: admin/redux-core/inc/extensions/search/class-redux-extension-search.php:101
+#: admin/redux-core/inc/extensions/search/class-redux-extension-search.php:97
 msgid "Search for field(s)"
 msgstr ""
 
 #. translators: %1$s: Widget page HTML/URL. %s: widget admin URL.
-#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:126
+#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:138
 #, php-format
 msgid "Go to the %1$s page to add the Redux Social Widget to any active widget area."
 msgstr ""
 
-#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:126
+#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:138
 msgid "Widgets"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:171
+#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:183
 msgid "Link URL"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:217
+#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:229
 msgid "Enabled"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:227
+#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:239
 msgid "Reset"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:234
+#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:246
 #: includes/core/fields/class_fields.php:30
 msgid "Text"
 msgstr ""
 
-#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:247
+#: admin/redux-core/inc/extensions/social_profiles/social_profiles/class-redux-social-profiles.php:260
 #: includes/core/terms/categories-functions.php:86 includes/css_editor.php:89
 #: includes/elementor/directorypress-locations.php:354
 msgid "Background"
@@ -3798,6 +3916,39 @@ msgstr ""
 msgid "Control which icons are displayed and their urls on the %1$sssettings page%2$s"
 msgstr ""
 
+#: admin/redux-core/inc/extensions/tabbed/tabbed/class-redux-tabbed.php:63
+msgid "field is not supported within the Tabbed field."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/taxonomy/class-redux-taxonomy-api.php:475
+msgid ""
+"Unable to create a term due an empty term array or the term variable passed was not "
+"an array."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/users/class-redux-users-api.php:472
+msgid ""
+"Unable to create a profile due an empty profile array or the profile variable "
+"passed was not an array."
+msgstr ""
+
+#: admin/redux-core/inc/extensions/widget_areas/class-redux-widget-areas.php:96
+#: admin/redux-core/inc/extensions/widget_areas/class-redux-widget-areas.php:113
+msgid "Create Widget Area"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/widget_areas/class-redux-widget-areas.php:105
+#: admin/redux-core/inc/extensions/widget_areas/class-redux-widget-areas.php:106
+#: includes/core/fields/class_fields_backend.php:126
+#: includes/core/fields/class_fields_backend.php:484
+#: includes/core/fields/class_fields_backend.php:612
+msgid "Name"
+msgstr ""
+
+#: admin/redux-core/inc/extensions/widget_areas/class-redux-widget-areas.php:305
+msgid "Confirm"
+msgstr ""
+
 #: admin/redux-core/inc/fields/background/class-redux-background.php:121
 #: admin/redux-core/inc/fields/color/class-redux-color.php:76
 #: admin/redux-core/inc/fields/color_gradient/class-redux-color-gradient.php:132
@@ -3925,47 +4076,39 @@ msgstr ""
 msgid "Background Position"
 msgstr ""
 
-#: admin/redux-core/inc/fields/background/class-redux-background.php:285
+#: admin/redux-core/inc/fields/background/class-redux-background.php:284
 #: admin/redux-core/inc/fields/media/class-redux-media.php:89
 msgid "No media selected"
 msgstr ""
 
-#: admin/redux-core/inc/fields/background/class-redux-background.php:330
-#: admin/redux-core/inc/fields/media/class-redux-media.php:242
+#: admin/redux-core/inc/fields/background/class-redux-background.php:329
+#: admin/redux-core/inc/fields/media/class-redux-media.php:241
 #: admin/redux-core/inc/fields/slides/class-redux-slides.php:105
 #: admin/redux-core/inc/fields/slides/class-redux-slides.php:249
 msgid "Upload"
 msgstr ""
 
-#: admin/redux-core/inc/fields/border/class-redux-border.php:106
-#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:165
-#: includes/core/listing/functions.php:396
-#: includes/core/search/filters/select/class-select.php:54
-#: includes/directorypress_vc_config.php:13
-msgid "All"
-msgstr ""
-
 #: admin/redux-core/inc/fields/border/class-redux-border.php:123
-#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:223
+#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:226
 #: admin/redux-core/inc/fields/typography/class-redux-typography.php:679
 msgid "Top"
 msgstr ""
 
 #: admin/redux-core/inc/fields/border/class-redux-border.php:135
-#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:239
+#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:243
 #: includes/elementor/directorypress-search.php:1997
 #: includes/elementor/directorypress-terms.php:149
 msgid "Right"
 msgstr ""
 
 #: admin/redux-core/inc/fields/border/class-redux-border.php:147
-#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:255
+#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:260
 #: admin/redux-core/inc/fields/typography/class-redux-typography.php:706
 msgid "Bottom"
 msgstr ""
 
 #: admin/redux-core/inc/fields/border/class-redux-border.php:159
-#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:271
+#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:277
 #: includes/elementor/directorypress-search.php:1989
 #: includes/elementor/directorypress-terms.php:141
 msgid "Left"
@@ -4002,33 +4145,21 @@ msgid "Shadow"
 msgstr ""
 
 #: admin/redux-core/inc/fields/box_shadow/class-redux-box-shadow.php:111
-msgid "Horizontal Length "
-msgstr ""
-
 #: admin/redux-core/inc/fields/box_shadow/class-redux-box-shadow.php:120
 msgid "Horizontal Length"
 msgstr ""
 
 #: admin/redux-core/inc/fields/box_shadow/class-redux-box-shadow.php:135
-msgid "Vertical Length "
-msgstr ""
-
 #: admin/redux-core/inc/fields/box_shadow/class-redux-box-shadow.php:144
 msgid "Vertical Length"
 msgstr ""
 
 #: admin/redux-core/inc/fields/box_shadow/class-redux-box-shadow.php:159
-msgid "Blur Radius "
-msgstr ""
-
 #: admin/redux-core/inc/fields/box_shadow/class-redux-box-shadow.php:168
 msgid "Blur Radius"
 msgstr ""
 
 #: admin/redux-core/inc/fields/box_shadow/class-redux-box-shadow.php:183
-msgid "Spread "
-msgstr ""
-
 #: admin/redux-core/inc/fields/box_shadow/class-redux-box-shadow.php:192
 msgid "Spread"
 msgstr ""
@@ -4041,24 +4172,24 @@ msgstr ""
 msgid "Select Color"
 msgstr ""
 
-#: admin/redux-core/inc/fields/dimensions/class-redux-dimensions.php:144
+#: admin/redux-core/inc/fields/dimensions/class-redux-dimensions.php:145
 #: includes/directorypress_vc_config.php:737
 #: includes/elementor/directorypress-listing.php:665
 msgid "Width"
 msgstr ""
 
-#: admin/redux-core/inc/fields/dimensions/class-redux-dimensions.php:173
+#: admin/redux-core/inc/fields/dimensions/class-redux-dimensions.php:175
 #: admin/redux-core/inc/fields/typography/class-redux-typography.php:597
 #: includes/directorypress_vc_config.php:744
 #: includes/elementor/directorypress-listing.php:688
 msgid "Height"
 msgstr ""
 
-#: admin/redux-core/inc/fields/dimensions/class-redux-dimensions.php:194
-#: admin/redux-core/inc/fields/dimensions/class-redux-dimensions.php:198
+#: admin/redux-core/inc/fields/dimensions/class-redux-dimensions.php:196
 #: admin/redux-core/inc/fields/dimensions/class-redux-dimensions.php:200
-#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:282
-#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:283
+#: admin/redux-core/inc/fields/dimensions/class-redux-dimensions.php:202
+#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:288
+#: admin/redux-core/inc/fields/spacing/class-redux-spacing.php:289
 msgid "Units"
 msgstr ""
 
@@ -4071,12 +4202,12 @@ msgid "Clear Gallery"
 msgstr ""
 
 #: admin/redux-core/inc/fields/link_color/class-redux-link-color.php:65
-#: admin/redux-core/inc/fields/nav_color/field_nav_color.php:88
+#: admin/redux-core/inc/fields/nav_color/class-redux-nav-color.php:90
 msgid "Regular"
 msgstr ""
 
 #: admin/redux-core/inc/fields/link_color/class-redux-link-color.php:87
-#: admin/redux-core/inc/fields/nav_color/field_nav_color.php:92
+#: admin/redux-core/inc/fields/nav_color/class-redux-nav-color.php:112
 #: includes/elementor/directorypress-categories.php:1034
 #: includes/elementor/directorypress-listing.php:623
 #: includes/elementor/directorypress-listing.php:791
@@ -4106,7 +4237,7 @@ msgstr ""
 msgid "Add More"
 msgstr ""
 
-#: admin/redux-core/inc/fields/nav_color/field_nav_color.php:96
+#: admin/redux-core/inc/fields/nav_color/class-redux-nav-color.php:134
 #: includes/elementor/directorypress-categories.php:1012
 #: includes/elementor/directorypress-categories.php:1052
 #: includes/elementor/directorypress-listing.php:769
@@ -4124,11 +4255,11 @@ msgstr ""
 msgid "Background Color"
 msgstr ""
 
-#: admin/redux-core/inc/fields/nav_color/field_nav_color.php:100
+#: admin/redux-core/inc/fields/nav_color/class-redux-nav-color.php:156
 msgid "Hover Background Color"
 msgstr ""
 
-#: admin/redux-core/inc/fields/nav_color/field_nav_color.php:104
+#: admin/redux-core/inc/fields/nav_color/class-redux-nav-color.php:178
 msgid "Active Background Color"
 msgstr ""
 
@@ -4164,6 +4295,11 @@ msgstr ""
 msgid "New %s"
 msgstr ""
 
+#: admin/redux-core/inc/fields/slides/class-redux-slides.php:140
+#: admin/redux-core/inc/fields/slides/class-redux-slides.php:276
+msgid "Description"
+msgstr ""
+
 #: admin/redux-core/inc/fields/slides/class-redux-slides.php:152
 #: admin/redux-core/inc/fields/slides/class-redux-slides.php:288
 msgid "URL"
@@ -4181,20 +4317,6 @@ msgstr ""
 
 #: admin/redux-core/inc/fields/switch/class-redux-switch.php:40
 msgid "Off"
-msgstr ""
-
-#: admin/redux-core/inc/fields/text/class-redux-text.php:27
-msgid ""
-"The Text field accepts any form of text and optionally validates the text before "
-"saving the value."
-msgstr ""
-
-#: admin/redux-core/inc/fields/text/class-redux-text.php:29
-msgid "Display a qTip div when active on the text field."
-msgstr ""
-
-#: admin/redux-core/inc/fields/text/class-redux-text.php:30
-msgid "Placeholder text."
 msgstr ""
 
 #: admin/redux-core/inc/fields/typography/class-redux-typography.php:323
@@ -4390,72 +4512,76 @@ msgstr ""
 msgid "Font color"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:793
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:795
 msgid ""
-"Your Google Fonts are out of date. In order to update them you must register for "
-"Redux to enable updates."
+"Your Google Fonts are out of date. To update them, please click one of the "
+"following:"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:794
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:796
 msgid "Automated updates"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:794
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:796
+msgid "or"
+msgstr ""
+
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:796
 msgid "one-time update"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:805
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:808
 msgid "Shadow Color"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:810
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:813
 msgid "Shadow color"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:822
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:831
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:825
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:834
 msgid "Horizontal"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:839
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:848
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:842
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:851
 msgid "Vertical"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:856
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:865
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:859
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:868
 msgid "Blur"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:905
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:950
 msgid "Downloading Google Fonts..."
 msgstr ""
 
 #. translators: Aria title, link title.
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:907
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:952
 #, php-format
 msgid "Update Failed|msg. %1$s"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:907
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:952
 msgid "Retry?"
 msgstr ""
 
 #. translators: Javascript reload command, link title.
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:909
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:954
 #, php-format
 msgid "Updated! %1$s to start using your updated fonts."
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:909
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:954
 msgid "Reload the page"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:1338
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:1361
 msgid "Standard Fonts"
 msgstr ""
 
-#: admin/redux-core/inc/fields/typography/class-redux-typography.php:1421
+#: admin/redux-core/inc/fields/typography/class-redux-typography.php:1444
 msgid "Google Webfonts"
 msgstr ""
 
@@ -4542,44 +4668,24 @@ msgid ""
 msgstr ""
 
 #: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:43
-msgid "Redux localization utilities"
-msgstr ""
-
-#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:44
-msgid "Redux Resting Diles"
-msgstr ""
-
-#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:45
 msgid "Redux Code Styles"
 msgstr ""
 
-#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:46
-msgid "Redux Unit Testing"
-msgstr ""
-
-#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:47
+#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:44
 msgid "Redux Plugin File"
 msgstr ""
 
-#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:48
-msgid "Redux Boostrap Tests"
+#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:45
+msgid "CI Testing File"
 msgstr ""
 
-#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:49
-msgid "CI Testing FIle"
-msgstr ""
-
-#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:50
-msgid "PHP Unit Testing"
-msgstr ""
-
-#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:63
+#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:58
 msgid ""
 "It appears that you have embedded the full Redux package inside your theme. You "
 "need only embed the"
 msgstr ""
 
-#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:63
+#: admin/redux-core/inc/themecheck/checks/class-redux-full-package.php:58
 msgid ""
 "folder. Embedding anything else will get your rejected from theme submission. "
 "Suspected Redux package file(s):"
@@ -4592,7 +4698,7 @@ msgid "Invalid HTML color code %1$s. Please enter a valid code. No value was sav
 msgstr ""
 
 #. translators: %1$s: sanitized value.  %2$s: Old value.
-#: admin/redux-core/inc/validation/color/class-redux-validation-color.php:46
+#: admin/redux-core/inc/validation/color/class-redux-validation-color.php:50
 #, php-format
 msgid "Sanitized value and saved as %1$s instead of %2$s."
 msgstr ""
@@ -4614,7 +4720,7 @@ msgid "You must provide a valid email for this option."
 msgstr ""
 
 #: admin/redux-core/inc/validation/html_custom/class-redux-validation-html-custom.php:27
-msgid "Unallowed HTML was found in this field and has been removed."
+msgid "Invalid HTML was found in this field and has been removed."
 msgstr ""
 
 #: admin/redux-core/inc/validation/js/class-redux-validation-js.php:27
@@ -4647,46 +4753,39 @@ msgstr ""
 msgid "You must provide a valid URL for this option."
 msgstr ""
 
-#: admin/redux-core/inc/welcome/class-redux-welcome.php:96
+#: admin/redux-core/inc/welcome/class-redux-welcome.php:87
 msgid "If you like"
 msgstr ""
 
-#: admin/redux-core/inc/welcome/class-redux-welcome.php:96
+#: admin/redux-core/inc/welcome/class-redux-welcome.php:87
 msgid "please leave us a"
 msgstr ""
 
-#: admin/redux-core/inc/welcome/class-redux-welcome.php:96
+#: admin/redux-core/inc/welcome/class-redux-welcome.php:87
 msgid "rating. A huge thank you in advance!"
 msgstr ""
 
-#: admin/redux-core/inc/welcome/class-redux-welcome.php:113
+#: admin/redux-core/inc/welcome/class-redux-welcome.php:104
 msgid "What is Redux Framework?"
 msgstr ""
 
-#: admin/redux-core/inc/welcome/class-redux-welcome.php:117
-#: admin/redux-core/inc/welcome/class-redux-welcome.php:192
-msgid "Templates"
-msgstr ""
-
-#: admin/redux-core/inc/welcome/class-redux-welcome.php:186
+#: admin/redux-core/inc/welcome/class-redux-welcome.php:153
 msgid "What is Redux?"
 msgstr ""
 
-#: admin/redux-core/inc/welcome/class-redux-welcome.php:261
+#: admin/redux-core/inc/welcome/class-redux-welcome.php:205
 msgid "Disable Panel Demo"
 msgstr ""
 
-#: admin/redux-core/inc/welcome/class-redux-welcome.php:267
+#: admin/redux-core/inc/welcome/class-redux-welcome.php:211
 msgid "Enable Panel Demo"
 msgstr ""
 
 #: admin/redux-core/inc/welcome/views/about.php:17
-#: admin/redux-core/inc/welcome/views/templates.php:15
 msgid "Welcome to"
 msgstr ""
 
 #: admin/redux-core/inc/welcome/views/about.php:21
-#: admin/redux-core/inc/welcome/views/templates.php:19
 msgid ""
 "Redux is the world's most powerful and widely used WordPress interface builder. We "
 "are trusted by millions of developers and end users world-wide."
@@ -4710,34 +4809,21 @@ msgid ""
 "Demo Mode%2$s."
 msgstr ""
 
-#: admin/redux-core/inc/welcome/views/about.php:81
+#: admin/redux-core/inc/welcome/views/about.php:80
 msgid "Version:"
 msgstr ""
 
-#: admin/redux-core/inc/welcome/views/about.php:86
-#: admin/redux-core/inc/welcome/views/about.php:139
+#: admin/redux-core/inc/welcome/views/about.php:85
+#: admin/redux-core/inc/welcome/views/about.php:138
 msgid "By"
 msgstr ""
 
-#: admin/redux-core/inc/welcome/views/about.php:93
+#: admin/redux-core/inc/welcome/views/about.php:92
 msgid "Theme"
 msgstr ""
 
-#: admin/redux-core/inc/welcome/views/about.php:145
+#: admin/redux-core/inc/welcome/views/about.php:144
 msgid "Plugin"
-msgstr ""
-
-#. translators: %s: HTML.
-#: admin/redux-core/inc/welcome/views/templates.php:34
-msgid " Template Libraries"
-msgstr ""
-
-#: admin/redux-core/inc/welcome/views/templates.php:45
-msgid "Extendify Template Library"
-msgstr ""
-
-#: admin/redux-core/inc/welcome/views/templates.php:49
-msgid "Load Extendify template library"
 msgstr ""
 
 #: admin/redux-core/templates/panel/footer.tpl.php:58
@@ -4754,11 +4840,6 @@ msgstr ""
 #: admin/redux-core/templates/panel/footer.tpl.php:63
 #: admin/redux-core/templates/panel/header-stickybar.tpl.php:27
 msgid "Reset All"
-msgstr ""
-
-#: admin/redux-core/templates/panel/footer.tpl.php:67
-#: admin/redux-core/templates/panel/header-stickybar.tpl.php:31
-msgid "Working..."
 msgstr ""
 
 #: admin/redux-core/templates/panel/header.tpl.php:11
@@ -4793,65 +4874,65 @@ msgstr ""
 msgid "Featured"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:648
+#: includes/class-directorypress-ajax.php:651
 msgid "The type of message required!"
-msgstr ""
-
-#: includes/class-directorypress-ajax.php:654
-#: includes/class-directorypress-ajax.php:735
-msgid "Contact name"
-msgstr ""
-
-#: includes/class-directorypress-ajax.php:655
-#: includes/class-directorypress-ajax.php:736
-#: includes/core/listing/class-backend.php:105
-msgid "Contact email"
 msgstr ""
 
 #: includes/class-directorypress-ajax.php:657
 #: includes/class-directorypress-ajax.php:738
-msgid "Listing ID"
+msgid "Contact name"
 msgstr ""
 
 #: includes/class-directorypress-ajax.php:658
 #: includes/class-directorypress-ajax.php:739
+#: includes/core/listing/class-backend.php:105
+msgid "Contact email"
+msgstr ""
+
+#: includes/class-directorypress-ajax.php:660
+#: includes/class-directorypress-ajax.php:741
+msgid "Listing ID"
+msgstr ""
+
+#: includes/class-directorypress-ajax.php:661
+#: includes/class-directorypress-ajax.php:742
 msgid "Message"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:688
+#: includes/class-directorypress-ajax.php:691
 #, php-format
 msgid "%s contacted you about your listing \"%s\""
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:705
-#: includes/class-directorypress-ajax.php:779
+#: includes/class-directorypress-ajax.php:708
+#: includes/class-directorypress-ajax.php:782
 msgid "You message was sent successfully!"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:707
-#: includes/class-directorypress-ajax.php:781
+#: includes/class-directorypress-ajax.php:710
+#: includes/class-directorypress-ajax.php:784
 msgid "An error occurred and your message wasn't sent!"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:715
-#: includes/class-directorypress-ajax.php:789
+#: includes/class-directorypress-ajax.php:718
+#: includes/class-directorypress-ajax.php:792
 msgid "Anti-bot test wasn't passed!"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:762
+#: includes/class-directorypress-ajax.php:765
 #, php-format
 msgid "%s contacted you about \"%s\""
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:804
+#: includes/class-directorypress-ajax.php:807
 msgid "Search term"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:805
+#: includes/class-directorypress-ajax.php:808
 msgid "Directorytypes IDs"
 msgstr ""
 
-#: includes/class-directorypress-ajax.php:843
+#: includes/class-directorypress-ajax.php:846
 msgid "open listing"
 msgstr ""
 
@@ -5133,11 +5214,6 @@ msgstr ""
 msgid "Fields order can be changed by drag & drop."
 msgstr ""
 
-#: includes/core/fields/_html/fields_backend.php:54
-#: includes/core/terms/categories-functions.php:198
-msgid "Update"
-msgstr ""
-
 #: includes/core/fields/_html/fields_backend.php:55
 #: includes/core/listing/functions.php:672
 #: includes/core/terms/categories-functions.php:199
@@ -5234,12 +5310,6 @@ msgstr ""
 
 #: includes/core/fields/class_fields.php:28
 msgid "Tags"
-msgstr ""
-
-#: includes/core/fields/class_fields.php:29
-#: includes/core/widgets/directorypress_adverts.php:81
-#: includes/directorypress_vc_config.php:490 public/partials/locations/child.php:28
-msgid "Address"
 msgstr ""
 
 #: includes/core/fields/class_fields.php:31
@@ -5503,12 +5573,6 @@ msgstr ""
 msgid "Id"
 msgstr ""
 
-#: includes/core/fields/class_fields_backend.php:126
-#: includes/core/fields/class_fields_backend.php:484
-#: includes/core/fields/class_fields_backend.php:612
-msgid "Name"
-msgstr ""
-
 #: includes/core/fields/class_fields_backend.php:129
 msgid "Show in Tabs?"
 msgstr ""
@@ -5614,6 +5678,10 @@ msgstr ""
 
 #: includes/core/fields/class_fields_backend.php:485
 msgid "Field type"
+msgstr ""
+
+#: includes/core/fields/class_fields_backend.php:486
+msgid "Required"
 msgstr ""
 
 #: includes/core/fields/class_fields_backend.php:487
@@ -5997,14 +6065,14 @@ msgid "Expiry"
 msgstr ""
 
 #: includes/core/listing/class-backend.php:178
-#: includes/core/listing/class-backend.php:597
 #: includes/core/listing/class-backend.php:598
+#: includes/core/listing/class-backend.php:599
 msgid "Author Note"
 msgstr ""
 
 #: includes/core/listing/class-backend.php:192
-#: includes/core/listing/class-backend.php:557
 #: includes/core/listing/class-backend.php:558
+#: includes/core/listing/class-backend.php:559
 #: public/partials/listing/metabox/upgrade.php:23
 #: public/partials/listing/metabox/upgrade_bulk.php:25
 msgid "Change package"
@@ -6055,7 +6123,7 @@ msgid "Published"
 msgstr ""
 
 #: includes/core/listing/class-backend.php:273
-#: includes/core/listing/class-listing.php:713
+#: includes/core/listing/class-listing.php:723
 msgid "Pending"
 msgstr ""
 
@@ -6083,115 +6151,115 @@ msgstr ""
 msgid "All listings packages"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:357
 #: includes/core/listing/class-backend.php:358
+#: includes/core/listing/class-backend.php:359
 msgid "BumpUp listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:372
+#: includes/core/listing/class-backend.php:373
 msgid "Listing was raised up successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:374
+#: includes/core/listing/class-backend.php:375
 msgid "An error has occurred and listing was not raised up"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:388
 #: includes/core/listing/class-backend.php:389
+#: includes/core/listing/class-backend.php:390
 #: public/partials/listing/metabox/renew.php:2
 #: public/partials/listing/metabox/renew.php:10
 msgid "Renew listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:403
+#: includes/core/listing/class-backend.php:404
 msgid "Listing was renewed successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:405
+#: includes/core/listing/class-backend.php:406
 msgid "An error has occurred and listing was not renewed"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:421
 #: includes/core/listing/class-backend.php:422
+#: includes/core/listing/class-backend.php:423
 msgid "Change expiry"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:450
+#: includes/core/listing/class-backend.php:451
 msgid "Expiration date"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:451
+#: includes/core/listing/class-backend.php:452
 msgid "Expiration hour"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:452
+#: includes/core/listing/class-backend.php:453
 msgid "Expiration minute"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:457
+#: includes/core/listing/class-backend.php:458
 msgid "Expiration date of listing was changed successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:466
 #: includes/core/listing/class-backend.php:467
+#: includes/core/listing/class-backend.php:468
 msgid "Change package of listing"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:483
-#: includes/core/listing/class-backend.php:524
+#: includes/core/listing/class-backend.php:484
+#: includes/core/listing/class-backend.php:525
 msgid "New package ID"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:487
+#: includes/core/listing/class-backend.php:488
 msgid "Listing package was changed successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:490
+#: includes/core/listing/class-backend.php:491
 msgid "New package must be selected!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:504
 #: includes/core/listing/class-backend.php:505
+#: includes/core/listing/class-backend.php:506
 #: public/partials/listing/metabox/upgrade_bulk.php:2
 msgid "Change package of listings"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:537
+#: includes/core/listing/class-backend.php:538
 #, php-format
 msgid "%d listing has changed package successfully!"
 msgid_plural "%d listings have changed packages successfully!"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/core/listing/class-backend.php:691
+#: includes/core/listing/class-backend.php:692
 msgid "Listing directorytype was changed!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:710
+#: includes/core/listing/class-backend.php:711
 msgid "Auto Draft"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:711
+#: includes/core/listing/class-backend.php:712
 msgid "Listing title field required"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:736
+#: includes/core/listing/class-backend.php:737
 msgid "Contact email is invalid"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:796
+#: includes/core/listing/class-backend.php:797
 msgid "Listing was saved successfully!"
 msgstr ""
 
-#: includes/core/listing/class-backend.php:861
+#: includes/core/listing/class-backend.php:862
 msgid "You can't publish listing until it has expired status! Renew listing first!"
 msgstr ""
 
-#: includes/core/listing/class-listing.php:704
+#: includes/core/listing/class-listing.php:714
 msgid "Pending payment"
 msgstr ""
 
-#: includes/core/listing/class-listing.php:710
+#: includes/core/listing/class-listing.php:720
 msgid "Pending approval"
 msgstr ""
 
@@ -6424,16 +6492,6 @@ msgstr ""
 
 #: includes/core/location/class-locations-core.php:72
 msgid "Use manual coordinates"
-msgstr ""
-
-#: includes/core/location/class-locations-core.php:73
-#: public/partials/locations/child.php:82
-msgid "Latitude"
-msgstr ""
-
-#: includes/core/location/class-locations-core.php:74
-#: public/partials/locations/child.php:87
-msgid "Longitude"
 msgstr ""
 
 #: includes/core/location/class-locations-core.php:75
@@ -6670,13 +6728,6 @@ msgstr ""
 msgid "Select Icon"
 msgstr ""
 
-#: includes/core/terms/categories-functions.php:225
-#: includes/core/terms/categories-functions.php:250
-#: includes/core/terms/categories-functions.php:275
-#: includes/core/terms/categories-functions.php:300
-msgid "Remove Icon"
-msgstr ""
-
 #: includes/core/terms/categories-functions.php:228
 msgid "Select a categoory icon to show on categories"
 msgstr ""
@@ -6733,13 +6784,13 @@ msgstr ""
 msgid "Sorry, you can not choose more than %d categories!"
 msgstr ""
 
-#: includes/core/terms/class-terms-categories.php:17
+#: includes/core/terms/class-terms-categories.php:18
 msgid "View all subcategories ->"
 msgstr ""
 
-#: includes/core/terms/class-terms-categories.php:115
-#: includes/core/terms/class-terms-categories.php:131
-#: includes/core/terms/class-terms.php:328
+#: includes/core/terms/class-terms-categories.php:116
+#: includes/core/terms/class-terms-categories.php:132
+#: includes/core/terms/class-terms.php:382
 msgid "View all"
 msgstr ""
 
@@ -7811,7 +7862,7 @@ msgstr ""
 msgid "Repeat"
 msgstr ""
 
-#: includes/directorypress-shortcodes/directorypress_main.php:260
+#: includes/directorypress-shortcodes/directorypress_main.php:262
 #: includes/pages/bookmark.php:41 includes/pages/category.php:81
 #: includes/pages/location.php:86 includes/pages/search.php:78
 #: includes/pages/tags.php:79
@@ -10411,54 +10462,54 @@ msgstr ""
 msgid "To change field label, Please translate directorypress frontend listing plugin"
 msgstr ""
 
-#: public/class-directorypress-public.php:190
+#: public/class-directorypress-public.php:191
 #: public/partials/single-listing/bookmark.php:10
 msgid "Bookmarked"
 msgstr ""
 
-#: public/class-directorypress-public.php:191 public/partials/listing/listing.php:390
+#: public/class-directorypress-public.php:192 public/partials/listing/listing.php:390
 #: public/partials/single-listing/bookmark.php:9
 #: public/partials/single-listing/bookmark.php:11
 #: public/partials/single-listing/bookmark.php:35
 msgid "Bookmark"
 msgstr ""
 
-#: public/class-directorypress-public.php:196
+#: public/class-directorypress-public.php:197
 #: public/partials/single-listing/_part/_form.php:30
 #: public/partials/single-listing/_part/contact_form_widget.php:18
 #: public/partials/single-listing/_part/form.php:32
 #: public/partials/single-listing/_part/report.php:34
-#: public/partials/widgets/author/style-1.php:90
-#: public/partials/widgets/author/style-2.php:119
-#: public/partials/widgets/author/style-3.php:134
+#: public/partials/widgets/author/style-1.php:92
+#: public/partials/widgets/author/style-2.php:121
+#: public/partials/widgets/author/style-3.php:137
 msgid "Send message"
 msgstr ""
 
-#: public/class-directorypress-public.php:197
+#: public/class-directorypress-public.php:198
 msgid "Sending..."
 msgstr ""
 
-#: public/class-directorypress-public.php:204
+#: public/class-directorypress-public.php:205
 msgid "Kilobytes"
 msgstr ""
 
-#: public/class-directorypress-public.php:205
+#: public/class-directorypress-public.php:206
 msgid "skipped, File size should not exceed"
 msgstr ""
 
-#: public/class-directorypress-public.php:227
+#: public/class-directorypress-public.php:228
 msgid "Read more »"
 msgstr ""
 
-#: public/class-directorypress-public.php:228
+#: public/class-directorypress-public.php:229
 msgid "« Summary"
 msgstr ""
 
-#: public/class-directorypress-public.php:234
+#: public/class-directorypress-public.php:235
 msgid "My Location"
 msgstr ""
 
-#: public/class-directorypress-public.php:235
+#: public/class-directorypress-public.php:236
 msgid "GeoLocation service does not work on your device!"
 msgstr ""
 
@@ -10830,7 +10881,8 @@ msgid "Add Video"
 msgstr ""
 
 #: public/partials/listing/wrapper.php:110
-msgid "Found"
+#, php-format
+msgid "Found <span class=\"badge text-bg-secondary\">%d</span> %s"
 msgstr ""
 
 #: public/partials/locations/child.php:75
@@ -10849,36 +10901,28 @@ msgstr ""
 msgid "Generate map"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:20
-#: public/partials/search/form-vertical-working.php:40
+#: public/partials/search/form-horizontal.php:21
 #: public/partials/search/form-vertical.php:27
 msgid "Search By:"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:22
-#: public/partials/search/form-horizontal.php:58
-#: public/partials/search/form-vertical-working.php:42
-#: public/partials/search/form-vertical-working.php:78
+#: public/partials/search/form-horizontal.php:23
+#: public/partials/search/form-horizontal.php:59
 #: public/partials/search/form-vertical.php:29
 #: public/partials/search/form-vertical.php:65
 msgid "Select category"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:22
-#: public/partials/search/form-horizontal.php:58
-#: public/partials/search/form-vertical-working.php:42
-#: public/partials/search/form-vertical-working.php:78
+#: public/partials/search/form-horizontal.php:23
+#: public/partials/search/form-horizontal.php:59
 #: public/partials/search/form-vertical.php:29
 #: public/partials/search/form-vertical.php:65
 msgid "Enter Keyword"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:25
-#: public/partials/search/form-horizontal.php:50
-#: public/partials/search/form-horizontal.php:81
-#: public/partials/search/form-vertical-working.php:45
-#: public/partials/search/form-vertical-working.php:70
-#: public/partials/search/form-vertical-working.php:101
+#: public/partials/search/form-horizontal.php:26
+#: public/partials/search/form-horizontal.php:51
+#: public/partials/search/form-horizontal.php:82
 #: public/partials/search/form-vertical.php:32
 #: public/partials/search/form-vertical.php:57
 #: public/partials/search/form-vertical.php:88
@@ -10886,26 +10930,19 @@ msgstr ""
 msgid "Try to search: %s"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:37
-#: public/partials/search/form-horizontal.php:56
-#: public/partials/search/form-horizontal.php:68
-#: public/partials/search/form-vertical-working.php:57
-#: public/partials/search/form-vertical-working.php:76
-#: public/partials/search/form-vertical-working.php:88
+#: public/partials/search/form-horizontal.php:38
+#: public/partials/search/form-horizontal.php:57
+#: public/partials/search/form-horizontal.php:69
 #: public/partials/search/form-vertical.php:44
 #: public/partials/search/form-vertical.php:63
 #: public/partials/search/form-vertical.php:75
 msgid "Search In:"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:40
-#: public/partials/search/form-horizontal.php:42
-#: public/partials/search/form-horizontal.php:71
-#: public/partials/search/form-horizontal.php:73
-#: public/partials/search/form-vertical-working.php:60
-#: public/partials/search/form-vertical-working.php:62
-#: public/partials/search/form-vertical-working.php:91
-#: public/partials/search/form-vertical-working.php:93
+#: public/partials/search/form-horizontal.php:41
+#: public/partials/search/form-horizontal.php:43
+#: public/partials/search/form-horizontal.php:72
+#: public/partials/search/form-horizontal.php:74
 #: public/partials/search/form-vertical.php:47
 #: public/partials/search/form-vertical.php:49
 #: public/partials/search/form-vertical.php:78
@@ -10913,69 +10950,59 @@ msgstr ""
 msgid "Enter keywords"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:92
-#: public/partials/search/form-vertical-working.php:115
+#: public/partials/search/form-horizontal.php:93
 #: public/partials/search/form-vertical.php:102
 msgid "Search in Location"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:95
-#: public/partials/search/form-vertical-working.php:118
+#: public/partials/search/form-horizontal.php:96
 #: public/partials/search/form-vertical.php:105
 msgid "Select Location"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:95
-#: public/partials/search/form-vertical-working.php:118
+#: public/partials/search/form-horizontal.php:96
 #: public/partials/search/form-vertical.php:105
 msgid "Enter Address"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:98
-#: public/partials/search/form-vertical-working.php:121
+#: public/partials/search/form-horizontal.php:99
 #: public/partials/search/form-vertical.php:108
 msgid "Enter address"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:107
-#: public/partials/search/form-vertical-working.php:131
+#: public/partials/search/form-horizontal.php:108
 #: public/partials/search/form-vertical.php:118
 msgid "Mi"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:108
-#: public/partials/search/form-vertical-working.php:132
+#: public/partials/search/form-horizontal.php:109
 #: public/partials/search/form-vertical.php:119
 msgid "Mile"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:110
-#: public/partials/search/form-vertical-working.php:134
+#: public/partials/search/form-horizontal.php:111
 #: public/partials/search/form-vertical.php:121
 msgid "Km"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:111
-#: public/partials/search/form-vertical-working.php:135
+#: public/partials/search/form-horizontal.php:112
 #: public/partials/search/form-vertical.php:122
 msgid "Kilometer"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:115
+#: public/partials/search/form-horizontal.php:116
 msgid "Search In"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:122
+#: public/partials/search/form-horizontal.php:123
 msgid "Search In Radius"
 msgstr ""
 
-#: public/partials/search/form-horizontal.php:163
-#: public/partials/search/form-vertical-working.php:193
+#: public/partials/search/form-horizontal.php:164
 #: public/partials/search/form-vertical.php:175
 msgid "Advanced Filters"
 msgstr ""
 
-#: public/partials/search/form-vertical-working.php:27
 #: public/partials/search/form-vertical.php:19
 msgid "filters"
 msgstr ""
@@ -11222,9 +11249,9 @@ msgid "Your Comment"
 msgstr ""
 
 #: public/partials/templates/template-author.php:60
-#: public/partials/widgets/author/style-1.php:62
-#: public/partials/widgets/author/style-2.php:68
-#: public/partials/widgets/author/style-3.php:64
+#: public/partials/widgets/author/style-1.php:64
+#: public/partials/widgets/author/style-2.php:70
+#: public/partials/widgets/author/style-3.php:67
 msgid "Member since"
 msgstr ""
 
@@ -11256,49 +11283,56 @@ msgstr ""
 msgid "Select your Location"
 msgstr ""
 
-#: public/partials/widgets/author/style-1.php:64
+#: public/partials/widgets/author/style-1.php:66
 msgid "view profile"
 msgstr ""
 
-#: public/partials/widgets/author/style-1.php:69
-#: public/partials/widgets/author/style-3.php:71
+#: public/partials/widgets/author/style-1.php:71
+#: public/partials/widgets/author/style-3.php:74
 msgid "Please login to access contact details"
 msgstr ""
 
-#: public/partials/widgets/author/style-1.php:93
-#: public/partials/widgets/author/style-2.php:122
-#: public/partials/widgets/author/style-3.php:137
+#: public/partials/widgets/author/style-1.php:86
+#: public/partials/widgets/author/style-2.php:143
+#: public/partials/widgets/author/style-3.php:124
+#, php-format
+msgid "Sent From %s"
+msgstr ""
+
+#: public/partials/widgets/author/style-1.php:95
+#: public/partials/widgets/author/style-2.php:124
+#: public/partials/widgets/author/style-3.php:140
 msgid "Send Offer"
 msgstr ""
 
-#: public/partials/widgets/author/style-2.php:51
+#: public/partials/widgets/author/style-2.php:53
 msgid "online"
 msgstr ""
 
-#: public/partials/widgets/author/style-2.php:53
+#: public/partials/widgets/author/style-2.php:55
 msgid "offline"
 msgstr ""
 
-#: public/partials/widgets/author/style-2.php:70
-#: public/partials/widgets/author/style-3.php:66
+#: public/partials/widgets/author/style-2.php:72
+#: public/partials/widgets/author/style-3.php:69
 msgid "view all ads"
 msgstr ""
 
-#: public/partials/widgets/author/style-2.php:114
+#: public/partials/widgets/author/style-2.php:116
 msgid "Please login to access contact information"
 msgstr ""
 
-#: public/partials/widgets/author/style-2.php:130
-#: public/partials/widgets/author/style-2.php:140
+#: public/partials/widgets/author/style-2.php:132
+#: public/partials/widgets/author/style-2.php:142
 msgid "Click To Show Number"
 msgstr ""
 
-#: public/partials/widgets/author/style-2.php:130
-#: public/partials/widgets/author/style-2.php:140
+#: public/partials/widgets/author/style-2.php:132
+#: public/partials/widgets/author/style-2.php:142
 msgid "xxxxxx"
 msgstr ""
 
-#: public/partials/widgets/author/style-2.php:151
+#: public/partials/widgets/author/style-2.php:153
 msgid "Send Email"
 msgstr ""
 

@@ -48,7 +48,7 @@ $nav_items = array();
 					$url = $image_src;
 				}
 				$keys = array_search($attachment_id, $listing->images);
-				echo $keys;
+				
 				//if ((count($listing->videos) >= 1 && count($listing->images) >= 1) || count($listing->images) > 1){
 				if (count($listing->images) > 1){					
 					if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_lighbox_gallery']){		
@@ -65,7 +65,7 @@ $nav_items = array();
 			echo '<div class="'. esc_attr($nonav_class) .'">';
 		}
 			foreach($items AS $item){
-				echo $item;
+				echo wp_kses_post($item);
 			}
 		if(count($items) > 1){
 			echo '</div>';
@@ -85,7 +85,7 @@ $nav_items = array();
 			// output
 			echo '<div class="slider-nav">';
 				foreach($nav_items AS $item){
-					echo $item;
+					echo wp_kses_post($item);
 				}
 			echo '</div>';
 		}

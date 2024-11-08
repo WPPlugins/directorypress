@@ -10,11 +10,12 @@ class DirectoryPress_Category_Terms extends DirectoryPress_Terms {
 	public $item_classes = 'directorypress-category-item';
 	public $term_count_classes = 'directorypress-category-count';
 	public $grid_classes = 'directorypress-categories-grid';
+	public $slick_attrs;
 	
 	public function __construct($params) {
 		parent::__construct($params);
 		$this->params = $params;
-		$this->view_all_terms = __("View all subcategories ->", "DIRECTORYPRESS");
+		$this->view_all_terms = esc_html__("View all subcategories ->", "DIRECTORYPRESS");
 		
 	}
 	
@@ -112,7 +113,7 @@ class DirectoryPress_Category_Terms extends DirectoryPress_Terms {
 							if($this->cat_style == 6){
 									if ($this->max_subterms != 0 && $counter > $this->max_subterms) {
 										$html .= '<li class="view-all-btn-wrap">';
-										$html .='<a class="view-all-btn" data-popup-open="' . $parent . '" href="#">' . __('View all', 'DIRECTORYPRESS') .'</a>';
+										$html .='<a class="view-all-btn" data-popup-open="' . $parent . '" href="#">' . esc_html__('View all', 'DIRECTORYPRESS') .'</a>';
 										$html .= '</li>';
 										break;
 									} else{
@@ -128,7 +129,7 @@ class DirectoryPress_Category_Terms extends DirectoryPress_Terms {
 							}else{
 								if ($this->max_subterms != 0 && $counter > $this->max_subterms) {
 									$html .= '<li>';
-										$html .='<a class="view-all-btn" data-popup-open="' . $parent . '" href="#">' . __('View all', 'DIRECTORYPRESS') .'</a>';
+										$html .='<a class="view-all-btn" data-popup-open="' . $parent . '" href="#">' . esc_html__('View all', 'DIRECTORYPRESS') .'</a>';
 									$html .= '</li>';
 									break;
 								} else{

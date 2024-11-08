@@ -21,13 +21,13 @@ class directorypress_field_text extends directorypress_field {
 
 		if ($action == 'config') {
 			$validation = new directorypress_form_validation();
-			$validation->set_rules('max_length', __('Max length', 'DIRECTORYPRESS'), 'required|is_natural_no_zero');
-			$validation->set_rules('regex', __('PHP RegEx template', 'DIRECTORYPRESS'));
-			$validation->set_rules('is_phone', __('Is phone field', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('max_length', esc_html__('Max length', 'DIRECTORYPRESS'), 'required|is_natural_no_zero');
+			$validation->set_rules('regex', esc_html__('PHP RegEx template', 'DIRECTORYPRESS'));
+			$validation->set_rules('is_phone', esc_html__('Is phone field', 'DIRECTORYPRESS'), 'is_checked');
 			if ($validation->run()) {
 				$result = $validation->result_array();
 				if ($wpdb->update($wpdb->directorypress_fields, array('options' => serialize(array('max_length' => $result['max_length'], 'regex' => $result['regex'], 'is_phone' => $result['is_phone']))), array('id' => $id), null, array('%d'))){
-					directorypress_add_notification(__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
+					directorypress_add_notification(esc_html__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
 				}
 			} else {
 				$this->max_length = $validation->result_array('max_length');
@@ -66,7 +66,7 @@ class directorypress_field_text extends directorypress_field {
 		
 		if (isset($_POST[$field_index]) && $_POST[$field_index] && $this->regex)
 			if (@!preg_match('/^' . $this->regex . '$/', $_POST[$field_index]))
-				$errors[] = sprintf(__("Field %s doesn't match template!", 'DIRECTORYPRESS'), $this->name);
+				$errors[] = sprintf(esc_html__("Field %s doesn't match template!", 'DIRECTORYPRESS'), $this->name);
 
 		$validation = new directorypress_form_validation();
 		$rules = 'max_length[' . $this->max_length . ']';
@@ -111,11 +111,11 @@ class directorypress_field_text extends directorypress_field {
 
 	public function validate_csv_values($value, &$errors) {
 		if (!is_string($value))
-			$errors[] = sprintf(__('Field %s must be a string!', 'DIRECTORYPRESS'), $this->name);
+			$errors[] = sprintf(esc_html__('Field %s must be a string!', 'DIRECTORYPRESS'), $this->name);
 		elseif ($this->regex && @!preg_match('/^' . $this->regex . '$/', $value))
-			$errors[] = sprintf(__("Field %s doesn't match template!", 'DIRECTORYPRESS'), $this->name);
+			$errors[] = sprintf(esc_html__("Field %s doesn't match template!", 'DIRECTORYPRESS'), $this->name);
 		elseif (strlen($value) > $this->max_length)
-			$errors[] = sprintf(__('The %s field can not exceed %s characters in length.', 'DIRECTORYPRESS'), $this->name, $this->max_length);
+			$errors[] = sprintf(esc_html__('The %s field can not exceed %s characters in length.', 'DIRECTORYPRESS'), $this->name, $this->max_length);
 		else
 			return $value;
 	}

@@ -21,27 +21,27 @@ function directorypress_category_add_fields( $term ) {
 	
 	?>
 	<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-		<label for="directorypress_category_icon"><?php _e( 'Image Icon (Display on Category)', 'geodirectory' ); ?></label>
+		<label for="directorypress_category_icon"><?php esc_html_e( 'Image Icon (Display on Category)', 'geodirectory' ); ?></label>
         <?php echo wp_kses_post(directorypress_render_cat_icon()); ?>
     </div>
 	<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-		<label for="directorypress_category_icon_for_listing"><?php _e( 'Image Icon (Display on Listings)', 'geodirectory' ); ?></label>
+		<label for="directorypress_category_icon_for_listing"><?php esc_html_e( 'Image Icon (Display on Listings)', 'geodirectory' ); ?></label>
         <?php echo wp_kses_post(directorypress_render_cat_icon_for_listing()); ?>
     </div>
 	<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-		<label for="directorypress_category_icon_for_map"><?php _e( 'Image Icon (Display on Map)', 'geodirectory' ); ?></label>
+		<label for="directorypress_category_icon_for_map"><?php esc_html_e( 'Image Icon (Display on Map)', 'geodirectory' ); ?></label>
         <?php echo wp_kses_post(directorypress_render_cat_icon_for_map()); ?>
     </div>
 	<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-		<label for="directorypress_category_background_image"><?php _e( 'Background Image', 'geodirectory' ); ?></label>
+		<label for="directorypress_category_background_image"><?php esc_html_e( 'Background Image', 'geodirectory' ); ?></label>
         <?php echo wp_kses_post(directorypress_render_cat_bg_image()); ?>
     </div>
 	<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-		<label for="directorypress_category_font_icon"><?php _e( 'Font Icon (Display on Map or Categories)', 'geodirectory' ); ?></label>
-        <input type="text" name="directorypress_category_font_icon" placeholder="<?php _e( 'Insert Icon Class', 'geodirectory' ); ?>" />
+		<label for="directorypress_category_font_icon"><?php esc_html_e( 'Font Icon (Display on Map or Categories)', 'geodirectory' ); ?></label>
+        <input type="text" name="directorypress_category_font_icon" placeholder="<?php esc_attr_e( 'Insert Icon Class', 'geodirectory' ); ?>" />
     </div>
 	<div class="form-field term-colorpicker-wrap">
-        <label for="term-colorpicker"><?php _e( 'Category Color to use with font icons', 'geodirectory' ); ?></label>
+        <label for="term-colorpicker"><?php esc_html_e( 'Category Color to use with font icons', 'geodirectory' ); ?></label>
         <input name="marker_color" value="" class="colorpicker" id="term-colorpicker" />
     </div>
 	<?php
@@ -80,45 +80,45 @@ function directorypress_terms_configuration_html($term_id) {
 	?>
 	<div class="directorypress-modal-content wp-clearfix">
 		<ul class="nav nav-tabs" id="tabContent">
-			<li class="nav-item"><a class="nav-link active" href="#term-icon" data-bs-toggle="tab"><?php _e('Term Icon', 'DIRECTORYPRESS'); ?></a></li>
-			<li class="nav-item"><a class="nav-link" href="#listing-icon" data-bs-toggle="tab"><?php _e('Listing Icon', 'DIRECTORYPRESS'); ?></a></li>
-			<li class="nav-item"><a class="nav-link" href="#map-icon" data-bs-toggle="tab"><?php _e('Map Icon', 'DIRECTORYPRESS'); ?></a></li>
-			<li class="nav-item"><a class="nav-link" href="#backgroubd-image" data-bs-toggle="tab"><?php _e('Background', 'DIRECTORYPRESS'); ?></a></li>
-			<li class="nav-item"><a class="nav-link" href="#term-color" data-bs-toggle="tab"><?php _e('Color', 'DIRECTORYPRESS'); ?></a></li>
+			<li class="nav-item"><a class="nav-link active" href="#term-icon" data-bs-toggle="tab"><?php esc_html_e('Term Icon', 'DIRECTORYPRESS'); ?></a></li>
+			<li class="nav-item"><a class="nav-link" href="#listing-icon" data-bs-toggle="tab"><?php esc_html_e('Listing Icon', 'DIRECTORYPRESS'); ?></a></li>
+			<li class="nav-item"><a class="nav-link" href="#map-icon" data-bs-toggle="tab"><?php esc_html_e('Map Icon', 'DIRECTORYPRESS'); ?></a></li>
+			<li class="nav-item"><a class="nav-link" href="#backgroubd-image" data-bs-toggle="tab"><?php esc_html_e('Background', 'DIRECTORYPRESS'); ?></a></li>
+			<li class="nav-item"><a class="nav-link" href="#term-color" data-bs-toggle="tab"><?php esc_html_e('Color', 'DIRECTORYPRESS'); ?></a></li>
 		</ul>
 		<div class="tab-content">
 			<form class="directorypress-terms-configuration-form" method="POST" action="">
 				<div class="tab-pane fade active show" id="term-icon">
 					<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-						<div scope="row"><label for="directorypress_category_icon"><?php _e( 'Image Icon (Display on Category)', 'DIRECTORYPRESS' ); ?></label></div>
-						 <div><?php echo directorypress_render_cat_icon( $directorypress_category_icon ); ?></div>
+						<div scope="row"><label for="directorypress_category_icon"><?php esc_html_e( 'Image Icon (Display on Category)', 'DIRECTORYPRESS' ); ?></label></div>
+						 <div><?php echo wp_kses_post(directorypress_render_cat_icon( $directorypress_category_icon )); ?></div>
 					</div>
 				</div>
 				<div class="tab-pane fade" id="listing-icon">
 					<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-						<div scope="row"><label for="directorypress_category_icon_for_listing"><?php _e( 'Image Icon (Display on Listings)', 'DIRECTORYPRESS' ); ?></label></div>
-						 <div><?php echo directorypress_render_cat_icon_for_listing( $directorypress_category_icon_for_listing ); ?></div>
+						<div scope="row"><label for="directorypress_category_icon_for_listing"><?php esc_html_e( 'Image Icon (Display on Listings)', 'DIRECTORYPRESS' ); ?></label></div>
+						 <div><?php echo wp_kses_post(directorypress_render_cat_icon_for_listing( $directorypress_category_icon_for_listing )); ?></div>
 					</div>
 				</div>
 				<div class="tab-pane fade" id="map-icon">
 					<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-						<div scope="row"><label for="directorypress_category_icon_for_map"><?php _e( 'Image Icon (Display on Map)', 'DIRECTORYPRESS' ); ?></label></div>
-						 <div><?php echo directorypress_render_cat_icon_for_map( $directorypress_category_icon_for_map ); ?></div>
+						<div scope="row"><label for="directorypress_category_icon_for_map"><?php esc_html_e( 'Image Icon (Display on Map)', 'DIRECTORYPRESS' ); ?></label></div>
+						 <div><?php echo wp_kses_post(directorypress_render_cat_icon_for_map( $directorypress_category_icon_for_map )); ?></div>
 					</div>
 					<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-						<div scope="row"><label for="directorypress_category_font_icon"><?php _e( 'Font Icon (Display on Map or Categories)', 'DIRECTORYPRESS' ); ?></label></div>
-						<div><input type="text" name="directorypress_category_font_icon" placeholder="<?php _e( 'Insert Icon Class', 'DIRECTORYPRESS' ); ?>" value="<?php echo esc_attr($directorypress_category_font_icon); ?>" /></div>
+						<div scope="row"><label for="directorypress_category_font_icon"><?php esc_html_e( 'Font Icon (Display on Map or Categories)', 'DIRECTORYPRESS' ); ?></label></div>
+						<div><input type="text" name="directorypress_category_font_icon" placeholder="<?php esc_attr_e( 'Insert Icon Class', 'DIRECTORYPRESS' ); ?>" value="<?php echo esc_attr($directorypress_category_font_icon); ?>" /></div>
 					</div>
 				</div>
 				<div class="tab-pane fade" id="backgroubd-image">
 					<div class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-						<div scope="row"><label for="directorypress_category_background_image"><?php _e( 'Background Image', 'DIRECTORYPRESS' ); ?></label></div>
-						 <div><?php echo directorypress_render_cat_bg_image( $directorypress_category_background_image ); ?></div>
+						<div scope="row"><label for="directorypress_category_background_image"><?php esc_html_e( 'Background Image', 'DIRECTORYPRESS' ); ?></label></div>
+						 <div><?php echo wp_kses_post(directorypress_render_cat_bg_image( $directorypress_category_background_image )); ?></div>
 					</div>
 				</div>
 				<div class="tab-pane fade" id="term-color">
 					<div class="form-field term-colorpicker-wrap directorypress-term-form-field">
-						<div scope="row"><label for="term-colorpicker"><?php _e( 'Category Color to use with font icons', 'DIRECTORYPRESS' ); ?></label></div>
+						<div scope="row"><label for="term-colorpicker"><?php esc_html_e( 'Category Color to use with font icons', 'DIRECTORYPRESS' ); ?></label></div>
 						<div><input name="marker_color" value="<?php echo esc_attr($directorypress_category_color); ?>" class="colorpicker" id="term-colorpicker" /></div>
 					</div>
 				</div>
@@ -160,27 +160,27 @@ function directorypress_category_edit_fields($term, $taxonomy ) {
 	
 	?>
 	<tr class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-        <th scope="row"><label for="directorypress_category_icon"><?php _e( 'Image Icon (Display on Category)', 'DIRECTORYPRESS' ); ?></label></th>
-         <td><?php echo directorypress_render_cat_icon( $directorypress_category_icon ); ?></td>
+        <th scope="row"><label for="directorypress_category_icon"><?php esc_html_e( 'Image Icon (Display on Category)', 'DIRECTORYPRESS' ); ?></label></th>
+         <td><?php echo wp_kses_post(directorypress_render_cat_icon( $directorypress_category_icon )); ?></td>
     </tr>
 	<tr class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-        <th scope="row"><label for="directorypress_category_icon_for_listing"><?php _e( 'Image Icon (Display on Listings)', 'DIRECTORYPRESS' ); ?></label></th>
-         <td><?php echo directorypress_render_cat_icon_for_listing( $directorypress_category_icon_for_listing ); ?></td>
+        <th scope="row"><label for="directorypress_category_icon_for_listing"><?php esc_html_e( 'Image Icon (Display on Listings)', 'DIRECTORYPRESS' ); ?></label></th>
+         <td><?php echo wp_kses_post(directorypress_render_cat_icon_for_listing( $directorypress_category_icon_for_listing )); ?></td>
     </tr>
 	<tr class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-        <th scope="row"><label for="directorypress_category_icon_for_map"><?php _e( 'Image Icon (Display on Map)', 'DIRECTORYPRESS' ); ?></label></th>
-         <td><?php echo directorypress_render_cat_icon_for_map( $directorypress_category_icon_for_map ); ?></td>
+        <th scope="row"><label for="directorypress_category_icon_for_map"><?php esc_html_e( 'Image Icon (Display on Map)', 'DIRECTORYPRESS' ); ?></label></th>
+         <td><?php echo wp_kses_post(directorypress_render_cat_icon_for_map( $directorypress_category_icon_for_map )); ?></td>
     </tr>
 	<tr class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-        <th scope="row"><label for="directorypress_category_background_image"><?php _e( 'Background Image', 'DIRECTORYPRESS' ); ?></label></th>
-         <td><?php echo directorypress_render_cat_bg_image( $directorypress_category_background_image ); ?></td>
+        <th scope="row"><label for="directorypress_category_background_image"><?php esc_html_e( 'Background Image', 'DIRECTORYPRESS' ); ?></label></th>
+         <td><?php echo wp_kses_post(directorypress_render_cat_bg_image( $directorypress_category_background_image )); ?></td>
     </tr>
 	<tr class="form-field term-ct_cat_icon-wrap directorypress-term-form-field">
-		<th for="directorypress_category_font_icon"><?php _e( 'Font Icon (Display on Map or Categories)', 'DIRECTORYPRESS' ); ?></th>
-        <td><input type="text" name="directorypress_category_font_icon" placeholder="<?php _e( 'Insert Icon Class', 'DIRECTORYPRESS' ); ?>" value="<?php echo esc_attr($directorypress_category_font_icon); ?>" /></td>
+		<th for="directorypress_category_font_icon"><?php esc_html_e( 'Font Icon (Display on Map or Categories)', 'DIRECTORYPRESS' ); ?></th>
+        <td><input type="text" name="directorypress_category_font_icon" placeholder="<?php esc_attr_e( 'Insert Icon Class', 'DIRECTORYPRESS' ); ?>" value="<?php echo esc_attr($directorypress_category_font_icon); ?>" /></td>
     </tr>
 	<tr class="form-field term-colorpicker-wrap">
-        <th scope="row"><label for="term-colorpicker"><?php _e( 'Category Color to use with font icons', 'DIRECTORYPRESS' ); ?></label></th>
+        <th scope="row"><label for="term-colorpicker"><?php esc_html_e( 'Category Color to use with font icons', 'DIRECTORYPRESS' ); ?></label></th>
         <td>
             <input name="marker_color" value="<?php echo esc_attr($directorypress_category_color); ?>" class="colorpicker" id="term-colorpicker" />
         </td>
@@ -221,11 +221,11 @@ function directorypress_render_cat_icon( $cat_icon = array(), $id = 'directorypr
             <div class="directorypress-upload-fields">
                 <input type="hidden" id="<?php echo esc_attr($id); ?>[id]" name="<?php echo esc_attr($name); ?>[id]" value="<?php echo esc_attr($img_id); ?>" />
                 <input type="text" id="<?php echo esc_attr($id); ?>[src]" name="<?php echo esc_attr($name); ?>[src]" value="<?php echo esc_url($img_src); ?>" style="position:absolute;left:-500px;width:50px;" />
-                <button type="button" class="directorypress_upload_image_button button"><?php _e( 'Select Icon', 'DIRECTORYPRESS' ); ?></button>
-                <button type="button" class="directorypress_remove_image_button button"><?php _e( 'Remove Icon', 'DIRECTORYPRESS' ); ?></button>
+                <button type="button" class="directorypress_upload_image_button button"><?php esc_html_e( 'Select Icon', 'DIRECTORYPRESS' ); ?></button>
+                <button type="button" class="directorypress_remove_image_button button"><?php esc_html_e( 'Remove Icon', 'DIRECTORYPRESS' ); ?></button>
             </div>
         </div>
-        <p class="description clear"><?php _e( 'Select a categoory icon to show on categories', 'DIRECTORYPRESS' ); ?></p>
+        <p class="description clear"><?php esc_html_e( 'Select a categoory icon to show on categories', 'DIRECTORYPRESS' ); ?></p>
         <?php
         return ob_get_clean();
 }
@@ -246,11 +246,11 @@ function directorypress_render_cat_icon_for_listing( $cat_icon = array(), $id = 
             <div class="directorypress-upload-fields">
                 <input type="hidden" id="<?php echo esc_attr($id); ?>[id]" name="<?php echo esc_attr($name); ?>[id]" value="<?php echo esc_attr($img_id); ?>" />
                 <input type="text" id="<?php echo esc_attr($id); ?>[src]" name="<?php echo esc_attr($name); ?>[src]" value="<?php echo esc_url($img_src); ?>" style="position:absolute;left:-500px;width:50px;" />
-                <button type="button" class="directorypress_upload_image_button button"><?php _e( 'Select Icon', 'DIRECTORYPRESS' ); ?></button>
-                <button type="button" class="directorypress_remove_image_button button"><?php _e( 'Remove Icon', 'DIRECTORYPRESS' ); ?></button>
+                <button type="button" class="directorypress_upload_image_button button"><?php esc_html_e( 'Select Icon', 'DIRECTORYPRESS' ); ?></button>
+                <button type="button" class="directorypress_remove_image_button button"><?php esc_html_e( 'Remove Icon', 'DIRECTORYPRESS' ); ?></button>
             </div>
         </div>
-        <p class="description clear"><?php _e( 'Select a categoory icon to show on Listing', 'DIRECTORYPRESS' ); ?></p>
+        <p class="description clear"><?php esc_html_e( 'Select a categoory icon to show on Listing', 'DIRECTORYPRESS' ); ?></p>
         <?php
         return ob_get_clean();
 }
@@ -271,11 +271,11 @@ function directorypress_render_cat_icon_for_map( $cat_icon = array(), $id = 'dir
             <div class="directorypress-upload-fields">
                 <input type="hidden" id="<?php echo esc_attr($id); ?>[id]" name="<?php echo esc_attr($name); ?>[id]" value="<?php echo esc_attr($img_id); ?>" />
                 <input type="text" id="<?php echo esc_attr($id); ?>[src]" name="<?php echo esc_attr($name); ?>[src]" value="<?php echo esc_url($img_src); ?>" style="position:absolute;left:-500px;width:50px;" />
-                <button type="button" class="directorypress_upload_image_button button"><?php _e( 'Select Icon', 'DIRECTORYPRESS' ); ?></button>
-                <button type="button" class="directorypress_remove_image_button button"><?php _e( 'Remove Icon', 'DIRECTORYPRESS' ); ?></button>
+                <button type="button" class="directorypress_upload_image_button button"><?php esc_html_e( 'Select Icon', 'DIRECTORYPRESS' ); ?></button>
+                <button type="button" class="directorypress_remove_image_button button"><?php esc_html_e( 'Remove Icon', 'DIRECTORYPRESS' ); ?></button>
             </div>
         </div>
-        <p class="description clear"><?php _e( 'Select a categoory icon to show on map', 'DIRECTORYPRESS' ); ?></p>
+        <p class="description clear"><?php esc_html_e( 'Select a categoory icon to show on map', 'DIRECTORYPRESS' ); ?></p>
         <?php
         return ob_get_clean();
 }
@@ -296,11 +296,11 @@ function directorypress_render_cat_bg_image( $cat_icon = array(), $id = 'categor
             <div class="directorypress-upload-fields">
                 <input type="hidden" id="<?php echo esc_attr($id); ?>[id]" name="<?php echo esc_attr($name); ?>[id]" value="<?php echo esc_attr($img_id); ?>" />
                 <input type="text" id="<?php echo esc_attr($id); ?>[src]" name="<?php echo esc_attr($name); ?>[src]" value="<?php echo esc_url($img_src); ?>" style="position:absolute;left:-500px;width:50px;" />
-                <button type="button" class="directorypress_upload_image_button button"><?php _e( 'Select Icon', 'DIRECTORYPRESS' ); ?></button>
-                <button type="button" class="directorypress_remove_image_button button"><?php _e( 'Remove Icon', 'DIRECTORYPRESS' ); ?></button>
+                <button type="button" class="directorypress_upload_image_button button"><?php esc_html_e( 'Select Icon', 'DIRECTORYPRESS' ); ?></button>
+                <button type="button" class="directorypress_remove_image_button button"><?php esc_html_e( 'Remove Icon', 'DIRECTORYPRESS' ); ?></button>
             </div>
         </div>
-        <p class="description clear"><?php _e( 'Select a categoory icon to show on map', 'DIRECTORYPRESS' ); ?></p>
+        <p class="description clear"><?php esc_html_e( 'Select a categoory icon to show on map', 'DIRECTORYPRESS' ); ?></p>
         <?php
         return ob_get_clean();
 }

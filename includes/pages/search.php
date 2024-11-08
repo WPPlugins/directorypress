@@ -69,14 +69,14 @@ function archive_search_page_function($public_handler, $search_args, $shortcode_
 					$wp_filter['pre_get_posts'] = $pre_get_posts;
 			
 
-			$public_handler->page_title = __('Search results', 'DIRECTORYPRESS');
+			$public_handler->page_title = esc_html__('Search results', 'DIRECTORYPRESS');
 
 			$public_handler->args['perpage'] = $perpage;
 
 			if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_breadcrumbs']) {
 				if (!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_hide_home_link_breadcrumb'])
-					$public_handler->breadcrumbs[] = '<a href="' . directorypress_directorytype_url() . '">' . __('Home', 'DIRECTORYPRESS') . '</a>';
-				$public_handler->breadcrumbs[] = __('Search results', 'DIRECTORYPRESS');
+					$public_handler->breadcrumbs[] = '<a href="' . directorypress_directorytype_url() . '">' . esc_html__('Home', 'DIRECTORYPRESS') . '</a>';
+				$public_handler->breadcrumbs[] = esc_html__('Search results', 'DIRECTORYPRESS');
 			}
 			$base_url_args = apply_filters('directorypress_base_url_args', array());
 			$public_handler->base_url = directorypress_directorytype_url($base_url_args);

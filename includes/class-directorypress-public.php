@@ -17,6 +17,7 @@ class directorypress_public {
 	public $directorypress_client = 'directorypress_public_handler';
 	public $scroll = 0;
 	public $scroller_nav_style;
+	public $global_post;
 	
 	public function __construct($args = array()) {
 		apply_filters('directorypress_public_construct', $this);

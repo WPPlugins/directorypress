@@ -24,9 +24,9 @@ class directorypress_directorytypes {
 		if (!$this->directorypress_array_of_directorytypes) {
 			$directorytype = new directorypress_directorytype;
 			$directorytype->directorypress_create_directorytype_from_array_values(array(
-					'name' => __('Listings', 'DIRECTORYPRESS'),
-					'single' => __('listing', 'DIRECTORYPRESS'),
-					'plural' => __('listings', 'DIRECTORYPRESS')
+					'name' => esc_html__('Listings', 'DIRECTORYPRESS'),
+					'single' => esc_html__('listing', 'DIRECTORYPRESS'),
+					'plural' => esc_html__('listings', 'DIRECTORYPRESS')
 			));
 			$this->directorypress_array_of_directorytypes[1] = $directorytype;
 		}

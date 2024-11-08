@@ -5,11 +5,11 @@
 		<div class="theme-browser rendered">
 			<div class="directorypress-box">
 				<div class="directorypress-box-head">
-					<?php _e('Change expiration date', 'DIRECTORYPRESS'); ?>
+					<?php esc_html_e('Change expiration date', 'DIRECTORYPRESS'); ?>
 				</div>
 				<div class="directorypress-box-content wp-clearfix">
 					<?php if (!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_change_expiration_date'] && current_user_can('manage_options')): ?>
-					<p><?php _e("Regular users can not change expiration date. This option is available only for admins.", 'DIRECTORYPRESS'); ?></p>
+					<p><?php esc_html_e("Regular users can not change expiration date. This option is available only for admins.", 'DIRECTORYPRESS'); ?></p>
 					<?php endif; ?>
 					<script language="JavaScript">
 						(function($) {
@@ -35,20 +35,20 @@
 										$("input[name=expiration_date_tmstmp]").val(tmstmp_str);
 									}
 								});
-								$("#expiration_date").datepicker('setDate', $.datepicker.parseDate('dd/mm/yy', '<?php echo date('d/m/Y', intval($listing->expiration_date)); ?>'));
+								$("#expiration_date").datepicker('setDate', $.datepicker.parseDate('dd/mm/yy', '<?php echo esc_attr(date('d/m/Y', intval($listing->expiration_date))); ?>'));
 							});
 						})(jQuery);
 					</script>
-					<p><?php _e("Set new expiration date and time of the listing.<br />Be careful: If you'll set past date - listing will expire in some minutes.", 'DIRECTORYPRESS'); ?></p>
+					<p><?php esc_html_e("Set new expiration date and time of the listing.<br />Be careful: If you'll set past date - listing will expire in some minutes.", 'DIRECTORYPRESS'); ?></p>
 
-					<form action="<?php echo admin_url('options.php?page=directorypress_changedate&listing_id=' . esc_attr($listing->post->ID) . '&changedate_action=changedate&referer=' . urlencode($referer)); ?>" method="POST">
+					<form action="<?php echo esc_url(admin_url('options.php?page=directorypress_changedate&listing_id=' . esc_attr($listing->post->ID)) . '&changedate_action=changedate&referer=' . urlencode($referer)); ?>" method="POST">
 						<p>
 							<div id="expiration_date"></div>
 							<br />
 							<?php $hour = date('H', intval($listing->expiration_date)); ?>
 							<?php $minute = date('i', intval($listing->expiration_date)); ?>
 							<input type="hidden" name="expiration_date_tmstmp" value="<?php echo esc_attr(intval($listing->expiration_date) - ($hour*3600) - ($minute*60)); ?>"/>
-							&nbsp;&nbsp;&nbsp;<?php _e('Time:', 'DIRECTORYPRESS'); ?>
+							&nbsp;&nbsp;&nbsp;<?php esc_html_e('Time:', 'DIRECTORYPRESS'); ?>
 							<select name="expiration_date_hour">
 								<option value="00" <?php if ($hour == '00') echo 'selected'; ?>>00</option>
 								<option value="01" <?php if ($hour == '01') echo 'selected'; ?>>01</option>
@@ -145,9 +145,9 @@
 						<?php if ($action == 'show'): ?>
 						<input type="submit" value="<?php esc_attr_e('Save changes', 'DIRECTORYPRESS'); ?>" class="button button-primary" id="submit" name="submit">
 						&nbsp;&nbsp;&nbsp;
-						<a href="<?php echo esc_url($referer); ?>" class="button button-primary"><?php _e('Cancel', 'DIRECTORYPRESS'); ?></a>
+						<a href="<?php echo esc_url($referer); ?>" class="button button-primary"><?php esc_html_e('Cancel', 'DIRECTORYPRESS'); ?></a>
 						<?php elseif ($action == 'changedate'): ?>
-						<a href="<?php echo esc_url($referer); ?>" class="button button-primary"><?php _e('Go back ', 'DIRECTORYPRESS'); ?></a>
+						<a href="<?php echo esc_url($referer); ?>" class="button button-primary"><?php esc_html_e('Go back ', 'DIRECTORYPRESS'); ?></a>
 						<?php endif; ?>
 					</form>
 				</div>

@@ -32,8 +32,8 @@
         //Specify if the admin menu should appear or not. Options: menu or submenu (Under appearance only)
         'allow_sub_menu'       => true,
         // Show the sections below the admin menu item or not
-        'menu_title'           => __( 'Settings', 'redux-framework-demo' ),
-        'page_title'           => __( 'Settings', 'redux-framework-demo' ),
+        'menu_title'           => esc_html__( 'Settings', 'redux-framework-demo' ),
+        'page_title'           => esc_html__( 'Settings', 'redux-framework-demo' ),
         // You will need to generate a Google API key to use this feature.
         // Please visit: https://developers.google.com/fonts/docs/developer_api#Auth
         'google_api_key'       => '',
@@ -166,13 +166,13 @@ if(!function_exists('remove_redux_menu2')){
     $tabs = array(
         array(
             'id'      => 'redux-help-tab-1',
-            'title'   => __( 'Theme Information 1', 'DIRECTORYPRESS' ),
-            'content' => __( '<p>This is the tab content, HTML is allowed.</p>', 'DIRECTORYPRESS' )
+            'title'   => esc_html__( 'Theme Information 1', 'DIRECTORYPRESS' ),
+            'content' => esc_html__( '<p>This is the tab content, HTML is allowed.</p>', 'DIRECTORYPRESS' )
         ),
         array(
             'id'      => 'redux-help-tab-2',
-            'title'   => __( 'Theme Information 2', 'DIRECTORYPRESS' ),
-            'content' => __( '<p>This is the tab content, HTML is allowed.</p>', 'DIRECTORYPRESS' )
+            'title'   => esc_html__( 'Theme Information 2', 'DIRECTORYPRESS' ),
+            'content' => esc_html__( '<p>This is the tab content, HTML is allowed.</p>', 'DIRECTORYPRESS' )
         )
     );
     Redux::set_help_tab( $opt_name, $tabs );
@@ -206,9 +206,9 @@ if(!function_exists('remove_redux_menu2')){
 	$ordering_items = directorypress_sorting_options();
 	
 	$listings_tabs = array(
-		array('value' => 'addresses-tab', 'label' => __('Addresses tab', 'DIRECTORYPRESS')),
-		array('value' => 'comments-tab', 'label' => __('Comments tab', 'DIRECTORYPRESS')),
-		array('value' => 'videos-tab', 'label' => __('Videos tab', 'DIRECTORYPRESS'))
+		array('value' => 'addresses-tab', 'label' => esc_html__('Addresses tab', 'DIRECTORYPRESS')),
+		array('value' => 'comments-tab', 'label' => esc_html__('Comments tab', 'DIRECTORYPRESS')),
+		array('value' => 'videos-tab', 'label' => esc_html__('Videos tab', 'DIRECTORYPRESS'))
 	);
 	
 	if($directorypress_object === null){
@@ -224,7 +224,7 @@ if(!function_exists('remove_redux_menu2')){
 	}
 	
 	$pages = get_pages();
-	$all_pages[] = '0' .'=>'. __('- Select page -', 'DIRECTORYPRESS');
+	$all_pages[] = '0' .'=>'. esc_html__('- Select page -', 'DIRECTORYPRESS');
 	foreach ($pages AS $page){
 		$all_pages[] = $page->ID .'=>'. $page->post_title;	
 	}
@@ -244,12 +244,12 @@ if(!function_exists('remove_redux_menu2')){
 		//$map_stylesfinal = array_merge($map_styles,$map_styles2);
 	
     Redux::setSection( $opt_name, array(
-        'title' => __( 'General', 'DIRECTORYPRESS' ),
+        'title' => esc_html__( 'General', 'DIRECTORYPRESS' ),
         'id'    => 'general_section',
         'icon'  => 'fas fa-cog',
     ) );
 	Redux::setSection( $opt_name, array(
-        'title' => __( 'User Verification', 'DIRECTORYPRESS' ),
+        'title' => esc_html__( 'User Verification', 'DIRECTORYPRESS' ),
         'desc'  => '',
         'id' => 'directorypress_user_verification_section',
 		'subsection' => true,
@@ -257,21 +257,21 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_is_email_verification_required',
-				'title' => __('Email Verification', 'DIRECTORYPRESS'),
-				'desc' => __('Email verification required for frontend listing', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Email Verification', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Email verification required for frontend listing', 'DIRECTORYPRESS'),
 				"default" => false,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_is_phone_verification_required',
-				'title' => __('Phone Verification', 'DIRECTORYPRESS'),
-				'desc' => __('Phone verification required for frontend listing, ( make sure DirectoryPress Twilio addon plugin is installed)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Phone Verification', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Phone verification required for frontend listing, ( make sure DirectoryPress Twilio addon plugin is installed)', 'DIRECTORYPRESS'),
 				"default" => false,
 			),
 		),
 	) );
 	Redux::setSection( $opt_name, array(
-        'title' => __( 'Skin', 'DIRECTORYPRESS' ),
+        'title' => esc_html__( 'Skin', 'DIRECTORYPRESS' ),
         'desc'  => '',
         'id' => 'directorypress_skin_section',
 		'subsection' => true,
@@ -296,19 +296,19 @@ if(!function_exists('remove_redux_menu2')){
 	do_action('directorypress_after_general_settings', new Redux, $opt_name);
 
 	Redux::setSection( $opt_name, array(
-        'title' => __( 'Listing Settings', 'DIRECTORYPRESS' ),
+        'title' => esc_html__( 'Listing Settings', 'DIRECTORYPRESS' ),
         'id'    => 'listing_settings_section',
         'icon'  => 'fas fa-ad'
     ) );
 	Redux::setSection( $opt_name, array(
       'id' => 'listings',
-		'title' => __('Grid & List View', 'DIRECTORYPRESS'),   
+		'title' => esc_html__('Grid & List View', 'DIRECTORYPRESS'),   
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'select',
 				'id' => 'directorypress_listing_post_style',
-				'title' => __('Grid Style', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Grid Style', 'DIRECTORYPRESS'),
 				'options' => apply_filters("directorypress_listing_grid_styles" , "directorypress_listing_grid_styles_fuction"),
 				'default' => 'default',
 			),
@@ -316,59 +316,59 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'select',
 				'id' => 'directorypress_listing_listview_post_style',
-				'title' => __('List Style', 'DIRECTORYPRESS'),
+				'title' => esc_html__('List Style', 'DIRECTORYPRESS'),
 				'options' => apply_filters("directorypress_listing_list_styles" , "directorypress_listing_list_styles_fuction"),
 				'default' => '1',
 			),
 			array(
 				'type' => 'select',
 				'id' => 'view_switther_panel_style',
-				'title' => __('View Switcher and Sorting Panel Style', 'DIRECTORYPRESS'),
+				'title' => esc_html__('View Switcher and Sorting Panel Style', 'DIRECTORYPRESS'),
 				'options' => apply_filters("directorypress_listing_sorting_style_option" , "directorypress_listing_sorting_styles"),
 				'default' => '1',
 			),
 			array(
 				'type' => 'switch',
-				'title' => __('Default Pagination', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Default Pagination', 'DIRECTORYPRESS'),
 				'id' => 'directorypress_show_more_button',
-				'desc' => __('Display "Show More Listings" button instead of default paginator', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Display "Show More Listings" button instead of default paginator', 'DIRECTORYPRESS'),
 				"default" => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_ratings_addon',
-				'title' => __('Ratings', 'DIRECTORYPRESS'),
-				'desc' => __('Turn on Ratting and Review', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Ratings', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Turn on Ratting and Review', 'DIRECTORYPRESS'),
 				"default" => false,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_grid_masonry_display',
-				'title' => __('Turn on Masonry layout for grid styles', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Turn on Masonry layout for grid styles', 'DIRECTORYPRESS'),
 				'desc' => '',
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_listing_responsive_grid',
-				'title' => __('Responsive listing grid 2 column', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Responsive listing grid 2 column', 'DIRECTORYPRESS'),
 				'desc' => '',
 				'default' => true,
 			),
 			array(
 				'type' => 'select',
 				'id' => 'cat_icon_type_on_listing',
-				'title' => __('Categories Icon Style', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Categories Icon Style', 'DIRECTORYPRESS'),
 				'options' => array(
-					'1' => __('Font Icon', 'DIRECTORYPRESS'),
-					'2' => __('Image Icon', 'DIRECTORYPRESS'),
+					'1' => esc_html__('Font Icon', 'DIRECTORYPRESS'),
+					'2' => esc_html__('Image Icon', 'DIRECTORYPRESS'),
 				),
 				'default' => 2,
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_grid_padding',
-				'title' => __('Padding Between grid items', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Padding Between grid items', 'DIRECTORYPRESS'),
 				'min' => 0,
 				'max' => 50,
 				'default' => 15,
@@ -376,7 +376,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_grid_margin_bottom',
-				'title' => __('Grid items Margin Bottom', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Grid items Margin Bottom', 'DIRECTORYPRESS'),
 				'min' => 0,
 				'max' => 50,
 				'default' => 30,
@@ -384,27 +384,27 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_listings_on_index',
-				'title' => __('Show listings on Main Directory Page', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show listings on Main Directory Page', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_listings_number_index',
-				'title' => __('Number Of Listings On Main Directory Page', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Number Of Listings On Main Directory Page', 'DIRECTORYPRESS'),
 				'default' => 6,
 				'validation' => 'required|numeric',
 			),
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_listings_number_excerpt',
-				'title' => __('Number Of Listings On Archive Pages (categories, locations, tags, search results)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Number Of Listings On Archive Pages (categories, locations, tags, search results)', 'DIRECTORYPRESS'),
 				'default' => 6,
 				'validation' => 'required|numeric',
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_listing_nofollow_link',
-				'title' => __('Turn On nofollow attribute in listing permalinks', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Turn On nofollow attribute in listing permalinks', 'DIRECTORYPRESS'),
 				'desc' => '',
 				'default' => true,
 			),
@@ -413,28 +413,28 @@ if(!function_exists('remove_redux_menu2')){
 	Redux::setSection( $opt_name, array(
         'id' => 'social_sharing_section',
 		'subsection' => true,
-		'title' => __('Social Sharing', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Social Sharing', 'DIRECTORYPRESS'),
 		'fields' => array(
 			array(
 				'type' => 'sorter',
 				'id' => 'directorypress_share_buttons',
-				'title' => __('Enable and order Share buttons', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable and order Share buttons', 'DIRECTORYPRESS'),
 				'options' => array(
 					'enabled' => array(
-						'facebook' => __('Facebook', 'DIRECTORYPRESS'),
-						'twitter' => __('Twitter', 'DIRECTORYPRESS'),
-						'linkedin' => __('LinkedIn', 'DIRECTORYPRESS'),
-						'digg' => __('Digg', 'DIRECTORYPRESS'),
-						'reddit' => __('Reddit', 'DIRECTORYPRESS'),
-						'pinterest' => __('Pinterest', 'DIRECTORYPRESS'),
-						'tumblr' => __('Tumblr', 'DIRECTORYPRESS'),
-						'stumbleupon' => __('StumbleUpon', 'DIRECTORYPRESS'),
-						'email' => __('Email', 'DIRECTORYPRESS'),
-						'whatsapp' => __('Whatsapp', 'DIRECTORYPRESS'),
-						'telegram' => __('Telegram', 'DIRECTORYPRESS')
+						'facebook' => esc_html__('Facebook', 'DIRECTORYPRESS'),
+						'twitter' => esc_html__('Twitter', 'DIRECTORYPRESS'),
+						'linkedin' => esc_html__('LinkedIn', 'DIRECTORYPRESS'),
+						'digg' => esc_html__('Digg', 'DIRECTORYPRESS'),
+						'reddit' => esc_html__('Reddit', 'DIRECTORYPRESS'),
+						'pinterest' => esc_html__('Pinterest', 'DIRECTORYPRESS'),
+						'tumblr' => esc_html__('Tumblr', 'DIRECTORYPRESS'),
+						'stumbleupon' => esc_html__('StumbleUpon', 'DIRECTORYPRESS'),
+						'email' => esc_html__('Email', 'DIRECTORYPRESS'),
+						'whatsapp' => esc_html__('Whatsapp', 'DIRECTORYPRESS'),
+						'telegram' => esc_html__('Telegram', 'DIRECTORYPRESS')
 					),
 					'disabled' => array(
-						'vk' => __('VK', 'DIRECTORYPRESS'),
+						'vk' => esc_html__('VK', 'DIRECTORYPRESS'),
 					)
 				)
 			),
@@ -443,29 +443,29 @@ if(!function_exists('remove_redux_menu2')){
 	Redux::setSection( $opt_name, array(
         'id' => 'breadcrumbs',
 		'subsection' => true,
-		'title' => __('Breadcrumbs', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Breadcrumbs', 'DIRECTORYPRESS'),
 		'fields' => array(
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_enable_breadcrumbs',
-				'title' => __('Enable breadcrumbs', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable breadcrumbs', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_hide_home_link_breadcrumb',
-				'title' => __('Hide home link in breadcrumbs', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Hide home link in breadcrumbs', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'radio',
 				'id' => 'directorypress_breadcrumbs_mode',
-				'title' => __('Breadcrumbs mode on listing single page', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Breadcrumbs mode on listing single page', 'DIRECTORYPRESS'),
 				'default' => 'title',
 				'options' => array(
-					'title' => __('%listing title%', 'DIRECTORYPRESS'),	
-					'category' => __('%category% » %listing title%', 'DIRECTORYPRESS'),	
-					'location' => __('%location% » %listing title%', 'DIRECTORYPRESS'),	
+					'title' => esc_html__('%listing title%', 'DIRECTORYPRESS'),	
+					'category' => esc_html__('%category% » %listing title%', 'DIRECTORYPRESS'),	
+					'location' => esc_html__('%location% » %listing title%', 'DIRECTORYPRESS'),	
 				),
 			),
 		),
@@ -473,13 +473,13 @@ if(!function_exists('remove_redux_menu2')){
 	
 	Redux::setSection( $opt_name, array(
         'id' => 'author_page',
-		'title' => __('Author Page', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Author Page', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'slider',
 				'id' => 'authorpage_ads_limit',
-				'title' => __('number of ads per page', 'DIRECTORYPRESS'),
+				'title' => esc_html__('number of ads per page', 'DIRECTORYPRESS'),
 				'min' => 1,
 				'max' => 20,
 				'default' => 4,
@@ -487,7 +487,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'authorpage_grid_col',
-				'title' => __('Number of Grid Columns', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Number of Grid Columns', 'DIRECTORYPRESS'),
 				'min' => 1,
 				'max' => 4,
 				'default' => 2,
@@ -495,46 +495,46 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'select',
 				'id' => 'authorpage_view_type',
-				'title' => __('Listing view Grid/List', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing view Grid/List', 'DIRECTORYPRESS'),
 				'options' => array(
-					'list' => __('List', 'DIRECTORYPRESS'),
-					'grid' => __('Grid ', 'DIRECTORYPRESS'),
+					'list' => esc_html__('List', 'DIRECTORYPRESS'),
+					'grid' => esc_html__('Grid ', 'DIRECTORYPRESS'),
 				),
 				'default' => 'list',
 			),
 			array(
 				'type' => 'select',
 				'id' => 'author_page_listing_order',
-				'title' => __('Listing Order', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing Order', 'DIRECTORYPRESS'),
 				'options' => array(
-					'ASC' => __('Ascending', 'DIRECTORYPRESS'),
-					'DESC' => __('Descending', 'DIRECTORYPRESS'),
+					'ASC' => esc_html__('Ascending', 'DIRECTORYPRESS'),
+					'DESC' => esc_html__('Descending', 'DIRECTORYPRESS'),
 				),
 				'default' => 'DESC',
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'author_contact_hide_from_anonymous',
-				'title' => __('Hide Author Conract From Anonymous user', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Hide Author Conract From Anonymous user', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 		),
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'related_listings',
-		'title' => __('Related Listings', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Related Listings', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'switch',
 				'id' => 'single_listing_related',
-				'title' => __('Enable Related Listings', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable Related Listings', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_related_limit',
-				'title' => __('Number of Related Listings', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Number of Related Listings', 'DIRECTORYPRESS'),
 				'min' => 1,
 				'max' => 20,
 				'default' => 2,
@@ -542,7 +542,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_related_grid_col',
-				'title' => __('Related Listings Grid Columns', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Related Listings Grid Columns', 'DIRECTORYPRESS'),
 				'min' => 1,
 				'max' => 4,
 				'default' => 2,
@@ -550,10 +550,10 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'select',
 				'id' => 'single_listing_related_view_type',
-				'title' => __('Related Listings View', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Related Listings View', 'DIRECTORYPRESS'),
 				'options' => array(
-					'list' => __('List', 'DIRECTORYPRESS'),
-					'grid' => __('Grid ', 'DIRECTORYPRESS'),
+					'list' => esc_html__('List', 'DIRECTORYPRESS'),
+					'grid' => esc_html__('Grid ', 'DIRECTORYPRESS'),
 				),
 				'default' => 'grid',
 			),
@@ -561,32 +561,32 @@ if(!function_exists('remove_redux_menu2')){
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'logos',
-		'title' => __('Thumbnails', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Thumbnails', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_enable_nologo',
-				'title' => __('Enable default logo image', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable default logo image', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'media',
 				'id' => 'directorypress_nologo_url',
 				'url' => false,
-				'title' => __('Default logo image', 'DIRECTORYPRESS'),
-				'desc' => __('This image will appear when listing owner did not upload own logo.', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Default logo image', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('This image will appear when listing owner did not upload own logo.', 'DIRECTORYPRESS'),
 				'default' => '',
 			),
 			array(
 				'type' => 'select',
 				'id' => 'listing_image_width_height',
-				'title' => __('Listing Thumbnail Width Default/Custom', 'DIRECTORYPRESS'),
-				'desc' => __('Below custom width and height will work only if custom option is selected, Otherwise post pre-defined values will be set to the listing thumbnail'),
+				'title' => esc_html__('Listing Thumbnail Width Default/Custom', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Below custom width and height will work only if custom option is selected, Otherwise post pre-defined values will be set to the listing thumbnail'),
 				'options' => array(
-					'1' => __('Default', 'DIRECTORYPRESS'),
-					'2' => __('Custom ', 'DIRECTORYPRESS'),
-					'3' => __('Auto Responsive', 'DIRECTORYPRESS'),
+					'1' => esc_html__('Default', 'DIRECTORYPRESS'),
+					'2' => esc_html__('Custom ', 'DIRECTORYPRESS'),
+					'3' => esc_html__('Auto Responsive', 'DIRECTORYPRESS'),
 				),
 				'default' => 1,
 			),
@@ -600,7 +600,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_logo_height',
-				'title' => __('Images height', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Images height', 'DIRECTORYPRESS'),
 				'min' => 100,
 				'max' => 800,
 				'default' => 220,
@@ -608,7 +608,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_logo_width_listview',
-				'title' => __('Images width on List View', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Images width on List View', 'DIRECTORYPRESS'),
 				'min' => 100,
 				'max' => 800,
 				'default' => 250,
@@ -616,7 +616,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_logo_height_listview',
-				'title' => __('Images height on List View', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Images height on List View', 'DIRECTORYPRESS'),
 				'min' => 100,
 				'max' => 800,
 				'default' => 224,
@@ -625,231 +625,231 @@ if(!function_exists('remove_redux_menu2')){
 	) );
 	Redux::setSection( $opt_name, array(
 		'id' => 'single_listing_page',
-		'title' => __('Details Page', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Details Page', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'select',
 				'id' => 'directorypress_single_listing_style',
-				'title' => __('Single Listing Page Style', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Single Listing Page Style', 'DIRECTORYPRESS'),
 				'options' => apply_filters("directorypress_listing_single_style_option", "directorypress_listing_single_styles"),
 				'default' => 'default',
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_listing_contact',
-				'title' => __('Enable contact option on front-end', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable contact option on front-end', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'select',
 				'id' => 'message_system',
-				'title' => __('Single Listing Contact form Type', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Single Listing Contact form Type', 'DIRECTORYPRESS'),
 				'required' => array('directorypress_listing_contact', '!=', false),
 				'options' => array(
-					'instant_messages' => __('Instant Messaging System', 'DIRECTORYPRESS'),
-					'email_messages' => __('Email contact Form', 'DIRECTORYPRESS'),
+					'instant_messages' => esc_html__('Instant Messaging System', 'DIRECTORYPRESS'),
+					'email_messages' => esc_html__('Email contact Form', 'DIRECTORYPRESS'),
 				),
 				'default' => 'instant_messages',
 			),
 			array(
 				'type' => 'text',
 				'id' => directorypress_wpml_supported_option_id('directorypress_listing_contact_form_7'),
-				'title' => __('Contact Form 7 shortcode', 'DIRECTORYPRESS'),
-				'desc' => __('This will work only when Contact Form 7 plugin enabled, otherwise standard contact form will be displayed.', 'DIRECTORYPRESS') .  directorypress_wpml_supported_settings_description(),
+				'title' => esc_html__('Contact Form 7 shortcode', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('This will work only when Contact Form 7 plugin enabled, otherwise standard contact form will be displayed.', 'DIRECTORYPRESS') .  directorypress_wpml_supported_settings_description(),
 				'default' => '',
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_custom_contact_email',
 				'required' => array('directorypress_listing_contact', '!=', false),
-				'title' => __('Allow custom contact emails', 'DIRECTORYPRESS'),
-				'desc' => __('When enabled users may set up custom contact emails, otherwise messages will be sent directly to authors emails', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Allow custom contact emails', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('When enabled users may set up custom contact emails, otherwise messages will be sent directly to authors emails', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_listing_bidding',
-				'title' => __('Enable offer option on single', 'DIRECTORYPRESS'),
-				'desc' => __('Turn Offers form on/Off at single listing page', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable offer option on single', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Turn Offers form on/Off at single listing page', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'single_listing_tab',
-				'title' => __('Turn on Tabs at single listing page', 'DIRECTORYPRESS'),
-				'desc' => __('Turn Tabs on/Off at single listing page', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Turn on Tabs at single listing page', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Turn Tabs on/Off at single listing page', 'DIRECTORYPRESS'),
 				'default' => 1,
 			),
 			array(
 				'type' => 'radio',
 				'id' => 'directorypress_listings_comments_mode',
-				'title' => __('Turn On/Off Reviews', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Turn On/Off Reviews', 'DIRECTORYPRESS'),
 				'default' => 'disabled',
 				'options' => array(
-					'enabled' => __('Always enabled', 'DIRECTORYPRESS'),
-					'disabled' => __('Always disabled', 'DIRECTORYPRESS'),
-					'wp_settings' => __('As configured in WP settings', 'DIRECTORYPRESS'),	
+					'enabled' => esc_html__('Always enabled', 'DIRECTORYPRESS'),
+					'disabled' => esc_html__('Always disabled', 'DIRECTORYPRESS'),
+					'wp_settings' => esc_html__('As configured in WP settings', 'DIRECTORYPRESS'),	
 				),
 			),
 			array(
 				'type' => 'radio',
 				'id' => 'directorypress_listings_comments_position',
-				'title' => __('Reviews Position', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Reviews Position', 'DIRECTORYPRESS'),
 				'default' => 'intab',
 				'options' => array(
-					'intab' => __('In Tabs', 'DIRECTORYPRESS'),
-					'notab' => __('Out Side of Tabs', 'DIRECTORYPRESS'),
+					'intab' => esc_html__('In Tabs', 'DIRECTORYPRESS'),
+					'notab' => esc_html__('Out Side of Tabs', 'DIRECTORYPRESS'),
 				),
 			),
 			array(
 				'type' => 'radio',
 				'id' => 'directorypress_listings_video_position',
-				'title' => __('Listings Video Position', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listings Video Position', 'DIRECTORYPRESS'),
 				'default' => 'intab',
 				'options' => array(
-					'intab' => __('In Tabs', 'DIRECTORYPRESS'),
-					'notab' => __('Out Side of Tabs', 'DIRECTORYPRESS'),
+					'intab' => esc_html__('In Tabs', 'DIRECTORYPRESS'),
+					'notab' => esc_html__('Out Side of Tabs', 'DIRECTORYPRESS'),
 				),
 			),
 										
 			array(
 				'type' => 'sorter',
 				'id' => 'directorypress-listings-tabs-order', // directorypress-listings-tabs-order converted from directorypress_listings_tabs_order
-				'title' => __('Priority of opening of listing tabs', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Priority of opening of listing tabs', 'DIRECTORYPRESS'),
 					'options' => array(
 					'enabled' => $new_listing_tabs,
 					'disabled' => array(
-					'' =>  __("empty option(don't remove)", "DIRECTORYPRESS"),
+					'' =>  esc_html__("empty option(don't remove)", "DIRECTORYPRESS"),
 					)
 				),
-				'desc' => __('Set up priority of tabs those are opened by default. If any listing does not have any tab - next tab in the order will be opened by default.', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Set up priority of tabs those are opened by default. If any listing does not have any tab - next tab in the order will be opened by default.', 'DIRECTORYPRESS'),
 			),
 		)
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'listing-buttons',
-		'title' => __('Buttons', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Buttons', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_print_button',
-				'title' => __('Show print listing button', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show print listing button', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_pdf_button',
-				'title' => __('Show listing PDF button', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show listing PDF button', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_report_button',
-				'title' => __('Show listing Report button', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show listing Report button', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_favourites_list',
-				'title' => __('Enable bookmarks', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable bookmarks', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'author_profile_view',
-				'title' => __('Author profile view link in sidebar widget', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Author profile view link in sidebar widget', 'DIRECTORYPRESS'),
 				"default" => true,
 			),
 		),
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'listing-metas',
-		'title' => __('Meta Links & Metaboxes', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Meta Links & Metaboxes', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_single_listing_publish_date',
-				'title' => __('Show published date on single listing', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show published date on single listing', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_single_listing_views',
-				'title' => __('Show views on single listing', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show views on single listing', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_single_listing_id',
-				'title' => __('Show ID on single listing', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show ID on single listing', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 					'type' => 'switch',
 					'id' => 'directorypress_enable_tags',
-					'title' => __('Enable listings tags input at the frontend', 'DIRECTORYPRESS'),
+					'title' => esc_html__('Enable listings tags input at the frontend', 'DIRECTORYPRESS'),
 					'default' => true,
 				),
 				array(
 					'type' => 'switch',
 					'id' => 'directorypress_enable_business_logo',
-					'title' => __('Enable listings Business Logo', 'DIRECTORYPRESS'),
-					'desc' => __('Only works with single listing directory layout', 'DIRECTORYPRESS'),
+					'title' => esc_html__('Enable listings Business Logo', 'DIRECTORYPRESS'),
+					'desc' => esc_html__('Only works with single listing directory layout', 'DIRECTORYPRESS'),
 					'default' => false,
 				),
 				array(
 					'type' => 'switch',
 					'id' => 'directorypress_enable_business_cover',
-					'title' => __('Enable listings Business Cover', 'DIRECTORYPRESS'),
-					'desc' => __('Only works with single listing directory layout', 'DIRECTORYPRESS'),
+					'title' => esc_html__('Enable listings Business Cover', 'DIRECTORYPRESS'),
+					'desc' => esc_html__('Only works with single listing directory layout', 'DIRECTORYPRESS'),
 					'default' => false,
 				),
 				array(
 					'type' => 'switch',
 					'id' => 'directorypress_enable_status_field',
-					'title' => __('Enable listings status field at the frontend', 'DIRECTORYPRESS'),
+					'title' => esc_html__('Enable listings status field at the frontend', 'DIRECTORYPRESS'),
 					'default' => true,
 				),
 				array(
 					'type' => 'switch',
 					'id' => 'directorypress_listing_resurva_booking',
-					'title' => __('Enable Resurva Booking', 'DIRECTORYPRESS'),
+					'title' => esc_html__('Enable Resurva Booking', 'DIRECTORYPRESS'),
 					'default' => false,
 				),
 				array(
 					'type' => 'switch',
 					'id' => 'directorypress_enable_social_links',
-					'title' => __('Enable listings Social Links MetaBox frontend', 'DIRECTORYPRESS'),
-					'desc' => __('Only works with single listing directory layout', 'DIRECTORYPRESS'),
+					'title' => esc_html__('Enable listings Social Links MetaBox frontend', 'DIRECTORYPRESS'),
+					'desc' => esc_html__('Only works with single listing directory layout', 'DIRECTORYPRESS'),
 					'default' => false,
 				),
 		),
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'single_listing_slider',
-		'title' => __('Details Page Slider', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Details Page Slider', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_enable_lighbox_gallery',
-				'title' => __('Enable lightbox on images gallery', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable lightbox on images gallery', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_100_single_logo_width',
-				'title' => __('100% width of images gallery on single listing page', 'DIRECTORYPRESS'),
+				'title' => esc_html__('100% width of images gallery on single listing page', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_single_logo_width',
-				'title' => __('Images gallery width on single listing page (in pixels)', 'DIRECTORYPRESS'),
-				'desc' => __('This option needed only when 100% width of images gallery is switched off'),
+				'title' => esc_html__('Images gallery width on single listing page (in pixels)', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('This option needed only when 100% width of images gallery is switched off'),
 				'min' => 100,
 				'max' => 2550,
 				'default' => 775,
@@ -857,8 +857,8 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_single_logo_height',
-				'title' => __('Images gallery Height on single listing page (in pixels)', 'DIRECTORYPRESS'),
-				'desc' => __('This option needed only when 100% width of images gallery is switched off'),
+				'title' => esc_html__('Images gallery Height on single listing page (in pixels)', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('This option needed only when 100% width of images gallery is switched off'),
 				'min' => 100,
 				'max' => 800,
 				'default' => 480,
@@ -867,72 +867,72 @@ if(!function_exists('remove_redux_menu2')){
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'excerpts',
-		'title' => __('Description & Excerpt', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Description & Excerpt', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_listing_title_font',
-				'title' => __('Listing Title font size', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing Title font size', 'DIRECTORYPRESS'),
 				'default' => 16,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_enable_description',
-				'title' => __('Enable description field', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable description field', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_enable_summary',
-				'title' => __('Enable summary field', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable summary field', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_excerpt_length',
-				'title' => __('Excerpt max length', 'DIRECTORYPRESS'),
-				'desc' => __('Insert the number of letters you want to show in the listings excerpts', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Excerpt max length', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Insert the number of letters you want to show in the listings excerpts', 'DIRECTORYPRESS'),
 				'default' => 80,
 				'validation' => 'required|numeric',
 			),
 			array(
 				'type' => 'select',
 				'id' => 'directorypress_exert_type',
-				'title' => __('Listing Title Limit Type', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing Title Limit Type', 'DIRECTORYPRESS'),
 				'options' => array(
-					'letters' => __('Letters', 'DIRECTORYPRESS'),
-					'words' => __('Words', 'DIRECTORYPRESS'),
+					'letters' => esc_html__('Letters', 'DIRECTORYPRESS'),
+					'words' => esc_html__('Words', 'DIRECTORYPRESS'),
 				),
 				'default' => 'letters',
 			),
 			array(
 				'type' => 'text',
 				'id' => 'max_title_length',
-				'title' => __('Listing Title max length', 'DIRECTORYPRESS'),
-				'desc' => __('Insert the number of letters you want to show in the listings excerpts', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing Title max length', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Insert the number of letters you want to show in the listings excerpts', 'DIRECTORYPRESS'),
 				'default' => 20,
 				'validation' => 'required|numeric',
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_cropped_content_as_excerpt',
-				'title' => __('Use cropped content as excerpt', 'DIRECTORYPRESS'),
-				'desc' => __('When excerpt field is empty - use cropped main content', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Use cropped content as excerpt', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('When excerpt field is empty - use cropped main content', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_strip_excerpt',
-				'title' => __('Strip HTML from excerpt', 'DIRECTORYPRESS'),
-				'desc' => __('Check the box if you want to strip HTML from the excerpt content only', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Strip HTML from excerpt', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Check the box if you want to strip HTML from the excerpt content only', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 		),
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'lising-skin',
-		'title' => __('Styling', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Styling', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
@@ -1200,7 +1200,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'listing_wrapper_border_width',
-				'title' => __('Listing Wrapper Border Width', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing Wrapper Border Width', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 25,
 				'default' => '',
@@ -1212,9 +1212,9 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Listing box border radius', 'DIRECTORYPRESS'),
-				'subtitle'       => __('Set Border Radius For Pricing Plan box', 'DIRECTORYPRESS'),
-				'desc' => __('you can set radius for each corner separately e.g (top =  top left, right = top right, bottom =  bottom right, left = bottom left )', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Listing box border radius', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('Set Border Radius For Pricing Plan box', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('you can set radius for each corner separately e.g (top =  top left, right = top right, bottom =  bottom right, left = bottom left )', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -1230,9 +1230,9 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Listing content arapper border radius', 'DIRECTORYPRESS'),
-				'subtitle'       => __('Set Border Radius For listing content wrapper', 'DIRECTORYPRESS'),
-				'desc' => __('you can set radius for each corner separately e.g (top =  top left, right = top right, bottom =  bottom right, left = bottom left )', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Listing content arapper border radius', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('Set Border Radius For listing content wrapper', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('you can set radius for each corner separately e.g (top =  top left, right = top right, bottom =  bottom right, left = bottom left )', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -1244,7 +1244,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'listing_price_tag_width',
-				'title' => __('Listing Price tag min Width', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing Price tag min Width', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 200,
 				'default' => '',
@@ -1252,7 +1252,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'listing_price_tag_height',
-				'title' => __('Listing Price tag min Height', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing Price tag min Height', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 200,
 				'default' => '',
@@ -1285,7 +1285,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'listing_price_tag_padding_top_bottom',
-				'title' => __('Listing Price tag top + bottom padding', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing Price tag top + bottom padding', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 25,
 				'default' => '',
@@ -1293,7 +1293,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'listing_price_tag_padding_left_right',
-				'title' => __('Listing Price tag left + right padding', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing Price tag left + right padding', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 25,
 				'default' => '',
@@ -1301,7 +1301,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'listing_price_tag_padding_top_bottom',
-				'title' => __('Listing Price tag top + bottom padding', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing Price tag top + bottom padding', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 25,
 				'default' => '',
@@ -1313,9 +1313,9 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Listing price tag border radius', 'DIRECTORYPRESS'),
-				'subtitle'       => __('Set Border Radius For Listing price tag', 'DIRECTORYPRESS'),
-				'desc' => __('you can set radius for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Listing price tag border radius', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('Set Border Radius For Listing price tag', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('you can set radius for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -1331,9 +1331,9 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Listing price tag Position', 'DIRECTORYPRESS'),
-				'subtitle'       => __('Set position For Listing price tag', 'DIRECTORYPRESS'),
-				'desc' => __('you can set radius for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Listing price tag Position', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('Set position For Listing price tag', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('you can set radius for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -1345,25 +1345,25 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'select',
 				'id' => 'listing_has_featured_tag_style',
-				'title' => __('Listing has_featured tag Style', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing has_featured tag Style', 'DIRECTORYPRESS'),
 				'options' => array(
-					'1' => __('style 1', 'DIRECTORYPRESS'),
-					'2' => __('style 2', 'DIRECTORYPRESS'),
-					'3' => __('style 3', 'DIRECTORYPRESS'),
-					'4' => __('style 4', 'DIRECTORYPRESS'),
-					'5' => __('style 5', 'DIRECTORYPRESS'),
-					'6' => __('style 6', 'DIRECTORYPRESS'),
-					'7' => __('style 7', 'DIRECTORYPRESS'),
-					'8' => __('style 8', 'DIRECTORYPRESS'),
-					'9' => __('style 9', 'DIRECTORYPRESS'),
-					'10' => __('style 10', 'DIRECTORYPRESS'),
-					'11' => __('style 11', 'DIRECTORYPRESS'),
-					'12' => __('style 12', 'DIRECTORYPRESS'),
-					'13' => __('style 13 Zoco', 'DIRECTORYPRESS'),
-					'14' => __('style 14', 'DIRECTORYPRESS'),
-					'15' => __('style 15', 'DIRECTORYPRESS'),
-					'15' => __('style 16', 'DIRECTORYPRESS'),
-					'17' => __('style 17', 'DIRECTORYPRESS'),
+					'1' => esc_html__('style 1', 'DIRECTORYPRESS'),
+					'2' => esc_html__('style 2', 'DIRECTORYPRESS'),
+					'3' => esc_html__('style 3', 'DIRECTORYPRESS'),
+					'4' => esc_html__('style 4', 'DIRECTORYPRESS'),
+					'5' => esc_html__('style 5', 'DIRECTORYPRESS'),
+					'6' => esc_html__('style 6', 'DIRECTORYPRESS'),
+					'7' => esc_html__('style 7', 'DIRECTORYPRESS'),
+					'8' => esc_html__('style 8', 'DIRECTORYPRESS'),
+					'9' => esc_html__('style 9', 'DIRECTORYPRESS'),
+					'10' => esc_html__('style 10', 'DIRECTORYPRESS'),
+					'11' => esc_html__('style 11', 'DIRECTORYPRESS'),
+					'12' => esc_html__('style 12', 'DIRECTORYPRESS'),
+					'13' => esc_html__('style 13 Zoco', 'DIRECTORYPRESS'),
+					'14' => esc_html__('style 14', 'DIRECTORYPRESS'),
+					'15' => esc_html__('style 15', 'DIRECTORYPRESS'),
+					'15' => esc_html__('style 16', 'DIRECTORYPRESS'),
+					'17' => esc_html__('style 17', 'DIRECTORYPRESS'),
 				),
 				'default' => '',
 			),
@@ -1395,7 +1395,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'listing_has_featured_tag_width',
-				'title' => __('Listing has_featured tag min Width', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing has_featured tag min Width', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 200,
 				'default' => '',
@@ -1403,7 +1403,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'listing_has_featured_tag_height',
-				'title' => __('Listing has_featured tag min Height', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing has_featured tag min Height', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 200,
 				'default' => '',
@@ -1411,7 +1411,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'listing_has_featured_tag_padding_top_bottom',
-				'title' => __('Listing has_featured tag top + bottom padding', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing has_featured tag top + bottom padding', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 25,
 				'default' => '',
@@ -1419,7 +1419,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'listing_has_featured_tag_padding_left_right',
-				'title' => __('Listing has_featured tag left + right padding', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing has_featured tag left + right padding', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 25,
 				'default' => '',
@@ -1431,9 +1431,9 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Listing has_featured tag border radius', 'DIRECTORYPRESS'),
-				'subtitle'       => __('Set Border Radius For Listing has_featured tag', 'DIRECTORYPRESS'),
-				'desc' => __('you can set radius for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Listing has_featured tag border radius', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('Set Border Radius For Listing has_featured tag', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('you can set radius for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -1445,25 +1445,25 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'text',
 				'id' => 'listing_has_featured_tag_position_top',
-				'title' => __('Listing has_featured tag Position Top', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing has_featured tag Position Top', 'DIRECTORYPRESS'),
 				'default' => ''
 			),
 			array(
 				'type' => 'text',
 				'id' => 'listing_has_featured_tag_position_bottom',
-				'title' => __('Listing has_featured tag Position Bottom', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing has_featured tag Position Bottom', 'DIRECTORYPRESS'),
 				'default' => ''
 			),
 			array(
 				'type' => 'text',
 				'id' => 'listing_has_featured_tag_position_left',
-				'title' => __('Listing has_featured tag Position Left', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing has_featured tag Position Left', 'DIRECTORYPRESS'),
 				'default' => ''
 			),
 			array(
 				'type' => 'text',
 				'id' => 'listing_has_featured_tag_position_right',
-				'title' => __('Listing has_featured tag Position Right', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing has_featured tag Position Right', 'DIRECTORYPRESS'),
 				'default' => ''
 			),
 			
@@ -1517,8 +1517,8 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Loadmore button radius', 'DIRECTORYPRESS'),
-				'desc' => __('you can set radius for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Loadmore button radius', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('you can set radius for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -1534,8 +1534,8 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Loadmore button Padding', 'DIRECTORYPRESS'),
-				'desc' => __('you can set padding for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Loadmore button Padding', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('you can set padding for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -1551,8 +1551,8 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Loadmore button Border', 'DIRECTORYPRESS'),
-				'desc' => __('you can set border for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Loadmore button Border', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('you can set border for each corner separately e.g (top, right, bottom, left)', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -1624,30 +1624,30 @@ if(!function_exists('remove_redux_menu2')){
 		),
 	) );
 	 Redux::setSection( $opt_name, array(
-        'title' => __( 'Permalinks', 'DIRECTORYPRESS' ),
+        'title' => esc_html__( 'Permalinks', 'DIRECTORYPRESS' ),
         'id'    => 'listing_permalinks_section',
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'text',
 				'id' => directorypress_wpml_supported_option_id('directorypress_directory_title'),
-				'title' => __('Listing title', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listing title', 'DIRECTORYPRESS'),
 				'desc' =>  directorypress_wpml_supported_settings_description(),
 				'default' => 'Listings',  // adapted for WPML
 			),
 			array(
 				'type' => 'radio',
 				'id' => 'directorypress_permalinks_structure',
-				'title' => __('Listings permalinks structure', 'DIRECTORYPRESS'),
-				'desc' => __('<b>/%postname%/</b> works only when directory page is not front page.<br /><b>/%post_id%/%postname%/</b> will not work when the same structure was enabled for native WP posts.', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listings permalinks structure', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('<b>/%postname%/</b> works only when directory page is not front page.<br /><b>/%post_id%/%postname%/</b> will not work when the same structure was enabled for native WP posts.', 'DIRECTORYPRESS'),
 				'default' => 'postname',
 				'options' => array(
-					'postname' => __('/%postname%/', 'DIRECTORYPRESS'),	
-					'post_id' => __('/%post_id%/%postname%/', 'DIRECTORYPRESS'),	
-					'listing_slug' => __('/%listing_slug%/%postname%/', 'DIRECTORYPRESS'),	
-					'category_slug' => __('/%listing_slug%/%category%/%postname%/', 'DIRECTORYPRESS'),	
-					'location_slug' => __('/%listing_slug%/%location%/%postname%/', 'DIRECTORYPRESS'),	
-					'tag_slug' => __('/%listing_slug%/%tag%/%postname%/', 'DIRECTORYPRESS'),	
+					'postname' => esc_html__('/%postname%/', 'DIRECTORYPRESS'),	
+					'post_id' => esc_html__('/%post_id%/%postname%/', 'DIRECTORYPRESS'),	
+					'listing_slug' => esc_html__('/%listing_slug%/%postname%/', 'DIRECTORYPRESS'),	
+					'category_slug' => esc_html__('/%listing_slug%/%category%/%postname%/', 'DIRECTORYPRESS'),	
+					'location_slug' => esc_html__('/%listing_slug%/%location%/%postname%/', 'DIRECTORYPRESS'),	
+					'tag_slug' => esc_html__('/%listing_slug%/%tag%/%postname%/', 'DIRECTORYPRESS'),	
 				),
 			),
 		),
@@ -1655,18 +1655,18 @@ if(!function_exists('remove_redux_menu2')){
 	do_action('directorypress_after_listing_settings', new Redux, $opt_name);
 	Redux::setSection( $opt_name, array(
 		'id' => 'sorting_panel_settings',
-		'title' => __('Sorting Panel Settings', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Sorting Panel Settings', 'DIRECTORYPRESS'),
 		'icon'  => 'fas fa-folder'
 	));
 	Redux::setSection( $opt_name, array(
         'id' => 'sorting_general',
-		'title' => __('General', 'DIRECTORYPRESS'),
+		'title' => esc_html__('General', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_views_switcher',
-				'title' => __('Enable Sorting Panel', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable Sorting Panel', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
@@ -1685,7 +1685,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Panel padding', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Panel padding', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => 0, 
 					'padding-right'   => 0, 
@@ -1700,7 +1700,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Panel Border Radius', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Panel Border Radius', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '', 
 					'padding-right'   => '', 
@@ -1712,7 +1712,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'id'       => 'sorting_panel_border',
 				'type'     => 'border',
-				'title' => __('Sorting Panel border', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Sorting Panel border', 'DIRECTORYPRESS'),
 				'default'  => array(
 					'border-color'  => '#eeeeee', 
 					'border-style'  => 'solid', 
@@ -1766,7 +1766,7 @@ if(!function_exists('remove_redux_menu2')){
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'sorting_order_dropbox',
-		'title' => __('Sorting Dropbox', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Sorting Dropbox', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
@@ -1775,7 +1775,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Dropbox Wrapper Padding', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Dropbox Wrapper Padding', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '15', 
 					'padding-right'   => '15', 
@@ -1792,61 +1792,61 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_orderby_links',
-				'title' => __('Show order by links block', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show order by links block', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_orderby_date',
-				'title' => __('Allow sorting by date', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Allow sorting by date', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_orderby_title',
-				'title' => __('Allow sorting by title', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Allow sorting by title', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_orderby_title_az_za',
-				'title' => __('Show Tile ordering as A-Z and Z-A', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show Tile ordering as A-Z and Z-A', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_orderby_distance',
-				'title' => __('Allow sorting by distance when search by radius', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Allow sorting by distance when search by radius', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'select',
 				'id' => 'directorypress_default_orderby',
-				'title' => __('Default order by', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Default order by', 'DIRECTORYPRESS'),
 				'options' => $ordering_items,
 				'default' => 'post_date',
 			),
 			array(
 				'type' => 'select',
 				'id' => 'directorypress_default_order',
-				'title' => __('Default order direction', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Default order direction', 'DIRECTORYPRESS'),
 				'options' => array(
-					'ASC' => __('Ascending', 'DIRECTORYPRESS'),
-					'DESC' => __('Descending', 'DIRECTORYPRESS'),
+					'ASC' => esc_html__('Ascending', 'DIRECTORYPRESS'),
+					'DESC' => esc_html__('Descending', 'DIRECTORYPRESS'),
 				),
 				'default' => 'DESC',
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_orderby_exclude_null',
-				'title' => __('Exclude listings with empty values from sorted results', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Exclude listings with empty values from sorted results', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_orderby_has_sticky_has_featured',
-				'title' => __('Sticky and featured listings always will be on top', 'DIRECTORYPRESS'),
-				'desc' => __('When switched off - sticky and featured listings will be on top only when listings were sorted by date.', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Sticky and featured listings always will be on top', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('When switched off - sticky and featured listings will be on top only when listings were sorted by date.', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
@@ -1865,7 +1865,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Dropbox Border Radius', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Dropbox Border Radius', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '', 
 					'padding-right'   => '', 
@@ -1895,7 +1895,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'id'       => 'sorting_selectbox_border',
 				'type'     => 'border',
-				'title' => __('Sorting dropbox border', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Sorting dropbox border', 'DIRECTORYPRESS'),
 				'color' => false,
 				'default'  => array(
 					//'border-color'  => '', 
@@ -1975,7 +1975,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'id'       => 'sorting_selectbox_icon_border',
 				'type'     => 'border',
-				'title' => __('Dropbox icon border', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Dropbox icon border', 'DIRECTORYPRESS'),
 				'color'  => false, 
 				'default'  => array(
 					'border-color'  => '', 
@@ -2010,7 +2010,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Icon Border Radius', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Icon Border Radius', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '', 
 					'padding-right'   => '', 
@@ -2023,7 +2023,7 @@ if(!function_exists('remove_redux_menu2')){
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'sorting_switcher_buttons',
-		'title' => __('View Switcher', 'DIRECTORYPRESS'),
+		'title' => esc_html__('View Switcher', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
@@ -2032,7 +2032,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Buttons Wrapper Padding', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Buttons Wrapper Padding', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '', 
 					'padding-right'   => '', 
@@ -2121,7 +2121,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'id'       => 'sorting_panel_switcher_button_border',
 				'type'     => 'border',
-				'title' => __('Stwitcher button border', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Stwitcher button border', 'DIRECTORYPRESS'),
 				'color' => false,
 				'default'  => array(
 					//'border-color'  => '', 
@@ -2148,7 +2148,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Switcher Button Radius', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Switcher Button Radius', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '', 
 					'padding-right'   => '', 
@@ -2177,64 +2177,64 @@ if(!function_exists('remove_redux_menu2')){
 	) );
 	Redux::setSection( $opt_name, array(
 	'id' => 'category_settings',
-	'title' => __('Category Settings', 'DIRECTORYPRESS'),
+	'title' => esc_html__('Category Settings', 'DIRECTORYPRESS'),
 	'icon'  => 'fas fa-folder'
 	));
 	Redux::setSection( $opt_name, array(
         'id' => 'categories',
-		'title' => __('Categories settings', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Categories settings', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'select',
 				'id' => 'directorypress_categories_style',
-				'title' => __('Categories Default Style', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Categories Default Style', 'DIRECTORYPRESS'),
 				'options' => array(
-					'1' => __('style 1', 'DIRECTORYPRESS'),
-					'2' => __('style 2', 'DIRECTORYPRESS'),
-					'3' => __('style 3', 'DIRECTORYPRESS'),
-					'4' => __('style 4', 'DIRECTORYPRESS'),
-					'5' => __('style 5', 'DIRECTORYPRESS'),
-					'6' => __('style 6', 'DIRECTORYPRESS'),
-					'7' => __('style 7', 'DIRECTORYPRESS'),
-					'8' => __('style 8', 'DIRECTORYPRESS'),
-					'9' => __('style 9', 'DIRECTORYPRESS'),
-					'10' => __('style 10', 'DIRECTORYPRESS'),
+					'1' => esc_html__('style 1', 'DIRECTORYPRESS'),
+					'2' => esc_html__('style 2', 'DIRECTORYPRESS'),
+					'3' => esc_html__('style 3', 'DIRECTORYPRESS'),
+					'4' => esc_html__('style 4', 'DIRECTORYPRESS'),
+					'5' => esc_html__('style 5', 'DIRECTORYPRESS'),
+					'6' => esc_html__('style 6', 'DIRECTORYPRESS'),
+					'7' => esc_html__('style 7', 'DIRECTORYPRESS'),
+					'8' => esc_html__('style 8', 'DIRECTORYPRESS'),
+					'9' => esc_html__('style 9', 'DIRECTORYPRESS'),
+					'10' => esc_html__('style 10', 'DIRECTORYPRESS'),
 				),
 				'default' => '3',
 			),
 			array(
 				'type' => 'select',
 				'id' => 'cat_icon_type',
-				'title' => __('Categories Icon Style', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Categories Icon Style', 'DIRECTORYPRESS'),
 				'options' => array(
-					'1' => __('Font Icon', 'DIRECTORYPRESS'),
-					'2' => __('Image Icon', 'DIRECTORYPRESS'),
+					'1' => esc_html__('Font Icon', 'DIRECTORYPRESS'),
+					'2' => esc_html__('Image Icon', 'DIRECTORYPRESS'),
 				),
 				'default' => 2,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_parent_category__default_icon',
-				'title' => __('Show Parent Category Default Icon', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show Parent Category Default Icon', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_child_category_icons',
-				'title' => __('Show Child Category Icons', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show Child Category Icons', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_categories_index',
-				'title' => __('Show categories list on index and excerpt pages?', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show categories list on index and excerpt pages?', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_categories_depth',
-				'title' => __('Categories nesting package', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Categories nesting package', 'DIRECTORYPRESS'),
 				'min' => 1,
 				'max' => 2,
 				'default' => 1,
@@ -2242,7 +2242,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_categories_columns',
-				'title' => __('Categories columns number', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Categories columns number', 'DIRECTORYPRESS'),
 				'min' => 1,
 				'max' => 4,
 				'default' => 1,
@@ -2250,22 +2250,22 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_subcategories_items',
-				'title' => __('Show subcategories items number', 'DIRECTORYPRESS'),
-				'desc' => __('Leave 0 to show all subcategories', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show subcategories items number', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Leave 0 to show all subcategories', 'DIRECTORYPRESS'),
 				'default' => 0,
 				'validation' => 'numeric',
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_category_count',
-				'title' => __('Show category listings count?', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show category listings count?', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 		),
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'category-skin',
-		'title' => __('Category Styling', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Category Styling', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
@@ -2390,9 +2390,9 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Category box border radius', 'DIRECTORYPRESS'),
-				'subtitle'       => __('Set Border Radius For category box', 'DIRECTORYPRESS'),
-				'desc' => __('you can set radius for each corner separately e.g (top =  top left, right = top right, bottom =  bottom right, left = bottom left )', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Category box border radius', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('Set Border Radius For category box', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('you can set radius for each corner separately e.g (top =  top left, right = top right, bottom =  bottom right, left = bottom left )', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -2407,26 +2407,26 @@ if(!function_exists('remove_redux_menu2')){
 	do_action('directorypress_after_categories_settings', new Redux, $opt_name);
 	
 	Redux::setSection( $opt_name, array(
-        'title' => __( 'Page and views', 'DIRECTORYPRESS' ),
+        'title' => esc_html__( 'Page and views', 'DIRECTORYPRESS' ),
         'id'    => 'page_views_settings_section',
         'icon'  => 'fas fa-copy'
     ) );
 	Redux::setSection( $opt_name, array(
         'id' => 'excerpt_views',
-		'title' => __('Archive pages', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Archive pages', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'select',
 				'id' => 'archive_page_style',
-				'title' => __('Archive page Style', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Archive page Style', 'DIRECTORYPRESS'),
 				'options' => apply_filters("directorypress_archive_page_style_option" , "directorypress_archive_page_styles"),
 				'default' => 1,
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'archive_content_area_location_margin_top',
-				'title' => __('Archive page content area locations margin top', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Archive page content area locations margin top', 'DIRECTORYPRESS'),
 				'min' => 0,
 				'max' => 200,
 				'default' => 70,
@@ -2434,7 +2434,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'archive_content_area_category_margin_top',
-				'title' => __('Archive page content area categories margin top', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Archive page content area categories margin top', 'DIRECTORYPRESS'),
 				'min' => 0,
 				'max' => 200,
 				'default' => 70,
@@ -2442,7 +2442,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'archive_content_area_listings_margin_top',
-				'title' => __('Archive page content area listings margin top', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Archive page content area listings margin top', 'DIRECTORYPRESS'),
 				'min' => 0,
 				'max' => 200,
 				'default' => 70,
@@ -2450,7 +2450,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'archive_content_area_width',
-				'title' => __('Archive page content area width on side layout', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Archive page content area width on side layout', 'DIRECTORYPRESS'),
 				'min' => 10,
 				'max' => 100,
 				'default' => 67,
@@ -2458,7 +2458,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'archive_side_area_width',
-				'title' => __('Archive page side area width on side layout', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Archive page side area width on side layout', 'DIRECTORYPRESS'),
 				'min' => 10,
 				'max' => 100,
 				'default' => 33,
@@ -2466,7 +2466,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'archive_side_area_padding',
-				'title' => __('Archive page side area padding', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Archive page side area padding', 'DIRECTORYPRESS'),
 				'min' => 0,
 				'max' => 100,
 				'default' => 15,
@@ -2474,44 +2474,44 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'select',
 				'id' => 'archive_side_area_position',
-				'title' => __('Archive page side layout', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Archive page side layout', 'DIRECTORYPRESS'),
 				'options' => array(
-					'right' => __('Right Sidebar', 'DIRECTORYPRESS'),
-					'left' => __('Left Sidebar', 'DIRECTORYPRESS'),
+					'right' => esc_html__('Right Sidebar', 'DIRECTORYPRESS'),
+					'left' => esc_html__('Left Sidebar', 'DIRECTORYPRESS'),
 				),
 				'default' => 'right',
 			),
 			array(
 				'type' => 'select',
 				'id' => 'archive_map_position',
-				'title' => __('Archive page Map Position', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Archive page Map Position', 'DIRECTORYPRESS'),
 				'options' => array(
-					'1' => __('Map on Top', 'DIRECTORYPRESS'),
-					'2' => __('Map in content area', 'DIRECTORYPRESS'),
+					'1' => esc_html__('Map on Top', 'DIRECTORYPRESS'),
+					'2' => esc_html__('Map in content area', 'DIRECTORYPRESS'),
 				),
 				'default' => '1',
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'archive_top_map_width',
-				'title' => __('Turn on Boxed Map', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Turn on Boxed Map', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'radio',
 				'id' => 'directorypress_views_switcher_default',
-				'title' => __('Listings view by default', 'DIRECTORYPRESS'),
-				'desc' => __('Do not forget that selected view will be stored in cookies', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Listings view by default', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Do not forget that selected view will be stored in cookies', 'DIRECTORYPRESS'),
 				'default' => 'grid',
 				'options' => array(
-					'list' => __('List view', 'DIRECTORYPRESS'),
-					'grid' => __('Grid view', 'DIRECTORYPRESS'),
+					'list' => esc_html__('List view', 'DIRECTORYPRESS'),
+					'grid' => esc_html__('Grid view', 'DIRECTORYPRESS'),
 				),
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_views_switcher_grid_columns',
-				'title' => __('Number of columns for listings Grid View', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Number of columns for listings Grid View', 'DIRECTORYPRESS'),
 				'min' => 1,
 				'max' => 6,
 				'default' => 4,
@@ -2521,25 +2521,25 @@ if(!function_exists('remove_redux_menu2')){
 	Redux::setSection( $opt_name, array(
 	'id' => 'misc_settings',
 	'subsection' => true,
-	'title' => __('Misc', 'DIRECTORYPRESS'),
+	'title' => esc_html__('Misc', 'DIRECTORYPRESS'),
 	'fields' => array(
 		array(
 			'type' => 'switch',
 			'id' => 'directorypress_overwrite_page_title',
-			'title' => __('Replace Main Directory Menu With Page Title', 'DIRECTORYPRESS'),
+			'title' => esc_html__('Replace Main Directory Menu With Page Title', 'DIRECTORYPRESS'),
 			'default' => false,
 		),
 		array(
 			'type' => 'text',
 			'id' => 'directorypress_admin_email',
-			'title' => __('Change Admin email', 'DIRECTORYPRESS'),
+			'title' => esc_html__('Change Admin email', 'DIRECTORYPRESS'),
 			'default' => get_option( 'admin_email' ),
 		),
 		array(
 			'type' => 'text',
 			'id' => 'max_attchment_size',
-			'title' => __('Max attachment file size (Kilobytes)', 'DIRECTORYPRESS'),
-			'desc' => __('Setting will effect frontend galley images, business logo, business cover and attachment field', 'DIRECTORYPRESS'),
+			'title' => esc_html__('Max attachment file size (Kilobytes)', 'DIRECTORYPRESS'),
+			'desc' => esc_html__('Setting will effect frontend galley images, business logo, business cover and attachment field', 'DIRECTORYPRESS'),
 			'default' => 5120,
 		)
 	)
@@ -2549,35 +2549,35 @@ if(!function_exists('remove_redux_menu2')){
 	
 	Redux::setSection( $opt_name, array(
 	'id' => 'locations_settings',
-	'title' => __('Locations settings', 'DIRECTORYPRESS'),
+	'title' => esc_html__('Locations settings', 'DIRECTORYPRESS'),
 	'icon' => 'fas fa-map-marked',
 	
 	));
 	Redux::setSection( $opt_name, array(
         'id' => 'locations',
-			'title' => __('General settings', 'DIRECTORYPRESS'),
+			'title' => esc_html__('General settings', 'DIRECTORYPRESS'),
 			'subsection' => true,
 			'fields' => array(
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_locations_index',
-				'title' => __('Show locations list on index and excerpt pages?', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show locations list on index and excerpt pages?', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
 				'type' => 'select',
 				'id' => 'directorypress_location_style',
-				'title' => __('Locations Style For Archive Pages', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Locations Style For Archive Pages', 'DIRECTORYPRESS'),
 				'options' => array(
-					'default' => __('Default', 'DIRECTORYPRESS'), //styles replaced, needs database update
-					'2' => __('Style 2', 'DIRECTORYPRESS'),
+					'default' => esc_html__('Default', 'DIRECTORYPRESS'), //styles replaced, needs database update
+					'2' => esc_html__('Style 2', 'DIRECTORYPRESS'),
 				),
 				'default' => 'default',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_location_padding',
-				'title' => __('Locations Column Padding For Archive Pages', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Locations Column Padding For Archive Pages', 'DIRECTORYPRESS'),
 				'min' => 0,
 				'max' => 100,
 				'default' => 15,
@@ -2585,7 +2585,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_locations_depth',
-				'title' => __('Locations nesting package', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Locations nesting package', 'DIRECTORYPRESS'),
 				'min' => 1,
 				'max' => 2,
 				'default' => 1,
@@ -2593,7 +2593,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_locations_columns',
-				'title' => __('Locations columns number', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Locations columns number', 'DIRECTORYPRESS'),
 				'min' => 1,
 				'max' => 4,
 				'default' => 2,
@@ -2601,22 +2601,22 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_sublocations_items',
-				'title' => __('Show sub-locations items number', 'DIRECTORYPRESS'),
-				'desc' => __('Leave 0 to show all sublocations', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show sub-locations items number', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Leave 0 to show all sublocations', 'DIRECTORYPRESS'),
 				'default' => 0,
 				'validation' => 'numeric',
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_location_count',
-				'title' => __('Show location listings count?', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show location listings count?', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 		),
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'location-skin',
-		'title' => __('Location Styling', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Location Styling', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
@@ -2753,9 +2753,9 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Location box border radius', 'DIRECTORYPRESS'),
-				'subtitle'       => __('Set Border Radius For Location box', 'DIRECTORYPRESS'),
-				'desc' => __('you can set radius for each corner separately e.g (top =  top left, right = top right, bottom =  bottom right, left = bottom left )', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Location box border radius', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('Set Border Radius For Location box', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('you can set radius for each corner separately e.g (top =  top left, right = top right, bottom =  bottom right, left = bottom left )', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -2767,7 +2767,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'parent_loc_icon_border_radius',
-				'title' => __('Location Icon Border Radius', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Location Icon Border Radius', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 100,
 				'default' => '',
@@ -2778,22 +2778,22 @@ if(!function_exists('remove_redux_menu2')){
 	do_action('directorypress_after_locations_settings', new Redux, $opt_name);
 	
 	Redux::setSection( $opt_name, array(
-		'title' => __('Search settings', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Search settings', 'DIRECTORYPRESS'),
 		'icon'  => 'el el-filter',
 	));
 	Redux::setSection( $opt_name, array(
         'id' => 'search',
-		'title' => __('Main Search Box', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Main Search Box', 'DIRECTORYPRESS'),
 		'icon'  => 'directorypress-fic1-search-1',
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'select',
 				'id' => 'search-form-style',
-				'title' => __('Search Form Style', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Form Style', 'DIRECTORYPRESS'),
 				'options' => array(
-					'1' => __('Style1', 'DIRECTORYPRESS'),
-					'2' => __('Style2', 'DIRECTORYPRESS'),
+					'1' => esc_html__('Style1', 'DIRECTORYPRESS'),
+					'2' => esc_html__('Style2', 'DIRECTORYPRESS'),
 				),
 				'default' => 1,
 			),
@@ -2810,8 +2810,8 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Search Form Box Padding', 'DIRECTORYPRESS'),
-				'subtitle'       => __('Set Padding for search form main box', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Search Form Box Padding', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('Set Padding for search form main box', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '15', 
 					'padding-right'   => '15', 
@@ -2823,7 +2823,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'id'       => 'vertical_search_form_box_border',
 				'type'     => 'border',
-				'title' => __('Main Search Box Border (Vertical form only)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Main Search Box Border (Vertical form only)', 'DIRECTORYPRESS'),
 				'default'  => array(
 					'border-color'  => '', 
 					'border-style'  => '', 
@@ -2840,8 +2840,8 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Search Form Box Border Radius', 'DIRECTORYPRESS'),
-				'subtitle'       => __('values work as top-left, top-right, bottom-right, bottom-left', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Search Form Box Border Radius', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('values work as top-left, top-right, bottom-right, bottom-left', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '', 
 					'padding-right'   => '', 
@@ -2853,7 +2853,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_search_form_margin_top',
-				'title' => __('Search Margin Top', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Margin Top', 'DIRECTORYPRESS'),
 				'min' => '-300',
 				'max' => 300,
 				'default' => '0',
@@ -2861,15 +2861,15 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_main_search',
-				'title' => __('Display search block in main part of page?', 'DIRECTORYPRESS'),
-				'desc' => __('Note, that search widget is independent from this setting and this widget renders on each page where main search block was hidden', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Display search block in main part of page?', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Note, that search widget is independent from this setting and this widget renders on each page where main search block was hidden', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'advanced_search_opean_on_archive',
-				'title' => __('Advanced search always opened on archive pages', 'DIRECTORYPRESS'),
-				'desc' => __('this option will effect search page, index page, category and location archive pages', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Advanced search always opened on archive pages', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('this option will effect search page, index page, category and location archive pages', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			array(
@@ -2897,21 +2897,21 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'advanced_open_widget',
-				'title' => __('Turn On Advanced Open by Default in sidebar Widget', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Turn On Advanced Open by Default in sidebar Widget', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 		),
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'search-fields-section',
-		'title' => __('Fields General', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Fields General', 'DIRECTORYPRESS'),
 		'icon'  => 'directorypress-fic1-search-1',
 		'subsection' => true,
 		'fields' => array(
 			array(
 				'type' => 'slider',
 				'id' => 'search_form_field_height',
-				'title' => __('Fields Height', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Fields Height', 'DIRECTORYPRESS'),
 				'min' => 20,
 				'max' => 100,
 				'default' => 44,
@@ -2919,7 +2919,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'search_form_field_radius',
-				'title' => __('Field Border Radius', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Field Border Radius', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 25,
 				'default' => '',
@@ -2927,7 +2927,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'gap_in_fields',
-				'title' => __('Gap between Search Fields', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Gap between Search Fields', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 100,
 				'default' => 10,
@@ -2935,7 +2935,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'vertical_field_margin_bottom',
-				'title' => __('Field margin bottom  (vertical form only)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Field margin bottom  (vertical form only)', 'DIRECTORYPRESS'),
 				'min' => 0,
 				'max' => 100,
 				'default' => 0,
@@ -2946,7 +2946,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Field Box Radius (vertical form only)', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Field Box Radius (vertical form only)', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '', 
 					'padding-right'   => '', 
@@ -2961,7 +2961,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Default Fields Padding (vertical form only)', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Default Fields Padding (vertical form only)', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '5', 
 					'padding-right'   => '0', 
@@ -2976,7 +2976,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Field Label Padding (vertical form only)', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Field Label Padding (vertical form only)', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '15', 
 					'padding-right'   => '15', 
@@ -2991,8 +2991,8 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('Field Content Padding (vertical form only)', 'DIRECTORYPRESS'),
-				'subtitle'       => __('padding applies to input/select box, checkboxes container, radrio container etc', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('Field Content Padding (vertical form only)', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('padding applies to input/select box, checkboxes container, radrio container etc', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '', 
 					'padding-right'   => '', 
@@ -3005,7 +3005,7 @@ if(!function_exists('remove_redux_menu2')){
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'search-fields-section-default',
-		'title' => __('Default Fields', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Default Fields', 'DIRECTORYPRESS'),
 		'icon'  => 'directorypress-fic1-search-1',
 		'subsection' => true,
 		'fields' => array(
@@ -3013,26 +3013,26 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_keywords_search',
-				'title' => __('Show keywords search?', 'DIRECTORYPRESS'),
-				'desc' => __('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show keywords search?', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'keywords_ajax_search',
-				'title' => __('Ajax KeyWord Search?', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Ajax KeyWord Search?', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'text',
 				'id' => 'keywords_search_examples',
-				'title' => __('Example Search KeyWords', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Example Search KeyWords', 'DIRECTORYPRESS'),
 				'default' => ''
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'keyword_field_width',
-				'title' => __('Search Form KeyWordField Width', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Form KeyWordField Width', 'DIRECTORYPRESS'),
 				'min' => 0,
 				'max' => 100,
 				'default' => 25,
@@ -3041,31 +3041,31 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'show_keywords_category_combo',
-				'title' => __('Show categories and Keywords combo field', 'DIRECTORYPRESS'),
-				'desc' => __('if turned off keyword and category fields will render separately', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show categories and Keywords combo field', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('if turned off keyword and category fields will render separately', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_categories_search',
-				'title' => __('Show categories search', 'DIRECTORYPRESS'),
-				'desc' => __('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show categories search', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'select',
 				'id' => 'search_cat_icon_type',
-				'title' => __('Search Category Icon Type', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Category Icon Type', 'DIRECTORYPRESS'),
 				'options' => array(
-					'font' => __('Font', 'DIRECTORYPRESS'),
-					'img' => __('Image', 'DIRECTORYPRESS'),
+					'font' => esc_html__('Font', 'DIRECTORYPRESS'),
+					'img' => esc_html__('Image', 'DIRECTORYPRESS'),
 				),
 				'default' => 'img',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'directorypress_show_categories_search_depth',
-				'title' => __('Show Category Search Level', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show Category Search Level', 'DIRECTORYPRESS'),
 				'min' => 1,
 				'max' => 3,
 				'default' => 1,
@@ -3073,27 +3073,27 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_category_count_in_search',
-				'title' => __('Show listings counts in categories search dropboxes?', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show listings counts in categories search dropboxes?', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_hide_empty_categories',
-				'title' => __('Hide empty categories in search Form?', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Hide empty categories in search Form?', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			// location search
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_locations_search',
-				'title' => __('Show locations search?', 'DIRECTORYPRESS'),
-				'desc' => __('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show locations search?', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'locations_search_depth',
-				'title' => __('Show Location Search Level', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show Location Search Level', 'DIRECTORYPRESS'),
 				'min' => 1,
 				'max' => 3,
 				'default' => 1,
@@ -3101,20 +3101,20 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_address_search',
-				'title' => __('Show address search?', 'DIRECTORYPRESS'),
-				'desc' => __('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show address search?', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_location_count_in_search',
-				'title' => __('Show listings counts in locations search dropboxes?', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show listings counts in locations search dropboxes?', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'location_field_width',
-				'title' => __('Search Form Location Field Width', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Form Location Field Width', 'DIRECTORYPRESS'),
 									 		'min' => '0',
 									 		'max' => 100,
 				'default' => 25,
@@ -3123,14 +3123,14 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_radius_search',
-				'title' => __('Show locations radius search?', 'DIRECTORYPRESS'),
-				'desc' => __('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show locations radius search?', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'radius_field_width',
-				'title' => __('Search Form Radius Width', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Form Radius Width', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 100,
 				'default' => 25,
@@ -3138,39 +3138,39 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_show_radius_tooltip',
-				'title' => __('Show locations radius Tooltip Rather than label?', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show locations radius Tooltip Rather than label?', 'DIRECTORYPRESS'),
 				'desc' => '',
 				'default' => false,
 			),
 			array(
 				'type' => 'radio',
 				'id' => 'directorypress_miles_kilometers_in_search',
-				'title' => __('Dimension in radius search', 'DIRECTORYPRESS'),
-				'desc' => __('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Dimension in radius search', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('This setting is actual for both: main search block and widget', 'DIRECTORYPRESS'),
 				'options' => array(
-					'miles' => __('miles', 'DIRECTORYPRESS'),
-					'kilometers' => __('kilometers', 'DIRECTORYPRESS'),
+					'miles' => esc_html__('miles', 'DIRECTORYPRESS'),
+					'kilometers' => esc_html__('kilometers', 'DIRECTORYPRESS'),
 				),
 				'default' => 'miles',
 			),
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_radius_search_min',
-				'title' => __('Minimum radius search', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Minimum radius search', 'DIRECTORYPRESS'),
 				'default' => 0,
 				'validation' => 'required|numeric',
 			),
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_radius_search_max',
-				'title' => __('Maximum radius search', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Maximum radius search', 'DIRECTORYPRESS'),
 				'default' => 10,
 				'validation' => 'required|numeric',
 			),
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_radius_search_default',
-				'title' => __('Default radius search', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Default radius search', 'DIRECTORYPRESS'),
 				'default' => 0,
 				'validation' => 'required|numeric',
 			),
@@ -3283,7 +3283,7 @@ if(!function_exists('remove_redux_menu2')){
 				'units'          => array('px', '%'),
 				'units_extended' => 'false',
 				'title' => esc_html__('Radius Slider Border Radius', 'DIRECTORYPRESS'),
-				'subtitle'       => __('Set Border Radius for Search Radius Slider', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('Set Border Radius for Search Radius Slider', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -3300,7 +3300,7 @@ if(!function_exists('remove_redux_menu2')){
 				'units'          => array('px', '%'),
 				'units_extended' => 'false',
 				'title' => esc_html__('Radius Slider Range Border Radius', 'DIRECTORYPRESS'),
-				'subtitle'       => __('Set Border Radius for Search Radius Slider Range', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('Set Border Radius for Search Radius Slider Range', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -3317,7 +3317,7 @@ if(!function_exists('remove_redux_menu2')){
 				'units'          => array('px', '%'),
 				'units_extended' => 'false',
 				'title' => esc_html__('Radius Slider Handle Border Radius', 'DIRECTORYPRESS'),
-				'subtitle'       => __('Set Border Radius for Search Radius Slider Handle', 'DIRECTORYPRESS'),
+				'subtitle'       => esc_html__('Set Border Radius for Search Radius Slider Handle', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'margin-top'     => '', 
 					'margin-right'   => '', 
@@ -3375,7 +3375,7 @@ if(!function_exists('remove_redux_menu2')){
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'search-fields-section-labels',
-		'title' => __('Field Labels', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Field Labels', 'DIRECTORYPRESS'),
 		'icon'  => 'directorypress-fic1-search-1',
 		'subsection' => true,
 		'fields' => array(
@@ -3383,7 +3383,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'switch',
 				'id' => 'show_default_filed_label',
-				'title' => __('Show Default fields Label? (horizontal forms only)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Show Default fields Label? (horizontal forms only)', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
@@ -3425,7 +3425,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'id'       => 'vertical_form_field_label_border',
 				'type'     => 'border',
-				'title' => __('Fields Label Border (Vertical form only)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Fields Label Border (Vertical form only)', 'DIRECTORYPRESS'),
 				'default'  => array(
 					'border-color'  => '', 
 					'border-style'  => '', 
@@ -3446,7 +3446,7 @@ if(!function_exists('remove_redux_menu2')){
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'search-fields-section-placeholder',
-		'title' => __('Field Placeholders', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Field Placeholders', 'DIRECTORYPRESS'),
 		'icon'  => 'directorypress-fic1-search-1',
 		'subsection' => true,
 		'fields' => array(
@@ -3492,7 +3492,7 @@ if(!function_exists('remove_redux_menu2')){
 	) );
 	Redux::setSection( $opt_name, array(
         'id' => 'search-fields-colors',
-		'title' => __('Fields Colors', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Fields Colors', 'DIRECTORYPRESS'),
 		'icon'  => 'directorypress-fic1-search-1',
 		'subsection' => true,
 		'fields' => array(
@@ -3521,7 +3521,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'id'       => 'search_form_field_border_width',
 				'type'     => 'border',
-				'title' => __('Search Form Fields Border', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Form Fields Border', 'DIRECTORYPRESS'),
 				'default'  => array(
 					'border-color'  => '', 
 					'border-style'  => 'solid', 
@@ -3582,7 +3582,7 @@ if(!function_exists('remove_redux_menu2')){
 	));
 	Redux::setSection( $opt_name, array(
         'id' => 'search-button-section',
-		'title' => __('Search Button', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Search Button', 'DIRECTORYPRESS'),
 		'icon'  => 'directorypress-fic1-search-1',
 		'subsection' => true,
 		'fields' => array(
@@ -3619,7 +3619,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'search_form_button_height',
-				'title' => __('Button Height', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Button Height', 'DIRECTORYPRESS'),
 				'min' => 20,
 				'max' => 100,
 				'default' => 44,
@@ -3630,7 +3630,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('button wrapper padding (vertical form only)', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('button wrapper padding (vertical form only)', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '', 
 					'padding-right'   => '', 
@@ -3645,7 +3645,7 @@ if(!function_exists('remove_redux_menu2')){
 				'mode'           => 'padding',
 				'units'          => array('px'),
 				'units_extended' => 'false',
-				'title'          => __('button padding', 'DIRECTORYPRESS'),
+				'title'          => esc_html__('button padding', 'DIRECTORYPRESS'),
 				'default'            => array(
 					'padding-top'     => '', 
 					'padding-right'   => '', 
@@ -3657,7 +3657,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'search_form_button_border_radius',
-				'title' => __('Button Border Radius', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Button Border Radius', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 25,
 				'default' => '',
@@ -3666,7 +3666,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'search_form_button_border_width',
-				'title' => __('Search Form Button Border Width', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Form Button Border Width', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 10,
 				'default' => '1',
@@ -3674,25 +3674,25 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'select',
 				'id' => 'search_button_type',
-				'title' => __('Search Form Button Style', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Form Button Style', 'DIRECTORYPRESS'),
 				'options' => array(
-					'1'  => __( 'Text + Icon Left', 'DIRECTORYPRESS' ),
-					'2'  => __( 'Text + Icon Right', 'DIRECTORYPRESS' ),
-					'3'  => __( 'Text Only', 'DIRECTORYPRESS' ),
-					'4'  => __( 'Icon Only', 'DIRECTORYPRESS' ),
+					'1'  => esc_html__( 'Text + Icon Left', 'DIRECTORYPRESS' ),
+					'2'  => esc_html__( 'Text + Icon Right', 'DIRECTORYPRESS' ),
+					'3'  => esc_html__( 'Text Only', 'DIRECTORYPRESS' ),
+					'4'  => esc_html__( 'Icon Only', 'DIRECTORYPRESS' ),
 				),
 				'default' => 1,
 			),
 			array(
 				'type' => 'text',
 				'id' => 'search_button_icon',
-				'title' => __('Search Form Button Icon', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Form Button Icon', 'DIRECTORYPRESS'),
 				'default' => '',
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'hide_search_button',
-				'title' => __('Hide Search Button to work with ajax?', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Hide Search Button to work with ajax?', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 			
@@ -3700,7 +3700,7 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'button_field_width',
-				'title' => __('Search Form Button Width', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Form Button Width', 'DIRECTORYPRESS'),
 				'min' => '0',
 				'max' => 100,
 				'default' => 25,
@@ -3708,8 +3708,8 @@ if(!function_exists('remove_redux_menu2')){
 			array(
 				'type' => 'slider',
 				'id' => 'button_field_margin_top',
-				'title' => __('Search Form Button Margin Top', 'DIRECTORYPRESS'),
-				'desc' => __('Search Form Button Margin Top in PX (May be required if button is not in first row)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Search Form Button Margin Top', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Search Form Button Margin Top in PX (May be required if button is not in first row)', 'DIRECTORYPRESS'),
 				'min' => 0,
 				'max' => 50,
 				'default' => 0,
@@ -3790,79 +3790,79 @@ if(!function_exists('remove_redux_menu2')){
 	
 	Redux::setSection( $opt_name, array(
         'id' => 'addresses',
-		'title' => __('Address Settings', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Address Settings', 'DIRECTORYPRESS'),
 		'icon' => 'el el-address-book',
 		'fields' => array(
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_default_geocoding_location',
-				'title' => __('Default Location', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Default Location', 'DIRECTORYPRESS'),
 				'default' => '',
 			),
 			array(
 				'type' => 'sorter',
 				'id' => 'directorypress-addresses-order',
-				'title' => __('Order of address lines on single listing page', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Order of address lines on single listing page', 'DIRECTORYPRESS'),
 				'options' => array(
 					'enabled' => array(
-						'line-1' => __('Address Line 1', 'DIRECTORYPRESS'),
-						'comma1' => __('-- Comma (,) --', 'DIRECTORYPRESS'),
-						'space1' => __('-- Space ( ) --', 'DIRECTORYPRESS'),
-						'line-2' => __('Address Line 2', 'DIRECTORYPRESS'),
-						'comma2' => __('-- Comma (,) --', 'DIRECTORYPRESS'),
-						'space2' => __('-- Space ( ) --', 'DIRECTORYPRESS'),
-						'location' => __('Selected location', 'DIRECTORYPRESS'),
-						'comma3' => __('-- Comma (,) --', 'DIRECTORYPRESS'),
-						'space3' => __('-- Space ( ) --', 'DIRECTORYPRESS'),
-						'zip' => __('Zip code or postal index', 'DIRECTORYPRESS'),
-						'break1' => __('-- Line Break --', 'DIRECTORYPRESS'),
-						'break2' => __('-- Line Break --', 'DIRECTORYPRESS'),
+						'line-1' => esc_html__('Address Line 1', 'DIRECTORYPRESS'),
+						'comma1' => esc_html__('-- Comma (,) --', 'DIRECTORYPRESS'),
+						'space1' => esc_html__('-- Space ( ) --', 'DIRECTORYPRESS'),
+						'line-2' => esc_html__('Address Line 2', 'DIRECTORYPRESS'),
+						'comma2' => esc_html__('-- Comma (,) --', 'DIRECTORYPRESS'),
+						'space2' => esc_html__('-- Space ( ) --', 'DIRECTORYPRESS'),
+						'location' => esc_html__('Selected location', 'DIRECTORYPRESS'),
+						'comma3' => esc_html__('-- Comma (,) --', 'DIRECTORYPRESS'),
+						'space3' => esc_html__('-- Space ( ) --', 'DIRECTORYPRESS'),
+						'zip' => esc_html__('Zip code or postal index', 'DIRECTORYPRESS'),
+						'break1' => esc_html__('-- Line Break --', 'DIRECTORYPRESS'),
+						'break2' => esc_html__('-- Line Break --', 'DIRECTORYPRESS'),
 					),
 					'disabled' => array()
 				),
-				'desc' => __('Order address elements as you wish, commas and spaces help to build address line.'),
+				'desc' => esc_html__('Order address elements as you wish, commas and spaces help to build address line.'),
 											//'default' => get_option('directorypress_addresses_order'),
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_enable_address_line_1',
-				'title' => __('Enable address line 1 field', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable address line 1 field', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_enable_address_line_2',
-				'title' => __('Enable address line 2 field', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable address line 2 field', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_enable_postal_index',
-				'title' => __('Enable zip code', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable zip code', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_enable_additional_info',
-				'title' => __('Enable additional info field', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable additional info field', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_enable_manual_coords',
-				'title' => __('Enable manual coordinates fields', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable manual coordinates fields', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_address_autocomplete',
-				'title' => __('Enable autocomplete on addresses fields', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable autocomplete on addresses fields', 'DIRECTORYPRESS'),
 				'default' => true,
 			),
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_address_geocode',
-				'title' => __('Enable "Get my location" button on addresses fields (Directorypress Maps Addon required)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable "Get my location" button on addresses fields (Directorypress Maps Addon required)', 'DIRECTORYPRESS'),
 				'default' => false,
 			),
 		),
@@ -3872,12 +3872,12 @@ if(!function_exists('remove_redux_menu2')){
 	
 	Redux::setSection( $opt_name, array(
 		'id' => 'icon_settings',
-		'title' => __('Icon Settings', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Icon Settings', 'DIRECTORYPRESS'),
 		'icon'  => 'fas fa-folder'
 	));
 	Redux::setSection( $opt_name, array(
         'id' => 'single_listing_icon_setting',
-		'title' => __('Single Listing Meta Icons', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Single Listing Meta Icons', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			array(
@@ -3928,14 +3928,14 @@ if(!function_exists('remove_redux_menu2')){
 				'type' => 'media',
 				'id' => 'single_listing_meta_date_icon_url',
 				'url' => false,
-				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_meta_date_icon_type', '=', 'img' ),
 				'default' => '',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_meta_date_icon_width',
-				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image width (px)', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_meta_date_icon_type', '=', 'img' ),
 				'min' => 10,
 				'max' => 100,
@@ -3995,14 +3995,14 @@ if(!function_exists('remove_redux_menu2')){
 				'type' => 'media',
 				'id' => 'single_listing_meta_views_icon_url',
 				'url' => false,
-				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_meta_views_icon_type', '=', 'img' ),
 				'default' => '',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_meta_views_icon_width',
-				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image width (px)', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_meta_views_icon_type', '=', 'img' ),
 				'min' => 10,
 				'max' => 100,
@@ -4062,14 +4062,14 @@ if(!function_exists('remove_redux_menu2')){
 				'type' => 'media',
 				'id' => 'single_listing_meta_id_icon_url',
 				'url' => false,
-				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_meta_id_icon_type', '=', 'img' ),
 				'default' => '',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_meta_id_icon_width',
-				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image width (px)', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_meta_id_icon_type', '=', 'img' ),
 				'min' => 10,
 				'max' => 100,
@@ -4084,7 +4084,7 @@ if(!function_exists('remove_redux_menu2')){
 	));
 	Redux::setSection( $opt_name, array(
         'id' => 'single_listing_buttons_icon_setting',
-		'title' => __('Single Listing Buttons Icons', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Single Listing Buttons Icons', 'DIRECTORYPRESS'),
 		'subsection' => true,
 		'fields' => array(
 			// report button
@@ -4136,14 +4136,14 @@ if(!function_exists('remove_redux_menu2')){
 				'type' => 'media',
 				'id' => 'single_listing_button_report_icon_url',
 				'url' => false,
-				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_report_icon_type', '=', 'img' ),
 				'default' => '',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_button_report_icon_width',
-				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image width (px)', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_report_icon_type', '=', 'img' ),
 				'min' => 10,
 				'max' => 100,
@@ -4203,14 +4203,14 @@ if(!function_exists('remove_redux_menu2')){
 				'type' => 'media',
 				'id' => 'single_listing_button_download_icon_url',
 				'url' => false,
-				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_download_icon_type', '=', 'img' ),
 				'default' => '',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_button_download_icon_width',
-				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image width (px)', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_download_icon_type', '=', 'img' ),
 				'min' => 10,
 				'max' => 100,
@@ -4270,14 +4270,14 @@ if(!function_exists('remove_redux_menu2')){
 				'type' => 'media',
 				'id' => 'single_listing_button_print_icon_url',
 				'url' => false,
-				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_print_icon_type', '=', 'img' ),
 				'default' => '',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_button_print_icon_width',
-				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image width (px)', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_print_icon_type', '=', 'img' ),
 				'min' => 10,
 				'max' => 100,
@@ -4337,14 +4337,14 @@ if(!function_exists('remove_redux_menu2')){
 				'type' => 'media',
 				'id' => 'single_listing_button_bookmark_icon_url',
 				'url' => false,
-				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_bookmark_icon_type', '=', 'img' ),
 				'default' => '',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_button_bookmark_icon_width',
-				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image width (px)', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_bookmark_icon_type', '=', 'img' ),
 				'min' => 10,
 				'max' => 100,
@@ -4404,14 +4404,14 @@ if(!function_exists('remove_redux_menu2')){
 				'type' => 'media',
 				'id' => 'single_listing_button_share_icon_url',
 				'url' => false,
-				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_share_icon_type', '=', 'img' ),
 				'default' => '',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_button_share_icon_width',
-				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image width (px)', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_share_icon_type', '=', 'img' ),
 				'min' => 10,
 				'max' => 100,
@@ -4471,14 +4471,14 @@ if(!function_exists('remove_redux_menu2')){
 				'type' => 'media',
 				'id' => 'single_listing_button_claim_icon_url',
 				'url' => false,
-				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_claim_icon_type', '=', 'img' ),
 				'default' => '',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_button_claim_icon_width',
-				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image width (px)', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_claim_icon_type', '=', 'img' ),
 				'min' => 10,
 				'max' => 100,
@@ -4538,14 +4538,14 @@ if(!function_exists('remove_redux_menu2')){
 				'type' => 'media',
 				'id' => 'single_listing_button_edit_icon_url',
 				'url' => false,
-				'title' => __('Icon image', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_edit_icon_type', '=', 'img' ),
 				'default' => '',
 			),
 			array(
 				'type' => 'slider',
 				'id' => 'single_listing_button_edit_icon_width',
-				'title' => __('Icon image width (px)', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Icon image width (px)', 'DIRECTORYPRESS'),
 				'required' => array( 'single_listing_button_edit_icon_type', '=', 'img' ),
 				'min' => 10,
 				'max' => 100,
@@ -4561,116 +4561,116 @@ if(!function_exists('remove_redux_menu2')){
 	
 	Redux::setSection( $opt_name, array(
         'id' => 'notifications',
-		'title' => __('Email notifications', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Email notifications', 'DIRECTORYPRESS'),
 		'icon'  => 'el el-envelope',
 		'fields' => array(
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_send_expiration_notification_days',
-				'title' => __('Days before pre-expiration notification will be sent', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Days before pre-expiration notification will be sent', 'DIRECTORYPRESS'),
 				'default' => 1,
 			),
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_admin_notifications_email',
-				'title' => __('This email will be used for notifications to admin and in "From" field. Required to send emails.', 'DIRECTORYPRESS'),
+				'title' => esc_html__('This email will be used for notifications to admin and in "From" field. Required to send emails.', 'DIRECTORYPRESS'),
 				'default' => '',
 			),
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_admin_notifications_phone_number',
-				'title' => __('This Phone Number will be used for notifications to Admin on Mobile.', 'DIRECTORYPRESS'),
+				'title' => esc_html__('This Phone Number will be used for notifications to Admin on Mobile.', 'DIRECTORYPRESS'),
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_preexpiration_notification',
-				'title' => __('Pre-expiration notification', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[listing], [days], [link]',
+				'title' => esc_html__('Pre-expiration notification', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[listing], [days], [link]',
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_expiration_notification',
-				'title' => __('Expiration notification', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[listing], [link]',
+				'title' => esc_html__('Expiration notification', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[listing], [link]',
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_newuser_notification',
-				'title' => __('Registration of new user notification', 'DIRECTORYPRESS'),
-				'desc' => __('You can use following parameters, #password_set_link, #username, #blogname', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Registration of new user notification', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('You can use following parameters, #password_set_link, #username, #blogname', 'DIRECTORYPRESS'),
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_newlisting_admin_notification',
-				'title' => __('Notification to admin about new listing creation', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[user], [listing], [link]',
+				'title' => esc_html__('Notification to admin about new listing creation', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[user], [listing], [link]',
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_editlisting_admin_notification',
-				'title' => __('Notification to admin about listing modification and pending status', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[user], [listing], [link]',
+				'title' => esc_html__('Notification to admin about listing modification and pending status', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[user], [listing], [link]',
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_listing_submission_notification',
-				'title' => __('Notification to author about new listing Submission', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[author], [listing], [link]',
+				'title' => esc_html__('Notification to author about new listing Submission', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[author], [listing], [link]',
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_pending_approval_notification',
-				'title' => __('Notification to author about listing pending approval', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[author], [listing], [link]',
+				'title' => esc_html__('Notification to author about listing pending approval', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[author], [listing], [link]',
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_approval_notification',
-				'title' => __('Notification to author about successful listing approval', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[author], [listing], [link]',
+				'title' => esc_html__('Notification to author about successful listing approval', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[author], [listing], [link]',
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_claim_notification',
-				'title' => __('Notification of claim to current listing owner', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[author], [listing], [claimer], [link], [message]',
+				'title' => esc_html__('Notification of claim to current listing owner', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[author], [listing], [claimer], [link], [message]',
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_claim_approval_notification',
-				'title' => __('Notification of successful approval of claim', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[claimer], [listing], [link]',
+				'title' => esc_html__('Notification of successful approval of claim', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[claimer], [listing], [link]',
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_claim_decline_notification',
-				'title' => __('Notification of claim decline', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[claimer], [listing]',
+				'title' => esc_html__('Notification of claim decline', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[claimer], [listing]',
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_invoice_create_notification',
-				'title' => __('Notification of new invoice', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[invoice], [id], [billing], [item], [price], [link]',
+				'title' => esc_html__('Notification of new invoice', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[invoice], [id], [billing], [item], [price], [link]',
 				'default' => '',
 			),
 			array(
 				'type' => 'textarea',
 				'id' => 'directorypress_invoice_paid_notification',
-				'title' => __('Notification of paid invoice', 'DIRECTORYPRESS'),
-				'desc' => __('Tags allowed: ', 'DIRECTORYPRESS') . '[author], [invoice], [price]',
+				'title' => esc_html__('Notification of paid invoice', 'DIRECTORYPRESS'),
+				'desc' => esc_html__('Tags allowed: ', 'DIRECTORYPRESS') . '[author], [invoice], [price]',
 				'default' => '',
 			),
 		),
@@ -4680,26 +4680,26 @@ if(!function_exists('remove_redux_menu2')){
 	
 	Redux::setSection( $opt_name, array(
 		'id' => 'recaptcha',
-		'title' => __('reCaptcha settings', 'DIRECTORYPRESS'),
+		'title' => esc_html__('reCaptcha settings', 'DIRECTORYPRESS'),
 		'icon' => 'el el-refresh',
 		'fields' => array(
 			array(
 				'type' => 'switch',
 				'id' => 'directorypress_enable_recaptcha',
-				'title' => __('Enable reCaptcha', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Enable reCaptcha', 'DIRECTORYPRESS'),
 				'default' => '',
 			),
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_has_recaptcha_public_key',
-				'title' => __('reCaptcha public key', 'DIRECTORYPRESS'),
-				'desc' => sprintf(__('get your reCAPTCHA API Keys <a href="%s" target="_blank">here</a>', 'DIRECTORYPRESS'), 'http://www.google.com/recaptcha'),
+				'title' => esc_html__('reCaptcha public key', 'DIRECTORYPRESS'),
+				'desc' => sprintf(esc_html__('get your reCAPTCHA API Keys <a href="%s" target="_blank">here</a>', 'DIRECTORYPRESS'), 'http://www.google.com/recaptcha'),
 				'default' => '',
 			),
 			array(
 				'type' => 'text',
 				'id' => 'directorypress_has_recaptcha_private_key',
-				'title' => __('reCaptcha private key', 'DIRECTORYPRESS'),
+				'title' => esc_html__('reCaptcha private key', 'DIRECTORYPRESS'),
 				'default' => '',
 			),
 		),
@@ -4709,20 +4709,20 @@ if(!function_exists('remove_redux_menu2')){
 	if (function_exists('wpml_object_id_filter') && $sitepress) {
 		Redux::setSection( $opt_name, array(
 			'id' => 'wpml-selction',
-			'title' => __('WPML Option', 'DIRECTORYPRESS'),
+			'title' => esc_html__('WPML Option', 'DIRECTORYPRESS'),
 			'icon' => 'directorypress-li-refresh',
 			'fields' => array(
 				array(
 					'type' => 'switch',
 					'id' => 'directorypress_map_language_from_wpml',
-					'title' => __('Force WPML language on maps', 'W2GM'),
-					'desc' => __("Ignore the browser's language setting and force it to display information in a particular WPML language", 'DIRECTORYPRESS'),
+					'title' => esc_html__('Force WPML language on maps', 'W2GM'),
+					'desc' => esc_html__("Ignore the browser's language setting and force it to display information in a particular WPML language", 'DIRECTORYPRESS'),
 					'default' => false,
 				),
 				array(
 					'type' => 'switch',
 					'id' => 'directorypress_enable_frontend_translations',
-					'title' => __('Enable frontend translations', 'DIRECTORYPRESS'),
+					'title' => esc_html__('Enable frontend translations', 'DIRECTORYPRESS'),
 					'default' => false,
 				)
 			),

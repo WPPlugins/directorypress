@@ -393,9 +393,9 @@ class directorypress_search_fields {
 			} else
 				$url = esc_url(add_query_arg('order_by', 'distance', $base_url));
 	
-			$ordering['links']['distance'] = '<a class="' . $class . '" href="' . $url . '">' . __('Distance', 'DIRECTORYPRESS') . '</a>';
-			$ordering['array']['distance'] = __('Distance', 'DIRECTORYPRESS');
-			$ordering['struct']['distance'] = array('class' => $class, 'url' => $url, 'field_name' => __('Distance', 'DIRECTORYPRESS'), 'order' => $next_order);
+			$ordering['links']['distance'] = '<a class="' . $class . '" href="' . $url . '">' . esc_html__('Distance', 'DIRECTORYPRESS') . '</a>';
+			$ordering['array']['distance'] = esc_html__('Distance', 'DIRECTORYPRESS');
+			$ordering['struct']['distance'] = array('class' => $class, 'url' => $url, 'field_name' => esc_html__('Distance', 'DIRECTORYPRESS'), 'order' => $next_order);
 		}
 
 		return $ordering;

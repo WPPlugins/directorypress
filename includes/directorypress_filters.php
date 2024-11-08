@@ -43,10 +43,10 @@ function directorypress_map_type_setting(){
 	$value = array(
 		'type' => 'select',
 		'id' => 'directorypress_map_type',
-		'title' => __('Map Type', 'DIRECTORYPRESS'),
+		'title' => esc_html__('Map Type', 'DIRECTORYPRESS'),
 		'options' => array(
-			'google' => __('Google Map', 'DIRECTORYPRESS'),
-			'mapbox' => __('MapBox Map', 'DIRECTORYPRESS'),
+			'google' => esc_html__('Google Map', 'DIRECTORYPRESS'),
+			'mapbox' => esc_html__('MapBox Map', 'DIRECTORYPRESS'),
 		),
 		'default' => 'google',
 	);
@@ -57,7 +57,7 @@ function directorypress_mapbox_api(){
 	$value = array(
 		'type' => 'text',
 		'id' => 'directorypress_mapbox_api_key',
-		'title' => __('MapBox API key', 'DIRECTORYPRESS'),
+		'title' => esc_html__('MapBox API key', 'DIRECTORYPRESS'),
 		'default' => '',
 	);
 	return $value;
@@ -77,7 +77,7 @@ function directorypress_mapbox_styles_settings(){
 	$value = array(
 		'type' => 'select',
 		'id' => 'directorypress_mapbox_map_style',
-		'title' => __('MapBox Maps style', 'DIRECTORYPRESS'),
+		'title' => esc_html__('MapBox Maps style', 'DIRECTORYPRESS'),
 		'options' => $mapbox_map_styles,
 		'default' => 'default',
 	);
@@ -108,7 +108,7 @@ function directorypress_listing_grid_styles_featured_tags_function(){
 function directorypress_listing_sorting_styles(){
 	
 	$styles = array(
-		'1' => __('style 1 Default', 'DIRECTORYPRESS'),
+		'1' => esc_html__('style 1 Default', 'DIRECTORYPRESS'),
 	);
 	$styles = apply_filters('directorypress_sorting_panel_styles', $styles);
 	return $styles;
@@ -116,7 +116,7 @@ function directorypress_listing_sorting_styles(){
 
 function directorypress_listing_single_styles(){
 	$styles = array(
-		'default' => __('Default', 'DIRECTORYPRESS'),
+		'default' => esc_html__('Default', 'DIRECTORYPRESS'),
 	);
 	$styles = apply_filters('directorypress_single_listing_styles', $styles);
 	return $styles;
@@ -124,8 +124,8 @@ function directorypress_listing_single_styles(){
 
 function directorypress_archive_page_styles(){
 	$styles = array(
-		'1' => __('No Sidebar', 'DIRECTORYPRESS'),
-		'2' => __('Sidebar', 'DIRECTORYPRESS'),
+		'1' => esc_html__('No Sidebar', 'DIRECTORYPRESS'),
+		'2' => esc_html__('Sidebar', 'DIRECTORYPRESS'),
 	);
 	$styles = apply_filters('directorypress_archive_page_styles', $styles);
 	return $styles;
@@ -133,7 +133,7 @@ function directorypress_archive_page_styles(){
 
 function directorypress_pricing_plan_styles_function(){
 	$styles = array(
-		'pplan-style-1' => __('style 1 Default', 'DIRECTORYPRESS'),
+		'pplan-style-1' => esc_html__('style 1 Default', 'DIRECTORYPRESS'),
 	);
 	$styles = apply_filters('directorypress_pricing_plan_styles', $styles);
 	return $styles;

@@ -29,7 +29,10 @@ class directorypress_ajax {
 		
 		$directorypress_object->setup_current_page_directorytype();
 
-		
+		// Check for nonce security      
+		if ( ! wp_verify_nonce( $_POST['dp_ajax_nonce'], 'directorypress-ajax-nonce' ) ) {
+			 die ( 'No Kiddies!');
+		}
 
 		switch ($_POST['handler']) {
 			case "directorypress_directory_handler":
@@ -645,17 +648,17 @@ class directorypress_ajax {
 		$success = '';
 		$error = '';
 		if (!($type = $_REQUEST['type'])) {
-			$error = __('The type of message required!', 'DIRECTORYPRESS');
+			$error = esc_html__('The type of message required!', 'DIRECTORYPRESS');
 		} else {
 			check_ajax_referer('directorypress_' . $type . '_nonce', 'security');
 
 			$validation = new directorypress_form_validation;
 			if (!is_user_logged_in()) {
-				$validation->set_rules('name', __('Contact name', 'DIRECTORYPRESS'), 'required');
-				$validation->set_rules('email', __('Contact email', 'DIRECTORYPRESS'), 'required|valid_email');
+				$validation->set_rules('name', esc_html__('Contact name', 'DIRECTORYPRESS'), 'required');
+				$validation->set_rules('email', esc_html__('Contact email', 'DIRECTORYPRESS'), 'required|valid_email');
 			}
-			$validation->set_rules('listing_id', __('Listing ID', 'DIRECTORYPRESS'), 'required');
-			$validation->set_rules('message', __('Message', 'DIRECTORYPRESS'), 'required|max_length[1500]');
+			$validation->set_rules('listing_id', esc_html__('Listing ID', 'DIRECTORYPRESS'), 'required');
+			$validation->set_rules('message', esc_html__('Message', 'DIRECTORYPRESS'), 'required|max_length[1500]');
 			if ($validation->run()) {
 				$listing = new directorypress_listing();
 				if ($listing->directorypress_init_lpost_listing($validation->result_array('listing_id'))) {
@@ -685,7 +688,7 @@ class directorypress_ajax {
 						$headers[] = "Reply-To: $email";
 						$headers[] = "Content-Type: text/html";
 
-						$subject = sprintf(__('%s contacted you about your listing "%s"', 'DIRECTORYPRESS'), $name, $listing->title());
+						$subject = sprintf(esc_html__('%s contacted you about your listing "%s"', 'DIRECTORYPRESS'), $name, $listing->title());
 	
 						$body = directorypress_display_template('emails/' . $type . '_form.php',
 						array(
@@ -702,7 +705,7 @@ class directorypress_ajax {
 							unset($_POST['name']);
 							unset($_POST['email']);
 							unset($_POST['message']);
-							$success = __('You message was sent successfully!', 'DIRECTORYPRESS');
+							$success = esc_html__('You message was sent successfully!', 'DIRECTORYPRESS');
 						} else {
 							$error = esc_attr__("An error occurred and your message wasn't sent!", 'DIRECTORYPRESS');
 						}
@@ -732,11 +735,11 @@ class directorypress_ajax {
 		check_ajax_referer('directorypress_widget_contact_form_nonce', 'security');
 
 			$validation = new directorypress_form_validation;
-			$validation->set_rules('name', __('Contact name', 'DIRECTORYPRESS'), 'required');
-			$validation->set_rules('email', __('Contact email', 'DIRECTORYPRESS'), 'required|valid_email');
+			$validation->set_rules('name', esc_html__('Contact name', 'DIRECTORYPRESS'), 'required');
+			$validation->set_rules('email', esc_html__('Contact email', 'DIRECTORYPRESS'), 'required|valid_email');
 			
-			$validation->set_rules('listing_id', __('Listing ID', 'DIRECTORYPRESS'), 'required');
-			$validation->set_rules('message', __('Message', 'DIRECTORYPRESS'), 'required|max_length[1500]');
+			$validation->set_rules('listing_id', esc_html__('Listing ID', 'DIRECTORYPRESS'), 'required');
+			$validation->set_rules('message', esc_html__('Message', 'DIRECTORYPRESS'), 'required|max_length[1500]');
 			if ($validation->run()) {
 				$listing = new directorypress_listing();
 				if ($listing->directorypress_init_lpost_listing($validation->result_array('listing_id'))) {
@@ -759,7 +762,7 @@ class directorypress_ajax {
 						$headers[] = "Reply-To: $email";
 						$headers[] = "Content-Type: text/html";
 
-						$subject = sprintf(__('%s contacted you about "%s"', 'DIRECTORYPRESS'), $name, $listing->title());
+						$subject = sprintf(esc_html__('%s contacted you about "%s"', 'DIRECTORYPRESS'), $name, $listing->title());
 	
 						$body = directorypress_display_template('emails/contact_form_widget.php',
 						array(
@@ -776,7 +779,7 @@ class directorypress_ajax {
 							unset($_POST['name']);
 							unset($_POST['email']);
 							unset($_POST['message']);
-							$success = __('You message was sent successfully!', 'DIRECTORYPRESS');
+							$success = esc_html__('You message was sent successfully!', 'DIRECTORYPRESS');
 						} else {
 							$error = esc_attr__("An error occurred and your message wasn't sent!", 'DIRECTORYPRESS');
 						}
@@ -801,8 +804,8 @@ class directorypress_ajax {
 	public function keywords_search() {
 		global $DIRECTORYPRESS_ADIMN_SETTINGS;
 		$validation = new directorypress_form_validation;
-		$validation->set_rules('term', __('Search term', 'DIRECTORYPRESS'));
-		$validation->set_rules('directorytypes', __('Directorytypes IDs', 'DIRECTORYPRESS'));
+		$validation->set_rules('term', esc_html__('Search term', 'DIRECTORYPRESS'));
+		$validation->set_rules('directorytypes', esc_html__('Directorytypes IDs', 'DIRECTORYPRESS'));
 		if ($validation->run()) {
 			$term = $validation->result_array('term');
 			$directorytypes = $validation->result_array('directorytypes'); 

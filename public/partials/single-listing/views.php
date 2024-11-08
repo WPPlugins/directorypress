@@ -18,6 +18,6 @@ global $DIRECTORYPRESS_ADIMN_SETTINGS;
 				echo '<i class="'. esc_attr($icon) .'"></i>';
 			}
 		?>
-		<?php echo sprintf(__('Views: %d', 'DIRECTORYPRESS'), (get_post_meta($listing->post->ID, '_total_clicks', true) ? get_post_meta($listing->post->ID, '_total_clicks', true) : 0)); ?>
+		<?php echo sprintf(esc_html__('Views: %d', 'DIRECTORYPRESS'), (get_post_meta($listing->post->ID, '_total_clicks', true) ? esc_attr(get_post_meta($listing->post->ID, '_total_clicks', true)) : 0)); ?>
 	</div>
 <?php endif; ?>

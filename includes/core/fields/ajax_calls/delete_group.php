@@ -6,10 +6,10 @@ if( !function_exists('directorypress_fields_group_delete_form') ){
         $response 	= ''; 
 		$id = sanitize_text_field($_POST['id']);
 		$action = '';
-		$response .= '<input type="hidden" name="id" value="'.$id.'" />';
+		$response .= '<input type="hidden" name="id" value="'. esc_attr($id) .'" />';
 		$response .= $directorypress_object->fields_handler_property->delete_field_group(esc_attr($id), $action);
 		
-		echo $response; 
+		echo wp_kses_post($response); 
 		die();
 		
 	}
@@ -26,7 +26,7 @@ if( !function_exists('directorypress_fields_group_delete_callback') ){
 		$action = 'delete';
 		$directorypress_object->fields_handler_property->delete_field_group(esc_attr($id), $action);
 		$response = directorypress_renderMessages();
-		echo $response; 
+		echo wp_kses_post($response);
 		die();
 		
 	}

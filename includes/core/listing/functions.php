@@ -30,7 +30,7 @@ function directorypress_trim_content($limit = 35, $strip_html = true, $has_link 
 	}
 	
 	if (!$readmore_text) {
-		$readmore_text = __('&#91;...&#93;', 'DIRECTORYPRESS');
+		$readmore_text = esc_html__('&#91;...&#93;', 'DIRECTORYPRESS');
 	}
 
 	$raw_content = str_replace(']]>', ']]&gt;', $raw_content);
@@ -203,7 +203,7 @@ function display_total_listing_rating( $post_id = null, $decimals = 2 ) {
 	//	return;
 	//} ?>
 	
-		<span class="rating-value"><span><?php echo get_comments_number() ?></span> <?php echo esc_html__('ratings', 'DIRECTORYPRESS'); ?></span>
+		<span class="rating-value"><span><?php echo esc_html(get_comments_number()); ?></span> <?php echo esc_html__('ratings', 'DIRECTORYPRESS'); ?></span>
 	<?php
 }
 
@@ -246,15 +246,15 @@ function directorypress_sorting_links($base_url, $defaults = array(), $return = 
 	$ordering['array'] = array();
 	
 	if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_orderby_date']){
-		$ordering['array']['post_date'] = __('Sort By Date', 'DIRECTORYPRESS');
+		$ordering['array']['post_date'] = esc_html__('Sort By Date', 'DIRECTORYPRESS');
 	}
-	$ordering['array']['rand'] = __('Random', 'DIRECTORYPRESS');
+	$ordering['array']['rand'] = esc_html__('Random', 'DIRECTORYPRESS');
 	if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_orderby_title']){
 		if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_orderby_title_az_za']){
-			$ordering['array']['az'] = __('A-Z', 'DIRECTORYPRESS');
-			$ordering['array']['za'] = __('Z-A', 'DIRECTORYPRESS');
+			$ordering['array']['az'] = esc_html__('A-Z', 'DIRECTORYPRESS');
+			$ordering['array']['za'] = esc_html__('Z-A', 'DIRECTORYPRESS');
 		}else{
-			$ordering['array']['title'] = __('Title', 'DIRECTORYPRESS');
+			$ordering['array']['title'] = esc_html__('Title', 'DIRECTORYPRESS');
 		
 		}
 	}
@@ -316,18 +316,18 @@ function directorypress_sorting_links($base_url, $defaults = array(), $return = 
 	if ($return)
 		return $ordering;
 	else
-		echo __('Order by: ', 'DIRECTORYPRESS') . implode(' | ', $ordering['links']);
+		echo esc_html__('Order by: ', 'DIRECTORYPRESS') . implode(' | ', $ordering['links']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already
 }
 
 function directorypress_sorting_options() {
 	global $directorypress_object;
 
 	$ordering = array(
-	'post_date' => __('Date', 'DIRECTORYPRESS'),
-	'title' => __('Title', 'DIRECTORYPRESS'),
-	'az' => __('A-Z', 'DIRECTORYPRESS'),
-	'za' => __('Z-A', 'DIRECTORYPRESS'),
-	'rand' => __('Random', 'DIRECTORYPRESS')
+	'post_date' => esc_html__('Date', 'DIRECTORYPRESS'),
+	'title' => esc_html__('Title', 'DIRECTORYPRESS'),
+	'az' => esc_html__('A-Z', 'DIRECTORYPRESS'),
+	'za' => esc_html__('Z-A', 'DIRECTORYPRESS'),
+	'rand' => esc_html__('Random', 'DIRECTORYPRESS')
 	);
 	if(is_object($directorypress_object->fields)){
 		$fields = $directorypress_object->fields->get_fields_order();
@@ -350,7 +350,7 @@ function directorypress_sorting_options() {
 
 function directorypress_directorytypes_array_options() {
 	global $directorypress_object;
-	$directories = array('0' =>  __('Auto', 'DIRECTORYPRESS'));
+	$directories = array('0' =>  esc_html__('Auto', 'DIRECTORYPRESS'));
 	foreach ($directorypress_object->directorytypes->directorypress_array_of_directorytypes AS $directorytype) {
 			$directories[$directorytype->id] = $directorytype->name;
 	}
@@ -358,7 +358,7 @@ function directorypress_directorytypes_array_options() {
 }
 function directorypress_terms_options_array($taxonomy) {
 	$terms = get_terms($taxonomy, array('hide_empty' => false));
-	$categories = array('0' =>  __('Select Term', 'DIRECTORYPRESS'));
+	$categories = array('0' =>  esc_html__('Select Term', 'DIRECTORYPRESS'));
 	foreach ($terms AS $term) {
 			$categories[$term->term_id] = $term->name;
 	}
@@ -366,7 +366,7 @@ function directorypress_terms_options_array($taxonomy) {
 }
 function directorypress_categories_array_options() {
 	$terms = get_terms(DIRECTORYPRESS_CATEGORIES_TAX, array('hide_empty' => false));
-	$categories = array('0' =>  __('Select All', 'DIRECTORYPRESS'));
+	$categories = array('0' =>  esc_html__('Select All', 'DIRECTORYPRESS'));
 	foreach ($terms AS $term) {
 			$categories[$term->term_id] = $term->name;
 	}
@@ -375,7 +375,7 @@ function directorypress_categories_array_options() {
 function directorypress_fields_array_options() {
 	global $directorypress_object;
 	
-	$fields = array('0' =>  __('Select All', 'DIRECTORYPRESS'), 'none' =>  __('No Field', 'DIRECTORYPRESS'));
+	$fields = array('0' =>  esc_html__('Select All', 'DIRECTORYPRESS'), 'none' =>  esc_html__('No Field', 'DIRECTORYPRESS'));
 	
 	foreach ($directorypress_object->search_fields->search_fields_array AS $field){
 		$fields[$field->field->id] = $field->field->name;
@@ -384,7 +384,7 @@ function directorypress_fields_array_options() {
 }
 function directorypress_locations_array_options() {
 	$terms = get_terms(DIRECTORYPRESS_LOCATIONS_TAX, array('hide_empty' => false));
-	$locations = array('0' =>  __('Select All', 'DIRECTORYPRESS'));
+	$locations = array('0' =>  esc_html__('Select All', 'DIRECTORYPRESS'));
 	foreach ($terms AS $term) {
 			$locations[$term->term_id] = $term->name;
 	}
@@ -393,7 +393,7 @@ function directorypress_locations_array_options() {
 
 function directorypress_packages_array_options() {
 	global $directorypress_object;
-	$packages = array('0' =>  __('All', 'DIRECTORYPRESS'));
+	$packages = array('0' =>  esc_html__('All', 'DIRECTORYPRESS'));
 	foreach ($directorypress_object->packages->packages_array AS $package) {
 		$packages[$package->id] = $package->name;
 	}
@@ -433,26 +433,26 @@ if (!function_exists('directorypress_pagination_display')) {
 					echo '<div class="directorypress-pagination-wrapper">';
 					echo '<ul class="pagination">';
 					if ($total_pages > 10 && $current_page > 10)
-						echo '<li class="directorypress-inactive previous_line"><a href="' . get_pagenum_link($previous_line_page) . '" title="' . esc_attr__('Previous Line', 'DIRECTORYPRESS') . '" data-page=' . esc_attr($previous_line_page) . ' data-handler-hash=' . esc_attr($hash) . '><<</a></li>' ;
+						echo '<li class="directorypress-inactive previous_line"><a href="' . esc_url(get_pagenum_link($previous_line_page)) . '" title="' . esc_attr__('Previous Line', 'DIRECTORYPRESS') . '" data-page=' . esc_attr($previous_line_page) . ' data-handler-hash=' . esc_attr($hash) . '><<</a></li>' ;
 			
 					if ($total_pages > 3 && $current_page > 1)
-						echo '<li class="directorypress-inactive previous"><a href="' . get_pagenum_link($previous_page) . '" title="' . esc_attr__('Previous Page', 'DIRECTORYPRESS') . '" data-page=' . esc_attr($previous_page) . ' data-handler-hash=' . esc_attr($hash) . '><</i></a></li>' ;
+						echo '<li class="directorypress-inactive previous"><a href="' . esc_url(get_pagenum_link($previous_page)) . '" title="' . esc_attr__('Previous Page', 'DIRECTORYPRESS') . '" data-page=' . esc_attr($previous_page) . ' data-handler-hash=' . esc_attr($hash) . '><</i></a></li>' ;
 			
 					$count = ($current_line-1)*10;
 					$end = ($total_pages < $current_line*10) ? $total_pages : $current_line*10;
 					while ($count < $end) {
 						$count = $count + 1;
 						if ($count == $current_page)
-							echo '<li class="active"><a href="' . get_pagenum_link($count) . '">' . esc_attr($count) . '</a></li>' ;
+							echo '<li class="active"><a href="' . esc_url(get_pagenum_link($count)) . '">' . esc_attr($count) . '</a></li>' ;
 						else
-							echo '<li class="directorypress-inactive"><a href="' . get_pagenum_link($count) . '" data-page=' . esc_attr($count) . ' data-handler-hash=' . esc_attr($hash) . '>' . esc_html($count) . '</a></li>' ;
+							echo '<li class="directorypress-inactive"><a href="' . esc_url(get_pagenum_link($count)) . '" data-page=' . esc_attr($count) . ' data-handler-hash=' . esc_attr($hash) . '>' . esc_html($count) . '</a></li>' ;
 					}
 			
 					if ($total_pages > 3 && $current_page < $total_pages)
-						echo '<li class="directorypress-inactive next"><a href="' . get_pagenum_link($next_page) . '" title="' . esc_attr__('Next Page', 'DIRECTORYPRESS') . '" data-page=' . esc_attr($next_page) . ' data-handler-hash=' . esc_attr($hash) . '>></i></a></li>' ;
+						echo '<li class="directorypress-inactive next"><a href="' . esc_url(get_pagenum_link($next_page)) . '" title="' . esc_attr__('Next Page', 'DIRECTORYPRESS') . '" data-page=' . esc_attr($next_page) . ' data-handler-hash=' . esc_attr($hash) . '>></i></a></li>' ;
 			
 					if ($total_pages > 10 && $current_line < $total_lines)
-						echo '<li class="directorypress-inactive next_line"><a href="' . get_pagenum_link($next_line_page) . '" title="' . esc_attr__('Next Line', 'DIRECTORYPRESS') . '" data-page=' . esc_attr($next_line_page) . ' data-handler-hash=' . esc_attr($hash) . '>>></a></li>' ;
+						echo '<li class="directorypress-inactive next_line"><a href="' . esc_url(get_pagenum_link($next_line_page)) . '" title="' . esc_attr__('Next Line', 'DIRECTORYPRESS') . '" data-page=' . esc_attr($next_line_page) . ' data-handler-hash=' . esc_attr($hash) . '>>></a></li>' ;
 			
 					echo '</ul>';
 					echo '</div>';
@@ -462,7 +462,7 @@ if (!function_exists('directorypress_pagination_display')) {
 					} else {
 						$scrolling_paginator_class = '';
 					}
-					echo '<button class="btn btn-primary btn-lg btn-block directorypress-show-more-button directorypress-new-btn-4 ' . esc_attr($scrolling_paginator_class) . '" data-handler-hash="' . esc_attr($hash) . '">' .__('Load More', 'DIRECTORYPRESS') . '</button>';
+					echo '<button class="btn btn-primary btn-lg btn-block directorypress-show-more-button directorypress-new-btn-4 ' . esc_attr($scrolling_paginator_class) . '" data-handler-hash="' . esc_attr($hash) . '">' . esc_html__('Load More', 'DIRECTORYPRESS') . '</button>';
 				}
 			}
 		}
@@ -525,7 +525,7 @@ function directorypress_social_sharing_display($post_id, $button) {
 				$share_url = 'https://t.me/share/url?url={url}&text=' . $post_url;
 		}
 
-		echo '<a href="'. esc_url($share_url) .'" data-bs-toggle="tooltip" title="'.sprintf(__('Share on %s', 'DIRECTORYPRESS'), esc_attr($button)).'" target="_blank"><img src="'. DIRECTORYPRESS_RESOURCES_URL .'images/social/directorypress/'. esc_attr($button) .'.png" /></a>';
+		echo '<a href="'. esc_url($share_url) .'" data-bs-toggle="tooltip" title="'.sprintf(esc_html__('Share on %s', 'DIRECTORYPRESS'), esc_attr($button)).'" target="_blank"><img src="'. esc_url(DIRECTORYPRESS_RESOURCES_URL .'images/social/directorypress/'. esc_attr($button) .'.png') .'" /></a>';
 
 	}
 }
@@ -592,7 +592,7 @@ function directorypress_business_hours_status($listing, $time_string = false){
 add_action('directorypress_listing_submit_user_info', 'directorypress_listing_submit_user_info_function');
 function directorypress_listing_submit_user_info_function($content = ''){
 	if(!empty($content)){
-		echo '<a data-bs-toggle="popover" data-placement="top" data-content="'.$content.'" data-trigger="click"><i class="far fa-question-circle"></i></a>';	
+		echo '<a data-bs-toggle="popover" data-placement="top" data-content="'. wp_kses_post($content) .'" data-trigger="click"><i class="far fa-question-circle"></i></a>';	
 	}
 }
 

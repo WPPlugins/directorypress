@@ -16,15 +16,15 @@
 				$comment_class = ob_get_clean();
 				
 				echo '<li '. esc_attr($comment_class) .' id="li-comment-'. esc_attr($comment->comment_ID) .'">';
-					echo '<div class="directorypress-single-comment '. esc_attr($userClass) .' clearfix" id="comment-'. $comment->comment_ID .'">';
+					echo '<div class="directorypress-single-comment '. esc_attr($userClass) .' clearfix" id="comment-'. esc_attr($comment->comment_ID) .'">';
 						echo '<div class="comment-content">';
 							$rating = get_comment_meta($comment->comment_ID, 'dirrater', true );
 							$dirrater_title = get_comment_meta($comment->comment_ID, 'dirrater_title', true );
 							if ( !empty( $dirrater_title )  ) {
-								echo '<p class="dirrater_title">' . $dirrater_title . '</p>';
+								echo '<p class="dirrater_title">' . esc_html($dirrater_title) . '</p>';
 							}
 							if ( ! empty( $rating ) ) {
-								echo '<div class="review_rate" data-dirrater="' . $rating . '"></div>';
+								echo '<div class="review_rate" data-dirrater="' . esc_html($rating) . '"></div>';
 							}
 							
 							comment_text();
@@ -42,7 +42,7 @@
 									$author_avatar_url = wp_get_attachment_image_src( $avatar_id, 'full' ); 
 									$image_src_array = $author_avatar_url[0];
 									$params = array( 'width' => 70, 'height' => 70, 'crop' => true );
-									echo '<img src="' . bfi_thumb( $image_src_array, $params ) . '"  alt="'.get_the_author_meta('display_name', $comment->user_id).'" />';
+									echo '<img src="' . esc_url(bfi_thumb( $image_src_array, $params )) . '"  alt="'. esc_attr(get_the_author_meta('display_name', $comment->user_id)).'" />';
 								}else{
 									$avatar_url = get_avatar_url($comment->user_id, ['size' => '70']);
 									echo '<img src="'.esc_url($avatar_url).'" alt="author" />';
@@ -50,7 +50,7 @@
 							echo '</div>';
 							echo '<div class="comment-meta">';
 								printf( '<span class="comment-author">%s</span>', get_comment_author_link() );	
-								echo '<time class="comment-time">'. get_comment_date() .', '. get_comment_time() .'</time>';
+								echo '<time class="comment-time">'. esc_html(get_comment_date()) .', '. esc_html(get_comment_time()) .'</time>';
 								echo '<span class="comment-reply">';
 									$current_user = wp_get_current_user();
 									if(is_user_logged_in()) {
@@ -86,7 +86,7 @@
 
 			$comments_label = esc_html__('User Reviews', 'DIRECTORYPRESS');
 			echo '<div class="single-post-fancy-title comments-heading-label">';
-				echo '<span>'. $comments_label .' <span class="comments_numbers">'. number_format_i18n( get_comments_number() ).'</span></span>';
+				echo '<span>'. esc_html($comments_label) .' <span class="comments_numbers">'. esc_html(number_format_i18n( get_comments_number() )) .'</span></span>';
 			echo '</div>';
 			echo '<ul class="directorypress-commentlist">';
 					wp_list_comments( 'callback=directorypress_comments&type=comment' );

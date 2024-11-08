@@ -27,7 +27,7 @@ class directorypress_pass_reset_form {
 		// Information needed for creating the plugin's pages
 		$page_definitions = array(
 			'user-password-reset' => array(
-				'title' => __( 'Pick a New Password', 'DIRECTORYPRESS' ),
+				'title' => esc_html__( 'Pick a New Password', 'DIRECTORYPRESS' ),
 				'content' => '[directorypress-password-reset-form]'
 			)
 		);
@@ -94,7 +94,7 @@ class directorypress_pass_reset_form {
 		$attributes = shortcode_atts( $default_attributes, $attributes );
 
 		if ( is_user_logged_in() ) {
-			return __( 'You are already signed in.', 'DIRECTORYPRESS' );
+			return esc_html__( 'You are already signed in.', 'DIRECTORYPRESS' );
 		} else {
 			if ( isset( $_REQUEST['login'] ) && isset( $_REQUEST['key'] ) ) {
 				$attributes['login'] = sanitize_text_field($_REQUEST['login']);
@@ -113,7 +113,7 @@ class directorypress_pass_reset_form {
 
 				return $this->get_template_html( 'password_reset_form', $attributes );
 			} else {
-				return __( 'Invalid password reset link.', 'DIRECTORYPRESS' );
+				return esc_html__( 'Invalid password reset link.', 'DIRECTORYPRESS' );
 			}
 		}
 	}
@@ -237,12 +237,12 @@ class directorypress_pass_reset_form {
 	 */
 	public function replace_retrieve_password_message( $message, $key, $user_login, $user_data ) {
 		// Create new message
-		$msg  = __( 'Hello!', 'DIRECTORYPRESS' ) . "\r\n\r\n";
-		$msg .= sprintf( __( 'You asked us to reset your password for your account using the email address %s.', 'DIRECTORYPRESS' ), $user_login ) . "\r\n\r\n";
-		$msg .= __( "If this was a mistake, or you didn't ask for a password reset, just ignore this email and nothing will happen.", 'DIRECTORYPRESS' ) . "\r\n\r\n";
-		$msg .= __( 'To reset your password, visit the following address:', 'DIRECTORYPRESS' ) . "\r\n\r\n";
+		$msg  = esc_html__( 'Hello!', 'DIRECTORYPRESS' ) . "\r\n\r\n";
+		$msg .= sprintf( esc_html__( 'You asked us to reset your password for your account using the email address %s.', 'DIRECTORYPRESS' ), $user_login ) . "\r\n\r\n";
+		$msg .= esc_html__( "If this was a mistake, or you didn't ask for a password reset, just ignore this email and nothing will happen.", 'DIRECTORYPRESS' ) . "\r\n\r\n";
+		$msg .= esc_html__( 'To reset your password, visit the following address:', 'DIRECTORYPRESS' ) . "\r\n\r\n";
 		$msg .= site_url( "wp-login.php?action=rp&key=$key&login=" . rawurlencode( $user_login ), 'login' ) . "\r\n\r\n";
-		$msg .= __( 'Thanks!', 'DIRECTORYPRESS' ) . "\r\n";
+		$msg .= esc_html__( 'Thanks!', 'DIRECTORYPRESS' ) . "\r\n";
 
 		return $msg;
 	}
@@ -264,22 +264,22 @@ class directorypress_pass_reset_form {
 			// Reset password
 
 			case 'expiredkey':
-				return __( 'The password reset link you used is not valid anymore. Please request new one ', 'DIRECTORYPRESS' ). '<a href="'. home_url( $pass_reset_slug ).'" >'.esc_html__('here', 'DIRECTORYPRESS').'</a>';
+				return esc_html__( 'The password reset link you used is not valid anymore. Please request new one ', 'DIRECTORYPRESS' ). '<a href="'. home_url( $pass_reset_slug ).'" >'.esc_html__('here', 'DIRECTORYPRESS').'</a>';
 				
 			case 'invalidkey':
-				return __( 'The password reset link you used is not valid anymore. Please request new one ', 'DIRECTORYPRESS' ). '<a href="'. home_url( $pass_reset_slug ).'" >'.esc_html__('here', 'DIRECTORYPRESS').'</a>';
+				return esc_html__( 'The password reset link you used is not valid anymore. Please request new one ', 'DIRECTORYPRESS' ). '<a href="'. home_url( $pass_reset_slug ).'" >'.esc_html__('here', 'DIRECTORYPRESS').'</a>';
 
 			case 'password_reset_mismatch':
-				return __( "The two passwords you entered don't match.", 'DIRECTORYPRESS' );
+				return esc_html__( "The two passwords you entered don't match.", 'DIRECTORYPRESS' );
 
 			case 'password_reset_empty':
-				return __( "Sorry, we don't accept empty passwords.", 'DIRECTORYPRESS' );
+				return esc_html__( "Sorry, we don't accept empty passwords.", 'DIRECTORYPRESS' );
 
 			default:
 				break;
 		}
 
-		return __( 'An unknown error occurred. Please try again later.', 'DIRECTORYPRESS' );
+		return esc_html__( 'An unknown error occurred. Please try again later.', 'DIRECTORYPRESS' );
 	}
 	
 

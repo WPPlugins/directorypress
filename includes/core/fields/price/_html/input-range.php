@@ -30,18 +30,18 @@ $select2_class = (!is_admin())? 'directorypress-select2': '';
 	<div class="row">
 		<?php if($field->has_frontend_currency): ?>
 			<div class="col-lg-3 col-md-6 col-sm-12">
-				<input type="text" name="directorypress-field-price-frontend-currency-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-currency form-control" placeholder="<?php echo _e('Currency Symbol', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->data['frontend_currency']); ?>" size="4" />
+				<input type="text" name="directorypress-field-price-frontend-currency-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-currency form-control" placeholder="<?php echo esc_html_e('Currency Symbol', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->data['frontend_currency']); ?>" size="4" />
 			</div>
 		<?php endif; ?>
 		<div class="col-lg-3 col-md-6 col-sm-12">
-			<input type="text" name="directorypress-field-input-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-price form-control" placeholder="<?php echo _e('From', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->data['value']); ?>" size="4" />
+			<input type="text" name="directorypress-field-input-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-price form-control" placeholder="<?php echo esc_html_e('From', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->data['value']); ?>" size="4" />
 		</div>
 		<div class="col-lg-3 col-md-6 col-sm-12">
-			<input type="text" name="directorypress-field-input-max-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-price form-control" placeholder="<?php echo _e('To', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->data['value_2']); ?>" size="4" />
+			<input type="text" name="directorypress-field-input-max-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-price form-control" placeholder="<?php echo esc_html_e('To', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->data['value_2']); ?>" size="4" />
 		</div>
 		<div class="col-lg-3 col-md-6 col-sm-12">
 			<select name="directorypress-field-price-range-options-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-select form-control <?php echo esc_attr($select2_class); ?>">
-				<option value=""><?php printf(__('%s Range Options', 'DIRECTORYPRESS'), $field->name); ?></option>
+				<option value=""><?php printf(esc_html__('%s Range Options', 'DIRECTORYPRESS'), esc_attr($field->name)); ?></option>
 				<?php foreach ($field->range_options AS $key=>$item): ?>
 				<option value="<?php echo esc_attr($key); ?>" <?php selected($field->data['range_options'], $key, true); ?>><?php echo esc_html($item); ?></option>
 				<?php endforeach; ?>

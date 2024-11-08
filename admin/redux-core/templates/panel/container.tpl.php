@@ -5,7 +5,7 @@
  *
  * @author      Redux Framework
  * @package     ReduxFramework/Templates
- * @version:    4.3.6
+ * @version:    4.4.4
  */
 
 $expanded = ( $this->parent->args['open_expanded'] ) ? ' fully-expanded' : ( ! empty( $this->parent->args['class'] ) ? ' ' . esc_attr( $this->parent->args['class'] ) : '' );
@@ -16,7 +16,7 @@ $actionn  = ( 'network' === $this->parent->args['database'] && $this->parent->ar
 $this->parent->options['last_tab'] = ( isset( $_GET['tab'] ) && ! isset( $this->parent->transients['last_save_mode'] ) ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 
 ?>
-<?php do_action('directorypress_reduxt_custom_header_before'); ?>
+<?php do_action('pacz_reduxt_custom_header_before'); ?>
 	<div
 		class="redux-container<?php echo esc_attr( $expanded ); ?>">
 
@@ -26,6 +26,7 @@ $this->parent->options['last_tab'] = ( isset( $_GET['tab'] ) && ! isset( $this->
 			data-nonce="<?php echo esc_attr( $nonce ); ?>"
 			enctype="multipart/form-data"
 			class="redux-form-wrapper"
+			id="redux-form-wrapper"
 			data-opt-name="<?php echo esc_attr( $this->parent->args['opt_name'] ); ?>">
 			<input
 				type="hidden" id="redux-compiler-hook"
@@ -49,7 +50,4 @@ $this->parent->options['last_tab'] = ( isset( $_GET['tab'] ) && ! isset( $this->
 			<?php $this->get_template( 'content.tpl.php' ); ?>
 		</form>
 	</div>
-<?php do_action('directorypress_reduxt_custom_header_after'); ?>
-<?php if ( isset( $this->parent->args['footer_text'] ) ) { ?>
-	<div id="redux-sub-footer"><?php echo wp_kses_post( $this->parent->args['footer_text'] ); ?></div>
-<?php } ?>
+<?php do_action('pacz_reduxt_custom_header_after'); ?>

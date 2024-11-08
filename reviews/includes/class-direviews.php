@@ -275,7 +275,7 @@ class DiRClass {
 			<div id="new_listing_rating" data-dirrater="<?php echo esc_attr( $this->get_plugin_option( 'default_rating' ) ); ?>" data-assets_path="<?php echo esc_attr(  $this->plugin_baseurl . '/images' ); ?>"></div>
 		</div>
 		<p class="dir--title">
-			<label for="dirrater_title"><?php echo $this->get_plugin_option( 'review_title_label' ); ?></label>
+			<label for="dirrater_title"><?php echo esc_html($this->get_plugin_option( 'review_title_label' )); ?></label>
 			<input type='text' id='dirrater_title' name='dirrater_title' value="" placeholder="<?php echo esc_html__('Review Title', 'DIRECTORYPRESS'); ?>" size='25'/>
 		</p>
 
@@ -360,7 +360,7 @@ class DiRClass {
 		$current_rating  = get_comment_meta( $comment->comment_ID, 'dirrater', true ); ?>
 
 		<fieldset>
-			<label for="dirrater_title"><?php _e( 'Review Title', 'comments-ratings' ); ?></label>
+			<label for="dirrater_title"><?php esc_html_e( 'Review Title', 'comments-ratings' ); ?></label>
 			<input type='text' id='dirrater_title' name='dirrater_title' value="<?php echo esc_attr( $dirrater_title ) ?>" size='25'/>
 		</fieldset>
 
@@ -372,9 +372,9 @@ class DiRClass {
 
 		<fieldset id="new_rating_wrapper">
 			<?php ?>
-			<label for="new_listing_rating"><?php _e( 'Rating:', 'comments-ratings' ) ?></label>
+			<label for="new_listing_rating"><?php esc_html_e( 'Rating:', 'comments-ratings' ) ?></label>
 
-			<div id="new_listing_rating" <?php echo $data; ?> data-assets_path="<?php echo $this->plugin_baseurl . '/images'; ?>"></div>
+			<div id="new_listing_rating" <?php echo wp_kses_post($data); ?> data-assets_path="<?php echo esc_url($this->plugin_baseurl . '/images'); ?>"></div>
 		</fieldset>
 
 	<?php }

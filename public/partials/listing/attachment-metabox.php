@@ -62,7 +62,7 @@
 			$('.directorypress-upload-item.gallary_images').fileupload({
 				sequentialUploads: true,
 				dataType: 'json',
-				url: '<?php echo admin_url('admin-ajax.php?action=directorypress_upload_image&post_id='. esc_attr($listing->post->ID) .'&_wpnonce='.wp_create_nonce('upload_images')); ?>',
+				url: '<?php echo esc_url(admin_url('admin-ajax.php?action=directorypress_upload_image&post_id='. esc_attr($listing->post->ID) .'&_wpnonce='.wp_create_nonce('upload_images'))); ?>',
 				dropZone: $('.directorypress-drop-attached-item.gallary_images'),
 				add: function (e, data) {
 					const bytes = directorypress_js_instance.max_attchment_size * 1024;
@@ -112,7 +112,7 @@
 </script>
 <div class="directorypress-clearfix"></div>
 <div id="directorypress-images-upload-wrapper" class="gallary_images">
-	<p class="directorypress-submit-field-title"><?php _e('Listing images', 'DIRECTORYPRESS'); ?></p>
+	<p class="directorypress-submit-field-title"><?php esc_html_e('Listing images', 'DIRECTORYPRESS'); ?></p>
 	<div class="alert alert-info"><?php echo sprintf(esc_html__('You can upload up to %s Images', 'DIRECTORYPRESS'), esc_attr($listing->package->images_allowed)); ?></div>
 	<div id="directorypress-attached-images-wrapper" class="gallery clearfix">
 		<?php if(is_admin()){ ?>
@@ -142,12 +142,12 @@
 			<a href="<?php echo esc_url($thumbnail_url); ?>" target="_blank" data-lightbox="listing_images" class="directorypress-attached-item-img"><img src="<?php echo esc_url(bfi_thumb($image_src, $param)); ?>" width="126" height="100" alt="<?php echo esc_attr_e($attachment['post_title']); ?>" /></a>
 			<div class="thumb-links clearfix">
 				<div class="directorypress-attached-item-logo directorypress-radio checkbox">
-					<label title="<?php _e("Set as Thumbnail Image", "DIRECTORYPRESS"); ?>">
+					<label title="<?php esc_html_e("Set as Thumbnail Image", "DIRECTORYPRESS"); ?>">
 						<input type="radio" name="attached_image_as_logo" value="<?php echo esc_attr($attachment_id); ?>" <?php checked($listing->logo_image, $attachment_id); ?>>
 						<span class="radio-check-item"></span>
 					</label>
 				</div>
-				<div class="directorypress-attached-item-delete gallary_images dicode-material-icons dicode-material-icons-trash-can-outline" title="<?php _e("delete", "DIRECTORYPRESS"); ?>"></div>
+				<div class="directorypress-attached-item-delete gallary_images dicode-material-icons dicode-material-icons-trash-can-outline" title="<?php esc_html_e("delete", "DIRECTORYPRESS"); ?>"></div>
 			</div>
 		</div>
 		<?php endforeach; ?>
@@ -160,9 +160,9 @@
 				<div class="directorypress-drop-zone gallary_images">
 					<div class="dropzone-content">
 						<i class="pacz-icon-photo"></i>
-						<span class="drophere"><?php _e("Drag and Drop Images Here", "DIRECTORYPRESS"); ?></span>
-						<span class="drophere-desc-text"><?php _e("Photos must be JPEG or PNG format with ideal Aspect Ratio 16:9 ", "DIRECTORYPRESS"); ?></span>
-						<button class="directorypress-upload-item-button gallary_images btn btn-primary"><?php _e("Browse Files", "DIRECTORYPRESS"); ?></button>
+						<span class="drophere"><?php esc_html_e("Drag and Drop Images Here", "DIRECTORYPRESS"); ?></span>
+						<span class="drophere-desc-text"><?php esc_html_e("Photos must be JPEG or PNG format with ideal Aspect Ratio 16:9 ", "DIRECTORYPRESS"); ?></span>
+						<button class="directorypress-upload-item-button gallary_images btn btn-primary"><?php esc_html_e("Browse Files", "DIRECTORYPRESS"); ?></button>
 						<input type="file" name="browse_file" multiple />
 					</div>
 				</div>
@@ -179,10 +179,10 @@
 					event.preventDefault();
 			
 					var frame = wp.media({
-						title : '<?php echo esc_js(sprintf(__('Upload image (%d maximum)', 'DIRECTORYPRESS'), $listing->package->images_allowed)); ?>',
+						title : '<?php echo esc_js(sprintf(esc_html__('Upload image (%d maximum)', 'DIRECTORYPRESS'), $listing->package->images_allowed)); ?>',
 						multiple : true,
 						library : { type : 'image'},
-						button : { text : '<?php echo esc_js(__('Insert', 'DIRECTORYPRESS')); ?>'},
+						button : { text : '<?php echo esc_js(esc_html__('Insert', 'DIRECTORYPRESS')); ?>'},
 					});
 					frame.on('select', function() {
 						var selection = frame.state().get('selection');
@@ -200,7 +200,7 @@
 											'action': 'directorypress_upload_media_image',
 											'attachment_id': attachment.id,
 											'post_id': <?php echo esc_attr($listing->post->ID); ?>,
-											'_wpnonce': '<?php echo wp_create_nonce('upload_images'); ?>',
+											'_wpnonce': '<?php echo esc_js(wp_create_nonce('upload_images')); ?>',
 										},
 										attachment_id: attachment.id,
 										attachment_url: attachment.sizes.full.url,

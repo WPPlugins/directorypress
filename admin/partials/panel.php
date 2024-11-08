@@ -29,8 +29,8 @@ function directorypress_dashboad_panel(){
 	<?php DirectoryPress_Admin_Panel::listing_dashboard_header(); ?>
 	<div id="directorypress-dashboard" class="wrap about-wrap directorypress-admin-main">
 				<div class="directorypress-box-head">
-					<h1><?php _e('Welcome To DirectoryPress', 'DIRECTORYPRESS'); ?></h1>
-					<p><?php _e('A very warm welcome to our  respected users for joining the family of DirectoryPress which provides a complete 
+					<h1><?php esc_html_e('Welcome To DirectoryPress', 'DIRECTORYPRESS'); ?></h1>
+					<p><?php esc_html_e('A very warm welcome to our  respected users for joining the family of DirectoryPress which provides a complete 
 solution for the directory listing.', 'DIRECTORYPRESS'); ?></p>
 				</div>
 		<div class="container">

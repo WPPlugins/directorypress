@@ -147,9 +147,9 @@ class DirectoryPress_Public_Handler {
 		global $sitepress;
 		if (function_exists('wpml_object_id_filter') && $sitepress) {
 			$ajaxurl = admin_url('admin-ajax.php?lang=' .  $sitepress->get_current_language());
-		} else
+		} else{
 			$ajaxurl = admin_url('admin-ajax.php');
-
+		}
 		echo '<script>';
 		
 		echo 'var directorypress_handler_args_array = {};';
@@ -187,22 +187,23 @@ class DirectoryPress_Public_Handler {
 		echo 'var directorypress_js_instance = ' . json_encode(
 				array(
 						'ajaxurl' => $ajaxurl,
-						'in_favourites_msg' => __('Bookmarked', 'DIRECTORYPRESS'),
-						'not_in_favourites_msg' => __('Bookmark', 'DIRECTORYPRESS'),
+						'nonce' => wp_create_nonce('directorypress-ajax-nonce'),
+						'in_favourites_msg' => esc_html__('Bookmarked', 'DIRECTORYPRESS'),
+						'not_in_favourites_msg' => esc_html__('Bookmark', 'DIRECTORYPRESS'),
 						'ajax_load' => true,
 						'is_rtl' => is_rtl(),
 						'is_ratting' => (isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_ratings_addon']) && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_ratings_addon'])? 1: 0,
 						'is_admin' => (int)is_admin(),
-						'send_button_text' => __('Send message', 'DIRECTORYPRESS'),
-						'send_button_sending' => __('Sending...', 'DIRECTORYPRESS'),
+						'send_button_text' => esc_html__('Send message', 'DIRECTORYPRESS'),
+						'send_button_sending' => esc_html__('Sending...', 'DIRECTORYPRESS'),
 						'recaptcha_public_key' => (($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_recaptcha'] && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_has_recaptcha_public_key'] && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_has_recaptcha_private_key']) ? $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_has_recaptcha_public_key'] : ''),
 						'lang' => (($sitepress && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_map_language_from_wpml']) ? ICL_LANGUAGE_CODE : ''),
 						'has_map' => directorypress_has_map(),
 						'directorypress_show_radius_tooltip' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_radius_tooltip'],
 						'directorypress_miles_kilometers_in_search' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_miles_kilometers_in_search'],
 						'max_attchment_size' => (isset($DIRECTORYPRESS_ADIMN_SETTINGS['max_attchment_size']) && !empty($DIRECTORYPRESS_ADIMN_SETTINGS['max_attchment_size']))? $DIRECTORYPRESS_ADIMN_SETTINGS['max_attchment_size'] : 500, // value in kilobytes
-						'max_attchment_size_unit' => __('Kilobytes', 'DIRECTORYPRESS'),
-						'max_attchment_size_error' =>  __('skipped, File size should not exceed', 'DIRECTORYPRESS'),
+						'max_attchment_size_unit' => esc_html__('Kilobytes', 'DIRECTORYPRESS'),
+						'max_attchment_size_error' =>  esc_html__('skipped, File size should not exceed', 'DIRECTORYPRESS'),
 				)
 		) . ';';
 		// move to maps addon
@@ -224,15 +225,15 @@ class DirectoryPress_Public_Handler {
 						'default_marker_color' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_marker_color'],
 						'default_marker_icon' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_marker_icon'],
 						'global_map_icons_path' => DIRECTORYPRESS_MAP_ICONS_URL,
-						'directorypress_map_info_window_button_readmore' => __('Read more »', 'DIRECTORYPRESS'),
-						'directorypress_map_info_window_button_summary' => __('« Summary', 'DIRECTORYPRESS'),
+						'directorypress_map_info_window_button_readmore' => esc_html__('Read more »', 'DIRECTORYPRESS'),
+						'directorypress_map_info_window_button_summary' => esc_html__('« Summary', 'DIRECTORYPRESS'),
 						'draw_area_button' => '',
 						'edit_area_button' => '',
 						'apply_area_button' => '',
 						'reload_map_button' => '',
 						'enable_my_location_button' => (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_address_geocode'],
-						'my_location_button' => __('My Location', 'DIRECTORYPRESS'),
-						'my_location_button_error' => __('GeoLocation service does not work on your device!', 'DIRECTORYPRESS'),
+						'my_location_button' => esc_html__('My Location', 'DIRECTORYPRESS'),
+						'my_location_button_error' => esc_html__('GeoLocation service does not work on your device!', 'DIRECTORYPRESS'),
 						'directorypress_map_fields_icons' => $map_fields_icons,
 						'map_style' => directorypress_map_style_selected(),
 						'lang' => (($sitepress && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_map_language_from_wpml']) ? ICL_LANGUAGE_CODE : ''),

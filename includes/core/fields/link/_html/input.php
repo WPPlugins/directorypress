@@ -19,14 +19,14 @@ $classes = ($field->use_link_text)? 'col-lg-6 col-md-6 col-sm-12': 'col-12';
 		<div class="<?php echo esc_attr($classes); ?>">
 			<div class="input-group">
 				<span class="input-group-addon"><i class="fas fa-external-link-alt"></i></span>
-				<input type="text" name="directorypress-field-input-url_<?php echo esc_attr($field->id); ?>" class="form-control" placeholder="<?php _e('URL:', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_url($field->value['url']); ?>" />
+				<input type="text" name="directorypress-field-input-url_<?php echo esc_attr($field->id); ?>" class="form-control" placeholder="<?php esc_html_e('URL:', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_url($field->value['url']); ?>" />
 			</div>
 		</div>
 		<?php if ($field->use_link_text): ?>
 			<div class="<?php echo esc_attr($classes); ?>">
 				<div class="input-group">
 					<span class="input-group-addon"><i class="fas fa-globe-europe"></i></span>
-					<input type="text" name="directorypress-field-input-text_<?php echo esc_attr($field->id); ?>" class="form-control" placeholder="<?php _e('Link Text:', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->value['text']); ?>" />
+					<input type="text" name="directorypress-field-input-text_<?php echo esc_attr($field->id); ?>" class="form-control" placeholder="<?php esc_html_e('Link Text:', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->value['text']); ?>" />
 				</div>
 			</div>
 		<?php endif; ?>

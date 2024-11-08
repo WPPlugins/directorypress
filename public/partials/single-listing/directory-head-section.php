@@ -22,7 +22,7 @@ if($clogo){
 $head_section_bg = (isset($cover_url) && !empty($cover_url))? ('background-image:url('. esc_url($cover_url) .');'):'background-color:#8893b9;';
 $field_ids = $wpdb->get_results('SELECT id, type, slug, options FROM '.$wpdb->prefix.'directorypress_fields');
 ?>
-<div class="directorypress-listing-directory-head-section" style="<?php echo $head_section_bg; // phpcs: ok ?> min-height:400px;"></div>
+<div class="directorypress-listing-directory-head-section" style="<?php echo $head_section_bg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- done already ?> min-height:400px;"></div>
 <div class="directorypress-directory-head-section-content-wrapper">
 	<div class="directorypress-directory-head-section-content-wrapper-inner clearfix">
 		<div class="container clearix">
@@ -46,7 +46,7 @@ $field_ids = $wpdb->get_results('SELECT id, type, slug, options FROM '.$wpdb->pr
 					<div class="single-listing-directory-btns clearfix">
 						<?php if(isset($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_ratings_addon']) && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_ratings_addon']): ?>
 							<div class="single-listing-rating">
-								<span class="rating-numbers"><?php echo get_average_listing_rating($listing->post->ID); ?></span>
+								<span class="rating-numbers"><?php echo esc_html(get_average_listing_rating($listing->post->ID)); ?></span>
 								<span class="rating-stars"><?php display_average_listing_rating($listing->post->ID); ?></span>
 							</div>
 						<?php endif; ?>

@@ -53,7 +53,7 @@ class directorypress_media_handler {
 			foreach ($reals as $real)
 			$num_posts[$type] = (isset($num_posts[$type])) ? $num_posts[$type] + $_num_posts[$real] : $_num_posts[$real];
 		$class = (empty($_GET['post_mime_type']) && !$detached && !isset($_GET['status'])) ? ' class="current"' : '';
-		$views['all'] = "<a href='upload.php'$class>" . sprintf(__('All <span class="count">(%s)</span>', 'DIRECTORYPRESS'), number_format_i18n($_total_posts)) . '</a>';
+		$views['all'] = "<a href='upload.php'$class>" . sprintf(esc_html__('All <span class="count">(%s)</span>', 'DIRECTORYPRESS'), number_format_i18n($_total_posts)) . '</a>';
 		foreach ($post_mime_types as $mime_type => $label) {
 			$class = '';
 			if (!wp_match_mime_types($mime_type, $avail_post_mime_types))
@@ -63,7 +63,7 @@ class directorypress_media_handler {
 			if (!empty( $num_posts[$mime_type]))
 				$views[$mime_type] = "<a href='upload.php?post_mime_type=$mime_type'$class>" . sprintf(translate_nooped_plural($label[2], $num_posts[$mime_type]), $num_posts[$mime_type]) . '</a>';
 		}
-		$views['detached'] = '<a href="upload.php?detached=1"' . ($detached ? ' class="current"' : '') . '>' . sprintf(__( 'Unattached <span class="count">(%s)</span>', 'DIRECTORYPRESS'), $total_orphans) . '</a>';
+		$views['detached'] = '<a href="upload.php?detached=1"' . ($detached ? ' class="current"' : '') . '>' . sprintf(esc_html__( 'Unattached <span class="count">(%s)</span>', 'DIRECTORYPRESS'), $total_orphans) . '</a>';
 		return $views;
 	}
 
@@ -149,14 +149,14 @@ class directorypress_media_handler {
 								$result['error_msg'] = 'There was a problem with your upload: ' . $uploaded_file['error'];
 							}
 						} else{ // wrong file type
-							$result['error_msg'] = __('Please upload only image files (jpg, gif or png).', 'DIRECTORYPRESS');
+							$result['error_msg'] = esc_html__('Please upload only image files (jpg, gif or png).', 'DIRECTORYPRESS');
 						}
 					
 				}else{
-					$result['error_msg'] = __('You do not have permissions to edit this listing!', 'DIRECTORYPRESS');
+					$result['error_msg'] = esc_html__('You do not have permissions to edit this listing!', 'DIRECTORYPRESS');
 				}
 			}else{
-				$result['error_msg'] = __('Wrong listing ID.', 'DIRECTORYPRESS');
+				$result['error_msg'] = esc_html__('Wrong listing ID.', 'DIRECTORYPRESS');
 			}
 		}elseif (wp_verify_nonce($_GET['_wpnonce'], 'upload_images') && isset($_FILES['browse_file_clogo']) && ($_FILES['browse_file_clogo']['size'] > 0) && isset($_GET['post_id']) && ($post_id = sanitize_text_field($_GET['post_id']))) {
 			if (($listing = directorypress_get_listing($post_id))) {
@@ -198,13 +198,13 @@ class directorypress_media_handler {
 							} else // wp_handle_upload returned some kind of error. the return does contain error details, so you can use it here if you want.
 								$result['error_msg'] = 'There was a problem with your upload: ' . $uploaded_file['error'];
 						} else // wrong file type
-							$result['error_msg'] = __('Please upload only image files (jpg, gif or png).', 'DIRECTORYPRESS');
+							$result['error_msg'] = esc_html__('Please upload only image files (jpg, gif or png).', 'DIRECTORYPRESS');
 					//} else
-						//$result['error_msg'] = __('Can not upload images for this listing.', 'DIRECTORYPRESS');
+						//$result['error_msg'] = esc_html__('Can not upload images for this listing.', 'DIRECTORYPRESS');
 				} else
-					$result['error_msg'] = __('You do not have permissions to edit this listing!', 'DIRECTORYPRESS');
+					$result['error_msg'] = esc_html__('You do not have permissions to edit this listing!', 'DIRECTORYPRESS');
 			} else{
-				$result['error_msg'] = __('Wrong listing ID.', 'DIRECTORYPRESS');
+				$result['error_msg'] = esc_html__('Wrong listing ID.', 'DIRECTORYPRESS');
 			}
 		}elseif (wp_verify_nonce($_GET['_wpnonce'], 'upload_images') && isset($_FILES['browse_file_cover_image']) && ($_FILES['browse_file_cover_image']['size'] > 0) && isset($_GET['post_id']) && ($post_id = sanitize_text_field($_GET['post_id']))) {
 			if (($listing = directorypress_get_listing($post_id))) {
@@ -260,15 +260,15 @@ class directorypress_media_handler {
 							} else // wp_handle_upload returned some kind of error. the return does contain error details, so you can use it here if you want.
 								$result['error_msg'] = 'There was a problem with your upload: ' . $uploaded_file['error'];
 						} else // wrong file type
-							$result['error_msg'] = __('Please upload only image files (jpg, gif or png).', 'DIRECTORYPRESS');
+							$result['error_msg'] = esc_html__('Please upload only image files (jpg, gif or png).', 'DIRECTORYPRESS');
 					//} else
-						//$result['error_msg'] = __('Can not upload images for this listing.', 'DIRECTORYPRESS');
+						//$result['error_msg'] = esc_html__('Can not upload images for this listing.', 'DIRECTORYPRESS');
 				} else
-					$result['error_msg'] = __('You do not have permissions to edit this listing!', 'DIRECTORYPRESS');
+					$result['error_msg'] = esc_html__('You do not have permissions to edit this listing!', 'DIRECTORYPRESS');
 			} else
-				$result['error_msg'] = __('Wrong listing ID.', 'DIRECTORYPRESS');
+				$result['error_msg'] = esc_html__('Wrong listing ID.', 'DIRECTORYPRESS');
 		}else // no file was passed
-			$result['error_msg'] = __('Choose image to upload first!', 'DIRECTORYPRESS');
+			$result['error_msg'] = esc_html__('Choose image to upload first!', 'DIRECTORYPRESS');
 		
 		echo json_encode($result);
 		die();
@@ -311,12 +311,12 @@ class directorypress_media_handler {
 		if ($package->images_allowed || $package->videos_allowed) {
 			$validation = new directorypress_form_validation();
 			if ($package->images_allowed) {
-				$validation->set_rules('attached_image_id[]', __('Listing images ID', 'DIRECTORYPRESS'));
-				$validation->set_rules('attached_image_title[]', __('Listing images caption', 'DIRECTORYPRESS'));
-				$validation->set_rules('attached_image_as_logo', __('Logo image selection', 'DIRECTORYPRESS'));
+				$validation->set_rules('attached_image_id[]', esc_html__('Listing images ID', 'DIRECTORYPRESS'));
+				$validation->set_rules('attached_image_title[]', esc_html__('Listing images caption', 'DIRECTORYPRESS'));
+				$validation->set_rules('attached_image_as_logo', esc_html__('Logo image selection', 'DIRECTORYPRESS'));
 			}
 			if ($package->videos_allowed) {
-				$validation->set_rules('attached_video_id[]', __('Listing video ID', 'DIRECTORYPRESS'));
+				$validation->set_rules('attached_video_id[]', esc_html__('Listing video ID', 'DIRECTORYPRESS'));
 			}
 	
 			if (!$validation->run())

@@ -44,7 +44,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return __( 'Terms', 'DIRECTORYPRESS' );
+		return esc_html__( 'Terms', 'DIRECTORYPRESS' );
 	}
 
 
@@ -89,7 +89,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'setting_section',
 			[
-				'label' => __( 'Content', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Content', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -97,7 +97,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'terms_taxonomy',
 			[
-				'label' => __( 'Select A Taxonomy', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Select A Taxonomy', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
@@ -110,7 +110,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'terms_'. $tax,
 				[
-					'label' => __( 'Select A Term', 'DIRECTORYPRESS' ), 
+					'label' => esc_html__( 'Select A Term', 'DIRECTORYPRESS' ), 
 					'label_block' => true,
 					'type' => \Elementor\Controls_Manager::SELECT2,
 					'condition' => [
@@ -134,23 +134,23 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'align',
 			[
-				'label' => __( 'Alignment', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Alignment', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::CHOOSE,
 				'options' => [
 					'left' => [
-						'title' => __( 'Left', 'DIRECTORYPRESS' ),
+						'title' => esc_html__( 'Left', 'DIRECTORYPRESS' ),
 						'icon' => 'eicon-text-align-left',
 					],
 					'center' => [
-						'title' => __( 'Center', 'DIRECTORYPRESS' ),
+						'title' => esc_html__( 'Center', 'DIRECTORYPRESS' ),
 						'icon' => 'eicon-text-align-center',
 					],
 					'right' => [
-						'title' => __( 'Right', 'DIRECTORYPRESS' ),
+						'title' => esc_html__( 'Right', 'DIRECTORYPRESS' ),
 						'icon' => 'eicon-text-align-right',
 					],
 					'justify' => [
-						'title' => __( 'Justified', 'DIRECTORYPRESS' ),
+						'title' => esc_html__( 'Justified', 'DIRECTORYPRESS' ),
 						'icon' => 'eicon-text-align-justify',
 					],
 				],
@@ -166,7 +166,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'style_section',
 			[
-				'label' => __( 'Style', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Style', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -177,14 +177,14 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_tab(
 			'title_tab_field_normal',
 			array(
-				'label' => __( 'Normal', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Normal', 'DIRECTORYPRESS' ),
 			)
 		);
 		$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name' => 'title_typography',
-				'label' => __( 'Title Typography', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Title Typography', 'DIRECTORYPRESS' ),
 				'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 				'selector' => '{{WRAPPER}} .terms-list-item a',
 			]
@@ -192,7 +192,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'title_color',
 			[
-				'label' => __( 'Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .terms-list-item a' => 'color: {{VALUE}} !important',
@@ -210,7 +210,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'background_color',
 			array(
-				'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .terms-list-item a' => 'background-color: {{VALUE}};',
@@ -230,14 +230,14 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_tab(
 			'title_tab_field_hover',
 			array(
-				'label' => __( 'Hover', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Hover', 'DIRECTORYPRESS' ),
 			)
 		);
 		$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name' => 'title_typography_hover',
-				'label' => __( 'Title Typography', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Title Typography', 'DIRECTORYPRESS' ),
 				'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 				'selector' => '{{WRAPPER}} .terms-list-item:hover a',
 			]
@@ -245,7 +245,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'title_color_hover',
 			[
-				'label' => __( 'Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .terms-list-item:hover a' => 'color: {{VALUE}}',
@@ -263,7 +263,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'background_color_hover',
 			array(
-				'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .terms-list-item:hover a' => 'background-color: {{VALUE}};',
@@ -282,7 +282,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'title_border_color_hover',
 			array(
-				'label' => __( 'Border Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Border Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .terms-list-item:hover a' => 'border-color: {{VALUE}};',
@@ -297,14 +297,14 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'border',
-				'label' => __( 'Border', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Border', 'DIRECTORYPRESS' ),
 				'selector' => '{{WRAPPER}} .terms-list-item a',
 			]
 		);
 		$this->add_responsive_control(
 			'title_border_radius',
 			[
-				'label' => __( 'Border Radius', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Border Radius', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%' ],
 				'range' => [
@@ -330,7 +330,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'title_padding',
 			[
-				'label' => __( 'Padding', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Padding', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px'],
 				'default' => [
@@ -347,7 +347,7 @@ class DirectoryPress_Elementor_Terms_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'title_margin',
 			[
-				'label' => __( 'Margin', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Margin', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px'],
 				'default' => [

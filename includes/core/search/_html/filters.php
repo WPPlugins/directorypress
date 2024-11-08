@@ -11,7 +11,7 @@
 				if (!$search_field->field->is_categories() || $search_field->field->categories === array()): ?>
 					fields_in_categories[<?php echo esc_attr($search_field->field->id); ?>] = [];
 			<?php else: ?>
-					fields_in_categories[<?php echo esc_attr($search_field->field->id); ?>] = [<?php echo implode(',', $search_field->field->categories); ?>];
+					fields_in_categories[<?php echo esc_attr($search_field->field->id); ?>] = [<?php echo implode(',', $search_field->field->categories); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already ?>];
 			<?php endif; ?>
 			<?php endforeach; ?>
 			

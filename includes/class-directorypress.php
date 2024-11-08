@@ -28,6 +28,7 @@ class DirectoryPress {
 	public $directorytypes;
 	public $current_listing; // this is object of listing under edition right now
 	public $packages;
+	public $listings_packages;
 	public $locations_depths;
 	public $fields;
 	public $search_fields;
@@ -44,15 +45,21 @@ class DirectoryPress {
 	public $public_handlers = array();
 	public $_public_handlers = array(); // this duplicate property needed because we unset each handler when we render shortcodes, but WP doesn't really know which shortcode already was processed
 	public $action;
-	
+	public $author_profile;
+	public $listing_single_product;
+	public $submit_pages_all;
+	public $dashboard_page_url;
+	public $dashboard_page_slug;
+	public $dashboard_page_id;
 	public $radius_values_array = array();
+	public $listings_faqs_handler_property;
 	
 	public $order_by_date = false; // special flag, used to display or hide has_sticky pin
 	public function __construct() {
 		if ( defined( 'DIRECTORYPRESS_VERSION' ) ) {
 			$this->version = DIRECTORYPRESS_VERSION;
 		}else{
-			$this->version = '3.6.10';
+			$this->version = '3.6.14';
 		}
 		$this->plugin_name = 'directorypress';
 		define("DIRECTORYPRESS_OPTIONS_BUILD", $this->plugin_name . '_dirctorypress_options_build');
@@ -248,7 +255,7 @@ class DirectoryPress {
 		$elements_manager->add_category(
 			'directorypress',
 			[
-				'title' => __( 'DirectoryPress', 'plugin-name' ),
+				'title' => esc_html__( 'DirectoryPress', 'plugin-name' ),
 				'icon' => 'fa fa-plug',
 			]
 		);
@@ -850,7 +857,7 @@ class DirectoryPress {
 				if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_expiration_notification']) {
 					$listing_owner = get_userdata($listing->post->post_author);
 			
-					$subject = __('Expiration notification', 'DIRECTORYPRESS');
+					$subject = esc_html__('Expiration notification', 'DIRECTORYPRESS');
 			
 					$body = str_replace('[listing]', $listing->title(),
 							str_replace('[link]', ((isset($this->dashboard_page_url) && $this->dashboard_page_url) ? directorypress_dashboardUrl(array('directorypress_action' => 'renew_listing', 'listing_id' => $post_id)) : admin_url('options.php?page=directorypress_renew&listing_id=' . $post_id)),
@@ -930,7 +937,7 @@ class DirectoryPress {
 				if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_preexpiration_notification']) {
 					$listing_owner = get_userdata($listing->post->post_author);
 
-					$subject = __('Expiration notification', 'DIRECTORYPRESS');
+					$subject = esc_html__('Expiration notification', 'DIRECTORYPRESS');
 					
 					$body = str_replace('[listing]', $listing->title(),
 							str_replace('[days]', $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_send_expiration_notification_days'],

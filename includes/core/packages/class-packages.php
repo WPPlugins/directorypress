@@ -316,7 +316,7 @@ class directorypress_package {
 	
 	public function get_active_duration_string() {
 		if ($this->package_no_expiry)
-			return __('Never expire', 'DIRECTORYPRESS');
+			return esc_html__('Never expire', 'DIRECTORYPRESS');
 		else {
 			if ($this->package_duration_unit == 'day')
 				return $this->package_duration . ' ' . _n('day', 'days', $this->package_duration, 'DIRECTORYPRESS');

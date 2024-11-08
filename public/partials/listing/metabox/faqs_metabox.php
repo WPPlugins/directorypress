@@ -12,7 +12,7 @@
 <?php if($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_faqs']): ?>
 	<div class="field-wrap">
 		<p class="directorypress-submit-field-title">
-			<?php _e('Frequently Asked Questions', 'directorypress-frontend'); ?>
+			<?php esc_html_e('Frequently Asked Questions', 'directorypress-frontend'); ?>
 			<?php do_action('directorypress_listing_submit_admin_info', 'listing_faqs'); ?>
 		</p>
 		<div id="faq-wrapper" class="clearfix pos-relative">
@@ -40,13 +40,13 @@
 								<div class="panel panel-default">
 									<div class="panel-heading">
 										<h4 class="panel-title">
-											<a data-bs-toggle="collapse" data-parent="#faq-wrapper" href="#collapse<?php echo esc_attr($j); ?>" data-faq-heading="Faq"><?php echo sprintf(esc_html__('Faq %s', 'DIRECTORYPRESS'), $j); ?></a>
+											<a data-bs-toggle="collapse" data-parent="#faq-wrapper" href="#collapse<?php echo esc_attr($j); ?>" data-faq-heading="Faq"><?php echo sprintf(esc_html__('Faq %s', 'DIRECTORYPRESS'), esc_attr($j)); ?></a>
 										</h4>
 									</div>
 									<div id="collapse<?php echo esc_attr($j); ?>" class="panel-collapse collapse">
 										<div class="panel-body">
-											<input type="text" class="form-control" name="faqtitle[<?php echo esc_attr($j); ?>]" placeholder="<?php echo _e('FAQ', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($faqtitle[$j]); ?>">									
-											<textarea class="form-control" placeholder="<?php echo _e('Answer', 'DIRECTORYPRESS'); ?>" name="faqanswer[<?php echo esc_attr($j); ?>]" rows="8"><?php echo esc_attr($faqanswer[$j]); ?></textarea>	
+											<input type="text" class="form-control" name="faqtitle[<?php echo esc_attr($j); ?>]" placeholder="<?php echo esc_attr_e('FAQ', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($faqtitle[$j]); ?>">									
+											<textarea class="form-control" placeholder="<?php echo esc_attr_e('Answer', 'DIRECTORYPRESS'); ?>" name="faqanswer[<?php echo esc_attr($j); ?>]" rows="8"><?php echo esc_attr($faqanswer[$j]); ?></textarea>	
 										</div>
 									</div>
 								</div>
@@ -63,8 +63,8 @@
 							</div>
 							<div id="collapse1" class="panel-collapse collapse in">
 								<div class="panel-body">
-									<input type="text" class="form-control" name="faqtitle[1]" placeholder="<?php echo _e('FAQ', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($faqtitle[1]); ?>">									
-									<textarea class="form-control" placeholder="<?php echo _e('Answer', 'DIRECTORYPRESS'); ?>" name="faqanswer[1]" rows="8"><?php echo esc_attr($faqanswer[1]); ?></textarea>	
+									<input type="text" class="form-control" name="faqtitle[1]" placeholder="<?php echo esc_attr_e('FAQ', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($faqtitle[1]); ?>">									
+									<textarea class="form-control" placeholder="<?php echo esc_attr_e('Answer', 'DIRECTORYPRESS'); ?>" name="faqanswer[1]" rows="8"><?php echo esc_attr($faqanswer[1]); ?></textarea>	
 								</div>
 							</div>
 						</div>
@@ -78,8 +78,8 @@
 						</div>
 						<div id="collapse1" class="panel-collapse collapse in">
 							<div class="panel-body">
-								<input type="text" class="form-control" name="faqtitle[1]" placeholder="<?php echo _e('FAQ', 'DIRECTORYPRESS'); ?>">									
-								<textarea class="form-control" placeholder="<?php echo _e('Answer', 'DIRECTORYPRESS'); ?>" name="faqanswer[1]" rows="8"></textarea>	
+								<input type="text" class="form-control" name="faqtitle[1]" placeholder="<?php echo esc_attr_e('FAQ', 'DIRECTORYPRESS'); ?>">									
+								<textarea class="form-control" placeholder="<?php echo esc_attr_e('Answer', 'DIRECTORYPRESS'); ?>" name="faqanswer[1]" rows="8"></textarea>	
 							</div>
 						</div>
 					</div>

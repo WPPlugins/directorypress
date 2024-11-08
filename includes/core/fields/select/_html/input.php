@@ -9,7 +9,7 @@
 		</p>
 		<div class="select-field-wrap">
 			<select name="directorypress-field-input-<?php echo esc_attr($field->id); ?>" class="directorypress-field-input-select form-control <?php echo esc_attr($select2_class); ?>">
-				<option value=""><?php printf(__('- Select %s -', 'DIRECTORYPRESS'), $field->name); ?></option>
+				<option value=""><?php printf(esc_html__('- Select %s -', 'DIRECTORYPRESS'), esc_attr($field->name)); ?></option>
 				<?php foreach ($field->selection_items AS $key=>$item): ?>
 				<option value="<?php echo esc_attr($key); ?>" <?php selected($field->value, $key, true); ?>><?php echo esc_html($item); ?></option>
 				<?php endforeach; ?>

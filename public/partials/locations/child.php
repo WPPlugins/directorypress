@@ -25,9 +25,9 @@
 				<label class="directorypress-submit-field-title">
 					<?php
 						if (!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_address_line_2'])
-							_e('Address', 'DIRECTORYPRESS');
+							esc_html_e('Address', 'DIRECTORYPRESS');
 						else
-							_e('Address line 1', 'DIRECTORYPRESS');
+							esc_html_e('Address line 1', 'DIRECTORYPRESS');
 						?>
 				</label>
 				<div class="has-feedback">
@@ -40,7 +40,7 @@
 			</div>
 			<div class="location-input directorypress-location-input directorypress-address-line-2-wrapper" <?php if (!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_address_line_2']): ?>style="display: none;"<?php endif; ?>>
 				<label class="directorypress-submit-field-title">
-					<?php _e('Address line 2', 'DIRECTORYPRESS'); ?>
+					<?php esc_html_e('Address line 2', 'DIRECTORYPRESS'); ?>
 				</label>
 				<div class="">
 					<input type="text" name="address_line_2[<?php echo esc_attr($uID);?>]" class="directorypress-address-line-2 form-control" value="<?php echo esc_attr($location->address_line_2); ?>" />
@@ -49,7 +49,7 @@
 
 			<div class="location-input directorypress-location-input directorypress-zip-or-postal-index-wrapper" <?php if (!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_postal_index']): ?>style="display: none;"<?php endif; ?>>
 				<label class="directorypress-submit-field-title">
-					<?php _e('Zip code', 'DIRECTORYPRESS'); ?>
+					<?php esc_html_e('Zip code', 'DIRECTORYPRESS'); ?>
 				</label>
 				<div class="">
 					<input type="text" name="zip_or_postal_index[<?php echo esc_attr($uID);?>]" class="directorypress-zip-or-postal-index form-control" value="<?php echo esc_attr($location->zip_or_postal_index); ?>" />
@@ -58,10 +58,10 @@
 
 			<div class="location-input directorypress-location-input directorypress-additional-info-wrapper" <?php if (!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_additional_info']): ?>style="display: none;"<?php endif; ?>>
 				<label class="directorypress-submit-field-title">
-					<?php _e('Additional info', 'DIRECTORYPRESS'); ?>
+					<?php esc_html_e('Additional info', 'DIRECTORYPRESS'); ?>
 				</label>
 				<div class="">
-					<textarea name="additional_info[<?php echo esc_attr($uID);?>]" class="directorypress-additional-info form-control" rows="2"><?php echo esc_textarea($location->additional_info); ?></textarea>
+					<textarea name="additional_info[<?php echo esc_attr($uID);?>]" class="directorypress-additional-info form-control" rows="2"><?php if(!empty($location->additional_info)){ echo esc_textarea($location->additional_info); } ?></textarea>
 				</div>
 			</div>
 			<?php if(directorypress_has_map()): ?>
@@ -79,12 +79,12 @@
 						</div>
 						<div class="directorypress-manual-coords-block" <?php if (!$location->manual_coords) echo 'style="display: none;"'; ?>>
 							<div class="field-wrap directorypress-location-input">
-								<label class="directorypress-submit-field-title"><?php _e('Latitude', 'DIRECTORYPRESS'); ?></label>
+								<label class="directorypress-submit-field-title"><?php esc_html_e('Latitude', 'DIRECTORYPRESS'); ?></label>
 								<input type="text" name="map_coords_1[<?php echo esc_attr($uID);?>]" class="directorypress-map-coords-1 form-control" value="<?php echo esc_attr($location->map_coords_1); ?>">
 							</div>
 			
 							<div class="field-wrap directorypress-location-input">
-								<p class="directorypress-submit-field-title"><?php _e('Longitude', 'DIRECTORYPRESS'); ?></p>
+								<p class="directorypress-submit-field-title"><?php esc_html_e('Longitude', 'DIRECTORYPRESS'); ?></p>
 								<input type="text" name="map_coords_2[<?php echo esc_attr($uID);?>]" class="directorypress-map-coords-2 form-control" value="<?php echo esc_attr($location->map_coords_2); ?>">
 							</div>
 						</div>

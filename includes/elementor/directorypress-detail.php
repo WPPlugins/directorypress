@@ -43,7 +43,7 @@ class DirectoryPress_Elementor_Detail_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return __( 'Detail Page', 'DIRECTORYPRESS' );
+		return esc_html__( 'Detail Page', 'DIRECTORYPRESS' );
 	}
 
 
@@ -89,17 +89,17 @@ class DirectoryPress_Elementor_Detail_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'setting_section',
 			[
-				'label' => __( 'Setting', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Setting', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 			]
 		);
 		$this->add_control(
 			'listing_id',
 			[
-				'label' => __( 'Exact Listing Id', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Exact Listing Id', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'default' => '',
-				'placeholder' => __( 'Insert listing id to display specific listing (optional)', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Insert listing id to display specific listing (optional)', 'DIRECTORYPRESS' ),
 			]
 		);
 		$this->end_controls_section();

@@ -18,6 +18,60 @@ class DirectoryPress_Terms {
 	public $menu;
 	public $view_all_terms;
 	public $directorytype;
+	public $params;
+	public $parent;
+		public $args;
+		
+		public $cat_style;
+		public $cat_icon_type;
+		public $scroll;
+		public $desktop_items;
+		public $mobile_items;
+		public $tab_items;
+		public $autoplay;
+		public $loop;
+		public $owl_nav;
+		public $col_tab;
+		public $col_mobile;
+		public $delay;
+		public $autoplay_speed;
+		public $gutter;
+		public $slider_arrow_position;
+		public $slider_arrow_icon_pre;
+		public $slider_arrow_icon_next;
+		public $allowed_packages;
+		public $exact_categories;
+		public $cat_font_size;
+		public $cat_font_weight;
+		public $cat_font_line_height;
+		public $cat_font_transform;
+		public $child_cat_font_size;
+		public $child_cat_font_weight;
+		public $child_cat_font_line_height;
+		public $child_cat_font_transform;
+		public $parent_cat_title_color;
+		public $parent_cat_title_color_hover;
+		public $parent_cat_title_bg;
+		public $parent_cat_title_bg_hover;
+		public $subcategory_title_color;
+		public $subcategory_title_color_hover;
+		public $cat_bg;
+		public $cat_bg_hover;
+		public $cat_border_color;
+		public $cat_border_color_hover;
+				
+		public $location_style;		
+		public $location_bg;
+		public $location_bg_image;
+		public $gradientbg1;
+		public $gradientbg2;
+		public $opacity1;
+		public $opacity2;
+		public $gradient_angle;
+		public $location_width;
+		public $location_height;
+		public $location_padding;
+		public $is_widget;
 	
 	public function __construct($params) {
 		$this->attrs = array_merge(array(
@@ -325,7 +379,7 @@ class DirectoryPress_Terms {
 							
 							if ($this->max_subterms != 0 && $counter > $this->max_subterms) {
 								$html .= '<li>';
-									$html .='<a class="view-all-btn" data-popup-open="' . $parent . '" href="#">' . __('View all', 'DIRECTORYPRESS') .'</a>';
+									$html .='<a class="view-all-btn" data-popup-open="' . $parent . '" href="#">' . esc_html__('View all', 'DIRECTORYPRESS') .'</a>';
 								$html .= '</li>';
 								break;
 							} else{

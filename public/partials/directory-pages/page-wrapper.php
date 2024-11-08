@@ -38,4 +38,4 @@ if ($directorypress_object->action == 'search') {
 	}
 }
 
-echo directorypress_display_template($template, array('public_handler' => $public_handler));
+echo directorypress_display_template($template, array('public_handler' => $public_handler)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already

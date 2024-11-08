@@ -11,7 +11,7 @@
 	</span>
 	<?php endif; ?>
 	<span class="field-content">
-		<?php echo apply_filters('the_content', $field->value); ?>
+		<?php echo wp_kses_post(apply_filters('the_content', $field->value)); ?>
 	</span>
 </div>
 <?php endif; ?>

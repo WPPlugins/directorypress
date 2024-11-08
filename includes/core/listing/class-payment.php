@@ -108,7 +108,7 @@ class directorypress_listings_packages {
 		if (!current_user_can('edit_user', $user->ID))
 			return false;
 	?>
-		<h2><?php _e('Directory listings available', 'DIRECTORYPRESS'); ?></h3>
+		<h2><?php esc_html_e('Directory listings available', 'DIRECTORYPRESS'); ?></h3>
 
 		<table class="form-table">
 		<?php
@@ -117,12 +117,12 @@ class directorypress_listings_packages {
 		foreach ($directorypress_object->packages->packages_array as $package):
 		?>
 			<tr>
-				<th><label for="listings_number_<?php echo esc_attr($package->id); ?>"><?php _e('Number of listings of package "'.esc_attr($package->name).'"', 'DIRECTORYPRESS'); ?></label></th>
+				<th><label for="listings_number_<?php echo esc_attr($package->id); ?>"><?php esc_html_e('Number of listings of package "'.esc_attr($package->name).'"', 'DIRECTORYPRESS'); ?></label></th>
 				<td>
 					<input type="text" name="_listings_number_<?php echo esc_attr($package->id); ?>" id="_listings_number_<?php echo esc_attr($package->id); ?>" value="<?php echo esc_attr($listings_number[$package->id]['number']); ?>" class="regular-text listings_number" />
 					<p>
 						<input type="checkbox" name="_listings_unlimited_<?php echo esc_attr($package->id); ?>" id="_listings_unlimited_<?php echo esc_attr($package->id); ?>" <?php checked($listings_number[$package->id]['unlimited'], 1); ?> value="1" />
-						<label for="_listings_unlimited_<?php echo esc_attr($package->id); ?>"><?php _e('Unlimited', 'DIRECTORYPRESS'); ?></label>
+						<label for="_listings_unlimited_<?php echo esc_attr($package->id); ?>"><?php esc_html_e('Unlimited', 'DIRECTORYPRESS'); ?></label>
 					</p>
 				</td>
 			</tr>
@@ -159,19 +159,19 @@ class directorypress_listings_packages {
 		} 
 
 		if ($listings_number[$package_id]['unlimited']) {
-			$number = __("unlimited", "DIRECTORYPRESS");
+			$number = esc_html__("unlimited", "DIRECTORYPRESS");
 		} elseif ($listings_number[$package_id]['number']) {
 			$number = $listings_number[$package_id]['number'];
 		}
 		if ($number) {
-			$out = sprintf(__("You have <strong>%s</strong> free %s to %s in this package.", "DIRECTORYPRESS"), $number, _n($directorytype->single, $directorytype->plural, $number), $action_string);
+			$out = sprintf(esc_html__("You have <strong>%s</strong> free %s to %s in this package.", "DIRECTORYPRESS"), $number, _n($directorytype->single, $directorytype->plural, $number), $action_string);
 		}
 		
 		return $out;
 	}
 	
 	public function submitlisting_package_message($package, $directorytype = false) {
-		$out = $this->available_listings_descr($package->id, __("submit", "DIRECTORYPRESS"), $directorytype);
+		$out = $this->available_listings_descr($package->id, esc_html__("submit", "DIRECTORYPRESS"), $directorytype);
 
 		if ($out) {
 			return '<div class="directorypress-user-package-message">' . $out . '</div>';
@@ -190,7 +190,7 @@ class directorypress_listings_packages {
 	}
 
 	public function renew_html($listing) {
-		$out = $this->available_listings_descr($listing->package->id, __("renew", "DIRECTORYPRESS"));
+		$out = $this->available_listings_descr($listing->package->id, esc_html__("renew", "DIRECTORYPRESS"));
 		if ($out) {
 			echo "<p>" . esc_html($out) . "</p>";
 		}
@@ -204,7 +204,7 @@ class directorypress_listings_packages {
 			$this->process_listing_creation_for_user($listing->package->id, $user_id);
 			$continue_invoke_hooks[0] = false;
 			if (!defined('DOING_CRON')) {
-				directorypress_add_notification(__("Listing was renewed successfully.", "DIRECTORYPRESS"));
+				directorypress_add_notification(esc_html__("Listing was renewed successfully.", "DIRECTORYPRESS"));
 			}
 			$continue_invoke_hooks[0] = false;
 			return false;
@@ -213,7 +213,7 @@ class directorypress_listings_packages {
 	}
 	
 	public function bumpup_html($listing) {
-		$out = $this->available_listings_descr($listing->package->id, __("bumpup", "DIRECTORYPRESS"));
+		$out = $this->available_listings_descr($listing->package->id, esc_html__("bumpup", "DIRECTORYPRESS"));
 		if ($out) {
 			echo "<p>" . esc_html($out) . "</p>";
 		}
@@ -233,7 +233,7 @@ class directorypress_listings_packages {
 		$out = $link_text;
 
 		if ($this->can_user_create_listing_in_package($new_package->id)) {
-			$out .= ' ' . __("(you can upgrade to this package for free)", "DIRECTORYPRESS");
+			$out .= ' ' . esc_html__("(you can upgrade to this package for free)", "DIRECTORYPRESS");
 		}
 		
 		return $out;

@@ -54,7 +54,7 @@
 				$('.directorypress-upload-item.clogo').fileupload({
 					sequentialUploads: true,
 					dataType: 'json',
-					url: '<?php echo admin_url('admin-ajax.php?action=directorypress_upload_image&post_id='. esc_attr($listing->post->ID) .'&_wpnonce='.wp_create_nonce('upload_images')); ?>',
+					url: '<?php echo esc_url(admin_url('admin-ajax.php?action=directorypress_upload_image&post_id='. esc_attr($listing->post->ID) .'&_wpnonce='.wp_create_nonce('upload_images'))); ?>',
 					dropZone: $('.directorypress-drop-attached-item.clogo'),
 					add: function (e, data) {
 						const bytes = directorypress_js_instance.max_attchment_size * 1024;
@@ -93,7 +93,7 @@
 	</script>
 
 	<div id="directorypress-images-upload-wrapper" class="clogo">
-		<p class="directorypress-submit-field-title"><?php _e('Company Logo', 'DIRECTORYPRESS'); ?></p>
+		<p class="directorypress-submit-field-title"><?php esc_html_e('Company Logo', 'DIRECTORYPRESS'); ?></p>
 		<div id="directorypress-attached-images-wrapper" class="clogo full clearfix">
 			<?php 
 			$attachment_id = get_post_meta($listing->post->ID, '_attached_image_clogo', true);
@@ -110,7 +110,7 @@
 					<input type="hidden" name="attached_image_id" value="<?php echo esc_attr($attachment_id); ?>" />
 					<img src="<?php echo esc_url(bfi_thumb($image_src, $param)); ?>" width="126" height="100" alt="<?php echo esc_attr_e('Company Logo', 'DIRECTORYPRESS'); ?>" />
 					<div class="thumb-links clearfix">
-						<div class="directorypress-attached-item-delete clogo dicode-material-icons dicode-material-icons-trash-can-outline" title="<?php _e("delete", "DIRECTORYPRESS"); ?>"></div>
+						<div class="directorypress-attached-item-delete clogo dicode-material-icons dicode-material-icons-trash-can-outline" title="<?php esc_html_e("delete", "DIRECTORYPRESS"); ?>"></div>
 					</div>
 				</div>
 			<?php endif; ?>
@@ -119,8 +119,8 @@
 				<div class="directorypress-drop-attached-item clogo">
 					<div class="directorypress-drop-zone clogo">
 						<div class="dropzone-content">
-							<span class="drophere"><?php _e("Drop Your Image Here", "DIRECTORYPRESS"); ?></span>
-							<button class="directorypress-upload-item-button clogo btn btn-primary"><?php _e("Browse", "DIRECTORYPRESS"); ?></button>
+							<span class="drophere"><?php esc_html_e("Drop Your Image Here", "DIRECTORYPRESS"); ?></span>
+							<button class="directorypress-upload-item-button clogo btn btn-primary"><?php esc_html_e("Browse", "DIRECTORYPRESS"); ?></button>
 							<input type="file" name="browse_file_clogo" />
 						</div>
 					</div>
@@ -140,7 +140,7 @@
 							title : '',
 							multiple : false,
 							library : { type : 'image'},
-							button : { text : '<?php echo esc_js(__('Insert', 'DIRECTORYPRESS')); ?>'},
+							button : { text : '<?php echo esc_js(esc_html__('Insert', 'DIRECTORYPRESS')); ?>'},
 						});
 						frame.on('select', function() {
 							var selection = frame.state().get('selection');
@@ -158,7 +158,7 @@
 												'action': 'directorypress_upload_media_image',
 												'browse_file_clogo': attachment.id,
 												'post_id': <?php echo esc_attr($listing->post->ID); ?>,
-												'_wpnonce': '<?php echo wp_create_nonce('upload_clogo'); ?>',
+												'_wpnonce': '<?php echo esc_js(wp_create_nonce('upload_clogo')); ?>',
 											},
 											attachment_id: attachment.id,
 											attachment_url: attachment.sizes.full.url,

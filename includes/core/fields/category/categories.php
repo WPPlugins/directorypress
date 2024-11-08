@@ -21,16 +21,16 @@ class directorypress_field_categories extends directorypress_field {
 
 		if ($action == 'config') {
 			$validation = new directorypress_form_validation();
-			$validation->set_rules('is_multiselect', __('Is Multi Select Field?', 'DIRECTORYPRESS'), 'is_checked');
-			$validation->set_rules('allow_listing_in_parent', __('Allow listing submission in parent category?', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('is_multiselect', esc_html__('Is Multi Select Field?', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('allow_listing_in_parent', esc_html__('Allow listing submission in parent category?', 'DIRECTORYPRESS'), 'is_checked');
 			if ($validation->run()) {
 				if ( current_user_can( 'manage_options' ) ) {
 					$result = $validation->result_array();
 					if ($wpdb->update($wpdb->directorypress_fields, array('options' => serialize(array('is_multiselect' => $result['is_multiselect'], 'allow_listing_in_parent' => $result['allow_listing_in_parent']))), array('id' => $id), null, array('%d'))){
-						directorypress_add_notification(__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
+						directorypress_add_notification(esc_html__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
 					}
 				}else{
-					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
+					directorypress_add_notification(esc_html__('no permission!', 'DIRECTORYPRESS'), 'error');
 				}
 			} else {
 				$this->is_multiselect = $validation->result_array('is_multiselect');

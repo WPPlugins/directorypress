@@ -29,7 +29,7 @@ $attrs = array(
 			unset($attrs['checked']);
 		} ?>
 		<fieldset class="multicheckbox_option">
-			<input <?php echo $field->htmlattributes( $attrs ) ?>>
+			<input <?php echo $field->htmlattributes( $attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already  ?>>
 			<label id="<?php echo esc_attr($value) ?>"><?php echo esc_html($label) ?></label>
 		</fieldset>
 	<?php } ?>

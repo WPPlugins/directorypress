@@ -20,7 +20,7 @@
 			if(!empty($price_field_id)){
 				 if($style == 1 && isset($listing->fields[$price_field_id])){
 					echo  '<div class="directorypress-price-style1 clearfix">';
-						 wp_kses_post($listing->display_content_field($price_field_id));
+						 $listing->display_content_field($price_field_id);
 						
 					echo '</div>';
 				}elseif($style == 2 && isset($listing->fields[$price_field_id])){
@@ -31,8 +31,7 @@
 					
 				}elseif($style == 3 && isset($listing->fields[$price_field_id])){
 					echo  '<div class="directorypress-price-style3 clearfix">';
-						wp_kses_post($listing->display_content_field($price_field_id));
-						
+						$listing->display_content_field($price_field_id);
 					echo '</div>';
 				}else{
 					

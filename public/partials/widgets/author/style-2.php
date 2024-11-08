@@ -18,10 +18,12 @@
 		
 	if(has_shortcode($post->post_content, 'directorypress-listing')){ 
 		$authorID = $GLOBALS['authorID2'];
-		$listing = $GLOBALS['listing_id'];			
+		$listing = $GLOBALS['listing_id'];
+		$listing_url = get_the_permalink($listing->post->ID);
 	}else{
 		$listing = '';
 		$authorID = '';
+		$listing_url = '';
 	}
 		
 	$avatar_id = get_user_meta( $authorID, 'avatar_id', true );
@@ -67,7 +69,7 @@
 			echo '<p class="author-name">'. esc_html($author_name) .'</p>';
 			echo'<p class="author-reg-date">'.esc_html__('Member since', 'DIRECTORYPRESS').' '. esc_html($registered) .'</p>';
 			if($DIRECTORYPRESS_ADIMN_SETTINGS['author_profile_view']){
-				echo '<div class="author-link"><a href="'. directorypress_author_page_url($authorID) .'" class="">'. esc_html__('view all ads', 'DIRECTORYPRESS').'</a></div>';
+				echo '<div class="author-link"><a href="'. esc_url(directorypress_author_page_url($authorID)) .'" class="">'. esc_html__('view all ads', 'DIRECTORYPRESS').'</a></div>';
 			}
 			if($hide_from_anonymous && !is_user_logged_in()){
 				// nothing to show
@@ -138,7 +140,7 @@
 			echo '<div class="author-phone whatsapp style2">';
 				$pre_whatsapp_number = substr($whatsapp_number, 0, 5);
 				$whatsapp_numer_pre = '<span>'.esc_html__('Click To Show Number', 'DIRECTORYPRESS').'</span>'.$pre_whatsapp_number.esc_html__('xxxxxx', 'DIRECTORYPRESS');
-				echo '<a id="whatsapp-number" data-pre="'. wp_kses_post($whatsapp_numer_pre).'" data-last="'. esc_attr($whatsapp_number).'" class="" href="https://wa.me/'. esc_attr($whatsapp_number) .'"><i class="fab fa-whatsapp"></i>';
+				echo '<a id="whatsapp-number" data-pre="'. wp_kses_post($whatsapp_numer_pre).'" data-last="'. esc_attr($whatsapp_number).'" class="" href="https://wa.me/'. esc_attr($whatsapp_number) .'?text='.sprintf(esc_html__('Sent From %s', 'DIRECTORYPRESS'), esc_url($listing_url)).'"><i class="fab fa-whatsapp"></i>';
 					echo '<span class="number-main pre">'. wp_kses_post($whatsapp_numer_pre).'</span>';
 					echo '<span class="number-main post" style="display:none;">'. esc_html($whatsapp_number) .'</span>';
 				echo '</a>';

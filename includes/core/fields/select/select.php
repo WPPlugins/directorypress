@@ -25,7 +25,7 @@ class directorypress_field_select extends directorypress_field {
 
 		if ($action == 'config') {
 			$validation = new directorypress_form_validation();
-			$validation->set_rules('selection_items[]', __('Options', 'DIRECTORYPRESS'), 'required');
+			$validation->set_rules('selection_items[]', esc_html__('Options', 'DIRECTORYPRESS'), 'required');
 			if ($validation->run()) {
 				$result = $validation->result_array();
 				
@@ -37,10 +37,10 @@ class directorypress_field_select extends directorypress_field {
 						$wpdb->update($wpdb->directorypress_fields, array('options' => serialize($insert_update_args)), array('id' => $id), null, array('%d'));
 					}
 				}else{
-					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
+					directorypress_add_notification(esc_html__('no permission!', 'DIRECTORYPRESS'), 'error');
 				}
 
-				directorypress_add_notification(__('updated successfully!', 'DIRECTORYPRESS'));
+				directorypress_add_notification(esc_html__('updated successfully!', 'DIRECTORYPRESS'));
 				
 				do_action('directorypress_update_selection_items', $result['selection_items[]'], $this);
 			} else {
@@ -79,11 +79,11 @@ class directorypress_field_select extends directorypress_field {
 			$errors[] = implode("", $validation->error_array());
 		elseif ($selected_item = $validation->result_array($field_index)) {
 			if (!in_array($selected_item, array_keys($this->selection_items)))
-				$errors[] = sprintf(__("This selection option index \"%d\" doesn't exist", 'DIRECTORYPRESS'), $selected_item);
+				$errors[] = sprintf(esc_html__("This selection option index \"%d\" doesn't exist", 'DIRECTORYPRESS'), $selected_item);
 
 			return $selected_item;
 		}elseif ($this->is_this_field_requirable() && $this->is_required){
-			$errors[] = sprintf(__('"%s" field is required', 'DIRECTORYPRESS'), $this->name);
+			$errors[] = sprintf(esc_html__('"%s" field is required', 'DIRECTORYPRESS'), $this->name);
 		}
 	}
 	
@@ -110,7 +110,7 @@ class directorypress_field_select extends directorypress_field {
 				return $value;
 				
 			if (!in_array($value, $this->selection_items))
-				$errors[] = sprintf(__("This selection option \"%s\" doesn't exist", 'DIRECTORYPRESS'), $value);
+				$errors[] = sprintf(esc_html__("This selection option \"%s\" doesn't exist", 'DIRECTORYPRESS'), $value);
 			else
 				return array_search($value, $this->selection_items);
 		} else 

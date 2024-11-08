@@ -4,7 +4,7 @@
 		<div class="theme-browser rendered">
 			<div class="directorypress-box">
 				<div class="directorypress-box-head">
-					<?php _e('Note from Listing Author', 'DIRECTORYPRESS'); ?>
+					<?php esc_html_e('Note from Listing Author', 'DIRECTORYPRESS'); ?>
 				</div>
 				<div class="directorypress-box-content wp-clearfix">
 					<div class="admin-note-from-author">

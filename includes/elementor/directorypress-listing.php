@@ -52,7 +52,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return __( 'Listings', 'DIRECTORYPRESS' );
+		return esc_html__( 'Listings', 'DIRECTORYPRESS' );
 	}
 
 	/**
@@ -102,20 +102,20 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'setting_section',
 			[
-				'label' => __( 'Setting', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Setting', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 			]
 		);
 		$this->add_control(
 			'listings_view_type',
 			[
-				'label' => __( 'Defualt Listing View Type', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Defualt Listing View Type', 'DIRECTORYPRESS' ),
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
 				'options' => [
-					'grid' => __( 'Grid View', 'DIRECTORYPRESS' ),
-					'list' => __( 'List View', 'DIRECTORYPRESS' ),
+					'grid' => esc_html__( 'Grid View', 'DIRECTORYPRESS' ),
+					'list' => esc_html__( 'List View', 'DIRECTORYPRESS' ),
 				],
 				'default' => 'grid',
 			]
@@ -123,7 +123,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'listing_post_style',
 			[
-				'label' => __( 'Grid View Style', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Grid View Style', 'DIRECTORYPRESS' ),
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
@@ -135,7 +135,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'listing_has_featured_tag_style',
 			[
-				'label' => __( 'Grid View Featured Tag Style', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Grid View Featured Tag Style', 'DIRECTORYPRESS' ),
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
@@ -146,13 +146,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'onepage',
 			[
-				'label' => __( 'Show All listings', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Show All listings', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
 				'options' => [
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 				],
 				'default' => 0,
 			]
@@ -161,8 +161,8 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'perpage',
 			[
-				'label' => __( 'Number of Items to show', 'DIRECTORYPRESS' ),
-				//'description' => __( 'This option will work only if above option is set to (No)', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Number of Items to show', 'DIRECTORYPRESS' ),
+				//'description' => esc_html__( 'This option will work only if above option is set to (No)', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::NUMBER,
 				'condition' => [
 					'onepage' => [ '0' ],
@@ -176,7 +176,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'listings_view_grid_columns',
 			[
-				'label' => __( 'Grid View Columns Per Row', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Grid View Columns Per Row', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::NUMBER,
 				//'label_block' => true,
 				'min' => 1,
@@ -188,13 +188,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'2col_responsive',
 			[
-				'label' => __( '2 column mobile view', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( '2 column mobile view', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
 				'options' => [
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 				],
 				'default' => 0,
 			]
@@ -202,13 +202,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'has_sticky_has_featured',
 			[
-				'label' => __( 'Show Featured Listing Only', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Show Featured Listing Only', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
 				'options' => [
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 				],
 				'default' => 0,
 			]
@@ -216,13 +216,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'show_views_switcher',
 			[
-				'label' => __( 'Show Listing View Switcher', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Show Listing View Switcher', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
 				'options' => [
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
 				],
 				'default' => 1,
 			]
@@ -230,13 +230,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'hide_order',
 			[
-				'label' => __( 'Hide Sorting', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Hide Sorting', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
 				'options' => [
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 				],
 				'default' => 0,
 			]
@@ -244,13 +244,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'hide_count',
 			[
-				'label' => __( 'Hide Listing Count', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Hide Listing Count', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
 				'options' => [
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 				],
 				'default' => 0,
 			]
@@ -258,13 +258,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'hide_paginator',
 			[
-				'label' => __( 'Hide Pagination', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Hide Pagination', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
 				'options' => [
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 				],
 				'default' => 0,
 			]
@@ -272,13 +272,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'scrolling_paginator',
 			[
-				'label' => __( 'Infinite Scroll', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Infinite Scroll', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
 				'options' => [
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 				],
 				'default' => 0,
 			]
@@ -286,7 +286,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'order_by',
 			[
-				'label' => __( 'Listing Sort By', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Listing Sort By', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
@@ -297,13 +297,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'order',
 			[
-				'label' => __( 'Order Listing As', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Order Listing As', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'multiple' => false,
 				'options' => [
-					'ASC' => __( 'ASC', 'DIRECTORYPRESS' ),
-					'DESC' => __( 'Descending', 'DIRECTORYPRESS' ),
+					'ASC' => esc_html__( 'ASC', 'DIRECTORYPRESS' ),
+					'DESC' => esc_html__( 'Descending', 'DIRECTORYPRESS' ),
 				],
 				'default' => 'ASC',
 			]
@@ -311,10 +311,10 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'listing_order_by_txt',
 			[
-				'label' => __( 'Order By Text', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Order By Text', 'DIRECTORYPRESS' ),
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::TEXT,
-				'placeholder' => __( 'Custom Order By Text', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Custom Order By Text', 'DIRECTORYPRESS' ),
 			]
 		);
 		
@@ -324,14 +324,14 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'content_section',
 			[
-				'label' => __( 'Content', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Content', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 			]
 		);
 		$this->add_control(
 			'directorytypes',
 			[
-				'label' => __( 'Select Directory', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Select Directory', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT2,
 				'multiple' => true,
@@ -342,9 +342,9 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'uid',
 			[
-				'label' => __( 'Unique ID', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Unique ID', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
-				'description' => __( 'Insert unique id if you like to connect this module to a specific module like map or search(optional)', 'DIRECTORYPRESS' ),
+				'description' => esc_html__( 'Insert unique id if you like to connect this module to a specific module like map or search(optional)', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'default' => '',
 			]
@@ -352,7 +352,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'categories',
 			[
-				'label' => __( 'Select Specific Categories', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Select Specific Categories', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT2,
 				'multiple' => true,
@@ -363,25 +363,25 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'custom_category_link',
 			[
-				'label' => __( 'Custom Category Link', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Custom Category Link', 'DIRECTORYPRESS' ),
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::TEXT,
-				'placeholder' => __( 'url to any category', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'url to any category', 'DIRECTORYPRESS' ),
 			]
 		);
 		$this->add_control(
 			'custom_category_link_text',
 			[
-				'label' => __( 'Custom Category Link Text', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Custom Category Link Text', 'DIRECTORYPRESS' ),
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::TEXT,
-				'placeholder' => __( 'Explore Category', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Explore Category', 'DIRECTORYPRESS' ),
 			]
 		);
 		$this->add_control(
 			'locations',
 			[
-				'label' => __( 'Select Specific Locations', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Select Specific Locations', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT2,
 				'multiple' => true,
@@ -392,7 +392,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'packages',
 			[
-				'label' => __( 'Select Packages', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Select Packages', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT2,
 				'multiple' => true,
@@ -407,20 +407,20 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'slider_section',
 			[
-				'label' => __( 'Slider', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Slider', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 			]
 		);
 		$this->add_control(
 			'scroll',
 			[
-				'label' => __( 'Turn On Slider', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Turn On Slider', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT2,
 				'multiple' => false,
 				'options' => [
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 				],
 				'default' => 0,
 			]
@@ -428,7 +428,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'desktop_items',
 			[
-				'label' => __( 'Items Per Slide', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Items Per Slide', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::NUMBER,
 				//'label_block' => true,
 				'min' => 1,
@@ -440,7 +440,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'gutter',
 			[
-				'label' => __( 'Space Between Slides', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Space Between Slides', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::NUMBER,
 				//'label_block' => true,
 				'min' => 0,
@@ -452,13 +452,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'autoplay',
 			[
-				'label' => __( 'Turn On Autoplay', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Turn On Autoplay', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT2,
 				'multiple' => false,
 				'options' => [
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 				],
 				'default' => 0,
 			]
@@ -466,7 +466,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'autoplay_speed',
 			[
-				'label' => __( 'Autoplay Speed', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Autoplay Speed', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::NUMBER,
 				//'label_block' => true,
 				'min' => 100,
@@ -478,13 +478,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'loop',
 			[
-				'label' => __( 'Turn On Loop', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Turn On Loop', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT2,
 				'multiple' => false,
 				'options' => [
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 				],
 				'default' => 0,
 			]
@@ -492,13 +492,13 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'owl_nav',
 			[
-				'label' => __( 'Turn On Navigation', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Turn On Navigation', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT2,
 				'multiple' => false,
 				'options' => [
-					'0' => __( 'No', 'DIRECTORYPRESS' ),
-					'1' => __( 'Yes', 'DIRECTORYPRESS' ),
+					'0' => esc_html__( 'No', 'DIRECTORYPRESS' ),
+					'1' => esc_html__( 'Yes', 'DIRECTORYPRESS' ),
 				],
 				'default' => 0,
 			]
@@ -506,7 +506,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'delay',
 			[
-				'label' => __( 'Delay', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Delay', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::NUMBER,
 				//'label_block' => true,
 				'min' => 100,
@@ -522,17 +522,17 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'style_section',
 			[
-				'label' => __( 'Style', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Style', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
 		);
 		$this->add_control(
 			'grid_thumb_dimension',
 			[
-				'label' => __( 'Grid Thumbnail Dimension', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Grid Thumbnail Dimension', 'DIRECTORYPRESS' ),
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::IMAGE_DIMENSIONS,
-				'description' => __( 'Crop the original image size to any custom size. Set custom width or height to keep the original size ratio.', 'DIRECTORYPRESS' ),
+				'description' => esc_html__( 'Crop the original image size to any custom size. Set custom width or height to keep the original size ratio.', 'DIRECTORYPRESS' ),
 				'default' => [
 					'width' => '',
 					'height' => '',
@@ -542,10 +542,10 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'grid_padding',
 			[
-				'label' => __( 'Grid Column Gap', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Grid Column Gap', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::NUMBER,
 				//'label_block' => true,
-				'description' => __( 'Padding would effect grid item left and right, a 15px value means 30px gap between items', 'DIRECTORYPRESS' ),
+				'description' => esc_html__( 'Padding would effect grid item left and right, a 15px value means 30px gap between items', 'DIRECTORYPRESS' ),
 				'min' => 0,
 				'max' => 50,
 				'step' => 1,
@@ -555,7 +555,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'grid_margin_bottom',
 			[
-				'label' => __( 'Grid Column margin bottom', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Grid Column margin bottom', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range' => [
@@ -578,7 +578,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name' => 'item_title_typography',
-				'label' => __( 'Title Typography', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Title Typography', 'DIRECTORYPRESS' ),
 				'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 				'selector' => '{{WRAPPER}} .directorypress-listing .directorypress-listing-item-holder .directorypress-listing-text-content-wrap .directorypress-listing-title h2 a',
 			]
@@ -588,14 +588,14 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_tab(
 			'listing_item_style_tab_normal',
 			array(
-				'label' => __( 'Normal', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Normal', 'DIRECTORYPRESS' ),
 			)
 		);
 
 		$this->add_control(
 			'item_title_color',
 			[
-				'label' => __( 'Title Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Title Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} header.directorypress-listing-title' => 'color: {{VALUE}}',
@@ -606,7 +606,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'item_title_background_color',
 			array(
-				'label' => __( 'Content wrapper Background', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Content wrapper Background', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .directorypress-listing-text-content-wrap' => 'background-color: {{VALUE}};',
@@ -620,14 +620,14 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_tab(
 			'listing_item_style_tab_hover',
 			array(
-				'label' => __( 'Hover', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Hover', 'DIRECTORYPRESS' ),
 			)
 		);
 
 		$this->add_control(
 			'item_title_color_hover',
 			[
-				'label' => __( 'Title Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Title Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .directorypress-listing-item-holder:hover header.directorypress-listing-title' => 'color: {{VALUE}}',
@@ -638,7 +638,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'item_title_background_color_hover',
 			array(
-				'label' => __( 'Content wrapper Background', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Content wrapper Background', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .directorypress-listing-item-holder:hover .directorypress-listing-text-content-wrap' => 'background-color: {{VALUE}};',
@@ -655,7 +655,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'slider_arrow_section',
 			[
-				'label' => __( 'Slider Arrows', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Slider Arrows', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -708,7 +708,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'slider_arrow_icon_pre',
 			[
-				'label' => __( 'Previous Arrow Icon', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Previous Arrow Icon', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::ICONS,
 				'default' => [
 					'value' => 'fas fa-chevron-left',
@@ -719,7 +719,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'slider_arrow_icon_next',
 			[
-				'label' => __( 'Next Arrow Icon', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Next Arrow Icon', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::ICONS,
 				'default' => [
 					'value' => 'fas fa-chevron-right',
@@ -731,7 +731,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name' => 'slider_arrow_typography',
-				'label' => __( 'Title Typography', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Title Typography', 'DIRECTORYPRESS' ),
 				'scheme' => \Elementor\Core\Schemes\Typography::TYPOGRAPHY_1,
 				'selector' => '{{WRAPPER}} .listing-pre, {{WRAPPER}} .listing-next',
 			]
@@ -741,14 +741,14 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_tab(
 			'slider_arrow_field_normal',
 			array(
-				'label' => __( 'Normal', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Normal', 'DIRECTORYPRESS' ),
 			)
 		);
 
 		$this->add_control(
 			'slider_arrow_color',
 			[
-				'label' => __( 'Icon Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Icon Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .listing-pre' => 'color: {{VALUE}}',
@@ -766,7 +766,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'slider_arrow_background_color',
 			array(
-				'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .listing-pre' => 'background-color: {{VALUE}};',
@@ -788,14 +788,14 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_tab(
 			'slider_arrow_field_hover',
 			array(
-				'label' => __( 'Hover', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Hover', 'DIRECTORYPRESS' ),
 			)
 		);
 
 		$this->add_control(
 			'slider_arrow_color_hover',
 			[
-				'label' => __( 'Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .listing-pre:hover' => 'color: {{VALUE}}',
@@ -806,7 +806,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'slider_arrow_background_color_hover',
 			array(
-				'label' => __( 'Background Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Background Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .listing-pre:hover' => 'background-color: {{VALUE}};',
@@ -826,7 +826,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'slider_arrow_border_color_hover',
 			array(
-				'label' => __( 'Border Color', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Border Color', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				//'condition' => array(
 					//'border_border!' => '',
@@ -846,7 +846,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'slider_arrow_border',
-				'label' => __( 'Border', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Border', 'DIRECTORYPRESS' ),
 				'selector' => '{{WRAPPER}} .listing-pre, {{WRAPPER}} .listing-next',
 			]
 		);
@@ -865,7 +865,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'slider_arrow_padding',
 			[
-				'label' => __( 'Padding', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Padding', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px'],
 				'default' => [
@@ -883,7 +883,7 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'slider_arrow_margin',
 			[
-				'label' => __( 'Margin', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Margin', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px'],
 				'default' => [
@@ -915,10 +915,10 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'slider_pre_arrow_position_top',
 			[
-				'label' => __( 'Previous Arrow Position Top', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Previous Arrow Position Top', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'default' => '',
-				'placeholder' => __( 'Position From Top', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Position From Top', 'DIRECTORYPRESS' ),
 				'selectors' => [
 					'{{WRAPPER}} .listing-pre' => 'top: {{VALUE}};',
 				],
@@ -927,10 +927,10 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'slider_pre_arrow_position_left',
 			[
-				'label' => __( 'Previous Arrow Position Left', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Previous Arrow Position Left', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'default' => '',
-				'placeholder' => __( 'Position From Left', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Position From Left', 'DIRECTORYPRESS' ),
 				'selectors' => [
 					'{{WRAPPER}} .listing-pre' => 'left: {{VALUE}};',
 				],
@@ -939,10 +939,10 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'slider_pre_arrow_position_bottom',
 			[
-				'label' => __( 'Previous Arrow Position Bottom', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Previous Arrow Position Bottom', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'default' => '',
-				'placeholder' => __( 'Position From Bottom', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Position From Bottom', 'DIRECTORYPRESS' ),
 				'selectors' => [
 					'{{WRAPPER}} .listing-pre' => 'bottom: {{VALUE}};',
 				],
@@ -951,10 +951,10 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'slider_pre_arrow_position_right',
 			[
-				'label' => __( 'Previous Arrow Position Right', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Previous Arrow Position Right', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'default' => '',
-				'placeholder' => __( 'Position From Right', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Position From Right', 'DIRECTORYPRESS' ),
 				'selectors' => [
 					'{{WRAPPER}} .listing-pre' => 'right: {{VALUE}};',
 				],
@@ -963,10 +963,10 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'slider_next_arrow_position_top',
 			[
-				'label' => __( 'Next Arrow Position Top', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Next Arrow Position Top', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'default' => '',
-				'placeholder' => __( 'Position From Top', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Position From Top', 'DIRECTORYPRESS' ),
 				'selectors' => [
 					'{{WRAPPER}} .listing-next' => 'top: {{VALUE}};',
 				],
@@ -975,10 +975,10 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'slider_next_arrow_position_left',
 			[
-				'label' => __( 'Next Arrow Position Left', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Next Arrow Position Left', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'default' => '',
-				'placeholder' => __( 'Position From Left', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Position From Left', 'DIRECTORYPRESS' ),
 				'selectors' => [
 					'{{WRAPPER}} .listing-next' => 'left: {{VALUE}};',
 				],
@@ -987,10 +987,10 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'slider_next_arrow_position_bottom',
 			[
-				'label' => __( 'Next Arrow Position Bottom', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Next Arrow Position Bottom', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'default' => '',
-				'placeholder' => __( 'Position From Bottom', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Position From Bottom', 'DIRECTORYPRESS' ),
 				'selectors' => [
 					'{{WRAPPER}} .listing-next' => 'bottom: {{VALUE}};',
 				],
@@ -999,10 +999,10 @@ class DirectoryPress_Elementor_Listing_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'slider_next_arrow_position_right',
 			[
-				'label' => __( 'Next Arrow Position Right', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Next Arrow Position Right', 'DIRECTORYPRESS' ),
 				'type' => \Elementor\Controls_Manager::TEXT,
 				'default' => '',
-				'placeholder' => __( 'Position From Right', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Position From Right', 'DIRECTORYPRESS' ),
 				'selectors' => [
 					'{{WRAPPER}} .listing-next' => 'right: {{VALUE}};',
 				],

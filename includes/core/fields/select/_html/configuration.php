@@ -4,7 +4,7 @@
 		"use strict";
 	
 		$(function() {
-			var max_index = <?php echo ((count(array_keys($field->selection_items)) ? max(array_keys($field->selection_items)) : 1)); ?>;
+			var max_index = <?php echo ((count(array_keys($field->selection_items)) ? esc_attr(max(array_keys($field->selection_items))) : 1)); ?>;
 			$("#add_selection_item").click(function() {
 				max_index = max_index+1;
 				$("#selection_items_wrapper").append('<div class="selection_item clearfix"><span class="far fa-trash-alt directorypress-delete-selection-item"></span><input name="selection_items['+max_index+']" type="text" class="regular-text" value="" placeholder="text"/><span class="fas fa-arrows-alt directorypress-move-label"></span></div>');
@@ -39,7 +39,7 @@
 				//do_action('directorypress_select_field_configuration_html', $field); 
 				if($field->type == 'checkbox'){$field->add_configuration_options($field); }
 			?>
-			<p><label><?php _e('Selection items:', 'DIRECTORYPRESS'); ?></label></p>
+			<p><label><?php esc_html_e('Selection items:', 'DIRECTORYPRESS'); ?></label></p>
 					
 			<div id="selection_items_wrapper" class="field-holder">
 				<?php if (count($field->selection_items)): ?>

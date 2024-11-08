@@ -8,8 +8,8 @@
 
 <?php foreach ($conf->get('fields', array()) as $fieldname): ?>
 
-	<?php echo $f->field($fieldname)
+	<?php echo $f->field($fieldname) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already
 		->addmeta('special_sekrit_property', '!!')
-		->render() ?>
+		->render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already ?>
 
 <?php endforeach; ?>

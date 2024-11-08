@@ -1,8 +1,9 @@
 <?php
  
 class DirectoryPress_Elementor_Widget_Settings {
-	
-	
+	public $widget;
+	public $postid;
+	public $widget_type;
 	public function __construct( $postid, $widget_type ) {
 		
 		

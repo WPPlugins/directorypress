@@ -13,7 +13,7 @@ class directorypress_terms_validator {
 	public function taxonomy_columns($original_columns) {
 		$new_columns = $original_columns;
 		array_splice($new_columns, 4);
-		$new_columns['directorypress_category_configuration'] = __('Configuration', 'W2DC');
+		$new_columns['directorypress_category_configuration'] = esc_html__('Configuration', 'W2DC');
 		return array_merge($new_columns, $original_columns);
 	}
 	
@@ -21,7 +21,7 @@ class directorypress_terms_validator {
 		
 		if ($column_name == 'directorypress_category_configuration') {
 			//$url = $this->get_featured_image_url($term_id);
-			return $row . '<a class="directorypress-terms-admin-configuration" href="#" term_id="'.$term_id.'" data-bs-toggle="modal" data-bs-target="#directorypress_terms_configure">'. __("Configure", "DIRECTORYPRESS") . '</a>';
+			return $row . '<a class="directorypress-terms-admin-configuration" href="#" term_id="'.$term_id.'" data-bs-toggle="modal" data-bs-target="#directorypress_terms_configure">'. esc_html__("Configure", "DIRECTORYPRESS") . '</a>';
 		}
 		
 		return $row;
@@ -58,10 +58,10 @@ class directorypress_terms_validator {
 			!array_filter($postarr[DIRECTORYPRESS_CATEGORIES_TAX])
 			)
 		){
-			$errors[] = __('Select at least one category!', 'DIRECTORYPRESS');
+			$errors[] = esc_html__('Select at least one category!', 'DIRECTORYPRESS');
 		}
 		if (isset($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) && is_array($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) && count($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) > $package->category_number_allowed && $directorypress_object->fields->get_field_by_slug('categories_list')->is_multiselect){
-			$errors[] = __('You can not select categories more than!', 'DIRECTORYPRESS').' '. $package->category_number_allowed;
+			$errors[] = esc_html__('You can not select categories more than!', 'DIRECTORYPRESS').' '. $package->category_number_allowed;
 		}
 		if (isset($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) && is_array($postarr[DIRECTORYPRESS_CATEGORIES_TAX])) {
 			if($directorypress_object->fields->get_field_by_slug('categories_list')->is_multiselect){
@@ -71,7 +71,7 @@ class directorypress_terms_validator {
 			}
 			
 			if ($package->selected_categories && array_diff($postarr[DIRECTORYPRESS_CATEGORIES_TAX], $package->selected_categories)){
-				$errors[] = __('Sorry, you can not choose some categories for this package!', 'DIRECTORYPRESS');
+				$errors[] = esc_html__('Sorry, you can not choose some categories for this package!', 'DIRECTORYPRESS');
 			}
 			$post_categories_ids = $postarr[DIRECTORYPRESS_CATEGORIES_TAX];
 		} else{
@@ -93,16 +93,16 @@ class directorypress_terms_validator {
 			!array_filter($postarr[DIRECTORYPRESS_CATEGORIES_TAX])
 			)
 		){
-			$errors[] = __('Select at least one category!', 'DIRECTORYPRESS');
+			$errors[] = esc_html__('Select at least one category!', 'DIRECTORYPRESS');
 		}
 		//if (isset($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) && is_array($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) && count($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) > $package->category_number_allowed){
-		//	$errors[] = __('You can not select categories more than!', 'DIRECTORYPRESS').' '. $package->category_number_allowed;
+		//	$errors[] = esc_html__('You can not select categories more than!', 'DIRECTORYPRESS').' '. $package->category_number_allowed;
 		//}
 		if (isset($postarr[DIRECTORYPRESS_CATEGORIES_TAX]) && is_array($postarr[DIRECTORYPRESS_CATEGORIES_TAX])) {
 			$postarr[DIRECTORYPRESS_CATEGORIES_TAX] = array_slice($postarr[DIRECTORYPRESS_CATEGORIES_TAX], 0, 5, true);
 			
 			if ($package->selected_categories && array_diff($postarr[DIRECTORYPRESS_CATEGORIES_TAX], $package->selected_categories)){
-				$errors[] = __('Sorry, you can not choose some categories for this package!', 'DIRECTORYPRESS');
+				$errors[] = esc_html__('Sorry, you can not choose some categories for this package!', 'DIRECTORYPRESS');
 			}
 			$post_categories_ids = $postarr[DIRECTORYPRESS_CATEGORIES_TAX];
 		} else{
@@ -124,15 +124,15 @@ class directorypress_terms_validator {
 			!count($postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX])
 			)
 		){
-			$errors[] = __('Select at least one category!', 'DIRECTORYPRESS');
+			$errors[] = esc_html__('Select at least one category!', 'DIRECTORYPRESS');
 		}
 		if (isset($postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX]) && is_array($postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX]) && count($postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX]) > $package->category_number_allowed){
-			$errors[] = sprintf(__('Maximum %s categories allowed, %s provided!', 'DIRECTORYPRESS'), $package->category_number_allowed, count($postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX]));
+			$errors[] = sprintf(esc_html__('Maximum %s categories allowed, %s provided!', 'DIRECTORYPRESS'), $package->category_number_allowed, count($postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX]));
 		}elseif (isset($postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX]) && is_array($postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX])  && count($postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX]) <= $package->category_number_allowed) {
 			$postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX] = array_slice($postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX], 0, $package->category_number_allowed, true);
 			
 			if ($package->selected_categories && array_diff($postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX], $package->selected_categories)){
-				$errors[] = __('Sorry, you can not choose some categories for this package!', 'DIRECTORYPRESS');
+				$errors[] = esc_html__('Sorry, you can not choose some categories for this package!', 'DIRECTORYPRESS');
 			}
 			$post_categories_ids = $postarr['tax_input'][DIRECTORYPRESS_CATEGORIES_TAX];
 		} else{
@@ -171,8 +171,8 @@ class directorypress_terms_validator {
 					array(
 							'package_categories_array' => $listing->package->selected_categories,
 							'package_categories_number' => $categories_number,
-							'package_categories_notice_disallowed' => __('Sorry, you can not choose this category for this level!', 'DIRECTORYPRESS'),
-							'package_categories_notice_number' => sprintf(__('Sorry, you can not choose more than %d categories!', 'DIRECTORYPRESS'), $categories_number)
+							'package_categories_notice_disallowed' => esc_html__('Sorry, you can not choose this category for this level!', 'DIRECTORYPRESS'),
+							'package_categories_notice_number' => sprintf(esc_html__('Sorry, you can not choose more than %d categories!', 'DIRECTORYPRESS'), $categories_number)
 					)
 			);
 		}

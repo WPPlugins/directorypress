@@ -13,7 +13,7 @@
 			
 			$term_count = $instance->getCount($term);
 			echo '<div class="terms-list-item">';
-					echo '<a href="' . get_term_link($term) . '" title="' . esc_attr($term->name) . esc_attr($term_count) . '">'. esc_html($term->name) .'</a>';
+					echo '<a href="' . esc_url(get_term_link($term)) . '" title="' . esc_attr($term->name) . esc_attr($term_count) . '">'. esc_html($term->name) .'</a>';
 			echo '</div>';
 			
 			$counter++;

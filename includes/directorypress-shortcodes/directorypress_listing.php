@@ -2,7 +2,8 @@
 
 class directorypress_listings_handler extends directorypress_public {
 	public $directorypress_client = 'directorypress_listings_handler';
-
+	public $listings_view_type;
+	public $listing_view;
 	public function init($args = array()) {
 		global $directorypress_object, $DIRECTORYPRESS_ADIMN_SETTINGS;
 		

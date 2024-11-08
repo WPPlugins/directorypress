@@ -15,6 +15,6 @@
 	</p>
 	<div class="input-group">
 		<span class="input-group-addon"><i class="fas fa-at"></i></span>
-		<input type="text" name="directorypress-field-input-<?php echo esc_attr($field->id); ?>" class="form-control" placeholder="<?php _e('Provide Email Address', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->value); ?>" />
+		<input type="text" name="directorypress-field-input-<?php echo esc_attr($field->id); ?>" class="form-control" placeholder="<?php esc_html_e('Provide Email Address', 'DIRECTORYPRESS'); ?>" value="<?php echo esc_attr($field->value); ?>" />
 	</div>
 </div>

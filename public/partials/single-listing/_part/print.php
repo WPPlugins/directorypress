@@ -76,7 +76,7 @@ else
 				<div class="directorypress-listing-text-content-wrap entry-content">
 					<?php do_action('directorypress_listing_pre_content_html', $listing); ?>
 
-					<em class="directorypress-listing-date"><?php echo get_the_date(); ?> <?php echo get_the_time(); ?></em>
+					<em class="directorypress-listing-date"><?php echo get_the_date(); ?> <?php echo esc_html(get_the_time()); ?></em>
 
 					<?php $listing->display_content_fields(true); ?>
 					
@@ -91,13 +91,13 @@ else
 				<div class="clear_float"></div>
 				<?php if (directorypress_has_map()): ?>
 					<?php if ($listing->is_map() && $listing->locations): ?>
-					<h2><?php _e('Map', 'DIRECTORYPRESS'); ?></h2>
+					<h2><?php esc_html_e('Map', 'DIRECTORYPRESS'); ?></h2>
 					<?php $listing->display_map($public_handler->hash, false, true); ?>
 					<?php endif; ?>
 				<?php endif; ?>
 				
 				<?php if (count($listing->images) > 1): ?>
-				<h2><?php _e('Images', 'DIRECTORYPRESS'); ?> (<?php echo count($listing->images); ?>)</h2>
+				<h2><?php esc_html_e('Images', 'DIRECTORYPRESS'); ?> (<?php echo count($listing->images); ?>)</h2>
 				<?php foreach ($listing->images AS $attachment_id=>$image): ?>
 					<?php $src_thumbnail = wp_get_attachment_image_src($attachment_id,'large'); ?>
 					<div style="margin: 10px">
@@ -109,8 +109,8 @@ else
 				<?php if (get_comments_number()): ?>
 				<h2 class="comments-title">
 					<?php
-						printf(_n('One thought on &ldquo;%2$s&rdquo;', '%1$s thoughts on &ldquo;%2$s&rdquo;', get_comments_number(), 'DIRECTORYPRESS'),
-							number_format_i18n(get_comments_number()), '<span>' . get_the_title() . '</span>');
+						printf(esc_html(_n('One thought on &ldquo;%2$s&rdquo;', '%1$s thoughts on &ldquo;%2$s&rdquo;', get_comments_number(), 'DIRECTORYPRESS')),
+							esc_attr(number_format_i18n(get_comments_number())), '<span>' . esc_attr(get_the_title()) . '</span>');
 					?>
 				</h2>
 				<ol class="commentlist">

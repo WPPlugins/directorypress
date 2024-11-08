@@ -16,7 +16,7 @@ class DirectoryPress_Elementor_Main_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Directory', 'DIRECTORYPRESS' );
+		return esc_html__( 'Directory', 'DIRECTORYPRESS' );
 	}
 
 	public function get_icon() {
@@ -34,48 +34,48 @@ class DirectoryPress_Elementor_Main_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'setting_section',
 			[
-				'label' => __( 'Setting', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Setting', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 			]
 		);
 		$this->add_control(
 			'archive_top_banner',
 			[
-				'label' => __( 'Top Ads Banner', 'plugin-domain' ),
+				'label' => esc_html__( 'Top Ads Banner', 'plugin-domain' ),
 				'type' => \Elementor\Controls_Manager::WYSIWYG,
-				'placeholder' => __( 'Insert your banner', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Insert your banner', 'DIRECTORYPRESS' ),
 			]
 		);
 		$this->add_control(
 			'archive_below_search_banner',
 			[
-				'label' => __( 'Ads Banner After Search Form', 'plugin-domain' ),
+				'label' => esc_html__( 'Ads Banner After Search Form', 'plugin-domain' ),
 				'type' => \Elementor\Controls_Manager::WYSIWYG,
-				'placeholder' => __( 'Insert your banner', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Insert your banner', 'DIRECTORYPRESS' ),
 			]
 		);
 		$this->add_control(
 			'archive_below_category_banner',
 			[
-				'label' => __( 'Ads Banner After Category Section', 'plugin-domain' ),
+				'label' => esc_html__( 'Ads Banner After Category Section', 'plugin-domain' ),
 				'type' => \Elementor\Controls_Manager::WYSIWYG,
-				'placeholder' => __( 'Insert your banner', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Insert your banner', 'DIRECTORYPRESS' ),
 			]
 		);
 		$this->add_control(
 			'archive_below_locations_banner',
 			[
-				'label' => __( 'Ads Banner After Locations Section', 'plugin-domain' ),
+				'label' => esc_html__( 'Ads Banner After Locations Section', 'plugin-domain' ),
 				'type' => \Elementor\Controls_Manager::WYSIWYG,
-				'placeholder' => __( 'Insert your banner', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Insert your banner', 'DIRECTORYPRESS' ),
 			]
 		);
 		$this->add_control(
 			'archive_below_listings_banner',
 			[
-				'label' => __( 'Ads Banner After Listings Section', 'plugin-domain' ),
+				'label' => esc_html__( 'Ads Banner After Listings Section', 'plugin-domain' ),
 				'type' => \Elementor\Controls_Manager::WYSIWYG,
-				'placeholder' => __( 'Insert your banner', 'DIRECTORYPRESS' ),
+				'placeholder' => esc_html__( 'Insert your banner', 'DIRECTORYPRESS' ),
 			]
 		);
 		$this->end_controls_section();
@@ -84,14 +84,14 @@ class DirectoryPress_Elementor_Main_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'content_section',
 			[
-				'label' => __( 'Content', 'DIRECTORYPRESS' ),
+				'label' => esc_html__( 'Content', 'DIRECTORYPRESS' ),
 				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
 			]
 		);
 		$this->add_control(
 			'directorytype',
 			[
-				'label' => __( 'Select Directory Type', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Select Directory Type', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT2,
 				'multiple' => false,
@@ -102,7 +102,7 @@ class DirectoryPress_Elementor_Main_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'search_fields',
 			[
-				'label' => __( 'Select Specific Fields', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Select Specific Fields', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT2,
 				'multiple' => true,
@@ -114,7 +114,7 @@ class DirectoryPress_Elementor_Main_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'search_fields_advanced',
 			[
-				'label' => __( 'Select Specific Fields For Advanced Panel', 'DIRECTORYPRESS' ), 
+				'label' => esc_html__( 'Select Specific Fields For Advanced Panel', 'DIRECTORYPRESS' ), 
 				'label_block' => true,
 				'type' => \Elementor\Controls_Manager::SELECT2,
 				'multiple' => true,

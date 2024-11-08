@@ -76,8 +76,8 @@ function archive_tags_page_function($public_handler, $search_args, $shortcode_at
 
 				if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_breadcrumbs']) {
 					if (!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_hide_home_link_breadcrumb'])
-						$public_handler->breadcrumbs[] = '<a href="' . directorypress_directorytype_url() . '">' . __('Home', 'DIRECTORYPRESS') . '</a>';
-					$public_handler->breadcrumbs[] = '<a href="' . get_term_link($tag_object->slug, DIRECTORYPRESS_TAGS_TAX) . '" title="' . esc_attr(sprintf(__('View all listings in %s', 'DIRECTORYPRESS'), $tag_object->name)) . '">' . $tag_object->name . '</a>';
+						$public_handler->breadcrumbs[] = '<a href="' . directorypress_directorytype_url() . '">' . esc_html__('Home', 'DIRECTORYPRESS') . '</a>';
+					$public_handler->breadcrumbs[] = '<a href="' . get_term_link($tag_object->slug, DIRECTORYPRESS_TAGS_TAX) . '" title="' . esc_attr(sprintf(esc_html__('View all listings in %s', 'DIRECTORYPRESS'), $tag_object->name)) . '">' . $tag_object->name . '</a>';
 				}
 				
 				$public_handler->base_url = get_term_link($tag_object, DIRECTORYPRESS_TAGS_TAX);

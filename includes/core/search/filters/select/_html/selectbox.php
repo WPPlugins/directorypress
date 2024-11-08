@@ -7,7 +7,7 @@
 			echo '<div class="search-field-content-wrapper">';
 				echo '<select name="field_'. esc_attr($search_field->field->slug) .'" class="search-field-content-wrapper cs-select cs-skin-elastic directorypress-select2" style="width: 100%;">';
 					echo '<option value="" '. esc_attr($disable) .'>';
-						printf(esc_html__('- Select %s -', 'DIRECTORYPRESS'), $search_field->field->name);
+						printf(esc_html__('- Select %s -', 'DIRECTORYPRESS'), esc_attr($search_field->field->name));
 					echo '</option>';
 					foreach ($search_field->field->selection_items AS $key=>$item):
 						$selected = (in_array((string)$key, $search_field->value, true))? 'selected' : '';

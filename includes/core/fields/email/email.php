@@ -48,7 +48,7 @@ class directorypress_field_email extends directorypress_field {
 	public function validate_csv_values($value, &$errors) {
 		$validation = new directorypress_form_validation();
 		if (!$validation->valid_email($value))
-			$errors[] = __("Email field is invalid", "DIRECTORYPRESS");
+			$errors[] = esc_html__("Email field is invalid", "DIRECTORYPRESS");
 		return $value;
 	}
 	

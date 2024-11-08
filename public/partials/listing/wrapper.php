@@ -87,7 +87,7 @@
 										
 									$listing_inline_css = ($listing_style_to_show == 'show_grid_style')? 'style="padding-left:'. $grid_padding .'px;padding-right:'. $grid_padding .'px; margin-bottom:'. $directorypress_grid_margin_bottom .'px;"' : '';
 										
-									echo '<article id="post-'. get_the_ID() .'" class="row directorypress-listing clearfix '. esc_attr($listing_classes) .'" '. wp_kses_post($listing_inline_css) .'>';
+									echo '<article id="post-'. esc_attr(get_the_ID()) .'" class="row directorypress-listing clearfix '. esc_attr($listing_classes) .'" '. wp_kses_post($listing_inline_css) .'>';
 										echo '<div class="directorypress-listing-item-holder clearfix">';
 											$public_handler->listings[get_the_ID()]->display($public_handler);
 										echo '</div>';
@@ -107,7 +107,7 @@
 						directorypress_pagination_display($public_handler->query, $public_handler->hash, $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_more_button'], $public_handler);
 					}
 				}else{
-					printf(__('Found', "DIRECTORYPRESS") . ' <span class="badge text-bg-secondary">%d</span> %s', esc_attr($public_handler->query->found_posts), _n($public_handler->directorypress_get_directoytype_of_listing()->single, $public_handler->directorypress_get_directoytype_of_listing()->plural, $public_handler->query->found_posts));
+					printf(esc_html__('Found <span class="badge text-bg-secondary">%d</span> %s', "DIRECTORYPRESS"), esc_attr($public_handler->query->found_posts), esc_attr(_n($public_handler->directorypress_get_directoytype_of_listing()->single, $public_handler->directorypress_get_directoytype_of_listing()->plural, $public_handler->query->found_posts)));
 				}
 			echo '</div>';
 		}

@@ -8,7 +8,7 @@ abstract class directorypress_widget extends WP_Widget {
 		
 		parent::__construct($id_base, $name, $options);
 		
-		$this->addField("textfield", "title", __("Title", "DIRECTORYPRESS"));
+		$this->addField("textfield", "title", esc_html__("Title", "DIRECTORYPRESS"));
 
 		// enqueue scripts and styles only for directorytype widgets and when "Show only on directorytype pages" setting is OFF or this setting does not exist for this widget
 		add_action('wp_enqueue_scripts', array($this, 'wp_enqueue_scripts'));
@@ -120,19 +120,19 @@ abstract class directorypress_widget extends WP_Widget {
 	
 	public function renderLabel($field, $id){
 		if (!empty($field->label)) {
-			echo "<label for=\"{$id}\">" . esc_html($field->label) . "</label>";
+			echo '<label for="'. esc_attr($id) .'">' . esc_html($field->label) . '</label>';
 		}
 	}
 
 	public function renderDescription($field){
 		if (!empty($field->description)) {
-			echo "<span class=\"directorypress-widget-description\">" . esc_html($field->description) . "</span>";
+			echo '<span class="directorypress-widget-description">' . esc_html($field->description) . '</span>';
 		}
 	}
 
 	public function renderDependency($field){
 		if ($field->dependency) {
-			echo "<span class=\"directorypress-widget-dependency\" data-dependency-element=\"{$field->dependency['element']}\" data-dependency-value=\"{$field->dependency['value']}\"></span>";
+			echo '<span class="directorypress-widget-dependency" data-dependency-element="'. esc_attr($field->dependency['element']) .'" data-dependency-value="'. esc_attr($field->dependency['value']) .'"></span>';
 		}
 	}
 
@@ -142,11 +142,11 @@ abstract class directorypress_widget extends WP_Widget {
 				$value = isset($instance[$field->name]) ? $instance[$field->name] : $field->std;
 				if (is_array($value)) {
 					if ($field->name == $original_field->dependency['element'] && !in_array($original_field->dependency['value'], $value)) {
-						return "style=\"display:none\"";
+						return 'style="display:none"';
 					}
 				} else {
 					if ($field->name == $original_field->dependency['element'] && $value != $original_field->dependency['value']) {
-						return "style=\"display:none\"";
+						return 'style="display:none"';
 					}
 				}
 			}
@@ -184,7 +184,7 @@ abstract class directorypress_widget extends WP_Widget {
 		foreach($this->fields as $key => $field){
 			$field = (object) $field;
 			
-			$method_name = "render_{$field->type}_field";
+			$method_name = 'render_'. $field->type .'_field';
 			
 			$this->$method_name($field, $instance);
 		}
@@ -201,12 +201,12 @@ abstract class directorypress_widget extends WP_Widget {
 		$name = $this->get_field_name($field->name);
 		$value = isset($instance[$field->name]) ? esc_attr($instance[$field->name]) : $field->std;
 		
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
-		echo "<input class=\"widefat\" id=\"{$id}\" name=\"{$name}\" type=\"text\" value=\"{$value}\" />";
+		echo '<input class="widefat" id="'. esc_attr($id) .'" name="'. esc_attr($name) .'" type="text" value="'. esc_attr($value) .'" />';
 		$this->renderDescription($field);
-		echo "</p>";
+		echo '</p>';
 	}
 	
 	public function render_hidden_field($field, $instance) {
@@ -214,7 +214,7 @@ abstract class directorypress_widget extends WP_Widget {
 		$name = $this->get_field_name($field->name);
 		$value = isset($instance[$field->name]) ? esc_attr($instance[$field->name]) : $field->std;
 		
-		echo "<input id=\"{$id}\" name=\"{$name}\" type=\"hidden\" value=\"{$value}\" />";
+		echo '<input id="'. esc_attr($id) .'" name="'. esc_attr($name) .'" type="hidden" value="'. esc_attr($value) .'" />';
 	}
 
 	public function render_dropdown_field($field, $instance) {
@@ -223,26 +223,26 @@ abstract class directorypress_widget extends WP_Widget {
 		$value = isset($instance[$field->name]) ? esc_attr($instance[$field->name]) : null;
 		$std = $field->std;
 		
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
-		echo "<select class=\"widefat\" id=\"{$id}\" name=\"{$name}\" class=\"widefat directorypress-widget-select-control\" data-original-name=\"{$field->name}\">";
+		echo '<select id="'. esc_attr($id) .'" name="'. esc_attr($name) .'" class="widefat directorypress-widget-select-control" data-original-name="'. esc_attr($field->name) .'">';
 		foreach ($field->options as $label=>$option_val){
 			if (is_int($label)) {
 				$label = $option_val;
 			}
 
 			if ((!is_null($value) && $option_val == $value) || (is_null($value) && $option_val === $std)) {
-				$selected = " selected=\"selected\"";
+				$selected = ' selected="selected"';
 			} else {
-				$selected = "";
+				$selected = '';
 			}
 			
-			echo "<option value=\"{$option_val}\"{$selected}>{$label}</option>";
+			echo '<option value="'. esc_attr($option_val) .'"'. esc_attr($selected) .'>'. esc_html($label) .'</option>';
 		}
-		echo "</select>";
+		echo '</select>';
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 	
 	public function render_textarea_field($field, $instance) {
@@ -250,12 +250,12 @@ abstract class directorypress_widget extends WP_Widget {
 		$name = $this->get_field_name($field->name);
 		$value = isset($instance[$field->name]) ? esc_attr($instance[$field->name]) : $field->std;
 		
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
-		echo "<textarea id=\"{$id}\" name=\"{$name}\" style=\"display:block;width:100%;\">{$value}</textarea>";
+		echo '<textarea id="'. esc_attr($id) .'" name="'. esc_attr($name) .'" style="display:block;width:100%;">'. esc_html($value) .'</textarea>';
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 
 	public function render_mapstyle_field($field, $instance) {
@@ -263,18 +263,18 @@ abstract class directorypress_widget extends WP_Widget {
 		$name = $this->get_field_name($field->name);
 		$value = isset($instance[$field->name]) ? $instance[$field->name] : 0;
 			
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
 
-		echo "<select id=\"{$id}\" name=\"{$name}\" class=\"widefat directorypress-widget-select-control\">";
-		echo "<option value=\"0\" " . selected($value, 0) . ">" . __('Default', 'DIRECTORYPRESS') . "</option>";
+		echo '<select id="'. esc_attr($id) .'" name="'. esc_attr($name) .'" class="widefat directorypress-widget-select-control">';
+		echo '<option value="0" '. selected($value, 0) .'>'. esc_html__('Default', 'DIRECTORYPRESS') .'</option>';
 		foreach (directorypress_map_styles() AS $style_name=>$style) {
-			echo "<option value=\"{$style_name}\" " . selected($value, $style_name) . ">{$style_name}</option>";
+			echo '<option value="'. esc_attr($style_name) .'" '. esc_attr(selected($value, $style_name)) .'>'. esc_html($style_name) .'</option>';
 		}
-		echo "</select>";
+		echo '</select>';
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 	
 	public function render_ordering_field($field, $instance) {
@@ -284,22 +284,22 @@ abstract class directorypress_widget extends WP_Widget {
 		
 		$ordering = directorypress_sorting_options();
 		//var_dump($ordering);
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
 		//print_r($ordering);
-		echo "<select id=\"{$id}\" name=\"{$name}\" class=\"widefat directorypress-widget-select-control\">";
-		echo "<option value=\"\" " . selected($value, '', false) . ">" . __('Default', 'DIRECTORYPRESS') . "</option>";
+		echo '<select id="'. esc_attr($id) .'" name="'. esc_attr($name) .'" class="widefat directorypress-widget-select-control">';
+		echo '<option value="" '. esc_attr(selected($value, '', false)) .'>'. esc_html__('Default', 'DIRECTORYPRESS') .'</option>';
 		foreach ($ordering AS $key=>$label) {
 			//$value = $ordering_item['value'];
 			//$label = $ordering_item['label'];
 			
-			echo "<option value=\"{$key}\" " . selected($value, $key) . ">{$label}</option>";
+			echo '<option value="'. esc_attr($key) .'" '. esc_attr(selected($value, $key)) .'>'. esc_html($label) .'</option>';
 		
 		}
-		echo "</select>";
+		echo '</select>';
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 	
 	public function render_packages_field($field, $instance) {
@@ -314,21 +314,21 @@ abstract class directorypress_widget extends WP_Widget {
 		$value = isset($instance[$field->name]) ? $instance[$field->name] : 0;
 		
 		$this->outputJSforMultipleDropBox();
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
 	
-		echo "<select id=\"{$name}" . ($multiple ? "_select" : "") . "\" name=\"{$name}" . ($multiple ? "_select" : "") . "\" " . ($multiple ? "multiple=\"multiple\" class=\"widefat directorypress-widget-select-multiple-control\"" : "class=\"widefat directorypress-widget-select-control\"") . " data-original-name=\"{$field->name}\">";
-		echo "<option value=\"0\" " . selected($value, 0) . ">" . __('- All packages -', 'DIRECTORYPRESS') . "</option>";
+		echo '<select id="'. esc_attr($name) . ($multiple ? '_select' : '') .'" name="'. esc_attr($name) . ($multiple ? '_select' : '') .'" '. ($multiple ? 'multiple="multiple" class="widefat directorypress-widget-select-multiple-control"' : 'class="widefat directorypress-widget-select-control"') .' data-original-name="'. esc_attr($field->name) .'">';
+		echo '<option value="0" '. selected($value, 0) .'>'. esc_html__('- All packages -', 'DIRECTORYPRESS') .'</option>';
 		foreach ($directorypress_object->packages->packages_array AS $package) {
-			echo "<option value=\"{$package->id}\" " . (in_array($package->id, explode(',', $value)) ? "selected=\"selected\"" : "") . ">{$package->name}</option>";
+			echo '<option value="'. esc_attr($package->id) .'" '. (in_array($package->id, explode(',', $value)) ? 'selected="selected"' : '') .'>'. esc_html($package->name) .'</option>';
 		}
-		echo "</select>";
+		echo '</select>';
 		if ($multiple) {
-			echo "<input type=\"hidden\" id=\"{$name}\" name=\"{$name}\" value=\"{$value}\" />";
+			echo '<input type="hidden" id="'. esc_attr($name) .'" name="'. esc_attr($name) .'" value="'. esc_attr($value) .'" />';
 		}
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 	
 	public function render_directorytypes_field($field, $instance) {
@@ -344,20 +344,20 @@ abstract class directorypress_widget extends WP_Widget {
 			$value = isset($instance[$field->name]) ? $instance[$field->name] : 0;
 			
 			$this->outputJSforMultipleDropBox();
-			echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+			echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 			$this->renderDependency($field);
 			$this->renderLabel($field, $id);
-			echo "<select id=\"{$name}" . ($multiple ? "_select" : "") . "\" name=\"{$name}" . ($multiple ? "_select" : "") . "\" " . ($multiple ? "multiple=\"multiple\" class=\"widefat directorypress-widget-select-multiple-control\"" : "class=\"widefat directorypress-widget-select-control\"") . ">";
-			echo "<option value=\"0\" " . selected($value, 0) . ">" . __('- Auto -', 'DIRECTORYPRESS') . "</option>";
+			echo '<select id="'. esc_attr($name) . ($multiple ? '_select' : '') .'" name="'. esc_attr($name) . ($multiple ? '_select' : '') .'" '. ($multiple ? 'multiple="multiple" class="widefat directorypress-widget-select-multiple-control"' : 'class="widefat directorypress-widget-select-control"') .'>';
+			echo '<option value="0" '. selected($value, 0) .'>'. esc_html__('- Auto -', 'DIRECTORYPRESS') .'</option>';
 			foreach ($directorypress_object->directorytypes->directorypress_array_of_directorytypes AS $directorytype) {
-				echo "<option value=\"{$directorytype->id}\" " . (in_array($directorytype->id, explode(',', $value)) ? "selected=\"selected\"" : "") . ">{$directorytype->name}</option>";
+				echo '<option value="'. esc_attr($directorytype->id) .'" '. (in_array($directorytype->id, explode(',', $value)) ? 'selected="selected"' : '') .'>'. esc_html($directorytype->name) .'</option>';
 			}
-			echo "</select>";
+			echo '</select>';
 			if ($multiple) {
-				echo "<input type=\"hidden\" id=\"{$name}\" name=\"{$name}\" value=\"{$value}\" />";
+				echo '<input type="hidden" id="'. esc_attr($name) .'" name="'. esc_attr($name) .'" value="'. esc_attr($value) .'" />';
 			}
 			$this->renderDescription($field, $id);
-			echo "</p>";
+			echo '</p>';
 		}
 	}
 	
@@ -371,20 +371,20 @@ abstract class directorypress_widget extends WP_Widget {
 		$value = isset($instance[$field->name]) ? $instance[$field->name] : '';
 		
 		$this->outputJSforMultipleDropBox();
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
-		echo "<select id=\"{$name}" . ($multiple ? "_select" : "") . "\" name=\"{$name}" . ($multiple ? "_select" : "") . "\" " . ($multiple ? "multiple=\"multiple\" class=\"widefat directorypress-widget-select-multiple-control\"" : "class=\"widefat directorypress-widget-select-control\"") . ">";
-		echo "<option value=\"\" " . selected($value, '') . ">" . __('- No category selected -', 'DIRECTORYPRESS') . "</option>";
+		echo '<select id="'. esc_attr($name) . ($multiple ? '_select' : '') .'" name="'. esc_attr($name) . ($multiple ? '_select' : '') .'" '. ($multiple ? 'multiple="multiple" class="widefat directorypress-widget-select-multiple-control"' : 'class="widefat directorypress-widget-select-control"') .'>';
+		echo '<option value="" '. selected($value, '') .'>'. esc_html__('- No category selected -', 'DIRECTORYPRESS') .'</option>';
 		ob_start();
 		directorypress_renderOptionsTerms(DIRECTORYPRESS_CATEGORIES_TAX, 0, explode(',', $value));
-		echo ob_get_clean();
-		echo "</select>";
+		echo ob_get_clean(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already
+		echo '</select>';
 		if ($multiple) {
-			echo "<input type=\"hidden\" id=\"{$name}\" name=\"{$name}\" value=\"{$value}\" />";
+			echo '<input type="hidden" id="'. esc_attr($name) .'" name="'. esc_attr($name) .'" value="'. esc_attr($value) .'" />';
 		}
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 
 	public function render_locationsfield_field($field, $instance) {
@@ -397,20 +397,20 @@ abstract class directorypress_widget extends WP_Widget {
 		$value = isset($instance[$field->name]) ? $instance[$field->name] : '';
 		
 		$this->outputJSforMultipleDropBox();
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
-		echo "<select id=\"{$name}" . ($multiple ? "_select" : "") . "\" name=\"{$name}" . ($multiple ? "_select" : "") . "\" " . ($multiple ? "multiple=\"multiple\" class=\"widefat directorypress-widget-select-multiple-control\"" : "class=\"widefat directorypress-widget-select-control\"") . ">";
-		echo "<option value=\"\" " . selected($value, '') . ">" . __('- No location selected -', 'DIRECTORYPRESS') . "</option>";
+		echo '<select id="'. esc_attr($name) . ($multiple ? '_select' : '') .'" name="'. esc_attr($name) . ($multiple ? '_select' : '') .'" '. ($multiple ? 'multiple="multiple" class="widefat directorypress-widget-select-multiple-control"' : 'class="widefat directorypress-widget-select-control"') .'>';
+		echo '<option value="" '. selected($value, '') .'>'. esc_html__('- No location selected -', 'DIRECTORYPRESS') .'</option>';
 		ob_start();
 		directorypress_renderOptionsTerms(DIRECTORYPRESS_LOCATIONS_TAX, 0, explode(',', $value));
-		echo ob_get_clean();
-		echo "</select>";
+		echo ob_get_clean(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped already
+		echo '</select>';
 		if ($multiple) {
-			echo "<input type=\"hidden\" id=\"{$name}\" name=\"{$name}\" value=\"{$value}\" />";
+			echo '<input type="hidden" id="'. esc_attr($name) .'" name="'. esc_attr($name) .'" value="'. esc_attr($value) .'" />';
 		}
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 
 	public function render_contentfields_field($field, $instance) {
@@ -422,29 +422,28 @@ abstract class directorypress_widget extends WP_Widget {
 		$fields_ids = explode(',', $value);
 		
 		$this->outputJSforMultipleDropBox();
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
-		echo "<select id=\"{$name}_select\" name=\"{$name}_select\" multiple=\"multiple\" class=\"widefat directorypress-widget-select-multiple-control\">";
-		echo "<option value=\"\" " . selected($value, '') . ">" . __('- All content fields -', 'DIRECTORYPRESS') . "</option>";
-		echo "<option value=\"-1\" " . selected($value, -1) . ">" . __('- No content fields -', 'DIRECTORYPRESS') . "</option>";
+		echo '<select id="'. esc_attr($name) .'_select" name="'. esc_attr($name) .'_select" multiple="multiple" class="widefat directorypress-widget-select-multiple-control">';
+		echo '<option value="" '. esc_attr(selected($value, '')) .'>'. esc_html__('- All content fields -', 'DIRECTORYPRESS') .'</option>';
+		echo '<option value="-1" '. selected($value, -1) .'>'. esc_html__('- No content fields -', 'DIRECTORYPRESS') .'</option>';
 		foreach ($directorypress_object->search_fields->search_fields_array AS $search_field) {
-			echo "<option value=\"{$search_field->field->id}\" " . (in_array($search_field->field->id, $fields_ids) ? 'selected' : '') . ">{$search_field->field->name}</option>";
+			echo '<option value="'. esc_attr($search_field->field->id) .' '. (in_array($search_field->field->id, $fields_ids) ? 'selected' : '') .'>'. esc_html($search_field->field->name) .'</option>';
 		}
-		echo "</select>";
-		echo "<input type=\"hidden\" id=\"{$name}\" name=\"{$name}\" value=\"{$value}\" />";
+		echo '</select>';
+		echo '<input type="hidden" id="'. esc_attr($name) .'" name="'. esc_attr($name) .'" value="'. esc_attr($value) .'" />';
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 	
 	public function outputJSforMultipleDropBox() {
-		$out = '<script>
+		echo '<script>
 				jQuery("body").on("change", ".directorypress-widget-select-multiple-control", function() {
 					jQuery(this).next("input").val($(this).val());
 					
 				})
 				</script>';
-		echo wp_kses_post($out);
 	}
 
 	public function render_checkbox_field($field, $instance) {
@@ -456,31 +455,31 @@ abstract class directorypress_widget extends WP_Widget {
 			$value = isset($instance[$field->name]) ? $instance[$field->name] : $field->std;
 		}
 
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		if (!$field->options) {
 			$checked = "";
 			if ($value == 1) {
-				$checked = "checked = \"checked\"";
+				$checked = 'checked="checked"';
 			}
-			echo "<input id=\"{$id}\" name=\"{$name}\" type=\"checkbox\" value=\"1\" {$checked} data-original-name=\"{$field->name}\" />";
+			echo '<input id="'. esc_attr($id) .'" name="'. esc_attr($name) .'" type="checkbox" value="1" '. esc_attr($checked) .'  data-original-name="'. esc_attr($field->name) .' />';
 			$this->renderLabel($field, $id);
 		} else {
 			$this->renderLabel($field, $id);
 			foreach ($field->options AS $option_name=>$key) {
 				$checked = "";
 				if (is_array($value) && in_array($key, $value)) {
-					$checked = "checked = \"checked\"";
+					$checked = 'checked="checked"';
 				}
-				echo "<br />";
-				echo "<label>";
-				echo "<input name=\"{$name}[]\" type=\"checkbox\" value=\"{$key}\" {$checked}/>";
+				echo '<br />';
+				echo '<label>';
+				echo '<input name="'. esc_attr($name) .'[]" type="checkbox" value="'. esc_attr($key) .'" '. esc_attr($checked) .' />';
 				echo wp_kses_post($option_name);
-				echo "</label>";
+				echo '</label>';
 			}
 		}
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 
 	public function render_colorpicker_field($field, $instance) {
@@ -503,18 +502,18 @@ abstract class directorypress_widget extends WP_Widget {
 					});
 				})(jQuery);
 			</script>';
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
-		echo "<input
-				type=\"text\"
-				id=\"{$id}\"
-				name=\"{$name}\"
-				value=\"{$value}\"
-				class=\"directorypress-select-color widefat\"
-			/>";
+		echo '<input
+				type="text"
+				id="'. esc_attr($id) .'"
+				name="'. esc_attr($name) .'"
+				value="'. esc_attr($value) .'"
+				class="directorypress-select-color widefat"
+			/>';
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 	
 	public function render_datefieldmin_field($field, $instance) {
@@ -527,12 +526,12 @@ abstract class directorypress_widget extends WP_Widget {
 
 		$settings['field_id'] = $id;
 		$settings['param_name'] = $name;
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
 		directorypress_display_template('directorypress-search-fields/fields/datetime_input_vc_min.php', array('settings' => $settings, 'value' => $value, 'dateformat' => directorypress_dpf()));
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 
 	public function render_datefieldmax_field($field, $instance) {
@@ -545,16 +544,16 @@ abstract class directorypress_widget extends WP_Widget {
 
 		$settings['field_id'] = rand();
 		$settings['param_name'] = $name;
-		echo "<p " . wp_kses_post($this->checkDependency($field, $instance)) . ">";
+		echo '<p '. wp_kses_post($this->checkDependency($field, $instance)) .'>';
 		$this->renderDependency($field);
 		$this->renderLabel($field, $id);
 		directorypress_display_template('directorypress-search-fields/fields/datetime_input_vc_max.php', array('settings' => $settings, 'value' => $value, 'dateformat' => directorypress_dpf()));
 		$this->renderDescription($field, $id);
-		echo "</p>";
+		echo '</p>';
 	}
 
 	public function render_hr_field($field, $instance) {
-		echo "<hr/>";
+		echo '<hr/>';
 	}
 }
 

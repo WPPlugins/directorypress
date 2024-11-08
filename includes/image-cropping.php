@@ -270,7 +270,7 @@ if ( ! class_exists( 'BFI_Image_Editor_GD_1_3' ) ) {
                 }
             }
 
-            return new WP_Error( 'image_rotate_error', __( 'Image rotate failed.', 'DIRECTORYPRESS' ), $this->file );
+            return new WP_Error( 'image_rotate_error', esc_html__( 'Image rotate failed.', 'DIRECTORYPRESS' ), $this->file );
         }
 
 
@@ -293,7 +293,7 @@ if ( ! class_exists( 'BFI_Image_Editor_GD_1_3' ) ) {
                 return true;
             }
 
-            return new WP_Error( 'image_opacity_error', __('Image opacity change failed.', 'DIRECTORYPRESS' ), $this->file );
+            return new WP_Error( 'image_opacity_error', esc_html__('Image opacity change failed.', 'DIRECTORYPRESS' ), $this->file );
         }
 
 
@@ -380,7 +380,7 @@ if ( ! class_exists( 'BFI_Image_Editor_GD_1_3' ) ) {
                     return true;
                 }
             }
-            return new WP_Error( 'image_colorize_error', __( 'Image color change failed.', 'DIRECTORYPRESS' ), $this->file );
+            return new WP_Error( 'image_colorize_error', esc_html__( 'Image color change failed.', 'DIRECTORYPRESS' ), $this->file );
         }
 
 
@@ -397,7 +397,7 @@ if ( ! class_exists( 'BFI_Image_Editor_GD_1_3' ) ) {
                     return true;
                 }
             }
-            return new WP_Error( 'image_grayscale_error', __( 'Image grayscale failed.', 'DIRECTORYPRESS' ), $this->file );
+            return new WP_Error( 'image_grayscale_error', esc_html__( 'Image grayscale failed.', 'DIRECTORYPRESS' ), $this->file );
         }
 
 
@@ -414,7 +414,7 @@ if ( ! class_exists( 'BFI_Image_Editor_GD_1_3' ) ) {
                     return true;
                 }
             }
-            return new WP_Error( 'image_negate_error', __( 'Image negate failed.', 'DIRECTORYPRESS' ), $this->file );
+            return new WP_Error( 'image_negate_error', esc_html__( 'Image negate failed.', 'DIRECTORYPRESS' ), $this->file );
         }
     }
 }

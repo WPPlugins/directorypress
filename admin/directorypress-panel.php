@@ -36,7 +36,7 @@ class DirectoryPress_Admin_Panel {
 	static function listing_dashboard_header() {
 		echo '<div class="directorypress-admin-header wp-clearfix">';
 			echo '<div class="directorypress-admin-logo"></div>';
-			echo '<div class="directorypress-admin-version">'.esc_html__( 'V', 'DIRECTORYPRESS' ).' '.DIRECTORYPRESS_VERSION.'</div>';
+			echo '<div class="directorypress-admin-version">'.esc_html__( 'V', 'DIRECTORYPRESS' ).' '. esc_html(DIRECTORYPRESS_VERSION) .'</div>';
 		echo '</div>';
 		echo '<div class="directorypress-admin-header-after">';
 			echo '<div class="row">';
@@ -130,11 +130,12 @@ class DirectoryPress_Admin_Panel {
 				foreach( $data->products as $product ) {
 					echo '<div class="directorypress-extension-item col-lg-3 col-md-4 col-sm-12">';
 						echo '<div class="directorypress-extension-item-holder">';
-							echo '<a class="title" href="' . esc_url( $product->info->link ) . '" target="_blank"><img src="'. esc_url( $product->info->thumbnail ) .'" alt="'. esc_attr($product->info->title) .'"/></a>';
+							echo '<a class="title" href="' . esc_url( $product->info->link ) . '" target="_blank"><img src="'. esc_url( $product->info->thumbnail ).'" alt="'. esc_attr($product->info->title) .'"/></a>';
 							echo '<div class="price">';
-								echo sprintf(esc_html__('From %s', 'DIRECTORYPRESS'), $product->info->price);
+								/* translators: %s: product price */
+								echo sprintf(esc_html__('From %s', 'DIRECTORYPRESS'), wp_kses_post($product->info->price));
 							echo '</div>';
-							echo '<a class="title" href="' . esc_url( $product->info->link ) . '" target="_blank" title="'. esc_attr($product->info->title) .'">' . wp_trim_words(esc_html($product->info->title), 5, ' ...') . '</a>';
+							echo '<a class="title" href="' . esc_url( $product->info->link ) . '" target="_blank" title="'. esc_attr($product->info->title) .'">'. esc_html(wp_trim_words($product->info->title, 5, ' ...')) . '</a>';
 						echo '</div>';
 					echo '</div>';
 				}

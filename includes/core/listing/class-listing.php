@@ -21,6 +21,16 @@ class directorypress_listing extends directorypress_post{
 	public $contact_email;
 	public $is_widget = 0;
 	public $listing_view = 'grid';
+	
+	public $listing_post_style;
+	public $listing_image_width;
+	public $listing_image_height;
+	public $fchash;
+	public $listings_view_type;
+	public $listing_has_featured_tag_style;
+	
+	public $is_claimable; // property of claim addon
+	public $claim; // property of claim addon
 
 	public function __construct($package_id = null) {
 		if ($package_id) {
@@ -701,16 +711,16 @@ class directorypress_listing extends directorypress_post{
 	public function get_listing_pending_status() {
 		if ($this->post->post_status == 'pending') {
 			if ($this->status == 'unpaid') {
-				return __('Pending payment', 'DIRECTORYPRESS');
+				return esc_html__('Pending payment', 'DIRECTORYPRESS');
 			}
 			
 			$is_moderation = get_post_meta($this->post->ID, '_requires_moderation', true);
 			$is_approved = get_post_meta($this->post->ID, '_listing_approved', true);
 			if ($is_moderation && !$is_approved) {
-				return __('Pending approval', 'DIRECTORYPRESS');
+				return esc_html__('Pending approval', 'DIRECTORYPRESS');
 			}
 			
-			return __('Pending', 'DIRECTORYPRESS');
+			return esc_html__('Pending', 'DIRECTORYPRESS');
 		}
 	}
 	

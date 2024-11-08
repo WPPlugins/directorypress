@@ -26,7 +26,7 @@
 						echo '<i class="location-plus-icon fas fa-plus-circle" data-popup-open="' . esc_attr($term->term_id) . '"></i>';
 					}
 					echo '<div class="directorypress-parent-location">';
-						echo '<a href="' . get_term_link($term) . '" title="' . esc_attr($term->name) . esc_attr($term_count) . '"><span class="loaction-name">' . esc_html($term->name) .'</span><span class="location-item-numbers">'. esc_html($term_count) .'</span></a>';
+						echo '<a href="' . esc_url(get_term_link($term)) . '" title="' . esc_attr($term->name) . esc_attr($term_count) . '"><span class="loaction-name">' . esc_html($term->name) .'</span><span class="location-item-numbers">'. esc_html($term_count) .'</span></a>';
 					echo '</div>';
 				echo '</div>';
 				if($instance->depth > 1 && $instance->has_child){

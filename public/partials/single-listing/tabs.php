@@ -44,13 +44,13 @@ if($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_tab']):
 		<?php if(wp_is_mobile()){ ?>
 								<ul class="directorypress-listing-tabs nav navbar-nav clearfix" role="tablist">
 									<?php if (directorypress_has_map() && ($DIRECTORYPRESS_ADIMN_SETTINGS['map_on_single_listing_tab'] && $listing->is_map() && $listing->locations && in_array('addresses-tab', $default_tab_keys))): ?>
-									<li><a href="javascript: void(0);" data-tab="#addresses-tab" role="tab"><i class="directorypress-icon-home"></i><?php _e('Map Views', 'DIRECTORYPRESS'); ?></a></li>
+									<li><a href="javascript: void(0);" data-tab="#addresses-tab" role="tab"><i class="directorypress-icon-home"></i><?php esc_html_e('Map Views', 'DIRECTORYPRESS'); ?></a></li>
 									<?php endif; ?>
 									<?php if (directorypress_is_reviews_allowed() && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listings_comments_position'] == 'intab' && in_array('comments-tab', $default_tab_keys)): ?>
-									<li><a href="javascript: void(0);" data-tab="#comments-tab" role="tab"><i class="directorypress-icon-comments-o"></i><?php echo _n('Comment', 'Comments', esc_attr($listing->post->comment_count), 'DIRECTORYPRESS'); ?> (<?php echo esc_attr($listing->post->comment_count); ?>)</a></li>
+									<li><a href="javascript: void(0);" data-tab="#comments-tab" role="tab"><i class="directorypress-icon-comments-o"></i><?php echo esc_html(_n('Comment', 'Comments', esc_attr($listing->post->comment_count), 'DIRECTORYPRESS')); ?> (<?php echo esc_attr($listing->post->comment_count); ?>)</a></li>
 									<?php endif; ?>
 									<?php if ($listing->package->videos_allowed && $listing->videos && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listings_video_position'] == 'intab' && in_array('videos-tab', $default_tab_keys)): ?>
-									<li><a href="javascript: void(0);" data-tab="#videos-tab" role="tab"><i class="directorypress-icon-play"></i><?php echo _n('Video', 'Videos', count($listing->videos), 'DIRECTORYPRESS'); ?> (<?php echo esc_attr(count($listing->videos)); ?>)</a></li>
+									<li><a href="javascript: void(0);" data-tab="#videos-tab" role="tab"><i class="directorypress-icon-play"></i><?php echo esc_html(_n('Video', 'Videos', count($listing->videos), 'DIRECTORYPRESS')); ?> (<?php echo esc_attr(count($listing->videos)); ?>)</a></li>
 									<?php endif; ?>
 									<?php
 									foreach ($fields_groups AS $fields_group): ?>
@@ -60,13 +60,13 @@ if($DIRECTORYPRESS_ADIMN_SETTINGS['single_listing_tab']):
 		<?php }else{ ?>
 			<ul class="directorypress-listing-tabs nav nav-tabs clearfix" role="tablist">
 									<?php if (directorypress_has_map() && ($DIRECTORYPRESS_ADIMN_SETTINGS['map_on_single_listing_tab'] && $listing->is_map() && $listing->locations && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listings_map_position'] == 'intab' && in_array('addresses-tab', $default_tab_keys) )): ?>
-									<li><a href="javascript: void(0);" data-tab="#addresses-tab" data-bs-toggle="directorypress-tab" role="tab"><i class="directorypress-icon-home"></i><?php _e('Map Views', 'DIRECTORYPRESS'); ?></a></li>
+									<li><a href="javascript: void(0);" data-tab="#addresses-tab" data-bs-toggle="directorypress-tab" role="tab"><i class="directorypress-icon-home"></i><?php esc_html_e('Map Views', 'DIRECTORYPRESS'); ?></a></li>
 									<?php endif; ?>
 									<?php if (directorypress_is_reviews_allowed() && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listings_comments_position'] == 'intab' && in_array('comments-tab', $default_tab_keys)): ?>
-									<li><a href="javascript: void(0);" data-tab="#comments-tab" data-bs-toggle="directorypress-tab" role="tab"><i class="directorypress-icon-comments-o"></i><?php echo _n('Comment', 'Comments', $listing->post->comment_count, 'DIRECTORYPRESS'); ?> (<?php echo esc_attr($listing->post->comment_count); ?>)</a></li>
+									<li><a href="javascript: void(0);" data-tab="#comments-tab" data-bs-toggle="directorypress-tab" role="tab"><i class="directorypress-icon-comments-o"></i><?php echo esc_html(_n('Comment', 'Comments', $listing->post->comment_count, 'DIRECTORYPRESS')); ?> (<?php echo esc_attr($listing->post->comment_count); ?>)</a></li>
 									<?php endif; ?>
 									<?php if ($listing->package->videos_allowed && $listing->videos && $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listings_video_position'] == 'intab'  && in_array('videos-tab', $default_tab_keys)): ?>
-									<li><a href="javascript: void(0);" data-tab="#videos-tab" data-bs-toggle="directorypress-tab" role="tab"><i class="directorypress-icon-play"></i><?php echo _n('Video', 'Videos', count($listing->videos), 'DIRECTORYPRESS'); ?> (<?php echo esc_attr(count($listing->videos)); ?>)</a></li>
+									<li><a href="javascript: void(0);" data-tab="#videos-tab" data-bs-toggle="directorypress-tab" role="tab"><i class="directorypress-icon-play"></i><?php echo esc_html(_n('Video', 'Videos', count($listing->videos), 'DIRECTORYPRESS')); ?> (<?php echo esc_attr(count($listing->videos)); ?>)</a></li>
 									<?php endif; ?>
 									<?php
 									foreach ($fields_groups AS $fields_group): ?>

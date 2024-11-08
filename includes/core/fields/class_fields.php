@@ -22,17 +22,17 @@ class directorypress_fields {
 	
 	public function __construct() {
 		$fields_types_names = array(
-				'summary' => __('Summary', 'DIRECTORYPRESS'),
-				'content' => __('Content', 'DIRECTORYPRESS'),
-				'categories' => __('Categories', 'DIRECTORYPRESS'),
-				'tags' => __('Tags', 'DIRECTORYPRESS'),
-				'address' => __('Address', 'DIRECTORYPRESS'),
-				'text' => __('Text', 'DIRECTORYPRESS'),
-				'textarea' => __('Textarea', 'DIRECTORYPRESS'),
-				'select' => __('Select', 'DIRECTORYPRESS'),
-				'link' => __('Link', 'DIRECTORYPRESS'),
-				'email' => __('Email', 'DIRECTORYPRESS'),
-				'price' => __('Price', 'DIRECTORYPRESS'),
+				'summary' => esc_html__('Summary', 'DIRECTORYPRESS'),
+				'content' => esc_html__('Content', 'DIRECTORYPRESS'),
+				'categories' => esc_html__('Categories', 'DIRECTORYPRESS'),
+				'tags' => esc_html__('Tags', 'DIRECTORYPRESS'),
+				'address' => esc_html__('Address', 'DIRECTORYPRESS'),
+				'text' => esc_html__('Text', 'DIRECTORYPRESS'),
+				'textarea' => esc_html__('Textarea', 'DIRECTORYPRESS'),
+				'select' => esc_html__('Select', 'DIRECTORYPRESS'),
+				'link' => esc_html__('Link', 'DIRECTORYPRESS'),
+				'email' => esc_html__('Email', 'DIRECTORYPRESS'),
+				'price' => esc_html__('Price', 'DIRECTORYPRESS'),
 		);
 		
 		$this->fields_types_names = apply_filters('directorypress_fields_types_name', $fields_types_names);
@@ -45,7 +45,7 @@ class directorypress_fields {
 		if (isset($order) && $order && ($order_ids = explode(',', trim($order)))) {
 			$i = 1;
 			foreach ($order_ids AS $id) {
-				$wpdb->update($wpdb->directorypress_fields, array('order_num' => $i), array('id' => $id));
+				$wpdb->update($wpdb->directorypress_fields, array('order_num' => $i), array('id' => $id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables and caching not required in this use case
 				$i++;
 			}
 			$this->get_fields_from_database();
@@ -60,7 +60,7 @@ class directorypress_fields {
 		foreach ($this->fields_array AS $field) {
 			//if ($id){
 				//$group_id = $id;
-				$wpdb->update($wpdb->directorypress_fields, array('group_id' => $group_id), array('id' => $id));
+				$wpdb->update($wpdb->directorypress_fields, array('group_id' => $group_id), array('id' => $id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables and caching not required in this use case
 			//}
 		}
 		$this->get_fields_from_database();
@@ -72,7 +72,7 @@ class directorypress_fields {
 		global $wpdb;
 
 		$this->fields_array = array();
-		$array = $wpdb->get_results("SELECT * FROM {$wpdb->directorypress_fields} ORDER BY order_num, is_core_field", ARRAY_A);
+		$array = $wpdb->get_results("SELECT * FROM {$wpdb->directorypress_fields} ORDER BY order_num, is_core_field", ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables and caching not required in this use case
 		foreach ($array AS $row) {
 			$field_class_name = 'directorypress_field_' . $row['type'];
 			if (class_exists($field_class_name)) {
@@ -85,7 +85,7 @@ class directorypress_fields {
 		}
 
 		$this->fields_groups_array = array();
-		$array = $wpdb->get_results("SELECT * FROM {$wpdb->directorypress_fields_groups}", ARRAY_A);
+		$array = $wpdb->get_results("SELECT * FROM {$wpdb->directorypress_fields_groups}", ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables and caching not required in this use case
 		foreach ($array AS $row) {
 			$fields_group = new directorypress_fields_group($row);
 			$this->fields_groups_array[$row['id']] = $fields_group;
@@ -303,10 +303,10 @@ class directorypress_fields_group {
 	
 	public function validation() {
 		$validation = new directorypress_form_validation();
-		$validation->set_rules('name', __('Group name', 'DIRECTORYPRESS'), 'required');
-		$validation->set_rules('on_tab', __('Show on Tab', 'DIRECTORYPRESS'), 'is_checked');
-		$validation->set_rules('group_style', __('Group style', 'DIRECTORYPRESS'), 'required');
-		$validation->set_rules('hide_anonymous', __('Hide from anonymous', 'DIRECTORYPRESS'), 'is_checked');
+		$validation->set_rules('name', esc_html__('Group name', 'DIRECTORYPRESS'), 'required');
+		$validation->set_rules('on_tab', esc_html__('Show on Tab', 'DIRECTORYPRESS'), 'is_checked');
+		$validation->set_rules('group_style', esc_html__('Group style', 'DIRECTORYPRESS'), 'required');
+		$validation->set_rules('hide_anonymous', esc_html__('Hide from anonymous', 'DIRECTORYPRESS'), 'is_checked');
 		return $validation;
 	}
 	
@@ -322,7 +322,7 @@ class directorypress_fields_group {
 		
 		$insert_update_args = apply_filters('directorypress_field_group_create_edit_args', $insert_update_args, $this, $array);
 
-		if ($wpdb->insert($wpdb->directorypress_fields_groups, $insert_update_args)) {
+		if ($wpdb->insert($wpdb->directorypress_fields_groups, $insert_update_args)) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables
 			$new_field_group_id = $wpdb->insert_id;
 				
 			do_action('directorypress_update_field_group', $new_field_group_id, $this, $insert_update_args);
@@ -343,7 +343,7 @@ class directorypress_fields_group {
 		
 		$insert_update_args = apply_filters('directorypress_field_group_create_edit_args', $insert_update_args, $this, $array);
 
-		if ($wpdb->update($wpdb->directorypress_fields_groups, $insert_update_args, array('id' => $this->id), null, array('%d')) !== false) {
+		if ($wpdb->update($wpdb->directorypress_fields_groups, $insert_update_args, array('id' => $this->id), null, array('%d')) !== false) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables and caching not required in this use case
 			do_action('directorypress_update_field_group', $this->id, $this, $insert_update_args);
 				
 			return true;
@@ -353,8 +353,8 @@ class directorypress_fields_group {
 	public function delete() {
 		global $wpdb;
 
-		$wpdb->delete($wpdb->directorypress_fields_groups, array('id' => $this->id));
-		$wpdb->update($wpdb->directorypress_fields, array('group_id' => 0), array('group_id' => $this->id));
+		$wpdb->delete($wpdb->directorypress_fields_groups, array('id' => $this->id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables and caching not required in this use case
+		$wpdb->update($wpdb->directorypress_fields, array('group_id' => 0), array('group_id' => $this->id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables and caching not required in this use case
 		return true;
 	}
 	
@@ -436,40 +436,40 @@ class directorypress_field {
 			$process_field = $this;
 		
 		$validation = new directorypress_form_validation();
-		$validation->set_rules('name', __('Content field name', 'DIRECTORYPRESS'), 'required');
-		$validation->set_rules('field_search_label', __('Content field search label', 'DIRECTORYPRESS'));
+		$validation->set_rules('name', esc_html__('Content field name', 'DIRECTORYPRESS'), 'required');
+		$validation->set_rules('field_search_label', esc_html__('Content field search label', 'DIRECTORYPRESS'));
 		if ($process_field->is_slug()){
-			$validation->set_rules('slug', __('slug', 'DIRECTORYPRESS'), 'required|alpha_dash');
+			$validation->set_rules('slug', esc_html__('slug', 'DIRECTORYPRESS'), 'required|alpha_dash');
 		}
-		$validation->set_rules('description', __('description', 'DIRECTORYPRESS'));
-		$validation->set_rules('fieldwidth', __('fieldwidth on custom search form', 'DIRECTORYPRESS'));
-		$validation->set_rules('fieldwidth_archive', __('fieldwidth on Archive search form', 'DIRECTORYPRESS'));
-		$validation->set_rules('icon_image', __('Icon image', 'DIRECTORYPRESS'));
+		$validation->set_rules('description', esc_html__('description', 'DIRECTORYPRESS'));
+		$validation->set_rules('fieldwidth', esc_html__('fieldwidth on custom search form', 'DIRECTORYPRESS'));
+		$validation->set_rules('fieldwidth_archive', esc_html__('fieldwidth on Archive search form', 'DIRECTORYPRESS'));
+		$validation->set_rules('icon_image', esc_html__('Icon image', 'DIRECTORYPRESS'));
 		if ($process_field->is_this_field_requirable()){
-			$validation->set_rules('is_required', __('Content field required', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('is_required', esc_html__('Content field required', 'DIRECTORYPRESS'), 'is_checked');
 		}
 		if ($process_field->is_this_field_orderable()){
-			$validation->set_rules('is_ordered', __('Order by field', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('is_ordered', esc_html__('Order by field', 'DIRECTORYPRESS'), 'is_checked');
 		}
-		$validation->set_rules('is_hide_name', __('Hide name on single listing', 'DIRECTORYPRESS'), 'is_checked');
-		$validation->set_rules('is_hide_name_on_grid', __('Hide name grid style', 'DIRECTORYPRESS'), 'required');
-		$validation->set_rules('is_hide_name_on_list', __('Hide name on list style', 'DIRECTORYPRESS'), 'required');
-		$validation->set_rules('is_hide_name_on_search', __('Hide name in search forms', 'DIRECTORYPRESS'), 'is_checked');
-		$validation->set_rules('is_field_in_line', __('Display field in line', 'DIRECTORYPRESS'), 'is_checked');
-		$validation->set_rules('on_exerpt_page', __('On grid view', 'DIRECTORYPRESS'), 'is_checked');
-		$validation->set_rules('on_exerpt_page_list', __('On list view', 'DIRECTORYPRESS'), 'is_checked');
-		$validation->set_rules('on_listing_page', __('On listing page', 'DIRECTORYPRESS'), 'is_checked');
-		$validation->set_rules('on_map', __('In map marker InfoWindow', 'DIRECTORYPRESS'), 'is_checked');
+		$validation->set_rules('is_hide_name', esc_html__('Hide name on single listing', 'DIRECTORYPRESS'), 'is_checked');
+		$validation->set_rules('is_hide_name_on_grid', esc_html__('Hide name grid style', 'DIRECTORYPRESS'), 'required');
+		$validation->set_rules('is_hide_name_on_list', esc_html__('Hide name on list style', 'DIRECTORYPRESS'), 'required');
+		$validation->set_rules('is_hide_name_on_search', esc_html__('Hide name in search forms', 'DIRECTORYPRESS'), 'is_checked');
+		$validation->set_rules('is_field_in_line', esc_html__('Display field in line', 'DIRECTORYPRESS'), 'is_checked');
+		$validation->set_rules('on_exerpt_page', esc_html__('On grid view', 'DIRECTORYPRESS'), 'is_checked');
+		$validation->set_rules('on_exerpt_page_list', esc_html__('On list view', 'DIRECTORYPRESS'), 'is_checked');
+		$validation->set_rules('on_listing_page', esc_html__('On listing page', 'DIRECTORYPRESS'), 'is_checked');
+		$validation->set_rules('on_map', esc_html__('In map marker InfoWindow', 'DIRECTORYPRESS'), 'is_checked');
 		// core fields can't change type
 		if (!$this->is_core_field){
-			$validation->set_rules('type', __('type', 'DIRECTORYPRESS'), 'required');
+			$validation->set_rules('type', esc_html__('type', 'DIRECTORYPRESS'), 'required');
 		}
 		if ($process_field->is_categories()){
-			$validation->set_rules('categories', __('Assigned categories', 'DIRECTORYPRESS'));
+			$validation->set_rules('categories', esc_html__('Assigned categories', 'DIRECTORYPRESS'));
 		}
 		if ($process_field->is_this_field_searchable()) {
-			$validation->set_rules('on_search_form', __('On search form', 'DIRECTORYPRESS'), 'is_checked');
-			$validation->set_rules('advanced_search_form', __('On advanced search panel', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('on_search_form', esc_html__('On search form', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('advanced_search_form', esc_html__('On advanced search panel', 'DIRECTORYPRESS'), 'is_checked');
 		}
 
 		$validation = apply_filters('directorypress_field_validation', $validation, $process_field);
@@ -477,7 +477,7 @@ class directorypress_field {
 		if ($process_field->is_slug()) {
 			global $wpdb;
 
-			if ($wpdb->get_results($wpdb->prepare("SELECT * FROM {$wpdb->directorypress_fields} WHERE slug=%s AND id!=%d", esc_attr($_POST['slug']), $this->id), ARRAY_A)
+			if ($wpdb->get_results($wpdb->prepare("SELECT * FROM {$wpdb->directorypress_fields} WHERE slug=%s AND id!=%d", esc_attr($_POST['slug']), $this->id), ARRAY_A) // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables and caching not required in this use case
 				|| $_POST['slug'] == 'post_title'
 				|| $_POST['slug'] == 'post_name'
 				|| $_POST['slug'] == 'post_date'
@@ -495,8 +495,9 @@ class directorypress_field {
 				|| $_POST['slug'] == 'distance'
 				|| $_POST['slug'] == 'user'
 				|| $_POST['slug'] == 'zip_or_postal_index'
-			)
+			){ 
 				$validation->setError('slug', esc_attr__("Can't use this slug", 'DIRECTORYPRESS'));
+			}
 		}
 
 		return $validation;
@@ -544,7 +545,7 @@ class directorypress_field {
 
 		$insert_update_args = apply_filters('directorypress_field_create_edit_args', $insert_update_args, $this, $array);
 		
-		if ($wpdb->insert($wpdb->directorypress_fields, $insert_update_args)) {
+		if ($wpdb->insert($wpdb->directorypress_fields, $insert_update_args)) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- no valid wrapper available for custom tables
 			$new_field_id = $wpdb->insert_id;
 				
 			do_action('directorypress_update_field', $new_field_id, $this, $array);
@@ -630,7 +631,7 @@ class directorypress_field {
 
 		$insert_update_args = apply_filters('directorypress_field_create_edit_args', $insert_update_args, $process_field, $array);
 
-		if ($wpdb->update($wpdb->directorypress_fields, $insert_update_args, array('id' => $this->id), null, array('%d')) !== false) {
+		if ($wpdb->update($wpdb->directorypress_fields, $insert_update_args, array('id' => $this->id), null, array('%d')) !== false) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables and caching not required in this use case
 			do_action('directorypress_update_field', $this->id, $process_field, $array);
 			return true;
 		}
@@ -639,9 +640,9 @@ class directorypress_field {
 	public function delete() {
 		global $wpdb;
 
-		$wpdb->delete($wpdb->postmeta, array('meta_key' => '_field_' . $this->id));
+		$wpdb->delete($wpdb->postmeta, array('meta_key' => '_field_' . $this->id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables and caching not required in this use case
 
-		$wpdb->delete($wpdb->directorypress_fields, array('id' => $this->id));
+		$wpdb->delete($wpdb->directorypress_fields, array('id' => $this->id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no valid wrapper available for custom tables and caching not required in this use case
 		return true;
 	}
 

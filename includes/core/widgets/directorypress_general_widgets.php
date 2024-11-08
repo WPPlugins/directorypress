@@ -10,7 +10,7 @@ class directorypress_bids_widget extends WP_Widget {
 		parent::__construct(
 			'directorypress_bids_widget',
 			__('DIRECTORYPRESS - Bids', 'DIRECTORYPRESS'),
-			array('description' => __( 'DIRECTORYPRESS Bids', 'DIRECTORYPRESS'),)
+			array('description' => esc_html__( 'DIRECTORYPRESS Bids', 'DIRECTORYPRESS'),)
 		);
 		
 		add_action('wp_enqueue_scripts', array($this, 'wp_enqueue_scripts'));
@@ -28,7 +28,7 @@ class directorypress_bids_widget extends WP_Widget {
 	}
 	
 	public function form($instance) {
-		$defaults = array('title' => __('Offers', 'DIRECTORYPRESS'), 'visibility' => 1);
+		$defaults = array('title' => esc_html__('Offers', 'DIRECTORYPRESS'), 'visibility' => 1);
 		$instance = wp_parse_args((array) $instance, $defaults);
 		
 		directorypress_display_template('partials/widgets/bids/bids_widget_options.php', array('widget' => $this, 'instance' => $instance));
@@ -74,7 +74,7 @@ class directorypress_map_widget extends WP_Widget {
 		parent::__construct(
 			'directorypress_map_widget',
 			__('DIRECTORYPRESS - Map', 'DIRECTORYPRESS'),
-			array('description' => __( 'DIRECTORYPRESS Advert Map', 'DIRECTORYPRESS'),)
+			array('description' => esc_html__( 'DIRECTORYPRESS Advert Map', 'DIRECTORYPRESS'),)
 		);
 		
 		add_action('wp_enqueue_scripts', array($this, 'wp_enqueue_scripts'));
@@ -92,7 +92,7 @@ class directorypress_map_widget extends WP_Widget {
 	}
 	
 	public function form($instance) {
-		$defaults = array('title' => __('Map View', 'DIRECTORYPRESS'), 'visibility' => 1);
+		$defaults = array('title' => esc_html__('Map View', 'DIRECTORYPRESS'), 'visibility' => 1);
 		$instance = wp_parse_args((array) $instance, $defaults);
 		
 		directorypress_display_template('partials/widgets/map/map_widget_options.php', array('widget' => $this, 'instance' => $instance));
@@ -137,7 +137,7 @@ class directorypress_resurva_widget extends WP_Widget {
 		parent::__construct(
 			'directorypress_resurva_widget',
 			__('DIRECTORYPRESS - Resurva Booking', 'DIRECTORYPRESS'),
-			array('description' => __( 'DIRECTORYPRESS Resurva Booking', 'DIRECTORYPRESS'),)
+			array('description' => esc_html__( 'DIRECTORYPRESS Resurva Booking', 'DIRECTORYPRESS'),)
 		);
 		
 		add_action('wp_enqueue_scripts', array($this, 'wp_enqueue_scripts'));
@@ -155,7 +155,7 @@ class directorypress_resurva_widget extends WP_Widget {
 	}
 	
 	public function form($instance) {
-		$defaults = array('title' => __('Resurva Booking', 'DIRECTORYPRESS'), 'visibility' => 1);
+		$defaults = array('title' => esc_html__('Resurva Booking', 'DIRECTORYPRESS'), 'visibility' => 1);
 		$instance = wp_parse_args((array) $instance, $defaults);
 		
 		directorypress_display_template('partials/widgets/resurva/resurva_widget_options.php', array('widget' => $this, 'instance' => $instance));
@@ -200,7 +200,7 @@ class directorypress_social_widget extends WP_Widget {
 		parent::__construct(
 			'directorypress_social_widget',
 			__('DIRECTORYPRESS - Social', 'DIRECTORYPRESS'),
-			array('description' => __( 'Social services', 'DIRECTORYPRESS'))
+			array('description' => esc_html__( 'Social services', 'DIRECTORYPRESS'))
 		);
 	}
 
@@ -216,7 +216,7 @@ class directorypress_social_widget extends WP_Widget {
 	
 	public function form($instance) {
 		$defaults = array(
-				'title' => __('Social accounts', 'DIRECTORYPRESS'),
+				'title' => esc_html__('Social accounts', 'DIRECTORYPRESS'),
 				'facebook' => 'http://www.facebook.com/',
 				'is_facebook' => 1,
 				'twitter' => 'http://twitter.com/',

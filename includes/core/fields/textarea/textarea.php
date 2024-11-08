@@ -22,17 +22,17 @@ class directorypress_field_textarea extends directorypress_field {
 
 		if ($action == 'config') {
 			$validation = new directorypress_form_validation();
-			$validation->set_rules('max_length', __('Max length', 'DIRECTORYPRESS'), 'required|is_natural_no_zero');
-			$validation->set_rules('html_editor', __('HTML editor enabled', 'DIRECTORYPRESS'), 'is_checked');
-			$validation->set_rules('do_shortcodes', __('Shortcodes processing', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('max_length', esc_html__('Max length', 'DIRECTORYPRESS'), 'required|is_natural_no_zero');
+			$validation->set_rules('html_editor', esc_html__('HTML editor enabled', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('do_shortcodes', esc_html__('Shortcodes processing', 'DIRECTORYPRESS'), 'is_checked');
 			if ($validation->run()) {
 				$result = $validation->result_array();
 				if ( current_user_can( 'manage_options' ) ) {
 					if ($wpdb->update($wpdb->directorypress_fields, array('options' => serialize(array('max_length' => $result['max_length'], 'html_editor' => $result['html_editor'], 'do_shortcodes' => $result['do_shortcodes']))), array('id' => $id), null, array('%d'))){
-						directorypress_add_notification(__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
+						directorypress_add_notification(esc_html__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
 					}
 				}else{
-					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
+					directorypress_add_notification(esc_html__('no permission!', 'DIRECTORYPRESS'), 'error');
 				}
 			} else {
 				$this->max_length = $validation->result_array('max_length');
@@ -107,7 +107,7 @@ class directorypress_field_textarea extends directorypress_field {
 	
 	public function validate_csv_values($value, &$errors) {
 		if (strlen($value) > $this->max_length)
-			$errors[] = sprintf(__('The %s field can not exceed %s characters in length.', 'DIRECTORYPRESS'), $this->name, $this->max_length);
+			$errors[] = sprintf(esc_html__('The %s field can not exceed %s characters in length.', 'DIRECTORYPRESS'), $this->name, $this->max_length);
 		else
 			return $value;
 	}

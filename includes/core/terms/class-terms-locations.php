@@ -15,7 +15,7 @@ class DirectoryPress_Location_Terms extends DirectoryPress_Terms {
 	public function __construct($params) {
 		parent::__construct($params);
 		$this->params = $params;
-		$this->view_all_terms = __("View all sublocations ->", "DIRECTORYPRESS");
+		$this->view_all_terms = esc_html__("View all sublocations ->", "DIRECTORYPRESS");
 		
 	}
 	
@@ -70,7 +70,7 @@ class DirectoryPress_Location_Terms extends DirectoryPress_Terms {
 							
 							$counter++;
 							if ($this->max_subterms != 0 && $counter > $this->max_subterms) {
-								$html .= '<li><a href="' . get_term_link(intval($parent), DIRECTORYPRESS_LOCATIONS_TAX) . '">' . __('View All', 'DIRECTORYPRESS') . '</a></li>';
+								$html .= '<li><a href="' . get_term_link(intval($parent), DIRECTORYPRESS_LOCATIONS_TAX) . '">' . esc_html__('View All', 'DIRECTORYPRESS') . '</a></li>';
 								break;
 							} else
 								$html .= '<li><a href="' . get_term_link($term) . '" title="' . $term->name .$term_count . '">'. $term->name .'<span>'. $term_count .'</span></a></li>';

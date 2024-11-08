@@ -19,7 +19,7 @@ global $DIRECTORYPRESS_ADIMN_SETTINGS;
 				echo '<i class="'. esc_attr($icon) .'"></i>';
 			}
 		?>
-		<?php echo sprintf(__('Id: %d', 'DIRECTORYPRESS'), $listing->post->ID); ?>
+		<?php echo sprintf(esc_html__('Id: %d', 'DIRECTORYPRESS'), esc_attr($listing->post->ID)); ?>
 	</div>
 <?php endif; ?>
  

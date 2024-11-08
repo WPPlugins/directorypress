@@ -63,16 +63,16 @@ class directorypress_locations_manager {
 		global $directorypress_object;
 
 		$validation = new directorypress_form_validation();
-		$validation->set_rules('directorypress_location[]', __('Ad Location', 'DIRECTORYPRESS'), 'is_natural');
-		$validation->set_rules('selected_tax[]', __('Selected Location', 'DIRECTORYPRESS'), 'is_natural');
-		$validation->set_rules('address_line_1[]', __('Address line 1', 'DIRECTORYPRESS'));
-		$validation->set_rules('address_line_2[]', __('Address line 2', 'DIRECTORYPRESS'));
-		$validation->set_rules('zip_or_postal_index[]', __('Zip code', 'DIRECTORYPRESS'));
-		$validation->set_rules('additional_info[]', __('Additional info', 'DIRECTORYPRESS'));
-		$validation->set_rules('manual_coords[]', __('Use manual coordinates', 'DIRECTORYPRESS'), 'is_checked');
-		$validation->set_rules('map_coords_1[]', __('Latitude', 'DIRECTORYPRESS'), 'numeric');
-		$validation->set_rules('map_coords_2[]', __('Longitude', 'DIRECTORYPRESS'), 'numeric');
-		$validation->set_rules('map_zoom', __('Map zoom', 'DIRECTORYPRESS'), 'is_natural');
+		$validation->set_rules('directorypress_location[]', esc_html__('Ad Location', 'DIRECTORYPRESS'), 'is_natural');
+		$validation->set_rules('selected_tax[]', esc_html__('Selected Location', 'DIRECTORYPRESS'), 'is_natural');
+		$validation->set_rules('address_line_1[]', esc_html__('Address line 1', 'DIRECTORYPRESS'));
+		$validation->set_rules('address_line_2[]', esc_html__('Address line 2', 'DIRECTORYPRESS'));
+		$validation->set_rules('zip_or_postal_index[]', esc_html__('Zip code', 'DIRECTORYPRESS'));
+		$validation->set_rules('additional_info[]', esc_html__('Additional info', 'DIRECTORYPRESS'));
+		$validation->set_rules('manual_coords[]', esc_html__('Use manual coordinates', 'DIRECTORYPRESS'), 'is_checked');
+		$validation->set_rules('map_coords_1[]', esc_html__('Latitude', 'DIRECTORYPRESS'), 'numeric');
+		$validation->set_rules('map_coords_2[]', esc_html__('Longitude', 'DIRECTORYPRESS'), 'numeric');
+		$validation->set_rules('map_zoom', esc_html__('Map zoom', 'DIRECTORYPRESS'), 'is_natural');
 	
 		if (!$validation->run()) {
 			$errors[] = $validation->error_array();
@@ -88,7 +88,7 @@ class directorypress_locations_manager {
 					}
 				}
 				if (!$address_passed) {
-					$errors[] = __('Location, address or zip is required!', 'DIRECTORYPRESS');
+					$errors[] = esc_html__('Location, address or zip is required!', 'DIRECTORYPRESS');
 					$passed = false;
 				}
 			}
@@ -102,7 +102,7 @@ class directorypress_locations_manager {
 					}
 				}
 				if (!$map_passed) {
-					$errors[] = __('Listing must contain at least one map marker!', 'DIRECTORYPRESS');
+					$errors[] = esc_html__('Listing must contain at least one map marker!', 'DIRECTORYPRESS');
 					$passed = false;
 				}
 			}
@@ -193,7 +193,7 @@ class directorypress_locations_manager {
 	public function taxonomy_columns($original_columns) {
 		$new_columns = $original_columns;
 		array_splice($new_columns, 1);
-		$new_columns['directorypress_location_id'] = __('Location ID', 'DIRECTORYPRESS');
+		$new_columns['directorypress_location_id'] = esc_html__('Location ID', 'DIRECTORYPRESS');
 		if (isset($original_columns['description']))
 			unset($original_columns['description']);
 		return array_merge($new_columns, $original_columns);

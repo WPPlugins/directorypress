@@ -1,9 +1,9 @@
 <div id="password-reset-form" class="widecolumn">
 	<?php if ( $attributes['show_title'] ) : ?>
-		<h3><?php _e( 'Pick a New Password', 'DIRECTORYPRESS' ); ?></h3>
+		<h3><?php esc_html_e( 'Pick a New Password', 'DIRECTORYPRESS' ); ?></h3>
 	<?php endif; ?>
 
-	<form name="resetpassform" id="resetpassform" action="<?php echo site_url( 'wp-login.php?action=resetpass' ); ?>" method="post" autocomplete="off">
+	<form name="resetpassform" id="resetpassform" action="<?php echo esc_url(site_url( 'wp-login.php?action=resetpass' )); ?>" method="post" autocomplete="off">
 		<input type="hidden" id="user_login" name="rp_login" value="<?php echo esc_attr( $attributes['login'] ); ?>" autocomplete="off" />
 		<input type="hidden" name="rp_key" value="<?php echo esc_attr( $attributes['key'] ); ?>" />
 
@@ -24,7 +24,7 @@
 
 		<p class="resetpass-submit">
 			<input type="submit" name="submit" id="resetpass-button"
-			       class="button" value="<?php _e( 'Reset Password', 'DIRECTORYPRESS' ); ?>" />
+			       class="button" value="<?php esc_html_e( 'Reset Password', 'DIRECTORYPRESS' ); ?>" />
 		</p>
 	</form>
 </div>

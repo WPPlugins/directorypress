@@ -86,16 +86,16 @@ if ( !function_exists('wp_new_user_notification') ) {
 			// we want to reverse this for the plain text arena of emails.
 			$blogname = wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
 
-			$message  = sprintf(__('New user registration on your site %s:', 'DIRECTORYPRESS'), $blogname) . "<br />";
-			$message .= sprintf(__('Username: %s', 'DIRECTORYPRESS'), $user->user_login) . "<br />";
-			$message .= sprintf(__('E-mail: %s', 'DIRECTORYPRESS'), $user->user_email) . "<br />";
+			$message  = sprintf(esc_html__('New user registration on your site %s:', 'DIRECTORYPRESS'), $blogname) . "<br />";
+			$message .= sprintf(esc_html__('Username: %s', 'DIRECTORYPRESS'), $user->user_login) . "<br />";
+			$message .= sprintf(esc_html__('E-mail: %s', 'DIRECTORYPRESS'), $user->user_email) . "<br />";
 			$message .= "<br /><br />";
 			$message .= 'Thank you';
         
 			$headers = 'Content-type: text/html' . "\r\n" . 'From:' . get_option( 'blogname' ) . ' <' . $sender_email_address . '>' . "\r\n" . 'X-Mailer: PHP/' . phpversion();
         
 			add_filter('wp_mail_content_type', 'directorypress_set_html_mail_content_type');
-			@wp_mail(get_option('admin_email'), sprintf(__('[%s] New User Registration', 'DIRECTORYPRESS'), $blogname), $message, $headers);
+			@wp_mail(get_option('admin_email'), sprintf(esc_html__('[%s] New User Registration', 'DIRECTORYPRESS'), $blogname), $message, $headers);
 
 			if ( 'admin' === $notify || empty( $notify ) ) {
 				return;
@@ -121,7 +121,7 @@ if ( !function_exists('wp_new_user_notification') ) {
 			$headers = "MIME-Version: 1.0\r\n" . "From: " . get_option( 'blogname' ) . " " . "<" . $sender_email_address . ">\n" . "Content-Type: text/HTML; charset=\"" . get_option('blog_charset') . "\"\r\n";
 			
 			add_filter('wp_mail_content_type', 'directorypress_set_html_mail_content_type');
-			wp_mail($user->user_email, sprintf(__('[%s] Your username and password info', 'DIRECTORYPRESS'), $blogname), $message, $headers );
+			wp_mail($user->user_email, sprintf(esc_html__('[%s] Your username and password info', 'DIRECTORYPRESS'), $blogname), $message, $headers );
 			//$phone = get_user_meta( $user->ID, 'user_phone', true );
 			$to = get_user_meta( $user->ID, 'user_phone', true );
 			if(directorypress_is_directorypress_twilio_active() && !empty($to)){

@@ -83,7 +83,7 @@ function archive_location_page_function($public_handler, $search_args, $shortcod
 				
 				if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_enable_breadcrumbs']) {
 					if (!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_hide_home_link_breadcrumb'])
-						$public_handler->breadcrumbs[] = '<a href="' . directorypress_directorytype_url() . '">' . __('Home', 'DIRECTORYPRESS') . '</a>';
+						$public_handler->breadcrumbs[] = '<a href="' . directorypress_directorytype_url() . '">' . esc_html__('Home', 'DIRECTORYPRESS') . '</a>';
 					$public_handler->breadcrumbs = array_merge($public_handler->breadcrumbs, directorypress_get_term_parents($location_object, DIRECTORYPRESS_LOCATIONS_TAX, true, true));
 				}
 				

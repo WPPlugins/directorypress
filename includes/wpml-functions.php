@@ -5,7 +5,7 @@ function directorypress_wpml_translation_notification_string() {
 
 	if (function_exists('wpml_object_id_filter') && $sitepress && defined('WPML_ST_VERSION')) {
 		echo '<p class="description">';
-		_e('Set translation status as completed on translation page', 'DIRECTORYPRESS');
+		esc_html_e('Set translation status as completed on translation page', 'DIRECTORYPRESS');
 		echo '</p>';
 	}
 }
@@ -32,5 +32,5 @@ function directorypress_wpml_supported_settings($option) {
 
 function directorypress_wpml_supported_settings_description() {
 	global $sitepress;
-	return ((function_exists('wpml_object_id_filter') && $sitepress) ? sprintf(__('%s This option is WPML supported, set seperate value for each language.', 'DIRECTORYPRESS'), '<br /><img src="'.DIRECTORYPRESS_RESOURCES_URL . 'images/multilang.png" /><br />') : '');
+	return ((function_exists('wpml_object_id_filter') && $sitepress) ? sprintf(esc_html__('%s This option is WPML supported, set seperate value for each language.', 'DIRECTORYPRESS'), '<br /><img src="'.DIRECTORYPRESS_RESOURCES_URL . 'images/multilang.png" /><br />') : '');
 }

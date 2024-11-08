@@ -70,7 +70,7 @@
 	</div>
 	<?php if ($listing->package->location_number_allowed > 1): ?>
 		<div class="add-address-btn">	
-			<?php echo '<a class="add_address" style="display: none;" href="javascript:void(0);" title="'. __('Add address', 'DIRECTORYPRESS').'" ><i class="fas fa-plus-circle"></i></a>'; ?>
+			<?php echo '<a class="add_address" style="display: none;" href="javascript:void(0);" title="'. esc_html__('Add address', 'DIRECTORYPRESS').'" ><i class="fas fa-plus-circle"></i></a>'; ?>
 		</div>
 	<?php endif; ?>
 	<?php if(directorypress_has_map()): ?>

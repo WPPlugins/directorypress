@@ -134,12 +134,12 @@ class directorypress_listings_admin {
 				$listing->expiration_date = directorypress_expiry_date(current_time('timestamp'), $listing->package);
 			directorypress_display_template('partials/listing/metabox/change_date_metabox.php', array('listing' => $listing, 'dateformat' => directorypress_dpf()));
 		} else {
-			echo "<p>".__('Renew listing first!', 'DIRECTORYPRESS')."</p>";
-			$renew_link = strip_tags(apply_filters('directorypress_renew_option', __('renew listing', 'DIRECTORYPRESS'), $listing));
+			echo "<p>". esc_html__('Renew listing first!', 'DIRECTORYPRESS')."</p>";
+			$renew_link = strip_tags(apply_filters('directorypress_renew_option', esc_html__('renew listing', 'DIRECTORYPRESS'), $listing));
 			if (isset($directorypress_object->dashboard_page_url) && $directorypress_object->dashboard_page_url)
-				echo '<br /><a href="' . directorypress_dashboardUrl(array('directorypress_action' => 'renew_listing', 'listing_id' => $listing->post->ID)) . '"><span class="directorypress-field-icon directorypress-icon-refresh"></span>' . esc_html($renew_link) . '</a>';
+				echo '<br /><a href="' . esc_url(directorypress_dashboardUrl(array('directorypress_action' => 'renew_listing', 'listing_id' => $listing->post->ID))) . '"><span class="directorypress-field-icon directorypress-icon-refresh"></span>' . esc_html($renew_link) . '</a>';
 			else
-				echo '<br /><a href="' . admin_url('options.php?page=directorypress_renew&listing_id=' . $listing->post->ID) . '"><span class="directorypress-field-icon directorypress-icon-refresh"></span>' . esc_html($renew_link) . '</a>';
+				echo '<br /><a href="' . esc_url(admin_url('options.php?page=directorypress_renew&listing_id=' . $listing->post->ID)) . '"><span class="directorypress-field-icon directorypress-icon-refresh"></span>' . esc_html($renew_link) . '</a>';
 		}
 	}
 	
@@ -172,11 +172,11 @@ class directorypress_listings_admin {
 	public function add_listings_table_columns($columns) {
 		global $directorypress_object, $DIRECTORYPRESS_ADIMN_SETTINGS;
 		
-		$directorypress_columns['directorypress_package'] = __('Package', 'DIRECTORYPRESS') . (($directorypress_object->directorytypes->isMultiDirectory()) ? '/' . __('Directory', 'DIRECTORYPRESS') : '');
-		$directorypress_columns['directorypress_expiration_date'] = __('Expiry', 'DIRECTORYPRESS');
-		$directorypress_columns['directorypress_status'] = __('Status', 'DIRECTORYPRESS');
-		$directorypress_columns['directorypress_notice_to_admin'] = __('Author Note', 'DIRECTORYPRESS');
-		$directorypress_columns['directorypress_listing_id'] = __('ID', 'DIRECTORYPRESS');
+		$directorypress_columns['directorypress_package'] = esc_html__('Package', 'DIRECTORYPRESS') . (($directorypress_object->directorytypes->isMultiDirectory()) ? '/' . esc_html__('Directory', 'DIRECTORYPRESS') : '');
+		$directorypress_columns['directorypress_expiration_date'] = esc_html__('Expiry', 'DIRECTORYPRESS');
+		$directorypress_columns['directorypress_status'] = esc_html__('Status', 'DIRECTORYPRESS');
+		$directorypress_columns['directorypress_notice_to_admin'] = esc_html__('Author Note', 'DIRECTORYPRESS');
+		$directorypress_columns['directorypress_listing_id'] = esc_html__('ID', 'DIRECTORYPRESS');
 		return array_slice($columns, 0, 2, true) + $directorypress_columns + array_slice($columns, 2, count($columns)-2, true);
 	}
 	
@@ -189,7 +189,7 @@ class directorypress_listings_admin {
 				$listing->directorypress_init_lpost_listing($post_id);
 
 				if ($listing->package && $listing->package->is_upgradable())
-					echo '<a href="' . admin_url('options.php?page=directorypress_upgrade&listing_id=' . esc_attr($post_id)) . '" title="' . esc_attr__('Change package', 'DIRECTORYPRESS') . '">';
+					echo '<a href="' . esc_url(admin_url('options.php?page=directorypress_upgrade&listing_id=' . esc_attr($post_id))) . '" title="' . esc_attr__('Change package', 'DIRECTORYPRESS') . '">';
 				echo esc_html($listing->package->name);
 				if ($listing->package && $listing->package->is_upgradable())
 					echo ' <span class="directorypress-field-icon directorypress-li-settings"></span></s>';
@@ -204,18 +204,18 @@ class directorypress_listings_admin {
 				$listing = new directorypress_listing();
 				$listing->directorypress_init_lpost_listing($post_id);
 				if ($listing->package && $listing->package->package_no_expiry)
-					_e('No Expiry', 'DIRECTORYPRESS');
+					esc_html_e('No Expiry', 'DIRECTORYPRESS');
 				else {
 					if (($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_change_expiration_date'] || current_user_can('manage_options')) && $listing->status == 'active')
-						echo '<a href="' . admin_url('options.php?page=directorypress_changedate&listing_id=' . esc_attr($post_id)) . '" title="' . esc_attr__('change expiration date', 'DIRECTORYPRESS') . '">' . date_i18n(get_option('date_format') . ' ' . get_option('time_format'), intval($listing->expiration_date)) . '</a>';
+						echo '<a href="' . esc_url(admin_url('options.php?page=directorypress_changedate&listing_id=' . esc_attr($post_id))) . '" title="' . esc_attr__('change expiration date', 'DIRECTORYPRESS') . '">' . esc_html(date_i18n(get_option('date_format') . ' ' . get_option('time_format'), intval($listing->expiration_date))) . '</a>';
 					else
-						echo date_i18n(get_option('date_format') . ' ' . get_option('time_format'), intval($listing->expiration_date));
+						echo esc_html(date_i18n(get_option('date_format') . ' ' . get_option('time_format'), intval($listing->expiration_date)));
 
 					if ($listing->status == 'expired') {
-						$renew_link = apply_filters('directorypress_renew_option', __('renew listing', 'DIRECTORYPRESS'), $listing);
-						echo '<br /><a href="' . admin_url('options.php?page=directorypress_renew&listing_id=' . esc_attr($post_id)) . '"><span class="directorypress-field-icon directorypress-icon-refresh"></span>' . esc_html($renew_link) . '</a>';
+						$renew_link = apply_filters('directorypress_renew_option', esc_html__('renew listing', 'DIRECTORYPRESS'), $listing);
+						echo '<br /><a href="' . esc_url(admin_url('options.php?page=directorypress_renew&listing_id=' . esc_attr($post_id))) . '"><span class="directorypress-field-icon directorypress-icon-refresh"></span>' . esc_html($renew_link) . '</a>';
 					} elseif ($listing->expiration_date > time()) {
-						echo '<br />' . human_time_diff(time(), $listing->expiration_date) . '&nbsp;' . __('left', 'DIRECTORYPRESS');
+						echo '<br />' . esc_html(human_time_diff(time(), $listing->expiration_date)) . '&nbsp;' . esc_html__('left', 'DIRECTORYPRESS');
 					}
 				}
 				break;
@@ -223,13 +223,13 @@ class directorypress_listings_admin {
 				$listing = new directorypress_listing();
 				$listing->directorypress_init_lpost_listing($post_id);
 				if ($listing->status == 'active')
-					echo '<span class="label label-success">' . __('active', 'DIRECTORYPRESS') . '</span>';
+					echo '<span class="label label-success">' . esc_html__('active', 'DIRECTORYPRESS') . '</span>';
 				elseif ($listing->status == 'expired')
-					echo '<span class="label label-danger">' . __('expired', 'DIRECTORYPRESS') . '</span>';
+					echo '<span class="label label-danger">' . esc_html__('expired', 'DIRECTORYPRESS') . '</span>';
 				elseif ($listing->status == 'unpaid')
-					echo '<span class="label label-warning">' . __('unpaid', 'DIRECTORYPRESS') . '</span>';
+					echo '<span class="label label-warning">' . esc_html__('unpaid', 'DIRECTORYPRESS') . '</span>';
 				elseif ($listing->status == 'stopped')
-					echo '<span class="label label-danger">' . __('stopped', 'DIRECTORYPRESS') . '</span>';
+					echo '<span class="label label-danger">' . esc_html__('stopped', 'DIRECTORYPRESS') . '</span>';
 				do_action('directorypress_listing_status_option', $listing);
 				break;
 			case "directorypress_notice_to_admin":
@@ -237,7 +237,7 @@ class directorypress_listings_admin {
 					$listing->directorypress_init_lpost_listing($post_id);
 					if(metadata_exists('post', $post_id, '_notice_to_admin' ) ) {
 						$content = get_post_meta($post_id, '_notice_to_admin', true );
-						echo '<a href="' . admin_url('options.php?page=directorypress_author_note_to_admin&listing_id=' . esc_attr($post_id)) . '">' . __('Note', 'DIRECTORYPRESS') . '</a>';
+						echo '<a href="' . esc_url(admin_url('options.php?page=directorypress_author_note_to_admin&listing_id=' . esc_attr($post_id))) . '">' . esc_html__('Note', 'DIRECTORYPRESS') . '</a>';
 					}
 				break;
 			case "directorypress_listing_id":
@@ -254,7 +254,7 @@ class directorypress_listings_admin {
 			$listing->directorypress_init_lpost_listing($post);
 			
 			if ($listing->package->can_be_bumpup && $listing->status == 'active' && $listing->post->post_status == 'publish' && directorypress_user_permission_to_edit_listing($listing->post->ID)) {
-				$raise_up_link = apply_filters('directorypress_raiseup_option', __('raise up listing', 'DIRECTORYPRESS'), $listing);
+				$raise_up_link = apply_filters('directorypress_raiseup_option', esc_html__('raise up listing', 'DIRECTORYPRESS'), $listing);
 				$actions['raise_up'] = '<a href="' . admin_url('options.php?page=directorypress_raise_up&listing_id=' . $post->ID) . '"><span class="directorypress-icon-arrow-circle-o-up"></span>' . $raise_up_link . '</a>';
 			}
 			
@@ -268,30 +268,30 @@ class directorypress_listings_admin {
 			return;
 		
 		echo '<select name="directorypress_post_status_filter">';
-		echo '<option value="">' . __('Any post status', 'DIRECTORYPRESS') . '</option>';
-		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_post_status_filter'), 'publish', false ) . 'value="publish">' . __('Published', 'DIRECTORYPRESS') . '</option>';
-		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_post_status_filter'), 'pending', false ) . 'value="pending">' . __('Pending', 'DIRECTORYPRESS') . '</option>';
-		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_post_status_filter'), 'draft', false ) . 'value="draft">' . __('Draft', 'DIRECTORYPRESS') . '</option>';
+		echo '<option value="">' . esc_html__('Any post status', 'DIRECTORYPRESS') . '</option>';
+		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_post_status_filter'), 'publish', false ) . 'value="publish">' . esc_html__('Published', 'DIRECTORYPRESS') . '</option>';
+		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_post_status_filter'), 'pending', false ) . 'value="pending">' . esc_html__('Pending', 'DIRECTORYPRESS') . '</option>';
+		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_post_status_filter'), 'draft', false ) . 'value="draft">' . esc_html__('Draft', 'DIRECTORYPRESS') . '</option>';
 		echo '</select>';
 		
 		echo '<select name="directorypress_listing_status_filter">';
-		echo '<option value="">' . __('Any listing status', 'DIRECTORYPRESS') . '</option>';
-		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_listing_status_filter'), 'active', false ) . 'value="active">' . __('Active', 'DIRECTORYPRESS') . '</option>';
-		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_listing_status_filter'), 'expired', false ) . 'value="expired">' . __('Expired', 'DIRECTORYPRESS') . '</option>';
-		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_listing_status_filter'), 'unpaid', false ) . 'value="unpaid">' . __('Unpaid', 'DIRECTORYPRESS') . '</option>';
+		echo '<option value="">' . esc_html__('Any listing status', 'DIRECTORYPRESS') . '</option>';
+		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_listing_status_filter'), 'active', false ) . 'value="active">' . esc_html__('Active', 'DIRECTORYPRESS') . '</option>';
+		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_listing_status_filter'), 'expired', false ) . 'value="expired">' . esc_html__('Expired', 'DIRECTORYPRESS') . '</option>';
+		echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_listing_status_filter'), 'unpaid', false ) . 'value="unpaid">' . esc_html__('Unpaid', 'DIRECTORYPRESS') . '</option>';
 		echo '</select>';
 		
 		// needs workaround
 		if ($directorypress_object->directorytypes->isMultiDirectory()) {
 			echo '<select name="directorypress_directory_filter">';
-			echo '<option value="">' . __('All directorytypes', 'DIRECTORYPRESS') . '</option>';
+			echo '<option value="">' . esc_html__('All directorytypes', 'DIRECTORYPRESS') . '</option>';
 			foreach ($directorypress_object->directorytypes->directorypress_array_of_directorytypes AS $directorytype)
 				echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_directory_filter'), esc_attr($directorytype->id), false ) . 'value="' . esc_attr($directorytype->id) . '">' . esc_html($directorytype->name) . '</option>';
 			echo '</select>';
 		}
 		
 		echo '<select name="directorypress_package_filter">';
-		echo '<option value="">' . __('All listings packages', 'DIRECTORYPRESS') . '</option>';
+		echo '<option value="">' . esc_html__('All listings packages', 'DIRECTORYPRESS') . '</option>';
 		foreach ($directorypress_object->packages->packages_array AS $package)
 			echo '<option ' . selected(directorypress_get_input_value($_GET, 'directorypress_package_filter'), esc_attr($package->id), false ) . 'value="' . esc_attr($package->id) . '">' . esc_html($package->name) . '</option>';
 		echo '</select>';
@@ -346,8 +346,9 @@ class directorypress_listings_admin {
 	}
 	
 	public function package_filter_where($where = '') {
-		if (isset($_GET['directorypress_package_filter']) && $_GET['directorypress_package_filter'])
-			$where .= " AND (directorypress_lr.package_id=" . $_GET['directorypress_package_filter'] . ")";
+		if (isset($_GET['directorypress_package_filter']) && $_GET['directorypress_package_filter']){
+			$where .= " AND (directorypress_lr.package_id=" . intval($_GET['directorypress_package_filter']) . ")";
+		}
 		
 		return $where;
 	}
@@ -369,9 +370,9 @@ class directorypress_listings_admin {
 				$referer = wp_get_referer();
 				if (isset($_GET['raiseup_action']) && $_GET['raiseup_action'] == 'raiseup') {
 					if ($this->current_listing->process_bumpup()){
-						directorypress_add_notification(__('Listing was raised up successfully!', 'DIRECTORYPRESS'));
+						directorypress_add_notification(esc_html__('Listing was raised up successfully!', 'DIRECTORYPRESS'));
 					}else{
-						directorypress_add_notification(__('An error has occurred and listing was not raised up', 'DIRECTORYPRESS'), 'error');
+						directorypress_add_notification(esc_html__('An error has occurred and listing was not raised up', 'DIRECTORYPRESS'), 'error');
 					}
 					$action = sanitize_text_field($_GET['raiseup_action']);
 					$referer = sanitize_url($_GET['referer']);
@@ -400,9 +401,9 @@ class directorypress_listings_admin {
 				$referer = wp_get_referer();
 				if (isset($_GET['renew_action']) && $_GET['renew_action'] == 'renew') {
 					if ($this->current_listing->process_activation(true)){
-						directorypress_add_notification(__('Listing was renewed successfully!', 'DIRECTORYPRESS'));
+						directorypress_add_notification(esc_html__('Listing was renewed successfully!', 'DIRECTORYPRESS'));
 					}else{
-						directorypress_add_notification(__('An error has occurred and listing was not renewed', 'DIRECTORYPRESS'), 'error');
+						directorypress_add_notification(esc_html__('An error has occurred and listing was not renewed', 'DIRECTORYPRESS'), 'error');
 					}
 					$action = sanitize_text_field($_GET['renew_action']);
 					$referer = sanitize_url($_GET['referer']);
@@ -447,14 +448,14 @@ class directorypress_listings_admin {
 	
 	public function change_listing_expiry() {
 		$directorypress_form_validation = new directorypress_form_validation();
-		$directorypress_form_validation->set_rules('expiration_date_tmstmp', __('Expiration date', 'DIRECTORYPRESS'), 'required|integer');
-		$directorypress_form_validation->set_rules('expiration_date_hour', __('Expiration hour', 'DIRECTORYPRESS'), 'required|integer');
-		$directorypress_form_validation->set_rules('expiration_date_minute', __('Expiration minute', 'DIRECTORYPRESS'), 'required|integer');
+		$directorypress_form_validation->set_rules('expiration_date_tmstmp', esc_html__('Expiration date', 'DIRECTORYPRESS'), 'required|integer');
+		$directorypress_form_validation->set_rules('expiration_date_hour', esc_html__('Expiration hour', 'DIRECTORYPRESS'), 'required|integer');
+		$directorypress_form_validation->set_rules('expiration_date_minute', esc_html__('Expiration minute', 'DIRECTORYPRESS'), 'required|integer');
 
 		if ($directorypress_form_validation->run()) {
 			// show message when expiration date was changed and listing was already created
 			if ($this->current_listing->save_listing_expiry($directorypress_form_validation->result_array()) && get_post_meta($this->current_listing->post->ID, '_listing_created', true)) {
-				directorypress_add_notification(__('Expiration date of listing was changed successfully!', 'DIRECTORYPRESS'));
+				directorypress_add_notification(esc_html__('Expiration date of listing was changed successfully!', 'DIRECTORYPRESS'));
 				$this->current_listing->directorypress_init_lpost_listing($this->current_listing->post->ID);
 			}
 		} elseif ($error_string = $directorypress_form_validation->error_array())
@@ -480,14 +481,14 @@ class directorypress_listings_admin {
 				$referer = wp_get_referer();
 				if (isset($_GET['upgrade_action']) && $_GET['upgrade_action'] == 'upgrade') {
 					$directorypress_form_validation = new directorypress_form_validation();
-					$directorypress_form_validation->set_rules('new_package_id', __('New package ID', 'DIRECTORYPRESS'), 'required|integer');
+					$directorypress_form_validation->set_rules('new_package_id', esc_html__('New package ID', 'DIRECTORYPRESS'), 'required|integer');
 
 					if ($directorypress_form_validation->run()) {
 						if ($this->current_listing->change_listing_package($directorypress_form_validation->result_array('new_package_id')))
-							directorypress_add_notification(__('Listing package was changed successfully!', 'DIRECTORYPRESS'));
+							directorypress_add_notification(esc_html__('Listing package was changed successfully!', 'DIRECTORYPRESS'));
 						$action = sanitize_text_field($_GET['upgrade_action']);
 					} else{
-						directorypress_add_notification(__('New package must be selected!', 'DIRECTORYPRESS'), 'error');
+						directorypress_add_notification(esc_html__('New package must be selected!', 'DIRECTORYPRESS'), 'error');
 					}
 					$referer = sanitize_url($_GET['referer']);
 				}
@@ -521,7 +522,7 @@ class directorypress_listings_admin {
 				$action = sanitize_text_field($_GET['upgrade_action']);
 
 				$directorypress_form_validation = new directorypress_form_validation();
-				$directorypress_form_validation->set_rules('new_package_id', __('New package ID', 'DIRECTORYPRESS'), 'required|integer');
+				$directorypress_form_validation->set_rules('new_package_id', esc_html__('New package ID', 'DIRECTORYPRESS'), 'required|integer');
 				if ($directorypress_form_validation->run()) {
 					$new_package_id = $directorypress_form_validation->result_array('new_package_id');
 					$upgraded = 0;
@@ -554,8 +555,8 @@ class directorypress_listings_admin {
 				"use strict";
 
 				$(function() {
-					$('<option>').val('upgrade').text('<?php echo esc_js(__('Change package', 'DIRECTORYPRESS')); ?>').appendTo("select[name='action']");
-					$('<option>').val('upgrade').text('<?php echo esc_js(__('Change package', 'DIRECTORYPRESS')); ?>').appendTo("select[name='action2']");
+					$('<option>').val('upgrade').text('<?php echo esc_js(esc_html__('Change package', 'DIRECTORYPRESS')); ?>').appendTo("select[name='action']");
+					$('<option>').val('upgrade').text('<?php echo esc_js(esc_html__('Change package', 'DIRECTORYPRESS')); ?>').appendTo("select[name='action2']");
 				});
 			})(jQuery);
 		</script>
@@ -688,7 +689,7 @@ class directorypress_listings_admin {
 			$this->get_current_listing($postarr['ID']);
 			if ($this->current_listing->directorytype->id != $directorytype->id) {
 				update_post_meta($this->current_listing->post->ID, '_directory_id', $directorytype->id);
-				directorypress_add_notification(__("Listing directorytype was changed!", "DIRECTORYPRESS"));
+				directorypress_add_notification(esc_html__("Listing directorytype was changed!", "DIRECTORYPRESS"));
 			}
 		}
 		
@@ -707,8 +708,8 @@ class directorypress_listings_admin {
 	
 			$errors = array();
 			
-			if (!isset($postarr['post_title']) || !$postarr['post_title'] || $postarr['post_title'] == __('Auto Draft'))
-				$errors[] = __('Listing title field required', 'DIRECTORYPRESS');
+			if (!isset($postarr['post_title']) || !$postarr['post_title'] || $postarr['post_title'] == esc_html__('Auto Draft'))
+				$errors[] = esc_html__('Listing title field required', 'DIRECTORYPRESS');
 
 			$post_categories_ids = array();
 			
@@ -733,7 +734,7 @@ class directorypress_listings_admin {
 					if (is_email($_POST['contact_email']) || empty($_POST['contact_email'])) {
 						update_post_meta($this->current_listing->post->ID, '_contact_email', $_POST['contact_email']);
 					} else {
-						$errors[] = __("Contact email is invalid", "DIRECTORYPRESS");
+						$errors[] = esc_html__("Contact email is invalid", "DIRECTORYPRESS");
 					}
 				}
 			}
@@ -793,7 +794,7 @@ class directorypress_listings_admin {
 					directorypress_add_notification($error, 'error');
 				}
 			} else {
-				directorypress_add_notification(__('Listing was saved successfully!', 'DIRECTORYPRESS'));
+				directorypress_add_notification(esc_html__('Listing was saved successfully!', 'DIRECTORYPRESS'));
 			}
 		}
 		return $data;

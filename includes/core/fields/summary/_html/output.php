@@ -20,7 +20,7 @@ if (has_excerpt() || ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_cropped_con
 		<?php
 			ob_start();
 			the_excerpt_max_charlength($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_excerpt_length']);
-			echo ob_get_clean();
+			echo wp_kses_post(ob_get_clean());
 		?>
 	</span>
 </div>

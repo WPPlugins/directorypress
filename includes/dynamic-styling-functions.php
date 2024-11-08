@@ -1,37 +1,20 @@
 <?php
 
 if (!function_exists('directorypress_dynamic_css_injection')) {
-     function directorypress_dynamic_css_injection()
-     {
+    function directorypress_dynamic_css_injection(){
 
-      global $directorypress_style_json, $directorypress_styles;  
-    
-    echo '<script>';
-    
+		global $directorypress_style_json, $directorypress_styles;  
+		if(!empty($directorypress_styles)){
+			echo '<script>';
+			$backslash_styles = str_replace('\\', '\\\\', $directorypress_styles);
+			$clean_styles = preg_replace('!\s+!', ' ', $backslash_styles);
+			$clean_styles_w = str_replace("'", "\"", $clean_styles);
+			$is_admin_bar = is_admin_bar_showing() ? 'true' : 'false';
+			$directorypress_json_encode = json_encode($directorypress_style_json);
+			echo 'php = {hasAdminbar: '.$is_admin_bar.',json: ('.$directorypress_json_encode.' != null) ? '.$directorypress_json_encode.' : "",styles:  \''.$clean_styles_w.'\'};var styleTag = document.createElement("style"),head = document.getElementsByTagName("head")[0];styleTag.type = "text/css";styleTag.innerHTML = php.styles;head.appendChild(styleTag);</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
-    $backslash_styles = str_replace('\\', '\\\\', $directorypress_styles);
-    $clean_styles = preg_replace('!\s+!', ' ', $backslash_styles);
-    $clean_styles_w = str_replace("'", "\"", $clean_styles);
-    $is_admin_bar = is_admin_bar_showing() ? 'true' : 'false';
-    $directorypress_json_encode = json_encode($directorypress_style_json);
-    echo '  
-    php = {
-        hasAdminbar: '.$is_admin_bar.',
-        json: ('.$directorypress_json_encode.' != null) ? '.$directorypress_json_encode.' : "",
-        styles:  \''.$clean_styles_w.'\'
-      };
-      
-    var styleTag = document.createElement("style"),
-      head = document.getElementsByTagName("head")[0];
-
-    styleTag.type = "text/css";
-    styleTag.innerHTML = php.styles;
-    head.appendChild(styleTag);
-    </script>';
-
-    
-
-     }
+		}
+    }
 }
 
 add_action('wp_enqueue_scripts', 'directorypress_dynamic_css_injection');
@@ -111,7 +94,7 @@ global $post, $directorypress_style_json;
 <script>
 	window.$ = jQuery
 
-	var dynamic_styles = '<?php echo directorypress_clean_init_styles($directorypress_dynamic_styles_inject); ?>';
+	var dynamic_styles = '<?php echo directorypress_clean_init_styles($directorypress_dynamic_styles_inject); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>';
 	var dynamic_styles_ids = (<?php echo json_encode($directorypress_dynamic_styles_ids); ?> != null) ? <?php echo json_encode($directorypress_dynamic_styles_ids); ?> : [];
 
 	var styleTag = document.createElement('style'),

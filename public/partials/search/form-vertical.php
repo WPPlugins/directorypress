@@ -11,7 +11,7 @@
 	
 
 	echo '<form action="'. esc_url($search_url) .'" class="search-form-style1 directorypress-search-layout-'. esc_attr($search_form->form_layout) .' directorypress-content-wrap directorypress-search-form" data-id="'. esc_attr($search_form->form_id) .'" id="directorypress-search-form-'. esc_attr($search_form->form_id) .'">';
-			echo wp_kses_post($search_form->display_hidden_fields());
+		$search_form->display_hidden_fields();
 		echo '<div class="directorypress-search-holder clearfix">';
 			echo '<div class="search-container clearfix" style="margin-left:-'. esc_attr($search_form->args['gap_in_fields']) .'px; margin-right:-'. esc_attr($search_form->args['gap_in_fields']) .'px;">';
 				echo '<div class="default-search-fields-wrapper clearfix">';
@@ -26,10 +26,10 @@
 									if($search_form->is_default_fields_label()){
 										echo '<label>'.esc_html__('Search By:', 'DIRECTORYPRESS').'</label>';
 									}
-									directorypress_tax_dropdowns_menu_init($search_form->get_categories_dropmenu_params(__('Select category', 'DIRECTORYPRESS'), __('Enter Keyword', 'DIRECTORYPRESS')));
+									directorypress_tax_dropdowns_menu_init($search_form->get_categories_dropmenu_params(esc_html__('Select category', 'DIRECTORYPRESS'), esc_html__('Enter Keyword', 'DIRECTORYPRESS')));
 									if ($search_form->is_keyword_field_examples()){
 										echo '<p class="directorypress-search-suggestions">';
-											echo sprintf(__("Try to search: %s", "DIRECTORYPRESS"), wp_kses_post($search_form->get_keywords_examples()));
+											echo sprintf(esc_html__("Try to search: %s", "DIRECTORYPRESS"), wp_kses_post($search_form->get_keywords_examples()));
 										echo '</p>';
 									}
 								echo '</div>';
@@ -54,7 +54,7 @@
 									
 									if ($search_form->is_keyword_field_examples()){
 										echo '<p class="directorypress-search-suggestions">';
-											echo printf(__("Try to search: %s", "DIRECTORYPRESS"), wp_kses_post($search_form->get_keywords_examples()));
+											printf(esc_html__("Try to search: %s", "DIRECTORYPRESS"), wp_kses_post($search_form->get_keywords_examples()));
 										echo '</p>';
 									}
 								echo '</div>';
@@ -62,7 +62,7 @@
 									if($search_form->is_default_fields_label()){
 										echo '<label>'.esc_html__('Search In:', 'DIRECTORYPRESS').'</label>';
 									}
-									directorypress_tax_dropdowns_menu_init($search_form->get_categories_dropmenu_params(__('Select category', 'DIRECTORYPRESS'), __('Enter Keyword', 'DIRECTORYPRESS')));
+									directorypress_tax_dropdowns_menu_init($search_form->get_categories_dropmenu_params(esc_html__('Select category', 'DIRECTORYPRESS'), esc_html__('Enter Keyword', 'DIRECTORYPRESS')));
 								echo '</div>';
 							}else{
 								if ($search_form->is_keywords_field_with_ajax()){
@@ -85,7 +85,7 @@
 									
 									if ($search_form->is_keyword_field_examples()){
 										echo '<p class="directorypress-search-suggestions">';
-											echo printf(__("Try to search: %s", "DIRECTORYPRESS"), wp_kses_post($search_form->get_keywords_examples()));
+											printf(esc_html__("Try to search: %s", "DIRECTORYPRESS"), wp_kses_post($search_form->get_keywords_examples()));
 										echo '</p>';
 									}
 								echo '</div>';
@@ -115,11 +115,11 @@
 				
 						if ($search_form->is_radius()){
 							if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_miles_kilometers_in_search'] == 'miles'){
-								$parameter = __('Mi', 'DIRECTORYPRESS');
-								$parameter_full = __('Mile', 'DIRECTORYPRESS');
+								$parameter = esc_html__('Mi', 'DIRECTORYPRESS');
+								$parameter_full = esc_html__('Mile', 'DIRECTORYPRESS');
 							}else{
-								$parameter = __('Km', 'DIRECTORYPRESS');
-								$parameter_full = __('Kilometer', 'DIRECTORYPRESS');
+								$parameter = esc_html__('Km', 'DIRECTORYPRESS');
+								$parameter_full = esc_html__('Kilometer', 'DIRECTORYPRESS');
 							}
 							echo '<div class="cz-areaalider search-element-col pull-left" style="width:'. esc_attr($radius_field_width) .'%; padding:0 '. esc_attr($search_form->args['gap_in_fields']) .'px;">';
 								if(!$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_show_radius_tooltip'] && $search_form->is_default_fields_label()){
@@ -152,7 +152,7 @@
 
 				if (!$search_form->args['on_row_search_button']){
 					echo '<div class="search-element-col pull-right directorypress-search-submit-button-wrap" style="width:'. esc_attr($button_field_width) .'%; padding:0 '. esc_attr($search_form->args['gap_in_fields']) .'px; margin-top:'. esc_attr($search_form->args['search_button_margin_top']) .'px;">';
-						echo wp_kses_post($search_form->display_search_button(true));
+						$search_form->display_search_button(true);
 					echo '</div>';
 				}
 				$directorypress_object->search_fields->display_advanced_fields($search_form);

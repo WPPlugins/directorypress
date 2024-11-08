@@ -18,10 +18,12 @@
 		
 	if(has_shortcode($post->post_content, 'directorypress-listing')){ 
 		$authorID = $GLOBALS['authorID2'];
-		$listing = $GLOBALS['listing_id'];			
+		$listing = $GLOBALS['listing_id'];
+		$listing_url = get_permalink($listing->post->ID);
 	}else{
 		$listing = '';
 		$authorID = '';
+		$listing_url = '';
 	}
 		
 	$avatar_id = get_user_meta( $authorID, 'avatar_id', true );
@@ -51,7 +53,7 @@
 				$author_avatar_url = wp_get_attachment_image_src( $avatar_id, 'full' ); 
 				$image_src_array = $author_avatar_url[0];
 				$params = array( 'width' => 90, 'height' => 80, 'crop' => true );
-				echo '<img src="' . bfi_thumb( $image_src_array, $params ) . '"  alt="'. esc_attr($author_name) .'" />';
+				echo '<img src="' . esc_url(bfi_thumb( $image_src_array, $params )) . '"  alt="'. esc_attr($author_name) .'" />';
 			} else { 
 				$avatar_url = get_avatar_url($authorID, ['size' => '80']);
 				echo'<img src="'. esc_url($avatar_url) .'" alt="author" />';
@@ -61,7 +63,7 @@
 			echo '<p class="author-name">'. esc_html($author_name) .'</p>';
 			echo'<p class="author-reg-date">'. esc_html__('Member since', 'DIRECTORYPRESS').' '. esc_html($registered).'</p>';
 			if($DIRECTORYPRESS_ADIMN_SETTINGS['author_profile_view']){
-				echo '<div class="author-link"><a href="'. directorypress_author_page_url($authorID) .'" class="">'. esc_html__('view profile', 'DIRECTORYPRESS').'</a></div>';
+				echo '<div class="author-link"><a href="'. esc_url(directorypress_author_page_url($authorID)) .'" class="">'. esc_html__('view profile', 'DIRECTORYPRESS').'</a></div>';
 			}
 		echo '</div>';
 	echo '</div>';
@@ -81,7 +83,7 @@
 		}
 		if(!empty($whatsapp_number) && $show_whatsapp_number){
 			echo '<div class="author-phone whatsapp">';
-				echo '<a class="" href="https://wa.me/'. esc_attr($whatsapp_number) .'"><i class="fab fa-whatsapp"></i>'. esc_html($whatsapp_number) .'</a>';
+				echo '<a class="" href="https://wa.me/'. esc_attr($whatsapp_number) .'?text='.sprintf(esc_html__('Sent From %s', 'DIRECTORYPRESS'), esc_url($listing_url)).'"><i class="fab fa-whatsapp"></i>'. esc_html($whatsapp_number) .'</a>';
 			echo '</div>';
 		}	
 		if($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_contact'] && ($show_contact || $show_offer_button)){

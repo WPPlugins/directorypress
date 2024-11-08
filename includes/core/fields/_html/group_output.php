@@ -9,6 +9,6 @@
 			<?php endif; ?>
 		<?php endforeach; ?>
 	<?php elseif ($fields_group->hide_anonymous && !is_user_logged_in()): ?>
-		<?php printf(__('You must be <a href="%s">logged in</a> to see this info', 'DIRECTORYPRESS'), wp_login_url(get_permalink($listing->post->ID))); ?>
+		<?php printf(esc_html__('You must be <a href="%s">logged in</a> to see this info', 'DIRECTORYPRESS'), esc_url(wp_login_url(get_permalink($listing->post->ID)))); ?>
 	<?php endif; ?>
 </div>

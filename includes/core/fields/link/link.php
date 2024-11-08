@@ -23,19 +23,19 @@ class directorypress_field_link extends directorypress_field {
 
 		if ($action == 'config') {
 			$validation = new directorypress_form_validation();
-			$validation->set_rules('is_blank', __('Open link in new window', 'DIRECTORYPRESS'), 'is_checked');
-			$validation->set_rules('is_nofollow', __('Add nofollow attribute', 'DIRECTORYPRESS'), 'is_checked');
-			$validation->set_rules('use_link_text', __('Default link text', 'DIRECTORYPRESS'), 'is_checked');
-			$validation->set_rules('default_link_text', __('Default link text', 'DIRECTORYPRESS'));
-			$validation->set_rules('use_default_link_text', __('Use default link text', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('is_blank', esc_html__('Open link in new window', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('is_nofollow', esc_html__('Add nofollow attribute', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('use_link_text', esc_html__('Default link text', 'DIRECTORYPRESS'), 'is_checked');
+			$validation->set_rules('default_link_text', esc_html__('Default link text', 'DIRECTORYPRESS'));
+			$validation->set_rules('use_default_link_text', esc_html__('Use default link text', 'DIRECTORYPRESS'), 'is_checked');
 			if ($validation->run()) {
 				if ( current_user_can( 'manage_options' ) ) {
 					$result = $validation->result_array();
 					if ($wpdb->update($wpdb->directorypress_fields, array('options' => serialize(array('is_blank' => $result['is_blank'], 'is_nofollow' => $result['is_nofollow'], 'use_link_text' => $result['use_link_text'], 'default_link_text' => $result['default_link_text'], 'use_default_link_text' => $result['use_default_link_text']))), array('id' => $id), null, array('%d'))){
-						directorypress_add_notification(__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
+						directorypress_add_notification(esc_html__('Field configuration was updated successfully!', 'DIRECTORYPRESS'));
 					}
 				}else{
-					directorypress_add_notification(__('no permission!', 'DIRECTORYPRESS'), 'error');
+					directorypress_add_notification(esc_html__('no permission!', 'DIRECTORYPRESS'), 'error');
 				}
 			} else {
 				$this->is_blank = $validation->result_array('is_blank');
@@ -124,7 +124,7 @@ class directorypress_field_link extends directorypress_field {
 		$url = $value[0];
 		$validation = new directorypress_form_validation();
 		if (!$validation->valid_url($url))
-			$errors[] = __("Website URL field is invalid", "DIRECTORYPRESS");
+			$errors[] = esc_html__("Website URL field is invalid", "DIRECTORYPRESS");
 
 		$text = (isset($value[1]) ? $value[1] : '');
 		return array('url' => $url, 'text' => $text);

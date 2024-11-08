@@ -3,8 +3,8 @@ Contributors: Designinvento
 Donate link: https://designinvento.net/
 Tags: business directory, classified, car dealer, directories, directory listing
 Requires at least: 6.0
-Tested up to: 6.4.3
-Stable tag: 3.6.10
+Tested up to: 6.6.2
+Stable tag: 3.6.14
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -235,6 +235,28 @@ Yes DirectoryPress offer most robust front-end user panel with listing managemen
 2. Activate the plugin through the 'Plugins' screen in WordPress
 
 == Changelog ==
+= 3.6.14 =
+* complete security audit.
+* all security related recommendation by plugin check implemented.
+* php 8.2x compatibility fixed.
+* elementor latest version compatibility fixed.
+* Woocomerce latest version compatibility checked.
+* Translations updated.
+* other minor fixes.
+= 3.6.13 =
+* Whatsapp contact improvement.
+* translations updated.
+* Latest WordPress contactibility tested.
+
+= 3.6.12 =
+* PHP 8.1x compatibility **fixed**
+* Elementor warnings **fixed**
+
+= 3.6.11 =
+* Security update **fixed**
+* Elementor warnings **fixed**
+* earch dropdown conflict with other plugins **Fixed**
+
 = 3.6.10 =
 * Added option to modify single listing price widget template from the theme/child theme
 * Language template updated
