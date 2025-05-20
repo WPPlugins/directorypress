@@ -316,14 +316,43 @@ function directorypress_getFrontendControllers($shortcode = false, $property = f
 		}
 	}
 }
+add_filter('directorypress_get_all_directory_pages', 'directorypress_el_directory_pages');
+function directorypress_el_directory_pages($directory_pages) {
+	global $wpdb;
+	$directory_el_list = array('directorypress-main');
+	
+	if (!defined('ELEMENTOR_VERSION')) {
+		return $directory_pages;
+	}
+	
+	foreach ($directory_el_list AS $el) {
+		$sql_or[] = "pm.meta_value LIKE '%\"widgetType\":\"" . $el . "\"%'";
+	}
+	
+	$elem_directory_pages = $wpdb->get_results("
+		SELECT p.ID, pm.meta_value FROM {$wpdb->posts} AS p
+		LEFT JOIN {$wpdb->postmeta} AS pm ON p.ID = pm.post_id
+		WHERE (pm.meta_key = '_elementor_data' AND " . implode(" OR ", $sql_or) . ") AND p.post_status = 'publish' AND p.post_type = 'page'", ARRAY_A);
+	
+	foreach ($elem_directory_pages AS $row) {
+		$post_id = $row['ID'];
+		
+		$directory_pages[] = array(
+				'id' => $post_id,
+				'slug' => get_post($post_id)->post_name,
+		);
+	}
+	
+	return $directory_pages;
+}
 function directorypress_get_system_pages() {
 	global $wpdb, $post;
-	$all_posts = $wpdb->get_results("SELECT post_id,meta_value FROM {$wpdb->postmeta} WHERE (meta_key = '_elementor_data')");
+	//$all_posts = $wpdb->get_results("SELECT post_id,meta_value FROM {$wpdb->postmeta} WHERE (meta_key = '_elementor_data')");
 	//if(!directorypress_is_archive_page($post))
 	$flat_index_pages = $wpdb->get_results("SELECT ID AS id, post_name AS slug FROM {$wpdb->posts} WHERE (post_content LIKE '%[" . DIRECTORYPRESS_MAIN_SHORTCODE . "]%') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
 	$custom_index_pages = $wpdb->get_results("SELECT ID AS id, post_name AS slug FROM {$wpdb->posts} WHERE (post_content LIKE '%[" . DIRECTORYPRESS_MAIN_SHORTCODE . " %') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
-	$el_index_pages = $wpdb->get_results("SELECT ID AS id, post_name AS slug FROM {$wpdb->posts} WHERE (post_content LIKE '%el_archive_page%') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
-	$index_pages = array_merge($flat_index_pages, $custom_index_pages, $el_index_pages);
+	//$el_index_pages = $wpdb->get_results("SELECT ID AS id, post_name AS slug FROM {$wpdb->posts} WHERE (post_content LIKE '%el_archive_page%') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
+	$index_pages = array_merge($flat_index_pages, $custom_index_pages);
 	
 	// adapted for WPML
 	global $sitepress;
@@ -338,8 +367,12 @@ function directorypress_get_system_pages() {
 		}
 	}
 	
-	return array_unique($index_pages, SORT_REGULAR);
+	$index_pages = array_unique($index_pages, SORT_REGULAR);
+	$index_pages = apply_filters("directorypress_get_all_directory_pages", $index_pages);
+	
+	return $index_pages;
 }
+
 
 function directorypress_get_all_listing_related_pages() {
 	global $wpdb, $directorypress_object;

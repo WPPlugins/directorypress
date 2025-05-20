@@ -4,7 +4,10 @@
 if( !function_exists('directorypress_fields_group_create_new_form') ){
 	function directorypress_fields_group_create_new_form(){
 		global $directorypress_object;             	
-        $response 	= ''; 
+        if ( ! wp_verify_nonce( $_POST['nonce'], 'directorypress-ajax-nonce' ) ) {
+           die( esc_html__('No kiddies please!', 'DIRECTORYPRESS'));        
+        }
+		$response 	= ''; 
 		$response .= $directorypress_object->fields_handler_property->add_or_edit_field_groups();
 		echo wp_kses_post($response); 
 		die();

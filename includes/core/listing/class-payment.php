@@ -164,7 +164,7 @@ class directorypress_listings_packages {
 			$number = $listings_number[$package_id]['number'];
 		}
 		if ($number) {
-			$out = sprintf(esc_html__("You have <strong>%s</strong> free %s to %s in this package.", "DIRECTORYPRESS"), $number, _n($directorytype->single, $directorytype->plural, $number), $action_string);
+			$out = sprintf(esc_html__("You have %s free %s to %s in this package.", "DIRECTORYPRESS"), '<strong>'. esc_attr($number) .'</strong>', _n($directorytype->single, $directorytype->plural, $number), $action_string);
 		}
 		
 		return $out;

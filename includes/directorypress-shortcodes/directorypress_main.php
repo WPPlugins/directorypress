@@ -377,7 +377,14 @@ class directorypress_directory_handler extends directorypress_public {
 		add_action('get_header', array($this, 'configure_seo_filters'), 2);
 		
 		if ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_overwrite_page_title']) {
-			add_filter('the_title', array($this, 'setThemePageTitle'), 10, 2);
+			//add_filter('the_title', array($this, 'setThemePageTitle'), 10, 2);
+			
+			// this filter fires just before the nav menu item creation process
+			//add_filter( 'pre_wp_nav_menu', array($this, 'directorypress_remove_title_filter_nav_menu'), 10, 2 );
+			
+			// this filter fires after nav menu item creation is done
+			add_filter( 'wp_nav_menu_items', array($this, 'directorypress_add_title_filter_non_menu'), 10, 2 );
+			
 		}
 	
 		// adapted for WPML
@@ -398,6 +405,20 @@ class directorypress_directory_handler extends directorypress_public {
 		$wp_query->set_404();
 		status_header(404);
 	}
+	
+	public function directorypress_remove_title_filter_nav_menu( $nav_menu, $args ) {
+		// we are working with menu, so remove the title filter
+		remove_filter( 'the_title', array($this, 'setThemePageTitle'), 10, 2 );
+		return $nav_menu;
+	}
+
+
+	public function directorypress_add_title_filter_non_menu( $items, $args ) {
+		// we are done working with menu, so add the title filter back
+		add_filter( 'the_title', array($this, 'setThemePageTitle'), 10, 2 );
+		return $items;
+	}
+
 
 	public function setThemePageTitle($title, $id = null) {
 		global $directorypress_object;
@@ -528,7 +549,7 @@ class directorypress_directory_handler extends directorypress_public {
 	
 	// Lets add Open Graph Meta Info
 	public function insert_opengraph_metadat() {
-		echo '<meta property="og:type" content="article" data-w2dc-og-meta="true" />';
+		echo '<meta property="og:type" content="article" data-directorypress-og-meta="true" />';
 		echo '<meta property="og:title" content="' . esc_attr($this->opengraph_title()) . '" />';
 	
 		echo '<meta property="og:description" content="' . esc_attr($this->opengraph_description()) . '" />';

@@ -13,7 +13,7 @@ class directorypress_terms_validator {
 	public function taxonomy_columns($original_columns) {
 		$new_columns = $original_columns;
 		array_splice($new_columns, 4);
-		$new_columns['directorypress_category_configuration'] = esc_html__('Configuration', 'W2DC');
+		$new_columns['directorypress_category_configuration'] = esc_html__('Configuration', 'DIRECTORYPRESS');
 		return array_merge($new_columns, $original_columns);
 	}
 	

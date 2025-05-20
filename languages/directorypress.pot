@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: DirectoryPress Modified\n"
-"POT-Creation-Date: 2025-04-08 13:57+0500\n"
+"POT-Creation-Date: 2025-05-20 18:48+0500\n"
 "PO-Revision-Date: 2020-02-20 16:00+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -84,7 +84,7 @@ msgstr ""
 msgid "All DirectoryPress Settings can be handle here"
 msgstr ""
 
-#: admin/functions.php:80 includes/core/fields/_html/fields_backend.php:13
+#: admin/functions.php:80 admin/functions.php:104 admin/functions.php:106
 msgid "tutorials"
 msgstr ""
 
@@ -3217,7 +3217,7 @@ msgid "Choose Font file or ZIP of font files."
 msgstr ""
 
 #: admin/redux-core/inc/extensions/custom_fonts/custom_fonts/class-redux-custom-fonts.php:176
-#: includes/core/fields/_html/fields_backend.php:55
+#: includes/core/fields/_html/fields_backend.php:62
 #: includes/core/terms/categories-functions.php:275
 msgid "Update"
 msgstr ""
@@ -5204,21 +5204,21 @@ msgstr ""
 msgid "Create New Group"
 msgstr ""
 
-#: includes/core/fields/_html/fields_backend.php:19
+#: includes/core/fields/_html/fields_backend.php:21
 #: includes/core/fields/class_fields_backend.php:26
 #: includes/core/fields/class_fields_backend.php:27
 msgid "Fields"
 msgstr ""
 
-#: includes/core/fields/_html/fields_backend.php:20
+#: includes/core/fields/_html/fields_backend.php:22
 msgid "Groups"
 msgstr ""
 
-#: includes/core/fields/_html/fields_backend.php:25
+#: includes/core/fields/_html/fields_backend.php:27
 msgid "Fields order can be changed by drag & drop."
 msgstr ""
 
-#: includes/core/fields/_html/fields_backend.php:56
+#: includes/core/fields/_html/fields_backend.php:63
 #: includes/core/listing/functions.php:672
 #: includes/core/terms/categories-functions.php:276
 msgid "Close"
@@ -5234,11 +5234,20 @@ msgid "Fields can be depended on select category"
 msgstr ""
 
 #: includes/core/fields/ajax_calls/assign_field_group.php:9
-#: includes/core/fields/ajax_calls/create_group.php:23
-#: includes/core/fields/ajax_calls/edit_field.php:26
-#: includes/core/fields/ajax_calls/edit_group.php:27
-#: includes/core/fields/ajax_calls/field_options.php:29
-#: includes/core/fields/ajax_calls/field_search_settings.php:26
+#: includes/core/fields/ajax_calls/create_field.php:7
+#: includes/core/fields/ajax_calls/create_field.php:24
+#: includes/core/fields/ajax_calls/create_group.php:8
+#: includes/core/fields/ajax_calls/create_group.php:26
+#: includes/core/fields/ajax_calls/delete_group.php:8
+#: includes/core/fields/ajax_calls/delete_group.php:29
+#: includes/core/fields/ajax_calls/edit_field.php:8
+#: includes/core/fields/ajax_calls/edit_field.php:29
+#: includes/core/fields/ajax_calls/edit_group.php:9
+#: includes/core/fields/ajax_calls/edit_group.php:30
+#: includes/core/fields/ajax_calls/field_options.php:11
+#: includes/core/fields/ajax_calls/field_options.php:32
+#: includes/core/fields/ajax_calls/field_search_settings.php:8
+#: includes/core/fields/ajax_calls/field_search_settings.php:29
 msgid "No kiddies please!"
 msgstr ""
 
@@ -6285,7 +6294,7 @@ msgstr ""
 
 #: includes/core/listing/class-payment.php:167
 #, php-format
-msgid "You have <strong>%s</strong> free %s to %s in this package."
+msgid "You have %s free %s to %s in this package."
 msgstr ""
 
 #: includes/core/listing/class-payment.php:174

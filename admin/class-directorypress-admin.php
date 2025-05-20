@@ -188,6 +188,7 @@ class DirectoryPress_Admin {
 			echo 'var directorypress_js_instance = ' . json_encode(
 				array(
 						'ajaxurl' => $ajaxurl,
+						'nonce' => wp_create_nonce('directorypress-ajax-nonce'),
 						'has_map' => directorypress_has_map(),
 						'is_rtl' => is_rtl(),
 						'is_admin' => (int)is_admin(),

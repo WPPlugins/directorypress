@@ -86,7 +86,7 @@ var button_loader_wrapper = '.dp-backend-button-loader';
 			jQuery.ajax({
 				type: "POST",
 				url: directorypress_js_instance.ajaxurl,
-				data: { 'action': callback, 'id': id},
+				data: { 'action': callback, 'id': id, 'nonce': directorypress_js_instance.nonce},
 				dataType: "html",
 				success: function (response) {
 					jQuery('.offcanvas-body').find(dp_offcanvas_loader_wrapper).remove();
@@ -161,9 +161,9 @@ var button_loader_wrapper = '.dp-backend-button-loader';
 			
 			
 			if(action == 'field_delete' || action == 'group_delete'){
-				data = { 'action': callback, 'id': id};
+				data = { 'action': callback, 'id': id, 'nonce': directorypress_js_instance.nonce};
 			}else{
-				data = Form + '&action='+callback;
+				data = Form + '&action='+callback+'&nonce='+directorypress_js_instance.nonce;
 			}
 			
 			jQuery('.offcanvas-body').html(dp_offcanvas_loader);

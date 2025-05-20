@@ -3,7 +3,10 @@
 if( !function_exists('directorypress_fields_search_settings_form') ){
 	function directorypress_fields_search_settings_form(){
 		global $directorypress_object;             	
-        $response 	= ''; 
+        $response 	= '';
+		if ( ! wp_verify_nonce( $_POST['nonce'], 'directorypress-ajax-nonce' ) ) {
+           die( esc_html__('No kiddies please!', 'DIRECTORYPRESS'));        
+        }
 		$id = sanitize_text_field($_POST['id']);
 		$action = '';
 		$response .= $directorypress_object->search_fields->search_field_settings($id, $action);

@@ -196,7 +196,7 @@ class directorypress_fields {
 		$result_fields = array();
 		foreach ($this->fields_array AS &$field) {
 			if (
-				(!$field->is_categories() || $field->categories === array() || !is_array($field->categories) || array_intersect($field->categories, $categories_ids)) &&
+				(!$field->is_categories() || $field->categories === array() || !is_array($field->categories) || (is_array($categories_ids) && array_intersect($field->categories, $categories_ids))) &&
 				($field->is_core_field || !$package || !$package->fields || in_array($field->id, $package->fields))
 			)
 				$result_fields[$field->id] = $field;
@@ -884,5 +884,3 @@ function directorypress_load_fields_categories() {
 		}
 	}
 }
-
-?>

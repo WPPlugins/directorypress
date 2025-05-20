@@ -87,3 +87,42 @@ add_action('directorypress_reduxt_custom_header_after', 'directorypress_redux_te
 function directorypress_redux_template_header_after(){
 	echo '</div></div></div></div></div></div>';
 }
+
+add_action('directorypress_tutorial_section', 'directorypress_tutorial_section');
+function directorypress_tutorial_section($page = 'fields'){
+	//if(isset($_GET['page'])){
+		$data_file = file_get_contents('https://assets.designinvento.net/tutorials/directorypress/theme.json');
+		$data = json_decode($data_file, true); // decode the JSON into an associative array
+		//echo '<pre>' . print_r($data, true) . '</pre>';
+		?>
+		
+		<div class="row sticky-top">
+			<?php if($data[$page]): ?>
+				<div class="col-12">
+					<div class="directorypress-admin-side-card">
+						<ul class="list-group list-group-flush">
+							<img src="<?php echo esc_url(DIRECTORYPRESS_RESOURCES_URL .'images/vt.jpg'); ?>" alt="<?php esc_attr_e('tutorials', 'DIRECTORYPRESS'); ?>" style="width:150px;margin:0 0 15px;" />
+							<?php foreach($data[$page] AS $key=>$value): ?>
+								<li class="list-group-item list-group-item-col3"><a href="<?php echo esc_url($value); ?>" target="_blank"><img src="<?php echo esc_url(DIRECTORYPRESS_RESOURCES_URL .'images/youtube.png'); ?>" alt="<?php echo esc_attr__('tutorials', 'DIRECTORYPRESS'); ?>"><?php echo esc_html($key); ?></a></li>
+							<?php endforeach; ?>
+						</ul>
+						<?php foreach($data['support'] AS $key=>$value): ?>
+							<a class="btn btn-outline-primary btn-sm" href="<?php echo esc_url($value); ?>"><?php echo esc_html($key); ?></a>
+						<?php endforeach; ?>
+						<?php foreach($data['forum'] AS $key=>$value): ?>
+							<a class="btn btn-outline-success btn-sm" href="<?php echo esc_url($value); ?>"><?php echo esc_html($key); ?></a>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			<?php endif; ?>
+			<?php if($data['banners']): ?>
+				<?php foreach($data['banners'] as $src=>$link): ?>
+					<div class="col-12 mb-4">
+						<a href="<?php echo esc_url($link); ?>" target="_blank"><img src="<?php echo esc_url($src); ?>" /></a>
+					</div>
+				<?php endforeach; ?>
+			<?php endif; ?>
+		</div>
+<?php
+	//}
+}

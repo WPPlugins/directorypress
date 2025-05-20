@@ -759,5 +759,3 @@ class directorypress_listing extends directorypress_post{
 		return $query;
 	}
 }
-
-?>

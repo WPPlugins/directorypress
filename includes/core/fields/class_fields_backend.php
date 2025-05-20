@@ -144,7 +144,7 @@ class directorypress_fields_admin {
 			foreach ($items->fields_array as $id=>$item) {
 				$output .= '<div class="row dp-list-row">';
 					$output .= '<input type="hidden" class="field_weight_id" value="'. esc_attr($item->id) .'" />';
-					$output .= '<div class="col-10 txt-left dp-list-item clearfix">';
+					$output .= '<div class="col-9 txt-left dp-list-item clearfix">';
 						$output .= '<div class="directorypress-fields-order-button">';
 							$output .= '<i class="fas fa-arrows-alt"></i>';
 						$output .= '</div>';
@@ -170,7 +170,7 @@ class directorypress_fields_admin {
 							$output .= '</div>';
 						$output .= '</div>';
 					$output .= '</div>';
-					$output .= '<div class="col-2 txt-left dp-list-item clearfix">';
+					$output .= '<div class="col-3 txt-left dp-list-item clearfix text-end">';
 						$output .= '<div class="directorypress-data-list assign_field_group">';
 							$output .= '<label>'. esc_html__('Assign A Group', 'DIRECTORYPRESS').'</label>';
 								$output .= '<div class="assign-group-selectbox"><select id="assign_field_group" data-id="' . esc_attr($item->id) . '" name="group_id_' . esc_attr($item->id) . '">';
