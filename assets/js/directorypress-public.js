@@ -262,8 +262,8 @@ function directorypress_GDouglasPeucker(source, kink) {
 	window.directorypress_show_tab = function(tab) {
 		$('.directorypress-listing-tabs li').removeClass('active');
 		tab.parent().addClass('active');
-		$('.tab-content .tab-pane').removeClass('in active');
-		$('.tab-content '+tab.data('tab')).addClass('in active');
+		$('.tab-content .tab-pane').removeClass('show active');
+		$('.tab-content '+tab.data('tab')).addClass('show active');
 		if (tab.data('tab') == '#addresses-tab')
 			 for (var key in directorypress_maps) {
 				if (typeof directorypress_maps[key] == 'object') {

@@ -610,7 +610,7 @@ function directorypress_business_hours_status($listing, $time_string = false){
 add_action('directorypress_listing_submit_user_info', 'directorypress_listing_submit_user_info_function');
 function directorypress_listing_submit_user_info_function($content = ''){
 	if(!empty($content)){
-		echo '<a data-bs-toggle="popover" data-placement="top" data-content="'. wp_kses_post($content) .'" data-trigger="click"><i class="far fa-question-circle"></i></a>';	
+		echo '<a data-bs-toggle="popover" data-placement="top" data-bs-content="'. wp_kses_post($content) .'" data-trigger="click"><i class="far fa-question-circle"></i></a>';	
 	}
 }
 
