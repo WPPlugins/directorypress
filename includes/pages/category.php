@@ -30,6 +30,8 @@ function archive_category_page_function($public_handler, $search_args, $shortcod
 				$default_orderby_args = array('order_by' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_orderby'], 'order' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_order']);
 
 				array_walk_recursive($_GET, 'sanitize_text_field');
+				// Remove keys that must NOT be overridable by public GET params
+				unset($_GET['template']);
 				$public_handler->args = array_merge($default_orderby_args, $_GET);
 
 				$public_handler->args['categories'] = $category_object->term_id;

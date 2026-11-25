@@ -24,29 +24,39 @@
 		$masonry_wrapper = 'm-grid';
 	}
 	
-	$grid_wrapper_margin = ($listing_style_to_show == 'show_grid_style')? 'style="margin-left:-'. $grid_padding .'px;margin-right: -'. $grid_padding .'px;"' : '';
-	$data_unique_id = ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_grid_masonry_display'])? 'data-uniqid="'. $public_handler->hash .'"' :''; 
+	$grid_padding_safe = absint( $grid_padding );
+	$grid_margin_bottom_safe = absint( $directorypress_grid_margin_bottom );
+	$grid_wrapper_margin = ($listing_style_to_show == 'show_grid_style') ? sprintf('style="margin-left:-%dpx;margin-right:-%dpx;"', $grid_padding_safe, $grid_padding_safe) : '';
+	$data_unique_id = ($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_grid_masonry_display']) ? 'data-uniqid="'. esc_attr( $public_handler->hash ) .'"' : '';
 	$slick_attrs = '';
-	if ($public_handler->args['scroll']){
-		$slider_arrow_position = (isset($public_handler->args['slider_arrow_position']))? $public_handler->args['slider_arrow_position']: 'absolute';
-		$slider_arrow_icon_pre = (!empty($public_handler->args['slider_arrow_icon_pre']))? $public_handler->args['slider_arrow_icon_pre'] : 'fas fa-angle-left';
-		$slider_arrow_icon_next = (!empty($public_handler->args['slider_arrow_icon_next']))? $public_handler->args['slider_arrow_icon_next'] : 'fas fa-angle-right';
+	if ( $public_handler->args['scroll'] ) {
+		// Sanitize slider config — wp_kses_post() passes bare data-* attr fragments through unchanged
+		$slider_arrow_position = ( isset( $public_handler->args['slider_arrow_position'] ) ) ? preg_replace( '/[^a-z\-]/i', '', $public_handler->args['slider_arrow_position'] ) : 'absolute';
+		$slider_arrow_icon_pre   = ( ! empty( $public_handler->args['slider_arrow_icon_pre'] ) ) ? trim( $public_handler->args['slider_arrow_icon_pre'] ) : 'fas fa-angle-left';
+		$slider_arrow_icon_next  = ( ! empty( $public_handler->args['slider_arrow_icon_next'] ) ) ? trim( $public_handler->args['slider_arrow_icon_next'] ) : 'fas fa-angle-right';
+		$desktop_items    = absint( $public_handler->args['desktop_items'] );
+		$tab_items        = absint( $public_handler->args['tab_items'] );
+		$mobile_items     = absint( $public_handler->args['mobile_items'] );
+		$autoplay_speed   = absint( $public_handler->args['autoplay_speed'] );
+		$loop             = (bool) $public_handler->args['loop'];
+		$owl_nav          = (bool) $public_handler->args['owl_nav'];
+		$autoplay         = (bool) $public_handler->args['autoplay'];
 
-		$slick_attrs = 'data-items="'. $public_handler->args['desktop_items'] .'"';
-		$slick_attrs .= 'data-items-tablet="'. $public_handler->args['tab_items'] .'"';
-		$slick_attrs .= 'data-items-mobile="'. $public_handler->args['mobile_items'] .'"';
+		$slick_attrs  = 'data-items="'. $desktop_items .'"';
+		$slick_attrs .= 'data-items-tablet="'. $tab_items .'"';
+		$slick_attrs .= 'data-items-mobile="'. $mobile_items .'"';
 		$slick_attrs .= 'data-slide-to-scroll="1"';
 		$slick_attrs .= 'data-slide-speed="1000"';
-		$slick_attrs .= ($public_handler->args['autoplay'])? 'data-autoplay="true"' : 'data-autoplay="false"';
+		$slick_attrs .= $autoplay ? 'data-autoplay="true"' : 'data-autoplay="false"';
 		$slick_attrs .= 'data-center-padding=""';
 		$slick_attrs .= 'data-center="false"';
-		$slick_attrs .= 'data-autoplay-speed="'. $public_handler->args['autoplay_speed'] .'"';
-		$slick_attrs .= ($public_handler->args['loop'])? 'data-loop="true"' : 'data-loop="false"';
-		$slick_attrs .= 'data-list-margin="'.$grid_padding.'"';
-		$slick_attrs .= ($public_handler->args['owl_nav'])? 'data-arrow="true"': 'data-arrow="false"';
-		$slick_attrs .= 'data-prev-arrow="'. $slider_arrow_icon_pre .'"';
-		$slick_attrs .= 'data-next-arrow="'. $slider_arrow_icon_next .'"';
-		$slick_attrs .= 'data-arrow-postion ="'. $slider_arrow_position .'"';
+		$slick_attrs .= 'data-autoplay-speed="'. $autoplay_speed .'"';
+		$slick_attrs .= $loop ? 'data-loop="true"' : 'data-loop="false"';
+		$slick_attrs .= 'data-list-margin="'. $grid_padding_safe .'"';
+		$slick_attrs .= $owl_nav ? 'data-arrow="true"' : 'data-arrow="false"';
+		$slick_attrs .= 'data-prev-arrow="'. esc_attr( $slider_arrow_icon_pre ) .'"';
+		$slick_attrs .= 'data-next-arrow="'. esc_attr( $slider_arrow_icon_next ) .'"';
+		$slick_attrs .= 'data-arrow-position="'. esc_attr( $slider_arrow_position ) .'"';
 	}
 
 	echo '<div class="listing-parent" id="directorypress-handler-'. esc_attr($public_handler->hash) .'" data-handler-hash="'. esc_attr($public_handler->hash) .'">';
@@ -59,14 +69,14 @@
 				do_action('directorypress_listing_sorting_panel', $public_handler, $listing_style_to_show);
 				
 				if ($public_handler->listings){
-					echo '<div id="listing-block-'. esc_attr($public_handler->hash) .'" class="directorypress-listings-block-content '. esc_attr($carousel) .'  '. esc_attr($masonry_wrapper) .' clearfix" '. wp_kses_post($grid_wrapper_margin) .' '. wp_kses_post($data_unique_id) .' '. wp_kses_post($data_masonry) .'>';
+					echo '<div id="listing-block-'. esc_attr($public_handler->hash) .'" class="directorypress-listings-block-content '. esc_attr($carousel) .'  '. esc_attr($masonry_wrapper) .' clearfix" '. esc_attr($grid_wrapper_margin) .' '. esc_attr($data_unique_id) .' '. esc_attr($data_masonry) .'>';
 						if(!empty($public_handler->args['custom_category_link'])){
 							echo '<div class="custom-category-link">';
 								echo '<a href="'. esc_url($public_handler->args['custom_category_link']) .'">'. esc_html($public_handler->args['custom_category_link_text']) .'</a>';
 							echo '</div>';
 						}
 						if ($public_handler->args['scroll']){
-							echo '<div class="dp-slick-carousel owl-on-grid" '. wp_kses_post($slick_attrs) .'>';
+							echo '<div class="dp-slick-carousel owl-on-grid" '. esc_attr($slick_attrs) .'>';
 						}
 						if($listing_style_to_show == 'show_list_style'){
 							echo '<div class="listing-list-view-inner-wrap '. esc_attr($DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_listview_post_style']) .'">';
@@ -85,7 +95,7 @@
 									$listing_classes .= ($public_handler->listings[get_the_ID()]->package->has_featured)? ' directorypress-has_featured': '';
 									$listing_classes .= ($public_handler->listings[get_the_ID()]->package->has_sticky)? ' directorypress-has_sticky': '';
 										
-									$listing_inline_css = ($listing_style_to_show == 'show_grid_style')? 'style="padding-left:'. $grid_padding .'px;padding-right:'. $grid_padding .'px; margin-bottom:'. $directorypress_grid_margin_bottom .'px;"' : '';
+									$listing_inline_css = ($listing_style_to_show == 'show_grid_style') ? sprintf('style="padding-left:%dpx;padding-right:%dpx;margin-bottom:%dpx;"', $grid_padding_safe, $grid_padding_safe, $grid_margin_bottom_safe) : '';
 										
 									echo '<article id="post-'. esc_attr(get_the_ID()) .'" class="row directorypress-listing clearfix '. esc_attr($listing_classes) .'" '. wp_kses_post($listing_inline_css) .'>';
 										echo '<div class="directorypress-listing-item-holder clearfix">';

@@ -1,25 +1,26 @@
 <?php
  
 	global $DIRECTORYPRESS_ADIMN_SETTINGS,$directorypress_object;
-	$slider_arrow_position = (isset($instance->slider_arrow_position))? $instance->slider_arrow_position: 'absolute';
-	$slider_arrow_icon_pre = (!empty($instance->slider_arrow_icon_pre))? $instance->slider_arrow_icon_pre : 'fas fa-angle-left';
-	$slider_arrow_icon_next = (!empty($instance->slider_arrow_icon_next))? $instance->slider_arrow_icon_next : 'fas fa-angle-right';
+	// Sanitize slider config — wp_kses_post() passes bare data-* attr fragments through unchanged
+	$slider_arrow_position = (isset($instance->slider_arrow_position) && !empty($instance->slider_arrow_position)) ? preg_replace('/[^a-z\-]/i', '', $instance->slider_arrow_position) : 'absolute';
+	$slider_arrow_icon_pre   = (!empty($instance->slider_arrow_icon_pre)) ? trim($instance->slider_arrow_icon_pre) : 'fas fa-angle-left';
+	$slider_arrow_icon_next  = (!empty($instance->slider_arrow_icon_next)) ? trim($instance->slider_arrow_icon_next) : 'fas fa-angle-right';
 
-	$slick_attrs = 'data-items="'. $instance->desktop_items .'"';
-	$slick_attrs .= 'data-items-tablet="'. $instance->tab_items .'"';
-	$slick_attrs .= 'data-items-mobile="'. $instance->mobile_items .'"';
+	$slick_attrs  = 'data-items="'. absint( $instance->desktop_items ) .'"';
+	$slick_attrs .= 'data-items-tablet="'. absint( $instance->tab_items ) .'"';
+	$slick_attrs .= 'data-items-mobile="'. absint( $instance->mobile_items ) .'"';
 	$slick_attrs .= 'data-slide-to-scroll="1"';
 	$slick_attrs .= 'data-slide-speed="1000"';
-	$slick_attrs .= ($instance->autoplay)? 'data-autoplay="true"' : 'data-autoplay="false"';
+	$slick_attrs .= (bool) $instance->autoplay ? 'data-autoplay="true"' : 'data-autoplay="false"';
 	$slick_attrs .= 'data-center-padding=""';
 	$slick_attrs .= 'data-center="false"';
-	$slick_attrs .= 'data-autoplay-speed="'. $instance->autoplay_speed .'"';
-	$slick_attrs .= ($instance->loop)? 'data-loop="true"' : 'data-loop="false"';
-	$slick_attrs .= 'data-list-margin="'. $instance->gutter .'"';
-	$slick_attrs .= ($instance->owl_nav)? 'data-arrow="true"': 'data-arrow="false"';
-	$slick_attrs .= 'data-prev-arrow="'. $slider_arrow_icon_pre .'"';
-	$slick_attrs .= 'data-next-arrow="'. $slider_arrow_icon_next .'"';
-	$slick_attrs .= 'data-arrow-postion ="'. $slider_arrow_position .'"';
+	$slick_attrs .= 'data-autoplay-speed="'. absint( $instance->autoplay_speed ) .'"';
+	$slick_attrs .= (bool) $instance->loop ? 'data-loop="true"' : 'data-loop="false"';
+	$slick_attrs .= 'data-list-margin="'. absint( $instance->gutter ) .'"';
+	$slick_attrs .= (bool) $instance->owl_nav ? 'data-arrow="true"' : 'data-arrow="false"';
+	$slick_attrs .= 'data-prev-arrow="'. esc_attr( $slider_arrow_icon_pre ) .'"';
+	$slick_attrs .= 'data-next-arrow="'. esc_attr( $slider_arrow_icon_next ) .'"';
+	$slick_attrs .= 'data-arrow-position="'. esc_attr( $slider_arrow_position ) .'"';
 	$instance->slick_attrs = $slick_attrs;
 	
 	directorypress_display_template('partials/terms/categories/parts/category-style-default.php', array('instance' => $instance, 'terms' => $terms));

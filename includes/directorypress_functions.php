@@ -346,13 +346,10 @@ function directorypress_el_directory_pages($directory_pages) {
 	return $directory_pages;
 }
 function directorypress_get_system_pages() {
-	global $wpdb, $post;
-	//$all_posts = $wpdb->get_results("SELECT post_id,meta_value FROM {$wpdb->postmeta} WHERE (meta_key = '_elementor_data')");
-	//if(!directorypress_is_archive_page($post))
-	$flat_index_pages = $wpdb->get_results("SELECT ID AS id, post_name AS slug FROM {$wpdb->posts} WHERE (post_content LIKE '%[" . DIRECTORYPRESS_MAIN_SHORTCODE . "]%') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
-	$custom_index_pages = $wpdb->get_results("SELECT ID AS id, post_name AS slug FROM {$wpdb->posts} WHERE (post_content LIKE '%[" . DIRECTORYPRESS_MAIN_SHORTCODE . " %') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
-	//$el_index_pages = $wpdb->get_results("SELECT ID AS id, post_name AS slug FROM {$wpdb->posts} WHERE (post_content LIKE '%el_archive_page%') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
-	$index_pages = array_merge($flat_index_pages, $custom_index_pages);
+	global $wpdb, $post, $DIRECTORYPRESS_ADIMN_SETTINGS;
+		$flat_index_pages = $wpdb->get_results("SELECT ID AS id, post_name AS slug FROM {$wpdb->posts} WHERE (post_content LIKE '%[" . DIRECTORYPRESS_MAIN_SHORTCODE . "]%') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
+		$custom_index_pages = $wpdb->get_results("SELECT ID AS id, post_name AS slug FROM {$wpdb->posts} WHERE (post_content LIKE '%[" . DIRECTORYPRESS_MAIN_SHORTCODE . " %') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
+		$index_pages = array_merge($flat_index_pages, $custom_index_pages);
 	
 	// adapted for WPML
 	global $sitepress;
@@ -369,17 +366,16 @@ function directorypress_get_system_pages() {
 	
 	$index_pages = array_unique($index_pages, SORT_REGULAR);
 	$index_pages = apply_filters("directorypress_get_all_directory_pages", $index_pages);
-	
+	//var_dump($index_pages);
 	return $index_pages;
 }
 
 
 function directorypress_get_all_listing_related_pages() {
-	global $wpdb, $directorypress_object;
-	
-	$flat_listing_pages = $wpdb->get_results("SELECT ID AS id FROM {$wpdb->posts} WHERE (post_content LIKE '%[" . DIRECTORYPRESS_LISTING_SHORTCODE . "]%' OR post_content LIKE '%[directorypress-listing]%') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
-	$custom_listing_pages = $wpdb->get_results("SELECT ID AS id FROM {$wpdb->posts} WHERE (post_content LIKE '%[" . DIRECTORYPRESS_LISTING_SHORTCODE . " %' OR post_content LIKE '%[directorypress-listing %') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
-	$pages = array_merge($flat_listing_pages, $custom_listing_pages);
+	global $wpdb, $directorypress_object, $DIRECTORYPRESS_ADIMN_SETTINGS;
+		$flat_listing_pages = $wpdb->get_results("SELECT ID AS id FROM {$wpdb->posts} WHERE (post_content LIKE '%[" . DIRECTORYPRESS_LISTING_SHORTCODE . "]%' OR post_content LIKE '%[directorypress-listing]%') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
+		$custom_listing_pages = $wpdb->get_results("SELECT ID AS id FROM {$wpdb->posts} WHERE (post_content LIKE '%[" . DIRECTORYPRESS_LISTING_SHORTCODE . " %' OR post_content LIKE '%[directorypress-listing %') AND post_status = 'publish' AND post_type = 'page'", ARRAY_A);
+		$pages = array_merge($flat_listing_pages, $custom_listing_pages);
 	
 	// adapted for WPML
 	global $sitepress;
@@ -399,7 +395,11 @@ function directorypress_get_all_listing_related_pages() {
 	
 	$shortcodes = array(DIRECTORYPRESS_LISTING_SHORTCODE, 'directorypress-listing');
 	foreach ($pages AS $page_id) {
-		$page_id = $page_id['id'];
+		if(is_object($page_id)){
+			$page_id = $page_id->ID;
+		}else{
+			$page_id = $page_id['id'];
+		}
 		$pattern = get_shortcode_regex($shortcodes);
 		if (preg_match_all('/'.$pattern.'/s', get_post($page_id)->post_content, $matches) && array_key_exists(2, $matches)) {
 			foreach ($matches[2] AS $key=>$shortcode) {

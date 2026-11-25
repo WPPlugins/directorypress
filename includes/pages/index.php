@@ -29,6 +29,8 @@ function archive_index_page_function($public_handler, $search_args, $shortcode_a
 
 			
 			array_walk_recursive($_GET, 'sanitize_text_field');
+			// Remove keys that must NOT be overridable by public GET params
+			unset($_GET['template']);
 			$public_handler->args = array_merge($default_orderby_args, $_GET);
 			
 			$perpage = directorypress_get_input_value($shortcode_atts, 'perpage', (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listings_number_index']);

@@ -82,6 +82,8 @@ class directorypress_listings_handler extends directorypress_public {
 		
 		if ($shortcode_atts['include_get_params']) {
 			array_walk_recursive($_GET, 'sanitize_text_field');
+			// Remove keys that must NOT be overridable by public GET params (patchstack LFI fix)
+			unset($_GET['template']);
 			$this->args = array_merge($this->args, $_GET);
 		}
 		

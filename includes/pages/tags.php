@@ -30,6 +30,8 @@ function archive_tags_page_function($public_handler, $search_args, $shortcode_at
 				
 				
 				array_walk_recursive($_GET, 'sanitize_text_field');
+				// Remove keys that must NOT be overridable by public GET params
+				unset($_GET['template']);
 				$public_handler->args = array_merge($default_orderby_args, $_GET);
 
 				$public_handler->args['tags'] = $tag_object->term_id;

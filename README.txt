@@ -3,8 +3,8 @@ Contributors: Designinvento
 Donate link: https://designinvento.net/
 Tags: business directory, classified, car dealer, directories, directory listing
 Requires at least: 6.0
-Tested up to: 6.9.1
-Stable tag: 3.6.27
+Tested up to: 7.1.5
+Stable tag: 3.6.28
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -239,6 +239,10 @@ Please report security bugs found in the source code of the DirectoryPress plugi
 2. Activate the plugin through the 'Plugins' screen in WordPress
 
 == Changelog ==
+= 3.6.28 =
+* Security Vulnerabilities Fixed
+* minor fixes
+
 = 3.6.27 =
 * Security Vulnerabilities Fixed
 * minor fixes

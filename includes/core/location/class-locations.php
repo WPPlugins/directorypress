@@ -54,8 +54,10 @@ class directorypress_location {
 			$locations_depths_array = array_values($locations_depths->location_depths_array);
 			$result_chain = array();
 			foreach ($chain AS $location_key=>$location) {
-				if ($locations_depths_array[$location_key]->in_address_line)
+				if (($locations_depths_array[$location_key] ?? null)?->in_address_line) {
+				//if ($locations_depths_array[$location_key]?->in_address_line)
 					$result_chain[] = $location;
+				}
 			}
 
 			if (!$reverse)

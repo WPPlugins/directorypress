@@ -109,7 +109,7 @@ class directorypress_media_handler {
 						$uploaded_file_type = $arr_file_type['type'];
 					
 						// Set an array containing a list of acceptable formats
-						$allowed_file_types = array('image/jpg', 'image/jpeg', 'image/gif', 'image/png');
+						$allowed_file_types = array('image/jpg', 'image/jpeg', 'image/gif', 'image/png', 'image/webp', 'image/avif');
 					
 						// If the uploaded file is the right format
 						if (in_array($uploaded_file_type, $allowed_file_types)) {
@@ -149,7 +149,7 @@ class directorypress_media_handler {
 								$result['error_msg'] = 'There was a problem with your upload: ' . $uploaded_file['error'];
 							}
 						} else{ // wrong file type
-							$result['error_msg'] = esc_html__('Please upload only image files (jpg, gif or png).', 'DIRECTORYPRESS');
+							$result['error_msg'] = esc_html__('Please upload only image files (jpg, gif, avif, webp or png).', 'DIRECTORYPRESS');
 						}
 					
 				}else{
@@ -167,7 +167,7 @@ class directorypress_media_handler {
 						$existed_images_count = count($existed_images);
 						$arr_file_type = wp_check_filetype(basename($_FILES['browse_file_clogo']['name']));
 						$uploaded_file_type = $arr_file_type['type'];
-						$allowed_file_types = array('image/jpg', 'image/jpeg', 'image/gif', 'image/png');
+						$allowed_file_types = array('image/jpg', 'image/jpeg', 'image/gif', 'image/png', 'image/webp', 'image/avif');
 						
 						if (in_array($uploaded_file_type, $allowed_file_types)) {
 							$upload_overrides = array('test_form' => false);
@@ -198,7 +198,7 @@ class directorypress_media_handler {
 							} else // wp_handle_upload returned some kind of error. the return does contain error details, so you can use it here if you want.
 								$result['error_msg'] = 'There was a problem with your upload: ' . $uploaded_file['error'];
 						} else // wrong file type
-							$result['error_msg'] = esc_html__('Please upload only image files (jpg, gif or png).', 'DIRECTORYPRESS');
+							$result['error_msg'] = esc_html__('Please upload only image files (jpg, gif, avif, webp or png).', 'DIRECTORYPRESS');
 					//} else
 						//$result['error_msg'] = esc_html__('Can not upload images for this listing.', 'DIRECTORYPRESS');
 				} else
@@ -221,7 +221,7 @@ class directorypress_media_handler {
 						$uploaded_file_type = $arr_file_type['type'];
 					
 						// Set an array containing a list of acceptable formats
-						$allowed_file_types = array('image/jpg', 'image/jpeg', 'image/gif', 'image/png');
+						$allowed_file_types = array('image/jpg', 'image/jpeg', 'image/gif', 'image/png', 'image/webp', 'image/avif');
 					
 						// If the uploaded file is the right format
 						if (in_array($uploaded_file_type, $allowed_file_types)) {
@@ -260,7 +260,7 @@ class directorypress_media_handler {
 							} else // wp_handle_upload returned some kind of error. the return does contain error details, so you can use it here if you want.
 								$result['error_msg'] = 'There was a problem with your upload: ' . $uploaded_file['error'];
 						} else // wrong file type
-							$result['error_msg'] = esc_html__('Please upload only image files (jpg, gif or png).', 'DIRECTORYPRESS');
+							$result['error_msg'] = esc_html__('Please upload only image files (jpg, gif, avif, webp or png).', 'DIRECTORYPRESS');
 					//} else
 						//$result['error_msg'] = esc_html__('Can not upload images for this listing.', 'DIRECTORYPRESS');
 				} else

@@ -161,7 +161,7 @@
 					<div class="dropzone-content">
 						<i class="pacz-icon-photo"></i>
 						<span class="drophere"><?php esc_html_e("Drag and Drop Images Here", "DIRECTORYPRESS"); ?></span>
-						<span class="drophere-desc-text"><?php esc_html_e("Photos must be JPEG or PNG format with ideal Aspect Ratio 16:9 ", "DIRECTORYPRESS"); ?></span>
+						<span class="drophere-desc-text"><?php esc_html_e("Photos must be JPEG, PNG, AVIF or Webp format with ideal Aspect Ratio 16:9 ", "DIRECTORYPRESS"); ?></span>
 						<button class="directorypress-upload-item-button gallary_images btn btn-primary"><?php esc_html_e("Browse Files", "DIRECTORYPRESS"); ?></button>
 						<input type="file" name="browse_file" multiple />
 					</div>

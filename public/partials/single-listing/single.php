@@ -3,7 +3,6 @@ global $wpdb, $DIRECTORYPRESS_ADIMN_SETTINGS, $current_user, $post, $directorypr
 $directorypress_styles = '';
 $id = uniqid();
 $field_ids = $wpdb->get_results('SELECT id, type, slug, group_id FROM '.$wpdb->prefix.'directorypress_fields');
-
 ?>	
 
 <div class="single-listing directorypress-content-wrap">

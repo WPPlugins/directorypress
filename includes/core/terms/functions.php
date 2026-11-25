@@ -396,7 +396,7 @@ function _directorypress_tax_dropdowns_menu($tax, $parent = 0, $depth = 2, $curr
 			}elseif($search_icon_type == 'font' && $tax == 'directorypress-category'){
 				$icon_type = 'font';
 				if(!empty(get_listing_category_color($term->term_id))){
-					$icon_color = $cat_color_set;
+					$icon_color = get_listing_category_color($term->term_id);
 				}else{
 					global $DIRECTORYPRESS_ADIMN_SETTINGS;
 					$icon_color = $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_primary_color'];

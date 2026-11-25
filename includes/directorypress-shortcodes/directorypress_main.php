@@ -27,6 +27,7 @@ class directorypress_directory_handler extends directorypress_public {
 	public $listing;
 	public $category;
 	public $location;
+	public $tag;
 
 	public function init($shortcode_atts = array(), $shortcode = 'directorypress-main') {
 		global $directorypress_object, $DIRECTORYPRESS_ADIMN_SETTINGS;
@@ -317,21 +318,19 @@ class directorypress_directory_handler extends directorypress_public {
 		} elseif (get_query_var('category-directorypress')) {
 			
 			do_action('archive_category_page', $this, $search_args, $shortcode_atts, $map_args);
-			//add_action('wp_head', array($this, 'insert_opengraph_metadat'), -10);
-				
-				// replace the default WordPress canonical URL function with your own
-				add_action('wp_head', array($this, 'rel_canonical_with_custom_tag_override'));
-				//add_filter( 'rank_math/frontend/canonical', function( $canonical ) {
-//return get_permalink($this->listing->post->ID);
-				//});
+			add_filter( 'rank_math/frontend/canonical', array($this, 'rankmath_canonical') );
+			add_action('wp_head', array($this, 'rankmath_data'), -10);
 		
 		} elseif (get_query_var('location-directorypress')) {
 			
 			do_action('archive_location_page', $this, $search_args, $shortcode_atts, $map_args);
+			add_filter( 'rank_math/frontend/canonical', array($this, 'rankmath_canonical') );
 		
 		} elseif (get_query_var('tag-directorypress')) {
 			
 			do_action('archive_tags_page', $this, $search_args, $shortcode_atts, $map_args);
+			add_filter( 'rank_math/frontend/canonical', array($this, 'rankmath_canonical') );
+			add_action('wp_head', array($this, 'rankmath_data'), -10);
 		
 		} elseif ($directorypress_object->action == 'myfavourites') {
 			
@@ -340,6 +339,7 @@ class directorypress_directory_handler extends directorypress_public {
 		} elseif (!$directorypress_object->action && $shortcode == DIRECTORYPRESS_MAIN_SHORTCODE) {
 			do_action('archive_index_page', $this, $search_args, $shortcode_atts, $map_args, $shortcode);
 		}
+		
 		
 		$this->args['directorytypes'] = $directorypress_object->current_directorytype->id;
 		$this->args['is_home'] = $this->is_home;
@@ -527,13 +527,37 @@ class directorypress_directory_handler extends directorypress_public {
 	}
 	
 	public function page_title($title, $separator = '|') {
-		
-		if ($category_object = directorypress_get_term_by_path(get_query_var('category-directorypress'))) {
-			$rm_seo_title = get_term_meta( $category_object->term_id, 'rank_math_title', true );
+		//$tt = 'hello';
+		if ($term = directorypress_get_term_by_path(get_query_var('category-directorypress'))) {
+			$rm_seo_title = get_term_meta( $term->term_id, 'rank_math_title', true );
 			if($rm_seo_title && !empty($rm_seo_title)){
 				$title = $rm_seo_title;
 			}else{
-				$title = $category_object->name . ' ' . $separator . ' ';
+				$title = $term->name . ' ' . $separator . ' ';
+				if (directorypress_wpml_supported_settings('directorypress_directory_title')){ 
+					$title .= directorypress_wpml_supported_settings('directorypress_directory_title');
+				}else{
+					$title .= get_option('blogname');
+				}
+			}
+		}elseif ($term = directorypress_get_term_by_path(get_query_var('location-directorypress'))) {
+			$rm_seo_title = get_term_meta( $term->term_id, 'rank_math_title', true );
+			if($rm_seo_title && !empty($rm_seo_title)){
+				$title = $rm_seo_title;
+			}else{
+				$title = $term->name . ' ' . $separator . ' ';
+				if (directorypress_wpml_supported_settings('directorypress_directory_title')){ 
+					$title .= directorypress_wpml_supported_settings('directorypress_directory_title');
+				}else{
+					$title .= get_option('blogname');
+				}
+			}
+		}elseif ($term = get_term_by('slug', get_query_var('tag-directorypress'), DIRECTORYPRESS_TAGS_TAX)) {
+			$rm_seo_title = get_term_meta( $term->term_id, 'rank_math_title', true );
+			if($rm_seo_title && !empty($rm_seo_title)){
+				$title = $rm_seo_title;
+			}else{
+				$title = $term->name . ' ' . $separator . ' ';
 				if (directorypress_wpml_supported_settings('directorypress_directory_title')){ 
 					$title .= directorypress_wpml_supported_settings('directorypress_directory_title');
 				}else{
@@ -541,9 +565,10 @@ class directorypress_directory_handler extends directorypress_public {
 				}
 			}
 		}else{
-			$rm_seo_title = get_post_meta( $this->listing->post->ID, 'rank_math_title', true );
-			if($rm_seo_title && !empty($rm_seo_title)){
-				$title = $rm_seo_title;
+			
+			//$rm_seo_title = get_post_meta( $this->listing->post->ID, 'rank_math_title', true );
+			if(!is_null($this->listing) && get_post_meta( $this->listing->post->ID, 'rank_math_title', true ) && !empty(get_post_meta( $this->listing->post->ID, 'rank_math_title', true ))){
+				$title = get_post_meta( $this->listing->post->ID, 'rank_math_title', true );
 			}else{
 				if ($this->getPageTitle()){
 					$title = $this->getPageTitle() . ' ' . $separator . ' ';
@@ -563,6 +588,20 @@ class directorypress_directory_handler extends directorypress_public {
 	public function rel_canonical_with_custom_tag_override() {
 		echo '<link rel="canonical" href="' . esc_url(get_permalink($this->listing->post->ID)) . '" />';
 		add_filter('rank_math/frontend/canonical', array($this, 'opengraph_url'),11);
+	}
+	
+	// rankmath canonical URL
+	public function rankmath_canonical() {
+		if ($term = directorypress_get_term_by_path(get_query_var('location-directorypress'))) {
+				$link = get_term_link( $term );
+				return $link;
+		}elseif ($term = directorypress_get_term_by_path(get_query_var('category-directorypress'))) {
+				$link = get_term_link( $term );
+				return $link;
+		}elseif ($term = get_term_by('slug', get_query_var('tag-directorypress'), DIRECTORYPRESS_TAGS_TAX)) {
+				$link = get_term_link( $term );
+				return $link;
+		}
 	}
 	
 	// Adding the Open Graph in the Language Attributes
@@ -599,23 +638,38 @@ class directorypress_directory_handler extends directorypress_public {
 		add_filter('rank_math/frontend/robots', array($this, 'rankmath_robots'));
 		remove_action( 'rank_math/head', 'rank_math_canonical' );
 	}
-	/*public rankmath_data($robots){
-		$meta_description = get_post_meta( $this->listing->post->ID, '_rank_math_description', true );
-		//if ( is_single() && has_category( 'my-category', get_the_ID() ) ) {
-        $robots['index'] = 'noindex'; // Add 'noindex' to the robots meta
-    //}
-    return $robots;
-	}*/
+	public function rankmath_data(){
+		add_filter('rank_math/frontend/title', array($this, 'opengraph_title'));
+		add_filter('rank_math/frontend/description', array($this, 'rankmath_description'));
+		if($this->is_single){
+		add_filter('rank_math/opengraph/url', array($this, 'opengraph_url'));
+		}
+		add_filter('rank_math/frontend/robots', array($this, 'rankmath_robots'));
+	}
 	
 	public function opengraph_title() {
 		
 		global $DIRECTORYPRESS_ADIMN_SETTINGS;
-		if ($category_object = directorypress_get_term_by_path(get_query_var('category-directorypress'))) {
-			$rm_seo_title = get_term_meta( $category_object->term_id, 'rank_math_title', true );
+		if ($term = directorypress_get_term_by_path(get_query_var('category-directorypress'))) {
+			$rm_seo_title = get_term_meta( $term->term_id, 'rank_math_title', true );
 			if($rm_seo_title && !empty($rm_seo_title)){
 				return $rm_seo_title;
 			}else{
-				return $category_object->name;
+				return $term->name;
+			}
+		}elseif ($term = directorypress_get_term_by_path(get_query_var('location-directorypress'))) {
+			$rm_seo_title = get_term_meta( $term->term_id, 'title', true );
+			if($rm_seo_title && !empty($rm_seo_title)){
+				return $rm_seo_title;
+			}else{
+				return $term->name;
+			}
+		}elseif ($term = get_term_by('slug', get_query_var('tag-directorypress'), DIRECTORYPRESS_TAGS_TAX)) {
+			$rm_seo_title = get_term_meta( $term->term_id, 'title', true );
+			if($rm_seo_title && !empty($rm_seo_title)){
+				return $rm_seo_title;
+			}else{
+				return $term->name;
 			}
 		}else{
 			
@@ -638,9 +692,13 @@ class directorypress_directory_handler extends directorypress_public {
 		return esc_attr($excerpt);
 	}
 	
-	public function rankmath_description() {
-		if ($category_object = directorypress_get_term_by_path(get_query_var('category-directorypress'))) {
-			$desc = RankMath\Post::get_meta( 'description', $category_object->term_id );
+	public function rankmath_description($description = '') {
+if ($term = directorypress_get_term_by_path(get_query_var('category-directorypress')) || $term = directorypress_get_term_by_path(get_query_var('location-directorypress')) || $term = get_term_by('slug', get_query_var('tag-directorypress'), DIRECTORYPRESS_TAGS_TAX)) {
+			if(is_object($term)){
+				$desc = RankMath\Post::get_meta( 'description', $term->term_id );
+			}else{
+				$desc = '';
+			}
 		}else{
 			$desc = RankMath\Post::get_meta( 'description', $this->listing->post->ID );
 		}

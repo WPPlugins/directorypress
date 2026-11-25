@@ -248,7 +248,7 @@ class directorypress_directorytype {
 		
 		foreach ($directorypress_object->directorypress_all_archive_pages AS $index_page) {
 			
-			$page_obj = get_post($index_page['id']);
+			$page_obj = (is_object($index_page))? $index_page: get_post($index_page['id']);
 			if (preg_match_all('/'.$pattern.'/s', $page_obj->post_content, $matches) && array_key_exists(2, $matches)) {
 				foreach ($matches[2] AS $key=>$shortcode) {
 					if ($shortcode == 'directorypress-main') {

@@ -20,6 +20,8 @@ function display_listing_at_archive_function($public_handler, $search_args, $sho
 			$default_orderby_args = array('order_by' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_orderby'], 'order' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_order']);
 
 			array_walk_recursive($_GET, 'sanitize_text_field');
+			// Remove keys that must NOT be overridable by public GET params
+			unset($_GET['template']);
 			$public_handler->args = array_merge($default_orderby_args, $_GET);
 			
 			$perpage = directorypress_get_input_value($shortcode_atts, 'perpage', (int)$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listings_number_index']);

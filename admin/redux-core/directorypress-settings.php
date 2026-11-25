@@ -248,6 +248,41 @@ if(!function_exists('remove_redux_menu2')){
         'icon'  => 'fas fa-cog',
     ) );
 	Redux::setSection( $opt_name, array(
+        'title' => esc_html__( 'Directory Pages', 'DIRECTORYPRESS' ),
+        'desc'  => '',
+        'id' => 'directory-pages-section',
+		'subsection' => true,
+        'fields' => array(
+			array(
+				'id'       => 'directory_type_pages',
+				'type'     => 'select',
+				'multi'    => true,
+				'title'    => esc_html__( 'Main Directory pages', 'DIRECTORYPRESS' ), 
+				'desc'     => esc_html__( 'select your Directory page/pages, System can detect pages by default but this selection will improve performance', 'DIRECTORYPRESS' ),
+				'options'  => $all_pages,
+				'default'  => array()
+			),
+			array(
+				'id'       => 'directory_single_listing_pages',
+				'type'     => 'select',
+				'multi'    => true,
+				'title'    => esc_html__( 'Single listing pages', 'DIRECTORYPRESS' ), 
+				'desc'     => esc_html__( 'select your single listing page/pages, System can detect pages by default but this selection will improve performance', 'DIRECTORYPRESS' ),
+				'options'  => $all_pages,
+				'default'  => array()
+			),
+			array(
+				'id'       => 'directory_submit_listing_pages',
+				'type'     => 'select',
+				'multi'    => true,
+				'title'    => esc_html__( 'Submit listing pages', 'DIRECTORYPRESS' ), 
+				'desc'     => esc_html__( 'select your Submit listing page/pages, System can detect pages by default but this selection will improve performance', 'DIRECTORYPRESS' ),
+				'options'  => $all_pages,
+				'default'  => array()
+			)
+		),
+	) );
+	Redux::setSection( $opt_name, array(
         'title' => esc_html__( 'User Verification', 'DIRECTORYPRESS' ),
         'desc'  => '',
         'id' => 'directorypress_user_verification_section',
