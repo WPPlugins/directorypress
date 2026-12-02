@@ -144,7 +144,7 @@ class DirectoryPress_Admin {
 		wp_register_script('bootstrap', DIRECTORYPRESS_RESOURCES_URL . 'lib/bootstrap/js/bootstrap.min.js', array('jquery'));
 		wp_register_script('directorypress-select2', DIRECTORYPRESS_RESOURCES_URL . 'lib/select2/js/select2.min.js', array('jquery'));
 		wp_register_script('directorypress-select2-triger', DIRECTORYPRESS_RESOURCES_URL . 'lib/select2/js/select2-triger.js', array('jquery'));
-		wp_register_script('directorypress_admin_script', DIRECTORYPRESS_URL . 'admin/assets/js/directorypress-admin.js', array('jquery'));
+		wp_register_script('directorypress_admin_script', DIRECTORYPRESS_URL . 'admin/assets/js/directorypress-admin.js', array('jquery', 'jquery-ui-core', 'jquery-ui-sortable'));
 		wp_register_script('directorypress-terms', DIRECTORYPRESS_RESOURCES_URL . 'js/directorypress-terms.js', array('jquery'));
 		
 		if(directorypress_is_admin_directory_page() || directorypress_is_listing_admin_edit_page() || directorypress_is_categoriesEditPageInAdmin() || (isset($_GET['post_type']) && $_GET['post_type'] == DIRECTORYPRESS_POST_TYPE)){

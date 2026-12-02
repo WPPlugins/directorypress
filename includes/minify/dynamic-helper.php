@@ -22,7 +22,7 @@ if (!function_exists('directorypress_dynamic_styles')) {
 	$saved_styles_build = get_post_meta($post_id, '_directorypress_options_build', true);
 	$theme_option_build = get_option(DIRECTORYPRESS_OPTIONS_BUILD);
 
-	$styles =  unserialize(base64_decode(get_post_meta($post_id, '_dynamic_styles', true)));
+	$styles =  directorypress_safe_unserialize(base64_decode(get_post_meta($post_id, '_dynamic_styles', true)));
 
 	if (empty($styles)) {
 		$css = '';

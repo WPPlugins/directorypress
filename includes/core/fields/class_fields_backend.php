@@ -455,7 +455,7 @@ class directorypress_fields_admin {
 			$fields = $wpdb->get_results("SELECT * FROM {$wpdb->directorypress_fields}", ARRAY_A);
 			foreach ($fields AS $field) {
 				if ($field['categories']) {
-					$unserialized_categories = unserialize($field['categories']);
+					$unserialized_categories = directorypress_safe_unserialize($field['categories']);
 					if (count($unserialized_categories) > 1 || $unserialized_categories != array(''))
 						if (($key = array_search($term->term_id, $unserialized_categories)) !== FALSE) {
 							unset($unserialized_categories[$key]);
@@ -519,11 +519,11 @@ class directorypress_manage_fields_table extends WP_List_Table {
 	}
 
 	public function column_field_name($item) {
-		$actions['edit'] = sprintf('<a href="?page=%s&action=%s&field_id=%d">' . esc_html__('Edit', 'DIRECTORYPRESS') . '</a>', $_GET['page'], 'edit', $item['id']);
+		$actions['edit'] = sprintf('<a href="?page=%s&action=%s&field_id=%d">' . esc_html__('Edit', 'DIRECTORYPRESS') . '</a>', esc_attr($_GET['page']), 'edit', absint($item['id']));
 		if ($item['is_configuration_page'])
-			$actions['configure'] = sprintf('<a href="?page=%s&action=%s&field_id=%d">' . esc_html__('Configure', 'DIRECTORYPRESS') . '</a>', $_GET['page'], 'configure', $item['id']);
+			$actions['configure'] = sprintf('<a href="?page=%s&action=%s&field_id=%d">' . esc_html__('Configure', 'DIRECTORYPRESS') . '</a>', esc_attr($_GET['page']), 'configure', absint($item['id']));
 		if ($item['is_search_configuration_page'])
-			$actions['search_configure'] = sprintf('<a href="?page=%s&action=%s&field_id=%d">' . esc_html__('Configure search', 'DIRECTORYPRESS') . '</a>', $_GET['page'], 'configure_search', $item['id']);
+			$actions['search_configure'] = sprintf('<a href="?page=%s&action=%s&field_id=%d">' . esc_html__('Configure search', 'DIRECTORYPRESS') . '</a>', esc_attr($_GET['page']), 'configure_search', absint($item['id']));
 
 		$actions = apply_filters('directorypress_fields_column_options', $actions, $item);
 
@@ -635,9 +635,9 @@ class directorypress_manage_fields_groups_table extends WP_List_Table {
 	}
 
 	public function column_group_name($item) {
-		$actions['edit'] = sprintf('<a href="?page=%s&action=%s&group_id=%d">' . esc_html__('Edit', 'DIRECTORYPRESS') . '</a>', $_GET['page'], 'edit_group', $item['id']);
-		$actions['delete'] = sprintf('<a href="?page=%s&action=%s&group_id=%d">' . esc_html__('Delete', 'DIRECTORYPRESS') . '</a>', $_GET['page'], 'delete_group', $item['id']);
-		return sprintf('%1$s %2$s', sprintf('<a href="?page=%s&action=%s&group_id=%d">' . $item['group_name'] . '</a>', $_GET['page'], 'edit_group', $item['id']), $this->row_actions($actions));
+		$actions['edit'] = sprintf('<a href="?page=%s&action=%s&group_id=%d">' . esc_html__('Edit', 'DIRECTORYPRESS') . '</a>', esc_attr($_GET['page']), 'edit_group', absint($item['id']));
+		$actions['delete'] = sprintf('<a href="?page=%s&action=%s&group_id=%d">' . esc_html__('Delete', 'DIRECTORYPRESS') . '</a>', esc_attr($_GET['page']), 'delete_group', absint($item['id']));
+		return sprintf('%1$s %2$s', sprintf('<a href="?page=%s&action=%s&group_id=%d">' . str_replace('%', '%%', esc_html($item['group_name'])) . '</a>', esc_attr($_GET['page']), 'edit_group', absint($item['id'])), $this->row_actions($actions));
 	}
 
 	public function column_default($item, $column_name) {

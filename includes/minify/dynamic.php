@@ -101,7 +101,7 @@ class DirectoryPress_Static_Files
     function insert_shortcode_styles($id) {
         if (!$id) return;
         $css = '';
-        $styles = unserialize(base64_decode(get_post_meta($id, '_directorypress_dynamic_styles', true)));
+        $styles = directorypress_safe_unserialize(base64_decode(get_post_meta($id, '_directorypress_dynamic_styles', true)));
         if (!empty($styles)) {
             foreach ($styles as $style) {
                 $css.= $style['inject'];

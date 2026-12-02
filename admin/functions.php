@@ -91,8 +91,24 @@ function directorypress_redux_template_header_after(){
 add_action('directorypress_tutorial_section', 'directorypress_tutorial_section');
 function directorypress_tutorial_section($page = 'fields'){
 	//if(isset($_GET['page'])){
-		$data_file = file_get_contents('https://assets.designinvento.net/tutorials/directorypress/theme.json');
-		$data = json_decode($data_file, true); // decode the JSON into an associative array
+		// Cached remote tutorial list (5s timeout, no warnings when the remote host is unreachable)
+		$data = get_transient('directorypress_tutorial_data');
+		if (false === $data) {
+			$data = array();
+			$remote = wp_remote_get('https://assets.designinvento.net/tutorials/directorypress/theme.json', array('timeout' => 5));
+			if (!is_wp_error($remote) && 200 === (int) wp_remote_retrieve_response_code($remote)) {
+				$decoded = json_decode(wp_remote_retrieve_body($remote), true); // decode the JSON into an associative array
+				if (is_array($decoded)) {
+					$data = $decoded;
+				}
+			}
+			set_transient('directorypress_tutorial_data', $data, empty($data) ? 10 * MINUTE_IN_SECONDS : DAY_IN_SECONDS);
+		}
+		foreach (array($page, 'support', 'forum', 'banners') as $dp_key) {
+			if (!isset($data[$dp_key]) || !is_array($data[$dp_key])) {
+				$data[$dp_key] = array();
+			}
+		}
 		//echo '<pre>' . print_r($data, true) . '</pre>';
 		?>
 		

@@ -30,11 +30,11 @@ class directorypress_ajax {
 		$directorypress_object->setup_current_page_directorytype();
 
 		// Check for nonce security      
-		if ( ! wp_verify_nonce( $_POST['dp_ajax_nonce'], 'directorypress-ajax-nonce' ) ) {
+		if ( ! isset( $_POST['dp_ajax_nonce'] ) || ! wp_verify_nonce( $_POST['dp_ajax_nonce'], 'directorypress-ajax-nonce' ) ) {
 			 die ( 'No Kiddies!');
 		}
 
-		switch ($_POST['handler']) {
+		switch (isset($_POST['handler']) ? $_POST['handler'] : '') {
 			case "directorypress_directory_handler":
 			case "directorypress_listings_handler":
 				if ($_POST['handler'] == "directorypress_directory_handler"){
@@ -110,6 +110,13 @@ class directorypress_ajax {
 							'2col_responsive' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_responsive_grid'],
 							'template' => array('partials/listing/wrapper.php'),
 					), $_POST);
+				}
+				// Security: a visitor must not be able to request an unbounded number of listings in one AJAX call.
+				// The cap is generous (500) and can be changed with the 'directorypress_ajax_max_perpage' filter.
+				$dp_max_perpage = (int) apply_filters('directorypress_ajax_max_perpage', 500);
+				$dp_perpage = (int) $shortcode_atts['perpage'];
+				if ($dp_perpage != 0 && ($dp_perpage < 0 || $dp_perpage > $dp_max_perpage)) {
+					$shortcode_atts['perpage'] = $dp_max_perpage;
 				}
 				$address = false;
 				$radius = false;
@@ -643,11 +650,34 @@ class directorypress_ajax {
 		die();
 	}
 	
+	/**
+	 * Basic anti-spam throttle for the public contact/report forms.
+	 * Default: 10 messages per hour per visitor IP and listing (administrators are exempt).
+	 * Change with the 'directorypress_contact_form_hourly_limit' filter (0 disables the throttle).
+	 */
+	private function directorypress_contact_throttled($listing_id) {
+		if (current_user_can('manage_options')) {
+			return false;
+		}
+		$limit = (int) apply_filters('directorypress_contact_form_hourly_limit', 10);
+		if ($limit <= 0) {
+			return false;
+		}
+		$ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+		$key = 'dp_cf_' . md5($ip . '|' . (int) $listing_id);
+		$count = (int) get_transient($key);
+		if ($count >= $limit) {
+			return true;
+		}
+		set_transient($key, $count + 1, HOUR_IN_SECONDS);
+		return false;
+	}
+
 	public function contact_form() {
 		global $DIRECTORYPRESS_ADIMN_SETTINGS;
 		$success = '';
 		$error = '';
-		if (!($type = $_REQUEST['type'])) {
+		if (!($type = (isset($_REQUEST['type']) ? sanitize_key($_REQUEST['type']) : ''))) {
 			$error = esc_html__('The type of message required!', 'DIRECTORYPRESS');
 		} else {
 			check_ajax_referer('directorypress_' . $type . '_nonce', 'security');
@@ -662,6 +692,15 @@ class directorypress_ajax {
 			if ($validation->run()) {
 				$listing = new directorypress_listing();
 				if ($listing->directorypress_init_lpost_listing($validation->result_array('listing_id'))) {
+					// Security: unpublished listings cannot be contacted by visitors; each visitor is throttled (anti-spam).
+					if ($listing->post->post_status != 'publish' && !current_user_can('edit_post', $listing->post->ID)) {
+						echo json_encode(array('error' => esc_html__('This listing is not available.', 'DIRECTORYPRESS'), 'success' => ''));
+						die();
+					}
+					if ($this->directorypress_contact_throttled($listing->post->ID)) {
+						echo json_encode(array('error' => esc_html__('Too many messages were sent. Please try again later.', 'DIRECTORYPRESS'), 'success' => ''));
+						die();
+					}
 					if (!is_user_logged_in()) {
 						$name = $validation->result_array('name');
 						$email = $validation->result_array('email');
@@ -671,6 +710,8 @@ class directorypress_ajax {
 						$email = $current_user->user_email;
 					}
 					$message = $validation->result_array('message');
+					$name = trim(str_replace(array("\r", "\n"), ' ', $name));
+					$email = sanitize_email($email);
 	
 					if (directorypress_recaptcha_validated()) {
 						if ($type == 'contact') {
@@ -684,7 +725,8 @@ class directorypress_ajax {
 							$send_to_email = get_option('admin_email');
 						}
 	
-						$headers[] = "From: $name <$email>";
+						$from_name = trim(str_replace(array('<', '>', '"'), '', $name));
+						$headers[] = "From: " . $from_name . " <" . directorypress_admin_email() . ">";
 						$headers[] = "Reply-To: $email";
 						$headers[] = "Content-Type: text/html";
 
@@ -743,10 +785,21 @@ class directorypress_ajax {
 			if ($validation->run()) {
 				$listing = new directorypress_listing();
 				if ($listing->directorypress_init_lpost_listing($validation->result_array('listing_id'))) {
+					// Security: unpublished listings cannot be contacted by visitors; each visitor is throttled (anti-spam).
+					if ($listing->post->post_status != 'publish' && !current_user_can('edit_post', $listing->post->ID)) {
+						echo json_encode(array('error' => esc_html__('This listing is not available.', 'DIRECTORYPRESS'), 'success' => ''));
+						die();
+					}
+					if ($this->directorypress_contact_throttled($listing->post->ID)) {
+						echo json_encode(array('error' => esc_html__('Too many messages were sent. Please try again later.', 'DIRECTORYPRESS'), 'success' => ''));
+						die();
+					}
 					
 					$name = $validation->result_array('name');
 					$email = $validation->result_array('email');
 					$message = $validation->result_array('message');
+					$name = trim(str_replace(array("\r", "\n"), ' ', $name));
+					$email = sanitize_email($email);
 	
 					if (directorypress_recaptcha_validated()) {
 						
@@ -758,7 +811,8 @@ class directorypress_ajax {
 						}
 						
 	
-						$headers[] = "From: $name <$email>";
+						$from_name = trim(str_replace(array('<', '>', '"'), '', $name));
+						$headers[] = "From: " . $from_name . " <" . directorypress_admin_email() . ">";
 						$headers[] = "Reply-To: $email";
 						$headers[] = "Content-Type: text/html";
 
@@ -808,6 +862,7 @@ class directorypress_ajax {
 		$validation->set_rules('directorytypes', esc_html__('Directorytypes IDs', 'DIRECTORYPRESS'));
 		if ($validation->run()) {
 			$term = $validation->result_array('term');
+			$term = function_exists('mb_substr') ? mb_substr($term, 0, 100) : substr($term, 0, 100);
 			$directorytypes = $validation->result_array('directorytypes'); 
 			
 			$default_orderby_args = array('order_by' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_orderby'], 'order' => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_default_order']);

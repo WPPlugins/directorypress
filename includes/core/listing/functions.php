@@ -101,11 +101,26 @@ function directorypress_is_reviews_allowed() {
 		return false;
 }
 
+/**
+ * Visitors (not logged in) may only work on author-less listings that are still unpublished,
+ * i.e. the guest submission flow. Published author-less listings can no longer be modified by anyone
+ * who is not logged in. Use the 'directorypress_guest_can_modify_listing' filter to change this.
+ */
+function directorypress_guest_can_modify_listing($post) {
+	$allowed = ($post && !$post->post_author && $post->post_status != 'publish');
+	return apply_filters('directorypress_guest_can_modify_listing', $allowed, $post);
+}
+
 function directorypress_user_permission_to_edit_listing($listing_id) {
 	if (!current_user_can('edit_others_posts')) {
 		$post = get_post($listing_id);
+		if (!$post) {
+			return false;
+		}
 		$current_user = wp_get_current_user();
 		if ($current_user->ID != $post->post_author)
+			return false;
+		if (!$current_user->ID && !directorypress_guest_can_modify_listing($post))
 			return false;
 		if ($post->post_status == 'pending'  && !is_admin())
 			return false;
@@ -623,11 +638,13 @@ function directorypress_listing_submit_admin_info_function($field = ''){
 }
 
 add_action('wp_ajax_directorypress_listing_submit_admin_process_function', 'directorypress_listing_submit_admin_process_function');
-add_action('wp_ajax_nopriv_directorypress_listing_submit_admin_process_function', 'directorypress_listing_submit_admin_process_function');
 
 function directorypress_listing_submit_admin_process_function(){
 	global $directorypress_admin_info_strings;
-	$field = sanitize_text_field($_POST['field']);
+	if ( ! current_user_can('administrator') ) {
+		wp_die( esc_html__( 'No permission!', 'DIRECTORYPRESS' ), '', array( 'response' => 403 ) );
+	}
+	$field = isset($_POST['field']) ? sanitize_text_field($_POST['field']) : '';
 	echo '<p class="alert alert-info">'. esc_html__('This information is only visible to Admin', 'DIRECTORYPRESS') .'</p>';
 	if(!empty($field)){
 		echo '<ul>';

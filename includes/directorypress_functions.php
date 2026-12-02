@@ -214,7 +214,25 @@ function directorypress_month_unit($from_timestamp, $months_to_add) {
 	return $next_timestamp;
 }
 
+if ( ! function_exists( 'directorypress_current_directorytype_id' ) ) {
+	/**
+	 * Safe getter for the current directory type ID.
+	 * Returns null (same value the old code effectively used) instead of raising
+	 * "Attempt to read property id on null" when no directory type is resolved.
+	 */
+	function directorypress_current_directorytype_id() {
+		global $directorypress_object;
+		if ( is_object( $directorypress_object ) && ! empty( $directorypress_object->current_directorytype ) && isset( $directorypress_object->current_directorytype->id ) ) {
+			return $directorypress_object->current_directorytype->id;
+		}
+		return null;
+	}
+}
+
 function directorypress_has_template($template) {
+	if ( empty($template) || ! is_string($template) ) {
+		return false;
+	}
 	$templates = array(
 			$template
 	);
@@ -791,7 +809,7 @@ if (!function_exists('directorypress_global_get_post_id')) {
 
             global $post;
 
-            return $post->ID;
+            return ( $post && isset( $post->ID ) ) ? $post->ID : false;
 
           }else {
 
@@ -845,7 +863,8 @@ function directorypress_purge_cache() {
           wp_cache_clear_cache();  
         }
         
-        wp_redirect(wp_get_referer());
+        $dp_referer = wp_get_referer();
+        wp_safe_redirect($dp_referer ? $dp_referer : admin_url());
         die();
     }
 }
@@ -899,16 +918,20 @@ function directorypress_recaptcha_validated() {
 		else
 			return false;
 		
-		$response = wp_remote_get("https://www.google.com/recaptcha/api/siteverify?secret=".$DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_has_recaptcha_private_key']."&response=".$captcha."&remoteip=".$_SERVER['REMOTE_ADDR']);
-		if (!is_wp_error($response)) {
-			$body = wp_remote_retrieve_body($response);
-			$json = json_decode($body);
-			if ($json->success === false)
-				return false;
-			else
-				return true;
-		} else
+		$response = wp_remote_post('https://www.google.com/recaptcha/api/siteverify', array(
+			'timeout' => 10,
+			'body'    => array(
+				'secret'   => $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_has_recaptcha_private_key'],
+				'response' => $captcha,
+				'remoteip' => isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '',
+			),
+		));
+		if (is_wp_error($response)) {
 			return false;
+		}
+		$json = json_decode(wp_remote_retrieve_body($response));
+		// fail closed: anything other than an explicit success from Google is a failure
+		return (is_object($json) && !empty($json->success));
 	} else
 		return true;
 }
@@ -920,12 +943,32 @@ function directorypress_404_defirect() {
 	exit;
 }
 
+/**
+ * unserialize() that never instantiates objects (prevents PHP object injection).
+ * All data the plugin serializes are plain arrays, so behaviour is unchanged.
+ */
+if ( ! function_exists( 'directorypress_safe_unserialize' ) ) {
+	function directorypress_safe_unserialize($data) {
+		if (!is_string($data) || $data === '') {
+			return false;
+		}
+		return unserialize($data, array('allowed_classes' => false));
+	}
+}
+
 function directorypress_getVimeoThumb($id, $size)
 {
-	$vimeo = unserialize(wp_remote_get("https://vimeo.com/api/v2/video/$id.php"));
+	$response = wp_remote_get("https://vimeo.com/api/v2/video/" . rawurlencode($id) . ".php");
+	if (is_wp_error($response)) {
+		return false;
+	}
+	$vimeo = directorypress_safe_unserialize(wp_remote_retrieve_body($response));
+	if (!is_array($vimeo) || empty($vimeo[0])) {
+		return false;
+	}
 	if($size == 'large'){
 		$thumb = $vimeo[0]['thumbnail_large'];
-	}elseif($size == 'large'){
+	}elseif($size == 'medium'){
 		$thumb = $vimeo[0]['thumbnail_medium'];
 	}else{
 		$thumb = $vimeo[0]['thumbnail_small'];

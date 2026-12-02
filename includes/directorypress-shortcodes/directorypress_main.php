@@ -125,7 +125,7 @@ class directorypress_directory_handler extends directorypress_public {
 		}
 		$search_args = array_merge(array(
 				'custom_home' => 0,
-				'directorytype' => $directorypress_object->current_directorytype->id,
+				'directorytype' => directorypress_current_directorytype_id(),
 				'form_layout' => $this->form_layout,
 			), $common_search_args
 		);
@@ -341,7 +341,7 @@ class directorypress_directory_handler extends directorypress_public {
 		}
 		
 		
-		$this->args['directorytypes'] = $directorypress_object->current_directorytype->id;
+		$this->args['directorytypes'] = directorypress_current_directorytype_id();
 		$this->args['is_home'] = $this->is_home;
 		$this->args['paged'] = $paged;
 		$this->args['custom_home'] = (int)$this->custom_home;

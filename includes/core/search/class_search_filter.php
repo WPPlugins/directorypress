@@ -12,7 +12,7 @@ class directorypress_field_search {
 	public function convert_search_options() {
 		if ($this->field->search_options) {
 			if (is_string($this->field->search_options)) {
-				$unserialized_options = unserialize($this->field->search_options);
+				$unserialized_options = directorypress_safe_unserialize($this->field->search_options);
 			} elseif (is_array($this->field->search_options)) {
 				$unserialized_options = $this->field->search_options;
 			}

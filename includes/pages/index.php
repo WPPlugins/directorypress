@@ -46,7 +46,7 @@ function archive_index_page_function($public_handler, $search_args, $shortcode_a
 				);
 				$args = array_merge($args, $order_args);
 				
-				$args = directorypress_set_directory_args($args, array($directorypress_object->current_directorytype->id));
+				$args = directorypress_set_directory_args($args, array(directorypress_current_directorytype_id()));
 				
 				$args = apply_filters('directorypress_directory_query_args', $args);
 				

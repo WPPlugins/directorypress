@@ -20,6 +20,10 @@ class directorypress_field_text extends directorypress_field {
 		global $wpdb, $directorypress_object;
 
 		if ($action == 'config') {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				directorypress_add_notification(esc_html__('no permission!', 'DIRECTORYPRESS'), 'error');
+				return;
+			}
 			$validation = new directorypress_form_validation();
 			$validation->set_rules('max_length', esc_html__('Max length', 'DIRECTORYPRESS'), 'required|is_natural_no_zero');
 			$validation->set_rules('regex', esc_html__('PHP RegEx template', 'DIRECTORYPRESS'));

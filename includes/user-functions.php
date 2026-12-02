@@ -92,7 +92,7 @@ function directorypress_user_meta( $user_id ) {
 function directorypress_login_form($args = array()) {
 	global $DIRECTORYPRESS_ADIMN_SETTINGS;
 	$defaults = array(
-			'redirect' => ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'], // Default redirect is back to the current page
+			'redirect' => wp_validate_redirect( ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'], home_url('/') ), // Default redirect is back to the current page (host-validated)
 			'form_id' => 'loginform',
 			'label_username' => esc_html__( 'Username', 'DIRECTORYPRESS' ),
 			'label_password' => esc_html__( 'Password', 'DIRECTORYPRESS' ),

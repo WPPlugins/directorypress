@@ -287,7 +287,7 @@
 					foreach( $field_ids as $field_id ) {
 						$singlefield_id = $field_id->id;
 						if(($listing->listing_view == 'show_grid_style' && $field_id->on_exerpt_page) || ($listing->listing_view == 'show_list_style' && $field_id->on_exerpt_page_list)){	
-							$array = unserialize($field_id->options);
+							$array = directorypress_safe_unserialize($field_id->options);
 							if(isset($array['is_phone'])){
 								$is_phone = $array['is_phone'];
 							}else{

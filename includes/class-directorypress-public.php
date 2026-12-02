@@ -15,6 +15,8 @@ class directorypress_public {
 	public $packages_ids;
 	public $do_initial_load = true;
 	public $directorypress_client = 'directorypress_public_handler';
+	public $custom_home;
+	public $listing_view;
 	public $scroll = 0;
 	public $scroller_nav_style;
 	public $global_post;
@@ -113,7 +115,7 @@ class directorypress_public {
 			$listing->is_widget = (isset($this->args['is_widget']))? $this->args['is_widget']: 0;
 			$listing->directorypress_init_lpost_listing(get_post());
 			if(isset($this->args['listing_post_style']) && !empty($this->args['listing_post_style'])){
-				$listing->listing_post_style = apply_filters('directorypress_listing_shortcode_grid_style', $this->args['listing_post_style'], $this->args['custom_settings'] );
+				$listing->listing_post_style = apply_filters('directorypress_listing_shortcode_grid_style', $this->args['listing_post_style'], isset($this->args['custom_settings']) ? $this->args['custom_settings'] : array() );
 			}else{
 				$listing->listing_post_style = apply_filters('directorypress_archive_page_grid_style', $DIRECTORYPRESS_ADIMN_SETTINGS['directorypress_listing_post_style']);
 			}
@@ -189,9 +191,10 @@ class directorypress_public {
 	}
 	
 	public function where_packages_ids($where = '') {
-		if ($this->packages_ids)
+		if ($this->packages_ids) {
 			$sanitized_ids = array_map('intval', (array) $this->packages_ids);
 			$where .= " AND (directorypress_packages.id IN (" . implode(',', $sanitized_ids) . "))";
+		}
 		return $where;
 	}
 	

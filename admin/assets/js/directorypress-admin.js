@@ -216,7 +216,7 @@ var button_loader_wrapper = '.dp-backend-button-loader';
 			jQuery.ajax({
 				type: "POST",
 				url: directorypress_js_instance.ajaxurl,
-				data: { 'action': 'directorypress_fields_assign_group', 'id': id, 'group_id': group_id},
+				data: { 'action': 'directorypress_fields_assign_group', 'id': id, 'group_id': group_id, 'nonce': directorypress_js_instance.nonce},
 				dataType: "json",
 				success: function (response) {
 					jQuery('.toast-body').html(response.message);	
@@ -316,6 +316,7 @@ var button_loader_wrapper = '.dp-backend-button-loader';
 		});
 	});
 	$(function() {
+			if (typeof $.fn.sortable !== 'function') { return; }
 			$("#fields_list .fields_list_wrapper .dp-list-section").sortable({
 				placeholder: "ui-sortable-placeholder",
 				helper: function(e, ui) {
@@ -339,7 +340,7 @@ var button_loader_wrapper = '.dp-backend-button-loader';
 					$.ajax({
 						type: "POST",
 						url: directorypress_js_instance.ajaxurl,
-						data: { 'action': 'directorypress_fields_reorder', 'new_order': new_order},
+						data: { 'action': 'directorypress_fields_reorder', 'new_order': new_order, 'nonce': directorypress_js_instance.nonce},
 						dataType: "json",
 						success: function (response) {
 							//$('#fields-ajax-response').find(loader_wrapper).remove();
@@ -374,7 +375,7 @@ var button_loader_wrapper = '.dp-backend-button-loader';
 					$.ajax({
 						type: "POST",
 						url: directorypress_js_instance.ajaxurl,
-						data: { 'action': 'directorypress_fields_reorder', 'new_order': new_order},
+						data: { 'action': 'directorypress_fields_reorder', 'new_order': new_order, 'nonce': directorypress_js_instance.nonce},
 						dataType: "html",
 						success: function (response) {
 							$('#groups-ajax-response').find(loader_wrapper).remove();

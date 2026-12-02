@@ -98,7 +98,7 @@ class directorypress_media_handler {
 
 		if (wp_verify_nonce($_GET['_wpnonce'], 'upload_images') && isset($_FILES['browse_file']) && ($_FILES['browse_file']['size'] > 0) && isset($_GET['post_id']) && ($post_id = esc_attr($_GET['post_id']))) {
 			if (($listing = directorypress_get_listing($post_id))) {
-				if (directorypress_user_permission_to_edit_listing($post_id) || !$listing->post->post_author) {
+				if (directorypress_user_permission_to_edit_listing($post_id) || directorypress_guest_can_modify_listing($listing->post)) {
 					if (!$existed_images = get_post_meta($post_id, '_attached_image')){
 						$existed_images_count = 0;
 					}else{ 
@@ -160,7 +160,7 @@ class directorypress_media_handler {
 			}
 		}elseif (wp_verify_nonce($_GET['_wpnonce'], 'upload_images') && isset($_FILES['browse_file_clogo']) && ($_FILES['browse_file_clogo']['size'] > 0) && isset($_GET['post_id']) && ($post_id = sanitize_text_field($_GET['post_id']))) {
 			if (($listing = directorypress_get_listing($post_id))) {
-				if (directorypress_user_permission_to_edit_listing($post_id) || !$listing->post->post_author) {
+				if (directorypress_user_permission_to_edit_listing($post_id) || directorypress_guest_can_modify_listing($listing->post)) {
 					if (!$existed_images = get_post_meta($post_id, '_attached_image_clogo'))
 						$existed_images_count = 0;
 					else 
@@ -208,7 +208,7 @@ class directorypress_media_handler {
 			}
 		}elseif (wp_verify_nonce($_GET['_wpnonce'], 'upload_images') && isset($_FILES['browse_file_cover_image']) && ($_FILES['browse_file_cover_image']['size'] > 0) && isset($_GET['post_id']) && ($post_id = sanitize_text_field($_GET['post_id']))) {
 			if (($listing = directorypress_get_listing($post_id))) {
-				if (directorypress_user_permission_to_edit_listing($post_id) || !$listing->post->post_author) {
+				if (directorypress_user_permission_to_edit_listing($post_id) || directorypress_guest_can_modify_listing($listing->post)) {
 					if (!$existed_images = get_post_meta($post_id, '_attached_image_cover'))
 						$existed_images_count = 0;
 					else 
@@ -346,7 +346,7 @@ class directorypress_media_handler {
 						$attachment_id = apply_filters('wpml_object_id', $attachment_id, 'attachment', true);
 					}
 
-					wp_update_post(array('ID' => $attachment_id, 'post_title' => $validation_results['attached_image_title[]'][$key]));
+					wp_update_post(array('ID' => $attachment_id, 'post_title' => (isset($validation_results['attached_image_title[]'][$key]) ? $validation_results['attached_image_title[]'][$key] : '')));
 				}
 			}
 
@@ -400,7 +400,7 @@ class directorypress_media_handler {
 					if (function_exists('wpml_object_id_filter') && $sitepress) {
 						$attachment_id = apply_filters('wpml_object_id', $attachment_id, 'attachment', true);
 					}
-					$title = ($validation_results['attached_image_title[]'])? $validation_results['attached_image_title[]'][$key]:'';
+					$title = (!empty($validation_results['attached_image_title[]']) && isset($validation_results['attached_image_title[]'][$key]))? $validation_results['attached_image_title[]'][$key]:'';
 					wp_update_post(array('ID' => $attachment_id, 'post_title' => $title));
 				}
 			}

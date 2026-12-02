@@ -396,18 +396,18 @@ function directorypress_save_category_fields_ajax() {
 			
 			if ( isset( $_POST['directorypress_category_icon'] ) ) {
 					
-				update_term_meta( esc_attr($term_id), 'directorypress_category_icon', $_POST['directorypress_category_icon'] );
+				update_term_meta( esc_attr($term_id), 'directorypress_category_icon', wp_strip_all_tags( $_POST['directorypress_category_icon'] ) );
 			}
 			if ( isset( $_POST['directorypress_category_icon_for_listing'] ) ) {
-				update_term_meta( esc_attr($term_id), 'directorypress_category_icon_for_listing', $_POST['directorypress_category_icon_for_listing'] );
+				update_term_meta( esc_attr($term_id), 'directorypress_category_icon_for_listing', wp_strip_all_tags( $_POST['directorypress_category_icon_for_listing'] ) );
 			}
 			if ( isset( $_POST['directorypress_category_icon_for_map'] ) ) {
 					
-				update_term_meta( esc_attr($term_id), 'directorypress_category_icon_for_map', $_POST['directorypress_category_icon_for_map'] );
+				update_term_meta( esc_attr($term_id), 'directorypress_category_icon_for_map', wp_strip_all_tags( $_POST['directorypress_category_icon_for_map'] ) );
 			}
 			if ( isset( $_POST['category-image-id'] ) ) {
 					
-					update_term_meta( esc_attr($term_id), 'category-image-id', $_POST['category-image-id'] );
+					update_term_meta( esc_attr($term_id), 'category-image-id', wp_strip_all_tags( $_POST['category-image-id'] ) );
 			}
 			if ( isset( $_POST['directorypress_category_font_icon'] ) ) {
 					$directorypress_category_font_icon = sanitize_text_field($_POST['directorypress_category_font_icon']);
@@ -433,18 +433,18 @@ function directorypress_save_category_fields( $term_id, $tt_id = '', $taxonomy =
 	if (current_user_can( 'manage_options' ) ) {
 		if ( isset( $_POST['directorypress_category_icon'] ) ) {
 				
-			update_term_meta( $term_id, 'directorypress_category_icon', $_POST['directorypress_category_icon'] );
+			update_term_meta( $term_id, 'directorypress_category_icon', wp_strip_all_tags( $_POST['directorypress_category_icon'] ) );
 		}
 		if ( isset( $_POST['directorypress_category_icon_for_listing'] ) ) {
 				
-			update_term_meta( $term_id, 'directorypress_category_icon_for_listing', $_POST['directorypress_category_icon_for_listing'] );
+			update_term_meta( $term_id, 'directorypress_category_icon_for_listing', wp_strip_all_tags( $_POST['directorypress_category_icon_for_listing'] ) );
 		}
 		if ( isset( $_POST['directorypress_category_icon_for_map'] ) ) {
 			
-			update_term_meta( $term_id, 'directorypress_category_icon_for_map', $_POST['directorypress_category_icon_for_map'] );
+			update_term_meta( $term_id, 'directorypress_category_icon_for_map', wp_strip_all_tags( $_POST['directorypress_category_icon_for_map'] ) );
 		}
 		if ( isset( $_POST['category-image-id'] ) ) {
-			update_term_meta( $term_id, 'category-image-id', $_POST['category-image-id'] );
+			update_term_meta( $term_id, 'category-image-id', wp_strip_all_tags( $_POST['category-image-id'] ) );
 		}
 		if ( isset( $_POST['directorypress_category_font_icon'] ) ) {
 				$directorypress_category_font_icon = sanitize_text_field($_POST['directorypress_category_font_icon']);

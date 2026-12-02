@@ -220,7 +220,7 @@ class directorypress_package {
 		$this->selected_locations = directorypress_get_input_value($array, 'selected_locations');
 		$this->fields = directorypress_get_input_value($array, 'fields');
 		$this->options = directorypress_get_input_value($array, 'options');
-		$this->upgrade_meta = (directorypress_get_input_value($array, 'upgrade_meta')) ? unserialize(directorypress_get_input_value($array, 'upgrade_meta')) : array();
+		$this->upgrade_meta = (directorypress_get_input_value($array, 'upgrade_meta')) ? directorypress_safe_unserialize(directorypress_get_input_value($array, 'upgrade_meta')) : array();
 		
 		$this->directorypress_process_user_roles();
 		$this->directorypress_process_categories();

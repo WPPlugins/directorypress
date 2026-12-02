@@ -2,12 +2,14 @@
 // Assign field group
 if( !function_exists('directorypress_fields_assign_group') ){
 	function directorypress_fields_assign_group(){
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'No permission!', 'DIRECTORYPRESS' ), '', array( 'response' => 403 ) );
+		}
 		global $directorypress_object;            	
         $result = array();
-		$do_check = check_ajax_referer('directorypress_fields_nonce', 'directorypress_fields_nonce', false);
-		if ($do_check == false) {
-           $response = esc_html__('No kiddies please!', 'DIRECTORYPRESS');        
-        }
+		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'directorypress-ajax-nonce' ) ) {
+			wp_die( esc_html__( 'No kiddies please!', 'DIRECTORYPRESS' ), '', array( 'response' => 403 ) );
+		}
 		$id = sanitize_text_field($_POST['id']);
 		$group_id = sanitize_text_field($_POST['group_id']);
 		$action = 'submit';
@@ -18,5 +20,4 @@ if( !function_exists('directorypress_fields_assign_group') ){
 		wp_send_json($result);
 	}
 	add_action('wp_ajax_directorypress_fields_assign_group', 'directorypress_fields_assign_group');
-    add_action('wp_ajax_nopriv_directorypress_fields_assign_group', 'directorypress_fields_assign_group');
 }

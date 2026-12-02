@@ -4,7 +4,7 @@ Donate link: https://designinvento.net/
 Tags: business directory, classified, car dealer, directories, directory listing
 Requires at least: 6.0
 Tested up to: 7.1.5
-Stable tag: 3.6.28
+Stable tag: 3.7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -239,6 +239,19 @@ Please report security bugs found in the source code of the DirectoryPress plugi
 2. Activate the plugin through the 'Plugins' screen in WordPress
 
 == Changelog ==
+= 3.7.0 =
+* Security: field and group management AJAX actions are no longer available to logged-out visitors; capability and nonce checks added or repaired
+* Security: phone field configuration can no longer be changed without administrator permission
+* Security: contact and report forms - unpublished listings cannot be contacted, per-visitor throttle added, sender header hardened
+* Security: reCAPTCHA verification now uses a POST request and rejects invalid responses
+* Security: guests can no longer modify published listings that have no author; number of listings per AJAX request is capped
+* Security: stored data is read without object instantiation (safe unserialize), more output escaping, input sanitising and safe redirects
+* Fixed: PHP 8.x warnings, notices and deprecations (null post ID, missing custom_settings, missing media titles, null template path, undefined directory type, dynamic properties)
+* Fixed: admin drag-and-drop ordering of fields now loads jQuery UI Sortable correctly
+* Improved: remote tutorial list in admin is cached and fetched with a timeout
+* New developer filters: directorypress_guest_can_modify_listing, directorypress_ajax_max_perpage, directorypress_contact_form_hourly_limit
+* minor fixes
+
 = 3.6.28 =
 * Security Vulnerabilities Fixed
 * minor fixes
@@ -481,3 +494,8 @@ Please report security bugs found in the source code of the DirectoryPress plugi
 * submit listing image uploader issue resolved **fixed**
 * User verification option from submit listing page added **new**
 * Translation template updated **improvement**
+
+== Upgrade Notice ==
+
+= 3.7.0 =
+Security and compatibility release. Please clear page, JavaScript and browser caches after updating. Back up and test on staging first.

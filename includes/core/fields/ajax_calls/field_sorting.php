@@ -2,6 +2,9 @@
 // fields order
 if( !function_exists('directorypress_fields_reorder') ){
 	function directorypress_fields_reorder(){
+		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'directorypress-ajax-nonce' ) ) {
+			wp_die( esc_html__( 'No kiddies please!', 'DIRECTORYPRESS' ), '', array( 'response' => 403 ) );
+		}
 		global $directorypress_object;            	
        $response = array(); 
 		if ( !current_user_can( 'manage_options' ) ) {
@@ -18,5 +21,4 @@ if( !function_exists('directorypress_fields_reorder') ){
 		
 	}
 	add_action('wp_ajax_directorypress_fields_reorder', 'directorypress_fields_reorder');
-    add_action('wp_ajax_nopriv_directorypress_fields_reorder', 'directorypress_fields_reorder');
 }

@@ -14,5 +14,4 @@ if( !function_exists('directorypress_fields_list') ){
 		
 	}
 	add_action('wp_ajax_directorypress_fields_list', 'directorypress_fields_list');
-    add_action('wp_ajax_nopriv_directorypress_fields_list', 'directorypress_fields_list');
 }

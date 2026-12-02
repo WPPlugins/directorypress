@@ -2,6 +2,9 @@
 // group delete form
 if( !function_exists('directorypress_fields_group_delete_form') ){
 	function directorypress_fields_group_delete_form(){
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'No permission!', 'DIRECTORYPRESS' ), '', array( 'response' => 403 ) );
+		}
 		global $directorypress_object;             	
         $response 	= '';
 		if ( ! wp_verify_nonce( $_POST['nonce'], 'directorypress-ajax-nonce' ) ) {
@@ -17,12 +20,14 @@ if( !function_exists('directorypress_fields_group_delete_form') ){
 		
 	}
 	add_action('wp_ajax_directorypress_fields_group_delete_form', 'directorypress_fields_group_delete_form');
-    add_action('wp_ajax_nopriv_directorypress_fields_group_delete_form', 'directorypress_fields_group_delete_form');
 }
 
 // group delete
 if( !function_exists('directorypress_fields_group_delete_callback') ){
 	function directorypress_fields_group_delete_callback(){
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'No permission!', 'DIRECTORYPRESS' ), '', array( 'response' => 403 ) );
+		}
 		global $directorypress_object;            	
        // $response 	= array(); 
 		if ( ! wp_verify_nonce( $_POST['nonce'], 'directorypress-ajax-nonce' ) ) {
@@ -37,5 +42,4 @@ if( !function_exists('directorypress_fields_group_delete_callback') ){
 		
 	}
 	add_action('wp_ajax_directorypress_fields_group_delete_callback', 'directorypress_fields_group_delete_callback');
-    add_action('wp_ajax_nopriv_directorypress_fields_group_delete_callback', 'directorypress_fields_group_delete_callback');
 }
